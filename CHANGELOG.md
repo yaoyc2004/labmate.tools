@@ -6,6 +6,21 @@ Newest first. One entry per working day; each line says what changed for someone
 
 New tool: **Dose-Response & IC50 Analyzer (5.7)** in SECTION 05 — CELLS & PROTEIN.
 
+New tool: **Mouse Breeding & Cohort Planner (9.2)** in SECTION 09 — ANIMALS.
+
+### Mouse Breeding & Cohort Planner (9.2) — new
+- Say which mice you need — genotype, sex and how many for each group — and get how many breeding females, pairs or trios and males to set up, for an 80%, 90% or 95% chance of getting all of them. The usual divide-by-the-averages number is shown next to it with its real chance of success (for 10 knock-outs and 10 wild-type littermates from het × het C57BL/6J pairs: 9 pairs by averages, enough only 41% of the time; 14 pairs for 90%).
+- One to three loci: knock-out, flox or knock-in alleles, hemizygous transgenes such as Cre, and X-linked genes. Templates for Cre × flox, het × het, a Cre × flox × reporter triple cross and Cre × reporter.
+- Routes over up to three generations: a parent marked BRED IN G1 is bred in the generation before, which works out how many to breed (minus any you already have).
+- The offspring table shows every genotype as a share of females, males and all pups, and tags the ones each group can use. Groups that overlap, groups no pup can be, Cre+ × Cre+ crosses and very rare genotypes are flagged.
+- Strain numbers for C57BL/6J, BALB/c, FVB/N, C3H, DBA/2, 129S1, CBA, NOD and NSG from the JAX breeding manual (litter size weaned and wean:born ratio), a generic set from the NC3Rs worked example, or your colony's own litter size, weaning rate and productive matings. One, two or three litters per dam.
+- Dates worked back from the experiment: the age the mice should be, gestation, time to mating, biopsy, weaning and breeder age give a pairing window for every generation, a timeline, the total weeks, and the earliest possible start if the last pairing day has passed.
+- PRINT PLAN, PRINT CAGE CARDS (one per breeding cage, four to a page, numbered from the first cage number you give), COPY PLAN, CSV, a saved record and SHARE LINK (the plan travels in the link; nothing is uploaded).
+
+### Site (animals)
+- Homepage SECTION 09 entry and index count; structured data lists 28 tools, every tool page says ALL 28 TOOLS; 404 index, `llms.txt`, sitemap, social card (`assets/og/breeding-planner.png`), About page sources, contact topic "9.2 Breeding Planner". The Dosing Sheet links to it under related tools.
+- Tested: 13 Node tests (Mendelian ratios against a brute-force gamete enumeration for 1–3 loci and X-linked genes, the probability against an independent pup-by-pup calculation to 1e-9 and a 40 000-run simulation, the NC3Rs worked example, the JAX strain values, routes and dates) and 15 headless-browser tests (templates, groups and messages, strains, generations, dates, CSV, copy, record, share link, print, no horizontal scroll at 1440 / 834 / 390 px, no JS errors).
+
 ### Dose-Response & IC50 Analyzer (5.7) — new
 - Paste or open a plate reader export from an MTT, CCK-8, MTS, CellTiter-Glo, resazurin or SRB plate (it uses the ELISA analyzer's reader import: BioTek Gen5, SoftMax Pro, Tecan, BMG MARS, Thermo SkanIt, PerkinElmer, Bio-Rad and any 8×12 block). Several plates can be loaded as tabs; a file with several reads can be split into plates or used as signal and reference wavelength.
 - Tap wells to mark compound, vehicle (100%), kill control or blank (0%), or excluded. The series brush paints a whole dilution series (top dose, fold, triplicate down or across) in one tap, and five ready layouts cover the usual plate designs. The layout can be copied to every plate.

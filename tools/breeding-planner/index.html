@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mouse Breeding Calculator &amp; Cohort Planner (Cre × flox) | labmate.tools</title>
+<meta name="description" content="Free mouse breeding calculator for genetically altered lines. Pick a Cre × flox, het × het or reporter cross, set how many mice of each genotype and sex you need, and get the breeding pairs or trios to set up at 80, 90 or 95% confidence, the F1 → F2 route, the pairing dates back from your experiment, cage cards and CSV.">
+<link rel="canonical" href="https://labmate.tools/tools/breeding-planner/">
+<!-- seo:start -->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="labmate.tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mouse Breeding &amp; Cohort Planner — free, in your browser | labmate.tools">
+<meta property="og:description" content="How many breeding cages for 10 Cre+ fl/fl males by June? Mendelian ratios by sex, cages at 80/90/95% confidence, the F1 → F2 route and pairing dates back from the experiment.">
+<meta property="og:url" content="https://labmate.tools/tools/breeding-planner/">
+<meta property="og:image" content="https://labmate.tools/assets/og/breeding-planner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mouse Breeding &amp; Cohort Planner — labmate.tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mouse Breeding &amp; Cohort Planner — free, in your browser | labmate.tools">
+<meta name="twitter:description" content="How many breeding cages for 10 Cre+ fl/fl males by June? Mendelian ratios by sex, cages at 80/90/95% confidence, the F1 → F2 route and pairing dates back from the experiment.">
+<meta name="twitter:image" content="https://labmate.tools/assets/og/breeding-planner.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://labmate.tools/tools/breeding-planner/#app","name":"Mouse Breeding & Cohort Planner","url":"https://labmate.tools/tools/breeding-planner/","description":"Free mouse breeding calculator for genetically altered lines. Pick a Cre × flox, het × het or reporter cross, set how many mice of each genotype and sex you need, and get the breeding pairs or trios to set up at 80, 90 or 95% confidence, the F1 → F2 route, the pairing dates back from your experiment, cage cards and CSV.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Laboratory calculator","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["One to three loci: knock-out, flox or knock-in alleles, hemizygous transgenes such as Cre, and X-linked genes","Templates for Cre × flox, het × het, a Cre × flox × reporter triple cross and Cre × reporter","Multi-generation routes (F1 → F2 → experiment): the breeders each cross needs become the targets of the cross before it","Offspring genotype ratios split by sex","Breeding pairs or trios needed at 80, 90 and 95% confidence (binomial fertility, Poisson litters), next to the average-based estimate","Litter size, weaning rate and productive matings for common JAX strains, or your colony's own numbers","Pairing dates back-scheduled from the experiment date and age, with gestation, weaning, genotyping and breeder age","Printable plan and cage cards, CSV and a share link"],"audience":{"@type":"Audience","audienceType":"Researchers, technicians and colony managers breeding genetically altered mice"},"image":"https://labmate.tools/assets/og/breeding-planner.png","inLanguage":"en","publisher":{"@id":"https://labmate.tools/#org"},"isPartOf":{"@id":"https://labmate.tools/#website"},"dateModified":"2026-12-02"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Animals","item":"https://labmate.tools/#animals"},{"@type":"ListItem","position":3,"name":"Mouse Breeding & Cohort Planner","item":"https://labmate.tools/tools/breeding-planner/"}]},{"@type":"FAQPage","@id":"https://labmate.tools/tools/breeding-planner/#faq","mainEntity":[{"@type":"Question","name":"How many breeding pairs do I need for a het × het cross?","acceptedAnswer":{"@type":"Answer","text":"For 10 knock-out (−/−) and 10 wild-type littermates of either sex from C57BL/6J het × het pairs (6.1 pups born per litter, 92% weaned, 85% of pairs productive), you need 13 pairs for an 80% chance of getting both groups, 14 for 90% and 16 for 95%. Dividing by the averages gives 9 pairs, which yields enough mice only about 41% of the time."}},{"@type":"Question","name":"What fraction of pups is Cre+ fl/fl?","acceptedAnswer":{"@type":"Answer","text":"From Cre+ fl/+ × fl/fl: one in four pups is Cre+ fl/fl and one in four Cre− fl/fl (the littermate control), half of each sex. From Cre+ fl/+ × fl/+ only one in eight is Cre+ fl/fl, so the second-generation cross with a fl/fl partner is usually the better choice."}},{"@type":"Question","name":"Why not just divide by the average litter size?","acceptedAnswer":{"@type":"Answer","text":"Because averages hit the target only about half the time. Litter sizes, which pairs breed and the genotype split all vary, so a plan built on averages is short of mice in roughly every second cohort. The tool finds the number of breeding cages that gives enough mice of every genotype and sex with the probability you choose."}},{"@type":"Question","name":"How long does a Cre × flox cross take?","acceptedAnswer":{"@type":"Answer","text":"About 4 to 5 months from the first pairing to the experiment: 19–25 days from pairing to birth, 6 weeks until the F1 can breed, another 19–25 days to the experimental litters, and then the age the mice need for the experiment (8–10 weeks is common). The timeline step works the dates back from your experiment."}},{"@type":"Question","name":"Pairs or trios?","acceptedAnswer":{"@type":"Answer","text":"Both count breeding females. A trio (one male, two females) halves the number of males and cages for the same number of dams, and the Jackson Laboratory notes most strains wean more pups per cage as trios. Check whether your institution requires separating a pregnant female before she gives birth."}},{"@type":"Question","name":"Where do the strain numbers come from?","acceptedAnswer":{"@type":"Answer","text":"Litter size weaned and the wean:born ratio are from Table 1 of the Jackson Laboratory's Breeding Strategies for Maintaining Colonies of Laboratory Mice (about 50 mated females per strain, 2005–2007). Productive matings default to 85% as in that manual's worked example. Genetically altered lines often breed worse than the background strain: your own colony's numbers are better, and you can type them in."}},{"@type":"Question","name":"Does the calculation assume the genes are unlinked?","acceptedAnswer":{"@type":"Answer","text":"Yes. If two of your alleles sit close together on the same chromosome (for example a flox allele and a Rosa26 reporter both on chromosome 6), recombinant pups are rare and the real ratios can be far from Mendelian. Combine linked alleles on one chromosome first, then plan with the combined allele as one locus."}}]},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://labmate.tools/contact/","availableLanguage":"en"},"sameAs":["https://www.linkedin.com/company/labmate-tools/"],"description":"Independent, vendor-neutral maker of free browser-based calculators and bench tools for life science labs."},{"@type":"WebSite","@id":"https://labmate.tools/#website","name":"labmate.tools","alternateName":["The Lab Toolbox","labmatetools.com"],"url":"https://labmate.tools/","description":"Free in-browser calculators and bench tools for life science labs.","publisher":{"@id":"https://labmate.tools/#org"},"inLanguage":"en"}]}
+</script>
+<!-- seo:end -->
+<meta name="theme-color" content="#F2EDDF">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/calc.css?v=3">
+<link rel="stylesheet" href="../../assets/more.css?v=3">
+<link rel="stylesheet" href="breeding.css?v=1">
+</head>
+<body>
+
+<header class="lm-top">
+  <a class="lm-brand" href="../../" aria-label="labmate.tools home">
+    <svg width="24" height="28" viewBox="0 0 26 30" aria-hidden="true"><rect x="5" y="1.5" width="10" height="3" fill="#17403D"/><path d="M6.5 4.5 V22 a3.5 3.5 0 0 0 7 0 V4.5" fill="none" stroke="#17403D" stroke-width="1.8"/><path d="M7.4 14 H12.6 V22 a2.6 2.6 0 0 1 -5.2 0 Z" fill="#2E9E5B"/><circle cx="20" cy="22" r="5.5" fill="#2E9E5B"/><path d="M17.4 22.1 l1.8 1.8 l3.4 -3.6" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></svg>
+    <span class="lm-word">labmate<i></i>tools</span>
+  </a>
+  <span class="lm-crumb">/ 9.2 BREEDING PLANNER</span>
+  <span class="lm-spacer"></span>
+  <button type="button" class="lm-link" id="clear">RESET</button>
+  <a class="lm-link" href="../../#animals">ALL TOOLS</a>
+</header>
+
+<main class="lm-page">
+  <div class="lm-head bp-noprint">
+    <figure class="lm-fig" aria-hidden="true">
+      <figcaption>FIG. 9.2</figcaption>
+      <svg width="140" height="64" viewBox="0 0 140 64">
+        <rect x="6" y="14" width="22" height="22" fill="#FAF7EE" stroke="#1B2224" stroke-width="1.5"/>
+        <rect x="40" y="14" width="22" height="22" fill="#9CC7B6" stroke="#1B2224" stroke-width="1.5"/>
+        <text x="17" y="30" text-anchor="middle" font-family="IBM Plex Serif, Georgia, serif" font-style="italic" font-size="12" fill="#1B2224">♀</text>
+        <text x="51" y="30" text-anchor="middle" font-family="IBM Plex Serif, Georgia, serif" font-style="italic" font-size="12" fill="#1B2224">♂</text>
+        <path d="M28 25 H40" stroke="#1B2224" stroke-width="1.4"/>
+        <path d="M34 25 V46 H100" fill="none" stroke="#1B2224" stroke-width="1.4"/>
+        <g stroke="#1B2224" stroke-width="1.2"><circle cx="78" cy="46" r="5" fill="#2E9E5B"/><circle cx="92" cy="46" r="5" fill="#FAF7EE"/><circle cx="106" cy="46" r="5" fill="#2E9E5B"/><circle cx="120" cy="46" r="5" fill="#FAF7EE"/></g>
+        <text x="76" y="24" font-family="IBM Plex Mono, monospace" font-size="11" fill="#1F7A45">90%</text>
+      </svg>
+    </figure>
+    <div>
+      <h1>Mouse Breeding &amp; Cohort Planner</h1>
+      <p class="lm-lede">Say which mice you need — genotype, sex, how many, how old, and when. Get the breeding route, how many pairs or trios to set up at 80, 90 or 95% confidence, and the date to pair each generation. Runs in your browser; nothing is uploaded.</p>
+    </div>
+  </div>
+
+  <!-- 1 · genes -->
+  <h2 class="lm-bar bp-noprint"><span>1 · GENES</span> <small>SECTION 09 — ANIMALS · 9.2</small></h2>
+  <div class="lm-sheet bp-noprint">
+    <div class="pp-example" id="exampleNote" hidden></div>
+    <div class="dt-opt bp-tpl"><span class="presets-k" id="tplLabel">START FROM</span>
+      <div class="bp-tpls" role="group" aria-labelledby="tplLabel" id="tplSeg"></div></div>
+    <div class="mm-wrap">
+      <table class="pp-table bp-ltable">
+        <thead><tr><th>LOCUS</th><th>ALLELE</th><th>TYPE</th><th class="x"><span class="sr">Remove</span></th></tr></thead>
+        <tbody id="lociRows"></tbody>
+      </table>
+    </div>
+    <div class="bp-foot"><button type="button" class="lm-link" id="locusAdd">+ LOCUS</button><span class="cs-hint">Up to 3. Loci are assumed to be unlinked (on different chromosomes or far apart).</span></div>
+  </div>
+
+  <!-- 2 · route -->
+  <h2 class="lm-bar bp-noprint"><span>2 · CROSSES</span> <small>PARENTS · OFFSPRING BY SEX · MICE YOU NEED</small></h2>
+  <div class="lm-sheet bp-noprint">
+    <div id="gens"></div>
+    <div class="bp-foot"><button type="button" class="lm-link" id="genAdd">+ GENERATION BEFORE</button><span class="cs-hint">Add a generation to breed a parent you don't have yet (for example the Cre+ fl/+ male). Up to 3.</span></div>
+  </div>
+
+  <!-- 3 · breeding -->
+  <h2 class="lm-bar bp-noprint"><span>3 · BREEDING</span> <small>STRAIN · CAGES · CONFIDENCE</small></h2>
+  <div class="lm-sheet bp-noprint">
+    <div class="bp-opts">
+      <label class="dt-opt"><span class="presets-k">STRAIN / BACKGROUND</span><select id="strain" class="ds-sel"></select></label>
+      <div class="dt-opt"><span class="presets-k" id="setupLabel">SET UP AS</span>
+        <div class="lm-seg" role="group" aria-labelledby="setupLabel" id="setupSeg"></div></div>
+      <div class="dt-opt"><span class="presets-k" id="littersLabel">LITTERS PER DAM</span>
+        <div class="lm-seg" role="group" aria-labelledby="littersLabel" id="littersSeg"></div></div>
+      <div class="dt-opt"><span class="presets-k" id="confLabel">CONFIDENCE</span>
+        <div class="lm-seg" role="group" aria-labelledby="confLabel" id="confSeg"></div></div>
+    </div>
+    <div class="bp-params">
+      <label><span class="presets-k">PUPS BORN / LITTER</span><input type="text" class="pp-in" id="pBorn" inputmode="decimal"></label>
+      <label><span class="presets-k">WEANED</span><span class="ds-unit-in"><input type="text" class="pp-in" id="pWean" inputmode="decimal"> %</span></label>
+      <label><span class="presets-k">PRODUCTIVE MATINGS</span><span class="ds-unit-in"><input type="text" class="pp-in" id="pFert" inputmode="decimal"> %</span></label>
+      <label><span class="presets-k">FEMALES</span><span class="ds-unit-in"><input type="text" class="pp-in" id="pPf" inputmode="decimal"> %</span></label>
+    </div>
+    <p class="cs-hint pp-hint" id="strainSrc"></p>
+  </div>
+
+  <!-- 4 · timeline -->
+  <h2 class="lm-bar bp-noprint"><span>4 · DATES</span> <small>WORKED BACK FROM THE EXPERIMENT</small></h2>
+  <div class="lm-sheet bp-noprint">
+    <div class="bp-dates">
+      <label><span class="presets-k">EXPERIMENT STARTS</span><input type="date" class="pp-in" id="tStart"></label>
+      <label><span class="presets-k">AGE AT START</span><span class="ds-unit-in"><input type="text" class="pp-in" id="tAgeMin" inputmode="decimal" aria-label="Youngest age in weeks"> – <input type="text" class="pp-in" id="tAgeMax" inputmode="decimal" aria-label="Oldest age in weeks"> wk</span></label>
+      <label><span class="presets-k">GESTATION</span><span class="ds-unit-in"><input type="text" class="pp-in" id="tGestMin" inputmode="numeric" aria-label="Shortest gestation in days"> – <input type="text" class="pp-in" id="tGestMax" inputmode="numeric" aria-label="Longest gestation in days"> d</span></label>
+      <label><span class="presets-k">PAIRING → MATING</span><span class="ds-unit-in">up to <input type="text" class="pp-in" id="tLat" inputmode="numeric"> d</span></label>
+      <label><span class="presets-k">WEAN AT</span><span class="ds-unit-in"><input type="text" class="pp-in" id="tWean" inputmode="numeric"> d</span></label>
+      <label><span class="presets-k">GENOTYPE (BIOPSY) AT</span><span class="ds-unit-in">P<input type="text" class="pp-in" id="tGenoFrom" inputmode="numeric" aria-label="Biopsy from day"> – P<input type="text" class="pp-in" id="tGenoTo" inputmode="numeric" aria-label="Biopsy to day"></span></label>
+      <label><span class="presets-k">BREEDERS AGED</span><span class="ds-unit-in"><input type="text" class="pp-in" id="tBreedMin" inputmode="decimal" aria-label="Youngest breeder age in weeks"> – <input type="text" class="pp-in" id="tBreedMax" inputmode="decimal" aria-label="Oldest breeder age at pairing in weeks"> wk</span></label>
+      <label id="ivBox"><span class="presets-k">BETWEEN LITTERS</span><span class="ds-unit-in">up to <input type="text" class="pp-in" id="tIv" inputmode="numeric"> d</span></label>
+    </div>
+    <p class="cs-hint pp-hint">Pairing to birth takes gestation plus up to one oestrous cycle before mating (4–5 days). Breeders from an earlier generation must have reached the youngest breeder age by the last pairing day; the oldest age keeps first matings before the age at which some strains stop breeding well.</p>
+  </div>
+
+  <!-- 5 · plan -->
+  <h2 class="lm-bar"><span>5 · PLAN</span> <small id="sumLine"></small></h2>
+  <div class="lm-sheet">
+    <ul class="dt-work-flags" id="warnings"></ul>
+    <div id="plan"></div>
+    <div class="bp-tl" id="timeline"></div>
+    <div class="ans-actions dt-actions bp-noprint">
+      <button type="button" class="btn" id="copy">COPY PLAN</button>
+      <button type="button" class="lm-link" id="csv">CSV</button>
+      <button type="button" class="lm-link" id="share">SHARE LINK</button>
+      <button type="button" class="lm-link" id="json" title="Everything on this page in one file you can open here again">SAVE RECORD (.json)</button>
+      <label class="lm-link ds-open"><input type="file" id="jsonIn" accept=".json,application/json"> OPEN RECORD</label>
+      <span class="btn-copied" id="copied" role="status"></span>
+    </div>
+  </div>
+
+  <!-- 6 · print -->
+  <h2 class="lm-bar bp-noprint"><span>6 · PRINT</span> <small>PLAN · CAGE CARDS</small></h2>
+  <div class="lm-sheet bp-noprint">
+    <div class="ds-rec bp-rec">
+      <label><span class="presets-k">PROJECT / LINE</span><input type="text" class="pp-in ds-txt" id="fProject"></label>
+      <label><span class="presets-k">PROTOCOL NO.</span><input type="text" class="pp-in ds-txt" id="fProto"></label>
+      <label><span class="presets-k">PI / CONTACT</span><input type="text" class="pp-in ds-txt" id="fPi"></label>
+      <label><span class="presets-k">ROOM / RACK</span><input type="text" class="pp-in ds-txt" id="fRoom"></label>
+      <label><span class="presets-k">FIRST CAGE NO.</span><input type="text" class="pp-in ds-txt" id="fFirst" inputmode="numeric"></label>
+    </div>
+    <div class="ans-actions">
+      <button type="button" class="btn" id="printPlan">PRINT PLAN</button>
+      <button type="button" class="btn" id="printCards">PRINT CAGE CARDS</button>
+    </div>
+    <p class="cs-hint pp-hint">The plan has the route, the cages at each confidence, the dates and the assumptions. Cage cards come four to a page, one per breeding cage, with the parents' genotypes, the pairing window, when to expect the litter, genotype and wean, and the genotypes this cage is for. Cut them out or copy the fields onto your facility's cards.</p>
+  </div>
+
+  <div id="sheet" class="bp-sheet" aria-hidden="true"></div>
+
+  <section class="lm-about bp-noprint">
+    <div class="lm-sec">ABOUT THIS TOOL</div>
+    <div class="lm-cols">
+      <div>
+        <h2>How to use</h2>
+        <ol class="lm-num">
+          <li>Start from a template — Cre × flox, het × het, a Cre × flox × reporter triple cross or Cre × reporter — or edit the loci: name, allele, and whether it is a two-allele gene (knock-out, flox, knock-in), a hemizygous transgene such as Cre, or X-linked.</li>
+          <li>In <b>CROSSES</b>, set each generation's mother and father. A parent you buy or already have in the colony is <b>FROM COLONY</b>; a parent you still have to breed is <b>BRED IN G1</b>, and the generation before works out how many of them to breed. Type how many you already have.</li>
+          <li>Under the last cross, list the mice you need: genotype, sex and number for each group. The offspring table shows what fraction of pups is each genotype, by sex.</li>
+          <li>Pick the strain (or type your colony's litter size, weaning rate and productive matings), pairs or trios, and the confidence.</li>
+          <li>Set the experiment date and the age the mice should be. The plan gives the pairing window for every generation, then births, genotyping and weaning.</li>
+          <li>Print the plan and the cage cards, save the CSV, or share the link with your colony manager.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>The formula</h2>
+        <div class="formula">
+          <span class="eq">P(enough) = Σ<sub>j</sub> Bin(j; D, f) · Π<sub>k</sub> P(Pois(j·R·m·s·p<sub>k</sub>) ≥ n<sub>k</sub>)</span>
+          <table>
+            <tr><td>D</td><td>breeding females (dams) set up</td></tr>
+            <tr><td>f</td><td>share of matings that give a litter</td></tr>
+            <tr><td>R</td><td>litters used from each productive dam</td></tr>
+            <tr><td>m, s</td><td>pups born per litter, share weaned</td></tr>
+            <tr><td>p<sub>k</sub>, n<sub>k</sub></td><td>chance a pup is in group k (genotype × sex), mice needed</td></tr>
+          </table>
+          <p>The tool takes the smallest D with P(enough) at or above your confidence. Litter size is Poisson (Milchevskaya et al. 2023), which makes the groups independent given the number of litters.</p>
+        </div>
+        <p class="example"><b>Example.</b> Het × het on C57BL/6J (6.1 born, 92% weaned, 85% productive), 10 −/− and 10 +/+ of either sex: each group is 1 pup in 4. Dividing by averages: 10 × 4 ÷ (6.1 × 0.92 × 0.85) = 8.4 → 9 pairs, which gives enough of both groups only 41% of the time. For 90% you need 14 pairs; for 10 −/− males only, 25.</p>
+        <h2>Good to know</h2>
+        <ol class="lm-num">
+          <li>Free to use. Nothing you type leaves your browser; the plan is remembered on this device.</li>
+          <li>Confidence is per generation: two generations at 90% each succeed together about 81% of the time.</li>
+          <li>Genetically altered lines often breed worse than their background. After a few litters, type your own colony's numbers.</li>
+          <li>Check your Cre line for germline recombination: for some lines Cre must come from one parent only. The templates put Cre on the father; swap it if your line needs that.</li>
+          <li>A planning aid, not a protocol: animal numbers must match your approved protocol.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+<!-- ref:start -->
+<section class="lm-ref bp-noprint" id="reference" aria-label="Reference">
+  <div class="lm-more-k">REFERENCE · MOUSE BREEDING</div>
+  <h2>Breeding performance of common strains</h2>
+  <p>From Table 1 of The Jackson Laboratory's <i>Breeding Strategies for Maintaining Colonies of Laboratory Mice</i> (2009): about 50 mated females per strain in JAX production colonies, 2005–2007. Pups born per litter = weaned ÷ wean:born. JAX gives no productive-mating rate per strain; the tool uses 85%, as in the manual's worked example (15% non-productive).</p>
+  <div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Strain (JAX stock)</th><th scope="col">Weaned / litter</th><th scope="col">Wean:born</th><th scope="col">Born / litter</th><th scope="col">Litters per dam</th><th scope="col">Weaned at</th></tr></thead><tbody>
+    <tr><th scope="row">C57BL/6J (000664)</th><td>5.6</td><td>0.92</td><td>6.1</td><td>5.4</td><td>4 wk</td></tr>
+    <tr><th scope="row">BALB/cJ (000651)</th><td>5.4</td><td>0.99</td><td>5.5</td><td>4.1</td><td>3 wk</td></tr>
+    <tr><th scope="row">BALB/cByJ (001026)</th><td>5.2</td><td>0.96</td><td>5.4</td><td>3.8</td><td>3 wk</td></tr>
+    <tr><th scope="row">FVB/NJ (001800)</th><td>7.3</td><td>0.98</td><td>7.4</td><td>4.9</td><td>3 wk</td></tr>
+    <tr><th scope="row">C3H/HeJ (000659)</th><td>5.0</td><td>0.92</td><td>5.4</td><td>3.5</td><td>3 wk</td></tr>
+    <tr><th scope="row">DBA/2J (000671)</th><td>4.7</td><td>0.93</td><td>5.1</td><td>5.3</td><td>3 wk</td></tr>
+    <tr><th scope="row">129S1/SvImJ (002448)</th><td>4.9</td><td>0.89</td><td>5.5</td><td>4.6</td><td>3 wk</td></tr>
+    <tr><th scope="row">CBA/J (000656)</th><td>4.0</td><td>0.93</td><td>4.3</td><td>5.4</td><td>3 wk</td></tr>
+    <tr><th scope="row">NOD/ShiLtJ (001976)</th><td>7.7</td><td>0.92</td><td>8.4</td><td>3.5</td><td>3 wk</td></tr>
+    <tr><th scope="row">NSG (005557)</th><td>6.4</td><td>0.97</td><td>6.6</td><td>3.6</td><td>3 wk</td></tr>
+  </tbody></table></div>
+  <p>The NC3Rs <a href="https://www.nc3rs.org.uk/how-plan-colony" rel="noopener">How to plan a colony</a> example uses 7.2 pups per litter, 18% neonatal mortality and 90% productive matings, and notes mortality runs from 2% in some outbred strains to over 20% in some inbred strains. Use your own colony's numbers where you have them.</p>
+  <h2>Mendelian ratios for common crosses</h2>
+  <div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Cross (♀ × ♂)</th><th scope="col">Pups you want</th><th scope="col">Share of pups</th><th scope="col">Of one sex</th></tr></thead><tbody>
+    <tr><th scope="row">+/− × +/−</th><td>−/− (and +/+ littermates)</td><td>1 in 4 each</td><td>1 in 8</td></tr>
+    <tr><th scope="row">fl/fl × Cre+</th><td>Cre+ fl/+ (F1 breeders)</td><td>1 in 2</td><td>1 in 4</td></tr>
+    <tr><th scope="row">fl/fl × Cre+ fl/+</th><td>Cre+ fl/fl and Cre− fl/fl</td><td>1 in 4 each</td><td>1 in 8</td></tr>
+    <tr><th scope="row">fl/+ × Cre+ fl/+</th><td>Cre+ fl/fl</td><td>1 in 8</td><td>1 in 16</td></tr>
+    <tr><th scope="row">fl/fl × Cre+ fl/fl</th><td>Cre+ fl/fl and Cre− fl/fl</td><td>1 in 2 each</td><td>1 in 4</td></tr>
+    <tr><th scope="row">fl/fl; R26<sup>R/R</sup> × Cre+ fl/+; R26<sup>R/+</sup></th><td>Cre+ fl/fl; reporter+</td><td>1 in 4</td><td>1 in 8</td></tr>
+  </tbody></table></div>
+  <h2>Timing</h2>
+  <p>Gestation is 18–21 days depending on strain (18.5 for C57BL/6J, 20 for BALB/cJ). Mice are weaned at 18–28 days, usually 21, and first mated at 6–8 weeks. A generation takes about 12 weeks. A mating plug means mating in the last 8–30 hours. (JAX <i>Breeding Strategies</i>, pp. 2–6.) Some strains breed poorly if first mated after 12 weeks (NC3Rs).</p>
+  <p class="lm-upd">LAST UPDATED <time datetime="2026-12-02">2 DECEMBER 2026</time> · <a href="../../about/#sources">HOW VALUES ARE CHECKED</a> · <a href="../../about/">ABOUT LABMATE.TOOLS</a></p>
+</section>
+<!-- ref:end -->
+<!-- more:start -->
+<section class="lm-more bp-noprint" aria-label="Questions and related tools">
+  <div class="lm-more-grid">
+    <div class="lm-faq" id="faq">
+      <div class="lm-more-k">QUESTIONS · BREEDING PLANNER</div>
+      <h2>Frequently asked</h2>
+      <details open><summary>How many breeding pairs do I need for a het × het cross?</summary><p>For 10 knock-out (−/−) and 10 wild-type littermates of either sex from C57BL/6J het × het pairs (6.1 pups born per litter, 92% weaned, 85% of pairs productive), you need 13 pairs for an 80% chance of getting both groups, 14 for 90% and 16 for 95%. Dividing by the averages gives 9 pairs, which yields enough mice only about 41% of the time.</p></details>
+      <details><summary>What fraction of pups is Cre+ fl/fl?</summary><p>From Cre+ fl/+ × fl/fl: one in four pups is Cre+ fl/fl and one in four Cre− fl/fl (the littermate control), half of each sex. From Cre+ fl/+ × fl/+ only one in eight is Cre+ fl/fl, so the second-generation cross with a fl/fl partner is usually the better choice.</p></details>
+      <details><summary>Why not just divide by the average litter size?</summary><p>Because averages hit the target only about half the time. Litter sizes, which pairs breed and the genotype split all vary, so a plan built on averages is short of mice in roughly every second cohort. The tool finds the number of breeding cages that gives enough mice of every genotype and sex with the probability you choose.</p></details>
+      <details><summary>How long does a Cre × flox cross take?</summary><p>About 4 to 5 months from the first pairing to the experiment: 19–25 days from pairing to birth, 6 weeks until the F1 can breed, another 19–25 days to the experimental litters, and then the age the mice need for the experiment (8–10 weeks is common). The timeline step works the dates back from your experiment.</p></details>
+      <details><summary>Pairs or trios?</summary><p>Both count breeding females. A trio (one male, two females) halves the number of males and cages for the same number of dams, and the Jackson Laboratory notes most strains wean more pups per cage as trios. Check whether your institution requires separating a pregnant female before she gives birth.</p></details>
+      <details><summary>Where do the strain numbers come from?</summary><p>Litter size weaned and the wean:born ratio are from Table 1 of the Jackson Laboratory's <i>Breeding Strategies for Maintaining Colonies of Laboratory Mice</i> (about 50 mated females per strain, 2005–2007). Productive matings default to 85% as in that manual's worked example. Genetically altered lines often breed worse than the background strain: your own colony's numbers are better, and you can type them in.</p></details>
+      <details><summary>Does the calculation assume the genes are unlinked?</summary><p>Yes. If two of your alleles sit close together on the same chromosome (for example a flox allele and a Rosa26 reporter both on chromosome 6), recombinant pups are rare and the real ratios can be far from Mendelian. Combine linked alleles on one chromosome first, then plan with the combined allele as one locus.</p></details>
+    </div>
+    <nav class="lm-rel" aria-label="Related tools">
+      <div class="lm-more-k">SEE ALSO</div>
+      <h2>Related tools</h2>
+      <ul>
+        <li><a href="../dosing/"><span class="n">9.1</span><span class="t">Dosing Sheet</span><span class="d">Body weights to dose volumes for every mouse or rat, with the recipe and a sheet to print.</span></a></li>
+        <li><a href="../protocol-timeline/"><span class="n">10.1</span><span class="t">Protocol Timeline Planner</span><span class="d">Plan a protocol from a start time or back from a deadline, with alarms for your phone.</span></a></li>
+        <li><a href="../cryo-labels/"><span class="n">4.1</span><span class="t">Cryo Labels</span><span class="d">Print labels for tubes and vials, sized for common label sheets.</span></a></li>
+        <li><a href="../master-mix/"><span class="n">2.1</span><span class="t">Master Mix Calculator</span><span class="d">Genotyping PCR for the whole litter: master mix with overage, ready to pipette.</span></a></li>
+      </ul>
+      <a class="all" href="../../#animals">ALL 28 TOOLS →</a>
+      <a class="all" href="../../contact/?topic=breeding">QUESTION OR PROBLEM? CONTACT US →</a>
+    </nav>
+  </div>
+</section>
+<!-- more:end -->
+</main>
+
+<footer class="lm-foot lm-foot-in bp-noprint">
+  <span>LABMATE.TOOLS · VOL. 1</span>
+  <span><a href="../../">INDEX</a> · <a href="../dosing/">DOSING</a> · <a href="../../contact/?topic=breeding">CONTACT</a> · <a href="../../privacy/">PRIVACY</a> · <a href="https://unjamkit.com">UNJAMKIT</a></span>
+  <span>P. 9.2</span>
+</footer>
+
+<script src="../../assets/calc-core.js?v=1"></script>
+<script src="breeding-core.js?v=1"></script>
+<script src="breeding.js?v=1"></script>
+</body>
+</html>
