@@ -114,7 +114,47 @@ const server = http.createServer((req, res) => {
     await page.selectOption('#libAdd', { index: 1 });
     const st = await page.evaluate(() => window.LMT_FLOW_TEST.cocktail.state().rows.slice(-1)[0]);
     assert.strictEqual(st.value, '0.0625');
+    assert.deepStrictEqual([st.src, st.ref], ['titer', { amount: 0.125, unit: 'ug', vol: 100 }]);
+  });
+
+  await t('a titer row follows later staining-volume changes, says so, and keeps its basis after reload', async () => {
+    const last = () => page.evaluate(() => { const r = window.LMT_FLOW_TEST.cocktail.state().rows; const i = r.length - 1;
+      return { v: r[i].value, src: r[i].src, input: document.getElementById('rv' + i).value, hint: document.querySelectorAll('[data-hint]')[i].textContent }; });
+    assert(/scaled to 50 µL from titer 0\.125 µg in 100 µL/.test((await last()).hint), (await last()).hint);
+    assert((await page.textContent('#out')).includes('not titrated at this volume'));
+    await page.fill('#finalVol', '100');
+    let r = await last();
+    assert.deepStrictEqual([r.v, r.input, r.src], ['0.125', '0.125', 'titer']);
+    assert(/^titer: 0\.125 µg in 100 µL/.test(r.hint), r.hint);
+    await page.fill('#finalVol', '200');
+    await page.reload();
+    r = await last();
+    assert.deepStrictEqual([r.v, r.src], ['0.25', 'titer']);
+    // CSV: amount as entered, basis, rounded numbers, staining volume in the summary
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#csv')]);
+    const csv = fs.readFileSync(await dl.path(), 'utf8');
+    assert(/amount as entered,basis/.test(csv) && /scaled to 200 uL from titer/.test(csv) && /staining volume 200 uL/.test(csv), csv);
+    assert(!/\d\.\d{6,}/.test(csv), csv);
+    // typing over the amount makes it the user's own: no more rescaling
+    const i = await page.evaluate(() => window.LMT_FLOW_TEST.cocktail.state().rows.length - 1);
+    await page.fill('#rv' + i, '0.3'); await page.fill('#finalVol', '100');
+    r = await last();
+    assert.deepStrictEqual([r.v, r.src], ['0.3', '']);
+    assert((await page.textContent('#out')).includes('0.3 µg/test · as entered, in 100 µL'));
     await page.click('#clear');
+  });
+
+  await t('a datasheet amount without a titer says its volume is not recorded', async () => {
+    await page.evaluate(() => { const k = 'labmate.antibodies.v1', o = JSON.parse(localStorage.getItem(k));
+      o.items.push({ id: 'ds1', target: 'CD19', fluor: 'APC', clone: 'HIB19', rec: 5, recUnit: 'ul' }); localStorage.setItem(k, JSON.stringify(o)); });
+    await page.reload();
+    await page.selectOption('#libAdd', 'ds1');
+    const st = await page.evaluate(() => window.LMT_FLOW_TEST.cocktail.state().rows.slice(-1)[0]);
+    assert.deepStrictEqual([st.value, st.src], ['5', 'datasheet']);
+    assert((await page.textContent('#out')).includes('staining volume is not recorded'));
+    await page.evaluate(() => { const k = 'labmate.antibodies.v1', o = JSON.parse(localStorage.getItem(k));
+      o.items = o.items.filter((a) => a.id !== 'ds1'); localStorage.setItem(k, JSON.stringify(o)); });
+    await page.click('#clear'); await page.reload();
   });
 
   await t('warnings: cocktail too small, two Brilliant dyes, under 0.5 µL', async () => {

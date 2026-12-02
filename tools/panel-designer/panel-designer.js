@@ -1167,11 +1167,12 @@
   function csvCell(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
   $('csvBtn').addEventListener('click', function () {
     var m = model, I = m.inst;
-    var head = ['#', 'marker', 'expression', 'fluor', 'ex peak nm', 'em peak nm', m.spectral ? 'peak channel' : 'detector', 'laser nm', 'filter', m.spectral ? 'most similar' : 'receives max %', 'check', 'spectrum'];
+    var head = ['#', 'marker', 'expression', 'fluor', 'dye brightness 1-5', 'brightness source', 'ex peak nm', 'em peak nm', m.spectral ? 'peak channel' : 'detector', 'laser nm', 'filter', m.spectral ? 'most similar' : 'receives max %', 'check', 'spectrum'];
     var lines = [head.join(',')];
     m.rows.forEach(function (o, i) {
       var chk = o.checks.filter(function (c) { return c[0] === 'check'; }).map(function (c) { return c[1]; }).join(' | ') || (o.f ? 'PASS' : '');
-      lines.push([i + 1, o.r.marker, o.r.expr, o.f ? o.f.name : '', o.f ? o.f.exMax || '' : '', o.f ? o.f.emMax || '' : '', o.det ? o.det.id : '', o.det ? o.det.laser : '', o.det ? o.det.label : '',
+      var bv = brightOf(o), bsrc = bv == null ? (o.f ? 'unknown' : '') : (o.r.bright != null || (o.f && o.f.origin === 'user') ? 'your rating' : String(o.f.brightnessSrc || 'vendor') + ' - relative per-vendor scale');
+      lines.push([i + 1, o.r.marker, o.r.expr, o.f ? o.f.name : '', bv == null ? '' : bv, bsrc, o.f ? o.f.exMax || '' : '', o.f ? o.f.emMax || '' : '', o.det ? o.det.id : '', o.det ? o.det.laser : '', o.det ? o.det.label : '',
         o.recvFrom ? (m.spectral ? o.recv.toFixed(2) + ' ' + o.recvFrom.f.name : o.recv.toFixed(1)) : '', chk, o.sp ? (o.sp.approx ? 'modelled from peaks' : o.sp.src) : ''].map(csvCell).join(','));
     });
     lines.push(''); lines.push(csvCell('Instrument: ' + I.name + ' — ' + (I.variant || '')));

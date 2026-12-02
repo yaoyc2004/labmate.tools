@@ -155,6 +155,20 @@ const ATTUNE = 'thermo-attune-nxt-4l-14c', AURORA = 'cytek-aurora-5l';
     await p3.close();
   });
 
+  await t('CSV lists each dye brightness with its source, or unknown', async () => {
+    const hash = await page.evaluate(() => '#p=' + btoa(JSON.stringify({ v: 1, i: 'thermo-attune-nxt-4l-14c', inst: null, rows: [['CD8', 'high', 'pe', null, null], ['CD25', 'low', 'fitc', null, 4]], fl: [] })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''));
+    const p4 = await browser.newPage({ acceptDownloads: true });
+    p4.on('pageerror', (e) => errors.push(String(e)));
+    await p4.route(/^https?:/, (r) => r.abort());
+    await p4.goto(PAGE + hash);
+    const [dl] = await Promise.all([p4.waitForEvent('download'), p4.click('#csvBtn')]);
+    const csv = require('fs').readFileSync(await dl.path(), 'utf8').split(/\r\n/);
+    assert(/dye brightness 1-5,brightness source/.test(csv[0]), csv[0]);
+    assert(/^1,CD8,high,PE,5,BioLegend brightness index \(1–5\) - relative per-vendor scale,/.test(csv[1]), csv[1]);
+    assert(/^2,CD25,low,FITC,4,your rating,/.test(csv[2]), csv[2]);
+    await p4.close();
+  });
+
   assert.deepStrictEqual(errors, []);
   console.log(n + ' passed');
   await browser.close();

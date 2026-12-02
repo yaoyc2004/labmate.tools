@@ -18,6 +18,15 @@ New tool: **Dose-Response & IC50 Analyzer (5.7)** in SECTION 05 — CELLS & PROT
 - Overlay chart of up to 8 compounds; COPY TABLE, results CSV, normalised-data CSV, SVG and PNG of the curves, a print report, a saved record that recalculates when opened, and a methods paragraph for the paper. A table of values already normalised in Excel or Prism can be pasted instead of a plate.
 - English and 中文.
 
+### Flow Staining Cocktail (7.3)
+- An antibody added from MY ANTIBODIES now remembers the staining volume its titer was saved at. If you change the staining volume afterwards, its amount per test is rescaled to the same concentration (before, it kept the amount from the moment it was added). Each row says what its amount is based on: the titer and its volume, "scaled to … from titer … (same concentration; not titrated at this volume)", a datasheet amount whose staining volume is not recorded, or "as entered". Typing over the amount makes it your own and stops the rescaling.
+- The printed sheet shows the same line under each antibody. The CSV adds "amount as entered" and "basis" columns, rounds to 4 significant figures, and states the staining volume and cocktail per tube in its last line.
+- The page says it runs in the browser with nothing to install.
+
+### Panel Designer (7.1)
+- The CSV export adds each dye's brightness (1–5) and where it comes from: the vendor's index (a relative scale for that vendor), your own rating, or unknown.
+- The page says it runs in the browser with nothing to install.
+
 ### Site (cells & protein)
 - Homepage SECTION 05 entry and index count; structured data lists 27 tools, every tool page says ALL 27 TOOLS; 404 index, `llms.txt`, sitemap, social card (`assets/og/ic50.png`), About page sources, contact topic "5.7 Dose-Response & IC50".
 - Tested: 21 Node tests (fits against SciPy to 1e-4, CIs to 2e-3, normalisation, flags, verdicts, adjustable thresholds, next-run ranges, series painting, table paste) and 16 headless-browser tests (example, detail panel, excluding a well, constraints, thresholds, language switch, every download, record round-trip, table paste, print, no horizontal scroll at 1440 / 834 / 390 px, no JS errors). The ELISA tests still pass with the shared fitting code.
