@@ -135,6 +135,7 @@
     // out[i] is column i
     return M.map(function (_, r) { return out.map(function (c) { return c[r]; }); });
   }
+  E.solve = solve; E.invert = invert; // shared with 5.7 Dose-Response & IC50
 
   // Weighted Levenberg–Marquardt from one start. pts: [{x, y, w}]
   function lm(pts, th0, five, bounds) {

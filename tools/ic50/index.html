@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IC50 Calculator — Dose-Response Curves from Plate Reader Data (MTT, CCK-8, CellTiter-Glo) | labmate.tools</title>
+<meta name="description" content="Free IC50 calculator in your browser: paste the 96-well plate reader export, tap the layout, normalise to vehicle and blank, fit every compound on every plate with 4PL, and get relative and absolute IC50 with 95% CI, Hill slope and a verdict on whether each IC50 can be trusted. English and 中文.">
+<link rel="canonical" href="https://labmate.tools/tools/ic50/">
+<!-- seo:start -->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="labmate.tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dose-Response & IC50 Analyzer — free, in your browser | labmate.tools">
+<meta property="og:description" content="Plate reader export → % of vehicle → 4PL for every compound → relative and absolute IC50 with 95% CI, and a flag when an IC50 can't be trusted.">
+<meta property="og:url" content="https://labmate.tools/tools/ic50/">
+<meta property="og:image" content="https://labmate.tools/assets/og/ic50.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dose-Response & IC50 Analyzer — labmate.tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dose-Response & IC50 Analyzer — free, in your browser | labmate.tools">
+<meta name="twitter:description" content="Plate reader export → % of vehicle → 4PL for every compound → relative and absolute IC50 with 95% CI, and a flag when an IC50 can't be trusted.">
+<meta name="twitter:image" content="https://labmate.tools/assets/og/ic50.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://labmate.tools/tools/ic50/#app","name":"Dose-Response & IC50 Analyzer","alternateName":["IC50 calculator","dose response curve fitting","cell viability IC50","IC50 计算","剂量反应曲线","药敏 IC50"],"url":"https://labmate.tools/tools/ic50/","description":"Free IC50 calculator in your browser: paste the 96-well plate reader export, tap the layout, normalise to vehicle and blank, fit every compound on every plate with 4PL, and get relative and absolute IC50 with 95% CI, Hill slope and a verdict on whether each IC50 can be trusted.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Laboratory calculator","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Reads 8×12 plate exports from BioTek Gen5, SoftMax Pro, Tecan, BMG MARS, Thermo SkanIt, PerkinElmer and Bio-Rad, or a pasted block; several plates at once","Tap-to-paint dilution series, vehicle, medium blank and kill-control wells; common layouts","Per-plate normalisation to % of vehicle with Z′, signal/background and vehicle CV","4-parameter logistic fit of every compound with Top, Bottom and Hill slope free or fixed","Relative and absolute IC50 with 95% confidence intervals, pIC50, Hill slope, R²","Flags for missing plateaus, extrapolated IC50, wide confidence intervals, odd Hill slopes, replicate scatter and plate-to-plate spread","Per-plate IC50s and their geometric mean; fold difference from a reference compound","Concentration range suggested for the next run","Overlay chart as SVG or PNG, CSV of results and normalised data, methods paragraph, re-openable record","English and Chinese interface"],"audience":{"@type":"Audience","audienceType":"Life science researchers, pharmacologists, lab technicians and students"},"image":"https://labmate.tools/assets/og/ic50.png","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://labmate.tools/#org"},"isPartOf":{"@id":"https://labmate.tools/#website"},"dateModified":"2026-12-02"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Cells & Protein","item":"https://labmate.tools/#cells"},{"@type":"ListItem","position":3,"name":"Dose-Response & IC50 Analyzer","item":"https://labmate.tools/tools/ic50/"}]},{"@type":"FAQPage","@id":"https://labmate.tools/tools/ic50/#faq","mainEntity":[{"@type":"Question","name":"What is the difference between relative and absolute IC50?","acceptedAnswer":{"@type":"Answer","text":"The relative IC50 is the concentration halfway between the fitted top and bottom of the curve — the inflection point of the 4PL. The absolute IC50 is the concentration where the response crosses 50% of the vehicle control. They are the same when the curve runs from 100% to 0%. When a compound only kills part of the cells (the bottom stays at 40%, say) they differ, and the absolute IC50 may not exist at all. The tool reports both, each with its 95% confidence interval."}},{"@type":"Question","name":"Should I constrain the bottom of the curve to 0?","acceptedAnswer":{"@type":"Answer","text":"Only if you know the drug kills every cell at high enough concentrations and your data just don't reach that plateau. Then fixing Bottom = 0 (and often Top = 100) gives a stable IC50 instead of one driven by an extrapolated bottom. If the drug is cytostatic or only partly effective, constraining the bottom to 0 gives a wrong IC50 — extend the concentration range instead. The tool flags curves whose bottom plateau is not reached and lets you constrain each compound separately."}},{"@type":"Question","name":"When is an IC50 not trustworthy?","acceptedAnswer":{"@type":"Answer","text":"When it lies outside the concentrations you tested (extrapolated), when its 95% confidence interval spans more than 10-fold, when the fit did not converge or a parameter sits on a limit, or when the compound never inhibited by more than 30%. The tool marks these NOT RELIABLE. Missing plateaus, fewer than two doses on the slope, very shallow or steep Hill slopes, replicate scatter above 15% of control and a plate Z′ below 0.5 make it USE WITH CAUTION, each with what to change next time."}},{"@type":"Question","name":"How should I normalise MTT or CCK-8 data?","acceptedAnswer":{"@type":"Answer","text":"Subtract the mean of medium-only wells (no cells) from every well, then divide by the mean of the vehicle wells (cells with the same DMSO as the drug wells) after the same subtraction, × 100. If you have a positive control that kills all cells, use it as the 0% reference instead of the medium blank. Each plate is normalised to its own controls."}},{"@type":"Question","name":"How many plates or replicates do I need?","acceptedAnswer":{"@type":"Answer","text":"Technical replicates (wells on one plate) make each curve smoother but are not independent. For a publishable IC50, repeat the experiment on separate days (n ≥ 3 plates) and report the geometric mean of the per-plate IC50s. Add each plate as its own tab; the tool fits each plate separately as well as all together."}},{"@type":"Question","name":"Is my data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Files are read and fitted in your browser. Nothing is sent anywhere and there is no account. The last analysis stays on this device until you press CLEAR."}}]},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://labmate.tools/contact/","availableLanguage":"en"},"sameAs":["https://www.linkedin.com/company/labmate-tools/"],"description":"Independent, vendor-neutral maker of free browser-based calculators and bench tools for life science labs."},{"@type":"WebSite","@id":"https://labmate.tools/#website","name":"labmate.tools","alternateName":["The Lab Toolbox","labmatetools.com"],"url":"https://labmate.tools/","description":"Free in-browser calculators and bench tools for life science labs.","publisher":{"@id":"https://labmate.tools/#org"},"inLanguage":"en"}]}
+</script>
+<!-- seo:end -->
+<meta name="theme-color" content="#F2EDDF">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/calc.css?v=3">
+<link rel="stylesheet" href="../../assets/more.css?v=3">
+<link rel="stylesheet" href="../qpcr/qpcr.css?v=1">
+<link rel="stylesheet" href="../elisa/elisa.css?v=1">
+<link rel="stylesheet" href="ic50.css?v=1">
+<script>/* language before first paint: ?lang=, then the saved choice, then the browser */
+(function () {
+  var l = null;
+  try { var q = new URLSearchParams(location.search).get("lang"); if (q === "zh" || q === "en") l = q; } catch (e) {}
+  if (!l) { try { l = localStorage.getItem("labmate.lang"); } catch (e) {} }
+  if (l !== "zh" && l !== "en") l = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  document.documentElement.setAttribute("data-lang", l);
+  if (l === "zh") document.documentElement.lang = "zh-CN";
+})();</script>
+</head>
+<body class="el-empty">
+
+<header class="lm-top">
+  <a class="lm-brand" href="../../" aria-label="labmate.tools home">
+    <svg width="24" height="28" viewBox="0 0 26 30" aria-hidden="true"><rect x="5" y="1.5" width="10" height="3" fill="#17403D"/><path d="M6.5 4.5 V22 a3.5 3.5 0 0 0 7 0 V4.5" fill="none" stroke="#17403D" stroke-width="1.8"/><path d="M7.4 14 H12.6 V22 a2.6 2.6 0 0 1 -5.2 0 Z" fill="#2E9E5B"/><circle cx="20" cy="22" r="5.5" fill="#2E9E5B"/><path d="M17.4 22.1 l1.8 1.8 l3.4 -3.6" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></svg>
+    <span class="lm-word">labmate<i></i>tools</span>
+  </a>
+  <span class="lm-crumb">/ 5.7 IC50</span>
+  <span class="lm-spacer"></span>
+  <div class="lm-seg el-lang" role="group" aria-label="Language / 语言" id="langSeg"><button type="button" data-v="en" lang="en">EN</button><button type="button" data-v="zh" lang="zh-CN">中文</button></div>
+  <button type="button" class="lm-link" id="clear" data-zh="清空">CLEAR</button>
+  <a class="lm-link el-hide-s" href="../../#cells" data-zh="全部工具">ALL TOOLS</a>
+</header>
+
+<main class="lm-page">
+  <div class="lm-head">
+    <figure class="lm-fig" aria-hidden="true">
+      <figcaption>FIG. 5.7</figcaption>
+      <svg width="140" height="64" viewBox="0 0 140 64">
+        <path d="M6 58 H92 M6 58 V4" stroke="#1B2224" stroke-width="1.4" fill="none"/>
+        <path d="M8 10 C30 10 36 12 44 24 C52 38 56 52 88 54" fill="none" stroke="#257DE0" stroke-width="1.8"/>
+        <path d="M8 12 C44 12 52 14 62 26 C70 36 74 40 88 42" fill="none" stroke="#F47230" stroke-width="1.8"/>
+        <path d="M6 31 H92" stroke="#8A918C" stroke-width="0.8" stroke-dasharray="2 2"/>
+        <path d="M46 31 V58" stroke="#257DE0" stroke-width="0.9" stroke-dasharray="3 2"/>
+        <g fill="#fff" stroke="#1B2224" stroke-width="1.1"><circle cx="14" cy="10" r="2.3"/><circle cx="26" cy="11" r="2.3"/><circle cx="38" cy="16" r="2.3"/><circle cx="48" cy="31" r="2.3"/><circle cx="60" cy="46" r="2.3"/><circle cx="74" cy="52" r="2.3"/><circle cx="86" cy="54" r="2.3"/></g>
+        <g stroke="#1B2224" stroke-width="0.9"><rect x="102" y="8" width="32" height="48" fill="#fff"/><path d="M102 20 H134 M102 32 H134 M102 44 H134 M110 8 V56 M118 8 V56 M126 8 V56"/></g>
+        <g><rect x="102" y="8" width="8" height="48" fill="#257DE0" opacity=".75"/><rect x="110" y="8" width="8" height="48" fill="#257DE0" opacity=".45"/><rect x="118" y="8" width="8" height="48" fill="#257DE0" opacity=".2"/></g>
+      </svg>
+    </figure>
+    <div>
+      <h1 data-zh="药物剂量反应与 IC50 分析">Dose-Response &amp; IC50 Analyzer</h1>
+      <p class="lm-lede" data-zh="把酶标仪导出的 96 孔读数贴进来（MTT、CCK-8、CellTiter-Glo、刃天青都行），在板图上点出每个化合物的稀释梯度和溶剂、空白对照，每块板按自己的对照归一化成存活率，所有化合物、所有板一次完成 4PL 拟合。相对和绝对 IC50 都带 95% 置信区间，曲线没到底、IC50 外推、置信区间太宽、复孔不一致这些问题都会直接标出来，并告诉你下一轮该用什么浓度范围。全部在浏览器里完成，不上传、不注册。">Paste the plate reader export (MTT, CCK-8, CellTiter-Glo, resazurin), tap each compound's dilution series and the vehicle and blank wells, and every plate is normalised to its own controls and every compound fitted with a 4-parameter logistic curve at once. You get relative and absolute IC50 with 95% confidence intervals — and a plain flag when an IC50 can't be trusted: no bottom plateau, extrapolated, a wide interval, replicates that disagree — with the concentration range to use next time. Nothing leaves your browser; no account.</p>
+    </div>
+  </div>
+
+  <!-- 1 · load -->
+  <h2 class="lm-bar el-noprint"><span data-zh="1 · 读数">1 · READINGS</span> <small data-zh="第 05 部分 — 细胞与蛋白 · 5.7">SECTION 05 — CELLS &amp; PROTEIN · 5.7</small></h2>
+  <div class="lm-sheet el-noprint">
+    <div class="pp-example" id="exampleNote" hidden data-zh="正在显示示例：模拟的 CCK-8 细胞活力实验，两块板（两次独立实验），3 个化合物，30 µM 起 3 倍稀释 10 个浓度，第 11 列溶剂对照、第 12 列培养基空白。打开或粘贴你自己的数据即可替换。">Showing an example: a simulated CCK-8 viability assay on two plates (two independent runs), three compounds at 10 doses from 30 µM in 3-fold steps, vehicle in column 11, medium blank in column 12. Open or paste your own readings to replace it.</div>
+    <div class="ic-tabs" id="plateTabs" role="tablist" aria-label="Plates"></div>
+    <div class="qp-load">
+      <label class="qp-drop" id="drop">
+        <input type="file" id="fileIn" accept=".csv,.tsv,.txt,.xlsx,.json,text/csv,text/plain">
+        <b data-zh="打开或拖入酶标仪导出文件">OPEN OR DROP THE PLATE READER EXPORT</b>
+        <span data-zh=".csv · .txt · .xlsx — 一个文件里有几块板，就会分成几个板标签">.csv · .txt · .xlsx — several plates in one file become several plate tabs</span>
+        <span class="qp-inst-list">BioTek Gen5 · SoftMax Pro · Tecan i-control / Magellan · BMG MARS · Thermo SkanIt · PerkinElmer EnVision / VICTOR · Bio-Rad iMark · any 8×12 block</span>
+      </label>
+      <div class="qp-load-side">
+        <button type="button" class="btn" id="example" data-zh="试试示例">TRY THE EXAMPLE</button>
+        <a class="lm-link" href="example-cck8.txt" download data-zh="示例文件">EXAMPLE FILE</a>
+        <p class="cs-hint"><span data-zh="读不对你的酶标仪文件？">File not read right?</span> <a href="../../contact/?topic=ic50" data-zh="告诉我们">Tell us</a><span data-zh="，我们会修好。"> and we'll fix it.</span></p>
+      </div>
+    </div>
+    <details class="pp-paste qp-paste" id="pasteBox">
+      <summary><span class="presets-k" data-zh="粘贴整板读数">PASTE PLATE READINGS</span> <span data-zh="从 Excel 或读板软件复制 8 行 × 12 列（带或不带 A–H / 1–12 标签），放进当前板标签">From Excel or the reader software: 8 rows × 12 columns, with or without the A–H / 1–12 labels — goes into the current plate tab</span></summary>
+      <div class="qp-paste-body">
+        <textarea id="pasteText" rows="8" spellcheck="false" placeholder="	1	2	3	…	12
+A	0.147	0.158	0.191	…
+B	0.147	0.156	…
+…"></textarea>
+        <div>
+          <p class="cs-hint" data-zh="也可以粘贴“孔号 + 读数”两列的列表（A1 或 A01）。逗号小数点会被识别；OVRFLW、Over、*** 等溢出标记按饱和处理，不参与拟合。">A two-column list (well and value, A1 or A01) works too. Decimal commas are read; overflow marks such as OVRFLW, Over or *** count as saturated wells and are left out of the fit.</p>
+          <button type="button" class="btn" id="pasteUse" data-zh="使用这些读数">USE THESE READINGS</button>
+        </div>
+      </div>
+    </details>
+    <details class="pp-paste qp-paste" id="tableBox">
+      <summary><span class="presets-k" data-zh="或者粘贴整理好的表格">OR PASTE A TABLE</span> <span data-zh="第一列浓度，后面每列一个复孔，列名相同即为同一个化合物（已经算好的存活率 %）">First column the concentration, then one column per replicate; columns with the same header are one compound (values already as % of control)</span></summary>
+      <div class="qp-paste-body">
+        <textarea id="tableText" rows="8" spellcheck="false" placeholder="Conc (µM)	Drug A	Drug A	Drug A	Drug B	Drug B
+30	4.1	5.0	3.8	41.2	44.0
+10	8.7	9.9	7.5	55.3	52.1
+…"></textarea>
+        <div>
+          <p class="cs-hint" data-zh="适合已经在 Excel 里归一化好的数据，或者 Prism 的 XY 表。浓度单位按下面第 2 步里选的单位。">For data you already normalised in Excel, or a Prism XY table. Concentrations are read in the unit chosen in step 2.</p>
+          <button type="button" class="btn" id="tableUse" data-zh="使用这个表格">USE THIS TABLE</button>
+        </div>
+      </div>
+    </details>
+    <div class="qp-msg" id="loadMsg" role="status"></div>
+    <div class="el-blocks el-needs" id="blockBox">
+      <label><span class="presets-k" data-zh="信号读数">SIGNAL</span><select id="sigSel"></select></label>
+      <label><span class="presets-k" data-zh="减去参比波长">SUBTRACT REFERENCE</span><select id="refSel"></select></label>
+      <div class="dt-opt" id="splitWrap" hidden><span class="presets-k" id="splitLabel" data-zh="文件里的几块数据是">THE BLOCKS IN THE FILE ARE</span>
+        <div class="lm-seg" role="group" aria-labelledby="splitLabel" id="splitSeg"><button type="button" data-v="plates" data-zh="不同的板">SEPARATE PLATES</button><button type="button" data-v="reads" data-zh="同一块板的不同波长">READS OF ONE PLATE</button></div></div>
+      <span class="el-src" id="srcInfo"></span>
+    </div>
+  </div>
+
+  <!-- 2 · layout -->
+  <h2 class="lm-bar el-needs el-noprint"><span data-zh="2 · 板布局">2 · LAYOUT</span> <small id="layoutFor" data-zh="点出稀释梯度 · 溶剂对照 · 空白">TAP THE DILUTION SERIES · VEHICLE · BLANK</small></h2>
+  <div class="lm-sheet el-needs el-noprint" id="layoutSheet">
+    <div class="el-tools">
+      <div class="dt-opt"><span class="presets-k" id="brushLabel" data-zh="点选设为">TAP TO SET</span>
+        <div class="lm-seg el-brush ic-brush" role="group" aria-labelledby="brushLabel" id="brushSeg">
+          <button type="button" data-v="cmp" data-zh="化合物梯度">COMPOUND SERIES</button><button type="button" data-v="veh" data-zh="溶剂对照 100%">VEHICLE 100%</button><button type="button" data-v="blk" data-zh="空白（无细胞）">BLANK (NO CELLS)</button><button type="button" data-v="kill" data-zh="全杀对照 0%">KILL CONTROL 0%</button><button type="button" data-v="off" data-zh="排除">EXCLUDE</button><button type="button" data-v="clr" data-zh="清除">ERASE</button>
+        </div></div>
+    </div>
+    <div class="el-tools ic-series" id="seriesTools">
+      <label class="el-sel"><span class="presets-k" data-zh="化合物">COMPOUND</span><select id="cidSel"></select></label>
+      <label class="el-sel el-num"><span class="presets-k" data-zh="浓度个数">DOSES</span><span><input type="text" class="pp-in qp-num" id="nptsIn" inputmode="numeric"></span></label>
+      <div class="dt-opt"><span class="presets-k" id="repLabel" data-zh="复孔">REPLICATES</span>
+        <div class="lm-seg" role="group" aria-labelledby="repLabel" id="repSeg"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+      <div class="dt-opt"><span class="presets-k" id="dirLabel" data-zh="由高到低的方向">HIGH → LOW</span>
+        <div class="lm-seg" role="group" aria-labelledby="dirLabel" id="dirSeg"><button type="button" data-v="right" aria-label="right">→</button><button type="button" data-v="left" aria-label="left">←</button><button type="button" data-v="down" aria-label="down">↓</button><button type="button" data-v="up" aria-label="up">↑</button></div></div>
+      <p class="cs-hint ic-hint" id="brushHint"></p>
+    </div>
+    <div class="el-plate-wrap">
+      <div class="el-plate ic-plate" id="plate" role="grid" aria-label="96-well plate"></div>
+    </div>
+    <div class="qp-legend el-legend" id="legend"></div>
+    <div class="el-preset">
+      <span class="presets-k" data-zh="常用布局">COMMON LAYOUTS</span>
+      <select id="presetSel">
+        <option value="rows3" data-zh="3 个化合物：A–C、D–F 三复孔，G–H 双复孔；第 1–10 列 10 个浓度；第 11 列溶剂；第 12 列空白">3 compounds: A–C, D–F in triplicate, G–H in duplicate; 10 doses in columns 1–10; vehicle 11; blank 12</option>
+        <option value="inner" data-zh="2 个化合物三复孔，只用内圈 60 孔（B–D、E–G）；第 2–10 列 9 个浓度；第 11 列溶剂；第 12 列空白">2 compounds in triplicate on the inner wells (B–D, E–G); 9 doses in columns 2–10; vehicle 11; blank 12</option>
+        <option value="rows2" data-zh="4 个化合物双复孔（A–B、C–D、E–F、G–H）；10 个浓度；第 11 列溶剂；第 12 列空白">4 compounds in duplicate rows (A–B, C–D, E–F, G–H); 10 doses; vehicle 11; blank 12</option>
+        <option value="rows1" data-zh="8 个化合物各占一行（初筛，无复孔）；10 个浓度；第 11 列溶剂；第 12 列空白">8 compounds, one row each (screening, no replicates); 10 doses; vehicle 11; blank 12</option>
+        <option value="cols3" data-zh="3 个化合物三复孔竖排（第 1–3、4–6、7–9 列），A–H 8 个浓度；第 10 列溶剂；第 11 列空白">3 compounds in triplicate columns (1–3, 4–6, 7–9), 8 doses down A–H; vehicle column 10; blank column 11</option>
+      </select>
+      <button type="button" class="lm-link" id="presetUse" data-zh="套用到这块板">APPLY TO THIS PLATE</button>
+      <button type="button" class="lm-link" id="copyLayout" data-zh="把这块板的布局复制到所有板">COPY THIS LAYOUT TO ALL PLATES</button>
+    </div>
+
+    <div class="presets-k"><span data-zh="化合物和浓度">COMPOUNDS AND CONCENTRATIONS</span> <span class="dt-count" id="cpdCount"></span></div>
+    <div class="ic-cpd-opts">
+      <label class="el-unit"><span class="presets-k" data-zh="浓度单位">UNIT</span>
+        <select id="unitSel"><option>pM</option><option>nM</option><option>µM</option><option>mM</option><option>M</option><option>ng/mL</option><option>µg/mL</option><option>mg/mL</option><option>%</option></select></label>
+      <button type="button" class="lm-link" id="addCpd" data-zh="+ 新化合物">+ NEW COMPOUND</button>
+      <button type="button" class="lm-link" id="namesOpen" data-zh="粘贴名称">PASTE NAMES</button>
+    </div>
+    <div class="el-names" id="namesBox" hidden>
+      <textarea id="namesText" rows="4" spellcheck="false" placeholder="Doxorubicin	30	3
+Cisplatin	100	3
+..."></textarea>
+      <p class="cs-hint" data-zh="每行一个化合物，按编号顺序：名称，可选最高浓度和倍比（用制表符或逗号分隔）。">One compound per line, in ID order: name, then optionally the top concentration and the fold (tab or comma separated).</p>
+      <button type="button" class="btn" id="namesUse" data-zh="填入">FILL IN</button>
+    </div>
+    <div class="mm-wrap">
+      <table class="pp-table ic-cpd-t">
+        <thead><tr><th>ID</th><th data-zh="名称">NAME</th><th class="n"><span data-zh="最高浓度">TOP</span> <small class="ic-unit"></small></th><th class="n" data-zh="倍比">FOLD</th><th data-zh="浓度（由高到低）">DOSES (HIGH → LOW)</th><th data-zh="拟合约束">FIT</th><th></th></tr></thead>
+        <tbody id="cpdRows"></tbody>
+      </table>
+    </div>
+    <p class="cs-hint pp-hint" data-zh="浓度不是等比的？在“浓度”格里直接输入列表（如 50, 20, 10, 5, 1），会覆盖最高浓度和倍比。">Not a constant fold? Type the list in the DOSES cell (e.g. 50, 20, 10, 5, 1) and it replaces top and fold.</p>
+  </div>
+
+  <!-- 3 · normalise & fit -->
+  <h2 class="lm-bar el-needs el-noprint"><span data-zh="3 · 归一化与拟合">3 · NORMALISE &amp; FIT</span> <small data-zh="每块板按自己的对照 · 4PL">EACH PLATE TO ITS OWN CONTROLS · 4PL</small></h2>
+  <div class="lm-sheet el-needs el-noprint">
+    <div class="el-opts">
+      <div class="dt-opt"><span class="presets-k" id="normLabel" data-zh="响应值">RESPONSE</span>
+        <div class="lm-seg" role="group" aria-labelledby="normLabel" id="normSeg"><button type="button" data-v="vehicle" data-zh="溶剂对照的 %">% OF VEHICLE</button><button type="button" data-v="raw" data-zh="原始信号">RAW SIGNAL</button></div></div>
+      <label class="el-sel"><span class="presets-k" data-zh="0% 参照">0% REFERENCE</span>
+        <select id="zeroSel">
+          <option value="auto" data-zh="自动（有全杀对照用全杀对照，否则用空白）">auto (kill control if any, else blank)</option>
+          <option value="blk" data-zh="空白孔（无细胞）">blank wells (no cells)</option>
+          <option value="kill" data-zh="全杀对照孔">kill-control wells</option>
+          <option value="none" data-zh="不扣除">nothing subtracted</option>
+        </select></label>
+      <div class="dt-opt ic-con"><span class="presets-k" id="topLabel" data-zh="顶部">TOP</span>
+        <span class="ic-con-in"><span class="lm-seg" role="group" aria-labelledby="topLabel" id="topSeg"><button type="button" data-v="free" data-zh="拟合">FIT</button><button type="button" data-v="fix" data-zh="固定">FIX</button></span><input type="text" class="pp-in qp-num" id="topVal" inputmode="decimal" aria-label="Top value"></span></div>
+      <div class="dt-opt ic-con"><span class="presets-k" id="botLabel" data-zh="底部">BOTTOM</span>
+        <span class="ic-con-in"><span class="lm-seg" role="group" aria-labelledby="botLabel" id="botSeg"><button type="button" data-v="free" data-zh="拟合">FIT</button><button type="button" data-v="fix" data-zh="固定">FIX</button></span><input type="text" class="pp-in qp-num" id="botVal" inputmode="decimal" aria-label="Bottom value"></span></div>
+      <div class="dt-opt ic-con"><span class="presets-k" id="hillLabel" data-zh="Hill 斜率">HILL SLOPE</span>
+        <span class="ic-con-in"><span class="lm-seg" role="group" aria-labelledby="hillLabel" id="hillSeg"><button type="button" data-v="free" data-zh="拟合">FIT</button><button type="button" data-v="fix" data-zh="固定">FIX</button></span><input type="text" class="pp-in qp-num" id="hillVal" inputmode="decimal" aria-label="Hill slope value"></span></div>
+      <label class="el-sel el-num"><span class="presets-k" data-zh="复孔 SD 上限">FLAG REPLICATE SD ABOVE</span><span><input type="text" class="pp-in qp-num" id="sdMax" inputmode="decimal"> <small class="ic-sdunit"></small></span></label>
+      <label class="el-sel"><span class="presets-k" data-zh="参照化合物">REFERENCE COMPOUND</span><select id="refCpd"></select></label>
+      <label class="el-sel"><span class="presets-k" data-zh="检测方法">ASSAY</span>
+        <select id="assaySel">
+          <option value="cck8">CCK-8 / WST-8 (450 nm)</option>
+          <option value="mtt">MTT (570 nm)</option>
+          <option value="mts">MTS / XTT (490 nm)</option>
+          <option value="ctg">CellTiter-Glo (luminescence)</option>
+          <option value="resazurin" data-zh="刃天青 / alamarBlue（荧光）">resazurin / alamarBlue (fluorescence)</option>
+          <option value="srb">SRB (510–565 nm)</option>
+          <option value="other" data-zh="其他">other</option>
+        </select></label>
+    </div>
+    <div class="presets-k qp-gap" data-zh="各板质控">PLATE QC</div>
+    <div class="mm-wrap">
+      <table class="pp-table el-res ic-qc">
+        <thead><tr><th data-zh="板">PLATE</th><th class="n" data-zh="溶剂对照均值">VEHICLE MEAN</th><th class="n" data-zh="溶剂 CV %">VEHICLE CV %</th><th class="n" data-zh="0% 参照">0% REF.</th><th class="n">S/B</th><th class="n">Z′</th><th data-zh="检查">CHECK</th></tr></thead>
+        <tbody id="qcRows"></tbody>
+      </table>
+    </div>
+    <p class="cs-hint pp-hint" data-zh="Z′ = 1 − 3(SD溶剂 + SD参照) ÷ |均值溶剂 − 均值参照|。≥ 0.5 说明实验窗口够大；< 0 说明对照之间重叠，这块板的数据不可靠。">Z′ = 1 − 3(SD<sub>vehicle</sub> + SD<sub>0%</sub>) ÷ |mean<sub>vehicle</sub> − mean<sub>0%</sub>|. ≥ 0.5 is a good assay window; below 0 the controls overlap and the plate can't be trusted.</p>
+  </div>
+
+  <!-- 4 · results -->
+  <h2 class="lm-bar"><span data-zh="4 · 结果">4 · RESULTS</span> <small data-zh="IC50 · 95% 置信区间 · 可信度">IC50 · 95% CI · CAN YOU TRUST IT</small></h2>
+  <div class="lm-sheet">
+    <div class="el-wait" id="wait" data-zh="打开或粘贴读数，或者先试试示例。">Open or paste your readings, or try the example first.</div>
+    <ul class="dt-work-flags qp-warn" id="warnings"></ul>
+    <div class="el-summary el-needs" id="summary"></div>
+    <figure class="el-chart ic-chart el-needs" id="chart"></figure>
+    <div class="mm-wrap el-needs">
+      <table class="pp-table el-res ic-res">
+        <thead><tr><th data-zh="化合物">COMPOUND</th><th class="n"><span data-zh="IC50（相对）">IC50 (RELATIVE)</span> <small class="ic-unit"></small></th><th class="n">95% CI</th><th class="n"><span data-zh="绝对 IC50">ABSOLUTE IC50</span></th><th class="n">pIC50</th><th class="n" data-zh="Hill 斜率">HILL</th><th class="n" data-zh="顶 / 底">TOP / BOTTOM</th><th class="n">R²</th><th class="n" id="vsRefHead" data-zh="与参照比">VS REF.</th><th data-zh="可信度">VERDICT</th></tr></thead>
+        <tbody id="resRows"></tbody>
+      </table>
+    </div>
+    <p class="cs-hint pp-hint el-needs el-noprint" data-zh="点一行查看这个化合物的曲线、每个孔、所有提示和下一轮浓度建议。在单个化合物的图上点一个点可以排除或恢复那个孔。">Tap a row for that compound's curve, every well, each flag with what to do, and the range for the next run. Tap a point on its chart to exclude or restore that well.</p>
+    <div class="ic-detail el-needs" id="detail" aria-live="polite"></div>
+
+    <div class="el-rerun ic-next el-needs" id="nextBox"></div>
+
+    <div class="ans-actions dt-actions el-needs el-noprint">
+      <button type="button" class="btn" id="copy" data-zh="复制结果表">COPY TABLE</button>
+      <button type="button" class="lm-link" id="csv" data-zh="结果 CSV">RESULTS CSV</button>
+      <button type="button" class="lm-link" id="csvData" data-zh="归一化数据 CSV">NORMALISED DATA CSV</button>
+      <button type="button" class="lm-link" id="svg" data-zh="曲线 SVG">CURVES SVG</button>
+      <button type="button" class="lm-link" id="png" data-zh="曲线 PNG">CURVES PNG</button>
+      <button type="button" class="lm-link" id="print" data-zh="打印报告 / PDF">PRINT REPORT / PDF</button>
+      <button type="button" class="lm-link" id="copyMethods" data-zh="复制方法段落">COPY METHODS</button>
+      <button type="button" class="lm-link" id="json" title="Readings, layout, settings and results in one file you can open here again" data-zh="保存记录 (.json)">SAVE RECORD (.json)</button>
+      <span class="btn-copied" id="copied" role="status"></span>
+    </div>
+
+    <details class="el-meta el-needs" id="metaBox">
+      <summary><span class="presets-k" data-zh="报告信息">FOR THE REPORT</span> <span data-zh="细胞系、处理时间、操作人——会写进方法段落、报告和记录">cell line, treatment time, operator — used in the methods paragraph, the report and the record</span></summary>
+      <div class="el-meta-g">
+        <label><span data-zh="细胞系">CELL LINE</span><input type="text" class="pp-in" id="mCells" placeholder="e.g. A549"></label>
+        <label><span data-zh="每孔细胞数">CELLS / WELL</span><input type="text" class="pp-in" id="mSeed" placeholder="5000"></label>
+        <label><span data-zh="处理时间">TREATMENT</span><input type="text" class="pp-in" id="mTime" placeholder="72 h"></label>
+        <label><span data-zh="溶剂">VEHICLE</span><input type="text" class="pp-in" id="mVeh" placeholder="0.1% DMSO"></label>
+        <label><span data-zh="操作人">OPERATOR</span><input type="text" class="pp-in" id="mOp"></label>
+        <label><span data-zh="实验日期">RUN DATE</span><input type="text" class="pp-in" id="mDate" placeholder="2026-12-02"></label>
+        <label class="el-meta-w"><span data-zh="备注">NOTES</span><input type="text" class="pp-in" id="mNotes"></label>
+      </div>
+    </details>
+    <div class="qp-methods el-needs">
+      <div class="presets-k" data-zh="方法段落——请对照你的实际操作核对">METHODS PARAGRAPH — check it against what you did</div>
+      <p id="methods"></p>
+    </div>
+    <p class="el-algo el-needs" id="algo"></p>
+  </div>
+
+  <section class="lm-about">
+    <div class="lm-sec" data-zh="关于这个工具">ABOUT THIS TOOL</div>
+    <div class="lm-cols i18n-en">
+      <div>
+        <h2>How to use</h2>
+        <ol class="lm-num">
+          <li>Open the plate reader export or paste the 8×12 block. A file with several plates gives one tab per plate; <b>+ ADD PLATE</b> takes the next run. For MTT, pick 570 nm and subtract the 630 nm reference.</li>
+          <li>Set the <b>layout</b>: pick a common layout, or choose COMPOUND SERIES, the compound, the number of doses, replicates and the direction, and tap the well with the highest dose. Mark VEHICLE (cells + the same DMSO, 100%), BLANK (medium, no cells) and, if you have one, a KILL CONTROL (0%). Tap a row letter or column number to set the whole line.</li>
+          <li>Give each compound its <b>top concentration and fold</b> (or a list). COPY THIS LAYOUT TO ALL PLATES when every run used the same map.</li>
+          <li>Check <b>plate QC</b> (Z′, vehicle CV) and the fit settings. Top, Bottom and Hill slope are fitted unless you fix them; each compound can also be constrained on its own.</li>
+          <li>Read the <b>results</b>: IC50 with 95% CI, the verdict and its reasons. Tap a compound to see every well, exclude a bad one, and get the range for the next run. Export the curves (SVG/PNG), the CSVs and the methods paragraph.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>The formula</h2>
+        <div class="formula">
+          <span class="eq">y = Bottom + (Top − Bottom) ÷ [1 + (x ÷ IC50)<sup>h</sup>]</span>
+          <table>
+            <tr><td>y</td><td>% of vehicle = 100 × (well − 0% ref.) ÷ (vehicle − 0% ref.)</td></tr>
+            <tr><td>Top, Bottom</td><td>plateaus without drug and at saturating drug</td></tr>
+            <tr><td>IC50</td><td>relative IC50: halfway between Top and Bottom</td></tr>
+            <tr><td>h</td><td>steepness; Hill slope = −h for a falling curve</td></tr>
+            <tr><td>abs. IC50</td><td>IC50 · [(Top − 50) ÷ (50 − Bottom)]<sup>1/h</sup></td></tr>
+          </table>
+        </div>
+        <p class="example"><b>Example.</b> Top = 98, Bottom = 4, IC50 = 0.14 µM, Hill slope = −1.0. At 0.5 µM: 4 + 94 ÷ (1 + 0.5 ÷ 0.14) = 4 + 94 ÷ 4.571 = <b>24.6%</b> of vehicle. Absolute IC50: (98 − 50) ÷ (50 − 4) = 1.0435; 0.14 × 1.0435 = <b>0.146 µM</b>.</p>
+        <h2>Good to know</h2>
+        <ol class="lm-num">
+          <li>Free, no account, not tied to any kit or reader. Files are read in your browser and never uploaded; the last analysis stays on this device until you press CLEAR.</li>
+          <li>Every replicate well is fitted (not the means); IC50 and Hill slope get their confidence intervals on the log scale, as in Prism.</li>
+          <li>The tool never drops a well by itself, and an IC50 outside the tested range is shown in grey with &gt; or &lt;, never as a plain number.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="lm-cols i18n-zh" lang="zh-CN">
+      <div>
+        <h2>使用步骤</h2>
+        <ol class="lm-num">
+          <li>打开酶标仪导出文件，或者粘贴 8×12 的读数。一个文件里有几块板就会出现几个板标签；用<b>“+ 添加板”</b>放下一次实验。MTT 选 570 nm，并减去 630 nm 参比。</li>
+          <li>设定<b>板布局</b>：选一个常用布局，或者选“化合物梯度”、化合物、浓度个数、复孔数和方向，然后点最高浓度所在的孔。再标出“溶剂对照”（加了同样 DMSO 的细胞，100%）、“空白”（只有培养基，无细胞），有全杀对照的话也标上（0%）。点行字母或列号可以整行、整列设置。</li>
+          <li>给每个化合物填<b>最高浓度和倍比</b>（或直接填浓度列表）。几次实验用的是同一个板图时，点“把这块板的布局复制到所有板”。</li>
+          <li>检查<b>各板质控</b>（Z′、溶剂 CV）和拟合设置。顶部、底部和 Hill 斜率默认都参与拟合，也可以固定；每个化合物还能单独设约束。</li>
+          <li>查看<b>结果</b>：带 95% 置信区间的 IC50、可信度和理由。点一个化合物可以看到每个孔、排除坏孔，并得到下一轮的浓度范围。曲线可导出 SVG/PNG，还有 CSV 和方法段落。</li>
+        </ol>
+      </div>
+      <div>
+        <h2>公式</h2>
+        <div class="formula">
+          <span class="eq">y = Bottom + (Top − Bottom) ÷ [1 + (x ÷ IC50)<sup>h</sup>]</span>
+          <table>
+            <tr><td>y</td><td>存活率 % = 100 × (孔 − 0% 参照) ÷ (溶剂对照 − 0% 参照)</td></tr>
+            <tr><td>Top, Bottom</td><td>无药时和药物饱和时的平台</td></tr>
+            <tr><td>IC50</td><td>相对 IC50：顶部和底部的正中间</td></tr>
+            <tr><td>h</td><td>陡峭程度；下降曲线的 Hill 斜率 = −h</td></tr>
+            <tr><td>绝对 IC50</td><td>IC50 · [(Top − 50) ÷ (50 − Bottom)]<sup>1/h</sup></td></tr>
+          </table>
+        </div>
+        <p class="example"><b>例子。</b>Top = 98，Bottom = 4，IC50 = 0.14 µM，Hill 斜率 = −1.0。在 0.5 µM 时：4 + 94 ÷ (1 + 0.5 ÷ 0.14) = 4 + 94 ÷ 4.571 = 溶剂对照的 <b>24.6%</b>。绝对 IC50：(98 − 50) ÷ (50 − 4) = 1.0435；0.14 × 1.0435 = <b>0.146 µM</b>。</p>
+        <h2>须知</h2>
+        <ol class="lm-num">
+          <li>免费、免登录，不绑定任何试剂盒或酶标仪。文件在浏览器里读取，从不上传；最近一次分析保存在本机，按“清空”即删除。</li>
+          <li>拟合用的是每个复孔，而不是均值；IC50 和 Hill 斜率的置信区间在对数尺度上计算，与 Prism 相同。</li>
+          <li>工具不会自己剔除任何孔；超出测试浓度范围的 IC50 用灰色加 &gt; 或 &lt; 显示，不会当成一个普通数字。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+<!-- ref:start -->
+<section class="lm-ref" id="reference" aria-label="Reference">
+  <div class="i18n-en">
+  <div class="lm-more-k">REFERENCE · DOSE-RESPONSE CURVES</div>
+  <h2>Checks the tool runs</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Flag</th><th scope="col">When</th><th scope="col">What to do</th></tr></thead><tbody>
+  <tr><th scope="row">IC50 extrapolated</th><td>The fitted IC50 lies outside the lowest–highest dose tested</td><td>Don't report the number. Shift the dose range (the tool suggests one)</td></tr>
+  <tr><th scope="row">IC50 poorly determined</th><td>Its 95% CI spans more than 10-fold, or can't be computed</td><td>More doses on the slope, a finer fold, more replicates, or a justified constraint</td></tr>
+  <tr><th scope="row">Fit failed</th><td>No convergence, a parameter at its limit, or parameters that can't all be estimated</td><td>Check the layout and concentrations; constrain Top/Bottom if the data allow</td></tr>
+  <tr><th scope="row">Inactive</th><td>Mean response never below 70% of vehicle (&lt; 30% inhibition)</td><td>Report IC50 &gt; the top dose; go higher if solubility allows</td></tr>
+  <tr><th scope="row">No bottom plateau</th><td>The curve at the top dose has covered less than 80% of the way from Top to Bottom</td><td>Extend the top dose, or fix Bottom = 0 if the drug kills all cells</td></tr>
+  <tr><th scope="row">No top plateau</th><td>More than 20% of the drop has happened by the lowest dose</td><td>Add lower doses, or fix Top = 100</td></tr>
+  <tr><th scope="row">Few doses on the slope</th><td>Fewer than 2 doses between 20% and 80% of the drop</td><td>Use a 2-fold series centred on the IC50</td></tr>
+  <tr><th scope="row">Shallow / steep Hill</th><td>|Hill slope| below 0.5 or above 3</td><td>Shallow: mixed populations, instability, or a poor fit. Steep: few doses on the slope, precipitation or non-specific toxicity</td></tr>
+  <tr><th scope="row">Replicates disagree</th><td>Replicate SD at a dose above 15% of vehicle (adjustable)</td><td>Look at the wells; exclude a clear pipetting error, otherwise repeat</td></tr>
+  <tr><th scope="row">Top far from 100%</th><td>Fitted Top below 80% or above 120% (normalised data)</td><td>Check vehicle wells (edge effects, DMSO); low-dose stimulation is possible</td></tr>
+  <tr><th scope="row">Plates disagree</th><td>Per-plate IC50s differ more than 3-fold</td><td>Check cell density, passage and drug stock between runs</td></tr>
+  <tr><th scope="row">Z′ &lt; 0.5 / S/B &lt; 3</th><td>Small or noisy assay window on that plate</td><td>More cells or longer incubation with the reagent; check the blank</td></tr>
+  </tbody></table></div>
+  <h2>Sources</h2><p>Model and fitting: the four-parameter logistic (variable-slope) dose-response model as used in GraphPad Prism, fitted by least squares (Levenberg–Marquardt) to every replicate; confidence intervals from the asymptotic covariance with Student t, IC50 and Hill slope on the log scale. Relative vs absolute IC50: Sebaugh, <i>Pharm Stat</i> 10:128–134 (2011) and the NCATS <i>Assay Guidance Manual</i>. Z′: Zhang, Chung &amp; Oldenburg, <i>J Biomol Screen</i> 4:67–73 (1999). Fits were checked against SciPy on simulated data.</p>
+  </div>
+  <div class="i18n-zh" lang="zh-CN">
+  <div class="lm-more-k">参考 · 剂量反应曲线</div>
+  <h2>工具做的检查</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">标记</th><th scope="col">条件</th><th scope="col">怎么办</th></tr></thead><tbody>
+  <tr><th scope="row">IC50 是外推值</th><td>拟合出的 IC50 不在测试的最低–最高浓度之间</td><td>不要报告这个数字。调整浓度范围（工具会给出建议）</td></tr>
+  <tr><th scope="row">IC50 不确定</th><td>95% 置信区间跨度超过 10 倍，或无法计算</td><td>在曲线斜坡上多放几个浓度、用更小的倍比、增加复孔，或者有依据地加约束</td></tr>
+  <tr><th scope="row">拟合失败</th><td>不收敛、参数卡在边界，或参数无法全部估计</td><td>检查布局和浓度；数据允许时固定顶部/底部</td></tr>
+  <tr><th scope="row">无活性</th><td>平均存活率始终高于溶剂对照的 70%（抑制 &lt; 30%）</td><td>报告 IC50 &gt; 最高浓度；溶解度允许的话提高浓度</td></tr>
+  <tr><th scope="row">没到底</th><td>最高浓度处曲线从顶部到底部只走了不到 80%</td><td>提高最高浓度；如果药物能杀死全部细胞，可固定底部 = 0</td></tr>
+  <tr><th scope="row">没到顶</th><td>在最低浓度时已经下降了超过 20%</td><td>增加更低的浓度，或固定顶部 = 100</td></tr>
+  <tr><th scope="row">斜坡上浓度太少</th><td>落在下降 20%–80% 之间的浓度少于 2 个</td><td>以 IC50 为中心改用 2 倍梯度</td></tr>
+  <tr><th scope="row">Hill 斜率过缓 / 过陡</th><td>|Hill 斜率| 小于 0.5 或大于 3</td><td>过缓：细胞群体不均一、药物不稳定或拟合不好。过陡：斜坡上浓度太少、药物析出或非特异性毒性</td></tr>
+  <tr><th scope="row">复孔不一致</th><td>某个浓度的复孔 SD 超过溶剂对照的 15%（可调）</td><td>看一下各个孔；明显的加样错误可以排除，否则重做</td></tr>
+  <tr><th scope="row">顶部偏离 100%</th><td>归一化数据拟合出的顶部低于 80% 或高于 120%</td><td>检查溶剂对照孔（边缘效应、DMSO 浓度）；也可能是低剂量刺激</td></tr>
+  <tr><th scope="row">各板不一致</th><td>各板单独拟合的 IC50 相差超过 3 倍</td><td>检查各次实验的细胞密度、代次和药物储液</td></tr>
+  <tr><th scope="row">Z′ &lt; 0.5 / S/B &lt; 3</th><td>这块板的实验窗口小或噪声大</td><td>增加细胞数或延长显色时间；检查空白</td></tr>
+  </tbody></table></div>
+  <h2>来源</h2><p>模型与拟合：四参数 logistic（可变斜率）剂量反应模型，与 GraphPad Prism 相同；对每个复孔做最小二乘（Levenberg–Marquardt）拟合；置信区间由渐近协方差和 Student t 计算，IC50 和 Hill 斜率在对数尺度上。相对与绝对 IC50：Sebaugh，<i>Pharm Stat</i> 10:128–134 (2011) 以及 NCATS《Assay Guidance Manual》。Z′：Zhang、Chung 和 Oldenburg，<i>J Biomol Screen</i> 4:67–73 (1999)。拟合结果已用 SciPy 在模拟数据上核对。</p>
+  </div>
+  <p class="lm-upd">LAST UPDATED <time datetime="2026-12-02">2 DECEMBER 2026</time> · <a href="../../about/#sources">HOW VALUES ARE CHECKED</a> · <a href="../../about/">ABOUT LABMATE.TOOLS</a></p>
+</section>
+<!-- ref:end -->
+<!-- more:start -->
+<section class="lm-more" aria-label="Questions and related tools">
+  <div class="lm-more-grid">
+    <div class="lm-faq i18n-en">
+      <div class="lm-more-k">QUESTIONS · DOSE-RESPONSE &amp; IC50 ANALYZER</div>
+      <h2>Frequently asked</h2>
+      <details open><summary>What is the difference between relative and absolute IC50?</summary><p>The relative IC50 is the concentration halfway between the fitted top and bottom of the curve — the inflection point of the 4PL. The absolute IC50 is the concentration where the response crosses 50% of the vehicle control. They are the same when the curve runs from 100% to 0%. When a compound only kills part of the cells (the bottom stays at 40%, say) they differ, and the absolute IC50 may not exist at all. The tool reports both, each with its 95% confidence interval.</p></details>
+      <details><summary>Should I constrain the bottom of the curve to 0?</summary><p>Only if you know the drug kills every cell at high enough concentrations and your data just don't reach that plateau. Then fixing Bottom = 0 (and often Top = 100) gives a stable IC50 instead of one driven by an extrapolated bottom. If the drug is cytostatic or only partly effective, constraining the bottom to 0 gives a wrong IC50 — extend the concentration range instead. The tool flags curves whose bottom plateau is not reached and lets you constrain each compound separately.</p></details>
+      <details><summary>When is an IC50 not trustworthy?</summary><p>When it lies outside the concentrations you tested (extrapolated), when its 95% confidence interval spans more than 10-fold, when the fit did not converge or a parameter sits on a limit, or when the compound never inhibited by more than 30%. The tool marks these NOT RELIABLE. Missing plateaus, fewer than two doses on the slope, very shallow or steep Hill slopes, replicate scatter above 15% of control and a plate Z′ below 0.5 make it USE WITH CAUTION, each with what to change next time.</p></details>
+      <details><summary>How should I normalise MTT or CCK-8 data?</summary><p>Subtract the mean of medium-only wells (no cells) from every well, then divide by the mean of the vehicle wells (cells with the same DMSO as the drug wells) after the same subtraction, × 100. If you have a positive control that kills all cells, use it as the 0% reference instead of the medium blank. Each plate is normalised to its own controls.</p></details>
+      <details><summary>Why flag replicate SD rather than CV?</summary><p>At high doses the viability is close to 0%, so a CV (SD ÷ mean) explodes even when the wells agree to within a few percent. The SD in percent of the vehicle control means the same thing at every dose. The raw-signal CV of each dose is still in the compound's detail and the CSV.</p></details>
+      <details><summary>How many plates or replicates do I need?</summary><p>Technical replicates (wells on one plate) make each curve smoother but are not independent. For a publishable IC50, repeat the experiment on separate days (n ≥ 3 plates) and report the geometric mean of the per-plate IC50s. Add each plate as its own tab; the tool fits each plate separately as well as all together.</p></details>
+      <details><summary>Is my data uploaded?</summary><p>No. Files are read and fitted in your browser. Nothing is sent anywhere and there is no account. The last analysis stays on this device until you press CLEAR.</p></details>
+    </div>
+    <div class="lm-faq i18n-zh" lang="zh-CN">
+      <div class="lm-more-k">常见问题 · 药物剂量反应与 IC50 分析</div>
+      <h2>常见问题</h2>
+      <details open><summary>相对 IC50 和绝对 IC50 有什么区别？</summary><p>相对 IC50 是拟合曲线顶部和底部正中间对应的浓度，也就是 4PL 的拐点。绝对 IC50 是存活率降到溶剂对照 50% 时的浓度。曲线从 100% 降到 0% 时两者相同；如果化合物只能杀死部分细胞（比如底部停在 40%），两者就不同，绝对 IC50 甚至可能不存在。工具两个都给，各自带 95% 置信区间。</p></details>
+      <details><summary>要不要把曲线底部固定为 0？</summary><p>只有在你确定药物浓度足够高时能杀死全部细胞、只是数据没覆盖到那个平台时才固定。这时固定底部 = 0（通常再固定顶部 = 100）能得到稳定的 IC50，而不是被外推的底部带偏。如果药物是抑制增殖或只部分有效，固定底部 = 0 会得到错误的 IC50——应该提高浓度范围。工具会标出没到底的曲线，并允许每个化合物单独设约束。</p></details>
+      <details><summary>什么情况下 IC50 不可信？</summary><p>IC50 在测试浓度范围之外（外推）、95% 置信区间跨度超过 10 倍、拟合不收敛或参数卡在边界，或者化合物的抑制始终不到 30%。工具会把这些标为“不可信”。没到顶/没到底、斜坡上浓度少于 2 个、Hill 斜率过缓或过陡、复孔 SD 超过对照的 15%、板的 Z′ 低于 0.5，会标为“谨慎使用”，并说明下次该怎么改。</p></details>
+      <details><summary>MTT 或 CCK-8 数据怎么归一化？</summary><p>每个孔先减去只有培养基（无细胞）的空白孔均值，再除以同样扣除后的溶剂对照孔（与药物孔相同 DMSO 浓度的细胞）均值，乘以 100。如果有能杀死全部细胞的阳性对照，可以用它代替空白作为 0% 参照。每块板按自己的对照归一化。</p></details>
+      <details><summary>为什么用复孔 SD 而不是 CV 来判断？</summary><p>高浓度时存活率接近 0%，即使几个孔只差几个百分点，CV（SD ÷ 均值）也会变得很大。用溶剂对照百分比表示的 SD 在每个浓度下含义相同。每个浓度原始信号的 CV 仍然在化合物详情和 CSV 里。</p></details>
+      <details><summary>需要几块板、几个复孔？</summary><p>同一块板上的技术复孔能让曲线更平滑，但不是独立重复。要发表的 IC50，应在不同日期重复实验（n ≥ 3 块板），报告各板 IC50 的几何均值。每块板放一个标签，工具会分别拟合每块板，也会合并拟合。</p></details>
+      <details><summary>数据会上传吗？</summary><p>不会。文件在浏览器中读取和拟合，不会发送到任何地方，也不需要账号。最近一次分析保存在本机，按“清空”即删除。</p></details>
+    </div>
+    <nav class="lm-rel" aria-label="Related tools">
+      <div class="lm-more-k" data-zh="相关工具">SEE ALSO</div>
+      <h2 data-zh="相关工具">Related tools</h2>
+      <ul>
+        <li><a href="../serial-dilution/"><span class="n">2.4</span><span class="t" data-zh="梯度稀释计算器">Serial Dilution Calculator</span><span class="d" data-zh="把 3 倍或 2 倍药物梯度逐管配出来。">Make the 3-fold or 2-fold drug series, tube by tube.</span></a></li>
+        <li><a href="../cell-seeding/"><span class="n">5.1</span><span class="t" data-zh="细胞计数与铺板">Cell Count &amp; Seeding</span><span class="d" data-zh="每孔铺多少细胞、加多少培养基。">Cells per well and the volumes to seed the plate.</span></a></li>
+        <li><a href="../elisa/"><span class="n">5.5</span><span class="t" data-zh="ELISA 标准曲线分析">ELISA Standard Curve Analyzer</span><span class="d" data-zh="同一套板读数导入和 4PL 引擎，用来算浓度。">Same plate import and 4PL engine, for concentrations.</span></a></li>
+        <li><a href="../plate-layout/"><span class="n">1.2</span><span class="t" data-zh="孔板布局设计">Plate Layout Maker</span><span class="d" data-zh="上机前排好化合物、对照和复孔。">Map compounds, controls and replicates before the run.</span></a></li>
+      </ul>
+      <a class="all" href="../../#cells" data-zh="全部 27 个工具 →">ALL 27 TOOLS →</a>
+      <a class="all" href="../../contact/?topic=ic50" data-zh="有问题？联系我们 →">QUESTION OR PROBLEM? CONTACT US →</a>
+    </nav>
+  </div>
+</section>
+<!-- more:end -->
+</main>
+
+<footer class="lm-foot lm-foot-in">
+  <span>LABMATE.TOOLS · VOL. 1</span>
+  <span><a href="../../">INDEX</a> · <a href="../elisa/">ELISA</a> · <a href="../../contact/?topic=ic50">CONTACT</a> · <a href="../../privacy/">PRIVACY</a> · <a href="https://unjamkit.com">UNJAMKIT</a></span>
+  <span>P. 5.7</span>
+</footer>
+
+<script src="../../assets/calc-core.js?v=1"></script>
+<script src="../../assets/grid-core.js?v=1"></script>
+<script src="../elisa/elisa-core.js?v=3"></script>
+<script src="ic50-core.js?v=1"></script>
+<script src="ic50.js?v=1"></script>
+</body>
+</html>
