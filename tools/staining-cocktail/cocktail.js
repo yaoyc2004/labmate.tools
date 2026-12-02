@@ -5,8 +5,11 @@
   var KEY = "lm-cocktail-v1";
   var $ = function (id) { return document.getElementById(id); };
 
-  function row(target, fluor, use, value, stock, viability) {
-    return { target: target || "", fluor: fluor || "", use: use || "ul", value: value == null ? "" : String(value), stock: stock == null ? "" : String(stock), viability: !!viability };
+  // ref: where an amount per test came from. { amount, unit, vol } = a titer saved at another staining volume
+  // (kept so the row can be rescaled when the staining volume changes); src: "titer" | "datasheet" | "" (typed in).
+  function row(target, fluor, use, value, stock, viability, src, ref) {
+    return { target: target || "", fluor: fluor || "", use: use || "ul", value: value == null ? "" : String(value), stock: stock == null ? "" : String(stock), viability: !!viability,
+      src: src || "", ref: ref || null };
   }
   var DEF = { name: "", tubes: "12", overMode: "pct", over: "10", finalVol: "100", cocktailVol: "50", bsbKind: "none", bsb: "", fc: "",
     rows: [row("CD3", "BV421", "ul", "1"), row("CD4", "PE", "ug", "0.125", "0.2"), row("CD8", "APC", "dil", "200"), row("Live/Dead", "Zombie NIR", "dil", "1000", "", true)] };
@@ -23,7 +26,33 @@
     $("bsbKind").value = st.bsbKind; $("overMode").value = st.overMode;
     renderRows();
   }
+  // what an amount per test is based on, in words (screen hint, print sheet, CSV)
+  function basis(r) {
+    var fv = LM.parse(st.finalVol);
+    if (r.use === "dil") return "";
+    var u = function (v, unit) { return LM.fmt(v, 3) + (unit === "ug" ? " µg" : " µL"); };
+    if (r.src === "titer" && r.ref && r.ref.vol > 0) {
+      if (!(fv > 0) || Math.abs(fv - r.ref.vol) < 1e-9) return "titer: " + u(r.ref.amount, r.ref.unit) + " in " + LM.fmt(r.ref.vol, 4) + " µL";
+      return "scaled to " + LM.fmt(fv, 4) + " µL from titer " + u(r.ref.amount, r.ref.unit) + " in " + LM.fmt(r.ref.vol, 4) + " µL (same concentration; not titrated at this volume)";
+    }
+    if (r.src === "datasheet") return "datasheet amount per test; its staining volume is not recorded, check the datasheet";
+    if (!String(r.value).trim()) return "";
+    return "as entered" + (fv > 0 ? ", in " + LM.fmt(fv, 4) + " µL" : "");
+  }
+  // keep rows that came from a saved titer at the same concentration when the staining volume changes
+  function rescale() {
+    var fv = LM.parse(st.finalVol); if (!(fv > 0)) return;
+    st.rows.forEach(function (r, i) {
+      if (r.src !== "titer" || !r.ref || !(r.ref.vol > 0) || !(r.ref.amount > 0)) return;
+      r.value = LM.fmtPlain(r.ref.amount * fv / r.ref.vol, 4);
+      var el = $("rv" + i); if (el && el.value !== r.value) el.value = r.value;
+      var tr = $("rows").querySelector('tr[data-i="' + i + '"]'), h = tr && tr.querySelector("[data-hint]"), t = hint(r);
+      if (h && h.innerHTML !== t) h.innerHTML = t;
+    });
+  }
   function hint(r) {
+    var b = r.src === "titer" || r.src === "datasheet" ? basis(r) : "";
+    if (b) return LM.esc(b);
     var hit = Lib.find(r.target, r.fluor);
     var info = hit && hit.titer && hit.titer.amount > 0 ? "titered " + Lib.titerText(hit) : hit ? "in my antibodies, not titrated" : "";
     if (info && hit.titer && hit.titer.lot && hit.lot && hit.titer.lot !== hit.lot) info += " · new lot since titration";
@@ -48,7 +77,11 @@
     st.bsbKind = $("bsbKind").value; st.overMode = $("overMode").value;
     Array.prototype.forEach.call($("rows").querySelectorAll("tr"), function (tr) {
       var r = st.rows[+tr.getAttribute("data-i")]; if (!r) return;
-      Array.prototype.forEach.call(tr.querySelectorAll("[data-k]"), function (el) { r[el.getAttribute("data-k")] = el.type === "checkbox" ? el.checked : el.value; });
+      Array.prototype.forEach.call(tr.querySelectorAll("[data-k]"), function (el) {
+        var k = el.getAttribute("data-k"), v = el.type === "checkbox" ? el.checked : el.value;
+        if ((k === "value" || k === "use") && r.src && v !== r[k]) { r.src = ""; r.ref = null; }   // typed over: now the user's own amount
+        r[k] = v;
+      });
     });
   }
   function setMsg(id, text) {
@@ -102,7 +135,7 @@
     if (res.fc) lines.push({ name: "Fc block", per: res.fc, tot: res.fc * n });
     res.lines.forEach(function (l) {
       var src = o.abs[l.i].src;
-      lines.push({ name: (l.name || "?") + " " + (l.fluor || ""), sub: src.use === "dil" ? "1:" + src.value + " in " + LM.fmt(o.finalVol, 4) + " µL" : src.use === "ug" ? src.value + " µg/test" : "",
+      lines.push({ name: (l.name || "?") + " " + (l.fluor || ""), sub: src.use === "dil" ? "1:" + src.value + " in " + LM.fmt(o.finalVol, 4) + " µL" : (src.use === "ug" ? src.value + " µg/test · " : "") + basis(src),
         per: l.perTest, tot: l.total, ug: l.ug, small: l.small, pre: l.pre, minTubes: l.minTubes, ab: true });
     });
     var body = lines.map(function (l) {
@@ -160,10 +193,11 @@
     var fv = LM.parse(st.finalVol) > 0 ? LM.parse(st.finalVol) : 100;
     var t = a.titer;
     if (t && t.amount > 0) {
-      var scale = t.finalVol > 0 ? fv / t.finalVol : 1;
-      return row(a.target, a.fluor, t.unit === "ug" ? "ug" : "ul", LM.fmtPlain(t.amount * scale, 4), a.stock > 0 ? LM.fmtPlain(a.stock, 4) : "", /viab|live|dead|zombie|fixable/i.test(a.target + " " + a.fluor));
+      var scale = t.finalVol > 0 ? fv / t.finalVol : 1, unit = t.unit === "ug" ? "ug" : "ul";
+      return row(a.target, a.fluor, unit, LM.fmtPlain(t.amount * scale, 4), a.stock > 0 ? LM.fmtPlain(a.stock, 4) : "", /viab|live|dead|zombie|fixable/i.test(a.target + " " + a.fluor),
+        t.finalVol > 0 ? "titer" : "", t.finalVol > 0 ? { amount: t.amount, unit: unit, vol: t.finalVol } : null);
     }
-    if (a.rec > 0) return row(a.target, a.fluor, a.recUnit === "ug" ? "ug" : "ul", LM.fmtPlain(a.rec, 4), a.stock > 0 ? LM.fmtPlain(a.stock, 4) : "");
+    if (a.rec > 0) return row(a.target, a.fluor, a.recUnit === "ug" ? "ug" : "ul", LM.fmtPlain(a.rec, 4), a.stock > 0 ? LM.fmtPlain(a.stock, 4) : "", /viab|live|dead|zombie|fixable/i.test(a.target + " " + a.fluor), "datasheet");
     return row(a.target, a.fluor, "ul", "", a.stock > 0 ? LM.fmtPlain(a.stock, 4) : "");
   }
   function fillLibSelect() {
@@ -177,7 +211,7 @@
   document.addEventListener("input", function (e) {
     if (e.target.closest("#lib") || e.target.closest("#out") || e.target.closest("#live") || e.target.id === "libAdd") return;
     if (e.target.id === "bsbKind") { var v = BSB[e.target.value]; if (v != null) $("bsb").value = v; }
-    read(); compute();
+    read(); rescale(); compute();
   });
   // re-mark library hints only when a row's identity changes (not on every keystroke)
   // (only the hint and placeholder are touched, so a click on × right after typing still lands)
@@ -205,14 +239,16 @@
   function csvCell(v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
   $("csv").addEventListener("click", function () {
     if (!res || !res.ok) return;
-    var L = [["component", "fluor", "uL per tube", "uL total", "ug used"].join(",")];
-    if (res.bufferPerTest > 0) L.push(["Staining buffer", "", res.bufferPerTest, res.bufferTotal, ""].map(csvCell).join(","));
-    if (res.bsb) L.push(["Brilliant Stain Buffer", "", res.bsb, res.bsb * res.n, ""].map(csvCell).join(","));
-    if (res.fc) L.push(["Fc block", "", res.fc, res.fc * res.n, ""].map(csvCell).join(","));
-    res.lines.forEach(function (l) { L.push([l.name, l.fluor, l.perTest, l.total, l.ug == null ? "" : l.ug].map(csvCell).join(",")); });
-    L.push(["Cocktail", "", res.o.cocktailVol, res.cocktailTotal, ""].map(csvCell).join(","));
-    res.live.forEach(function (l) { L.push([l.name + " (viability, in PBS)", l.fluor, l.perTest, l.total, ""].map(csvCell).join(",")); });
-    L.push(""); L.push(csvCell($("printHead").textContent.replace(/ · operator.*/, "") + " · " + LM.fmtPlain(res.n, 4) + " tubes with extra · labmate.tools " + F.ALGO));
+    var r4 = function (v) { return v == null || !isFinite(v) ? "" : LM.fmtPlain(v, 4); };
+    var amt = function (a) { var s = a.src; return s.use === "dil" ? "1:" + s.value : s.value + (s.use === "ug" ? " ug/test" : " uL/test"); };
+    var L = [["component", "fluor", "amount as entered", "basis", "uL per tube", "uL total", "ug used"].join(",")];
+    if (res.bufferPerTest > 0) L.push(["Staining buffer", "", "", "", r4(res.bufferPerTest), r4(res.bufferTotal), ""].map(csvCell).join(","));
+    if (res.bsb) L.push(["Brilliant Stain Buffer", "", "", "", r4(res.bsb), r4(res.bsb * res.n), ""].map(csvCell).join(","));
+    if (res.fc) L.push(["Fc block", "", "", "", r4(res.fc), r4(res.fc * res.n), ""].map(csvCell).join(","));
+    res.lines.forEach(function (l) { var a = res.o.abs[l.i]; L.push([l.name, l.fluor, amt(a), basis(a.src).replace(/µ/g, "u"), r4(l.perTest), r4(l.total), r4(l.ug)].map(csvCell).join(",")); });
+    L.push(["Cocktail", "", "", "", r4(res.o.cocktailVol), r4(res.cocktailTotal), ""].map(csvCell).join(","));
+    res.live.forEach(function (l) { var a = res.o.abs[l.i]; L.push([l.name + " (viability, in PBS)", l.fluor, amt(a), basis(a.src).replace(/µ/g, "u"), r4(l.perTest), r4(l.total), ""].map(csvCell).join(",")); });
+    L.push(""); L.push(csvCell($("printHead").textContent.replace(/ · operator.*/, "") + " · staining volume " + r4(res.o.finalVol) + " uL, cocktail " + r4(res.o.cocktailVol) + " uL per tube · " + r4(res.n) + " tubes with extra · labmate.tools " + F.ALGO));
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["﻿" + L.join("\r\n")], { type: "text/csv" }));
     a.download = ("cocktail-" + (st.name || "panel")).replace(/[^\w.-]+/g, "-").toLowerCase() + ".csv";
