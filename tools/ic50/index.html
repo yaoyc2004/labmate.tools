@@ -47,7 +47,7 @@ gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathn
 <link rel="stylesheet" href="../../assets/more.css?v=3">
 <link rel="stylesheet" href="../qpcr/qpcr.css?v=1">
 <link rel="stylesheet" href="../elisa/elisa.css?v=1">
-<link rel="stylesheet" href="ic50.css?v=1">
+<link rel="stylesheet" href="ic50.css?v=2">
 <script>/* language before first paint: ?lang=, then the saved choice, then the browser */
 (function () {
   var l = null;
@@ -224,7 +224,6 @@ Cisplatin	100	3
         <span class="ic-con-in"><span class="lm-seg" role="group" aria-labelledby="botLabel" id="botSeg"><button type="button" data-v="free" data-zh="拟合">FIT</button><button type="button" data-v="fix" data-zh="固定">FIX</button></span><input type="text" class="pp-in qp-num" id="botVal" inputmode="decimal" aria-label="Bottom value"></span></div>
       <div class="dt-opt ic-con"><span class="presets-k" id="hillLabel" data-zh="Hill 斜率">HILL SLOPE</span>
         <span class="ic-con-in"><span class="lm-seg" role="group" aria-labelledby="hillLabel" id="hillSeg"><button type="button" data-v="free" data-zh="拟合">FIT</button><button type="button" data-v="fix" data-zh="固定">FIX</button></span><input type="text" class="pp-in qp-num" id="hillVal" inputmode="decimal" aria-label="Hill slope value"></span></div>
-      <label class="el-sel el-num"><span class="presets-k" data-zh="复孔 SD 上限">FLAG REPLICATE SD ABOVE</span><span><input type="text" class="pp-in qp-num" id="sdMax" inputmode="decimal"> <small class="ic-sdunit"></small></span></label>
       <label class="el-sel"><span class="presets-k" data-zh="参照化合物">REFERENCE COMPOUND</span><select id="refCpd"></select></label>
       <label class="el-sel"><span class="presets-k" data-zh="检测方法">ASSAY</span>
         <select id="assaySel">
@@ -237,6 +236,22 @@ Cisplatin	100	3
           <option value="other" data-zh="其他">other</option>
         </select></label>
     </div>
+    <details class="pp-paste qp-paste ic-th" id="thBox">
+      <summary><span class="presets-k" data-zh="判定阈值">JUDGEMENT THRESHOLDS</span> <span id="thSum"></span></summary>
+      <div class="ic-th-g">
+        <label><span data-zh="无活性：最大抑制低于">INACTIVE: MAX. INHIBITION BELOW</span><span><input type="text" class="pp-in qp-num" data-th="inact" inputmode="decimal"> <small>%</small></span></label>
+        <label><span data-zh="不可信：95% CI 宽于">NOT RELIABLE: 95% CI WIDER THAN</span><span><input type="text" class="pp-in qp-num" data-th="ciFold" inputmode="decimal"> <small data-zh="倍">-fold</small></span></label>
+        <label><span data-zh="平台期：曲线至少走完">PLATEAU REACHED: CURVE COVERED TO</span><span><input type="text" class="pp-in qp-num" data-th="plat" inputmode="decimal"> <small>%</small></span></label>
+        <label><span data-zh="Hill 斜率 |h| 正常范围">HILL SLOPE |h| EXPECTED</span><span><input type="text" class="pp-in qp-num" data-th="hLo" inputmode="decimal" aria-label="Hill slope low"> – <input type="text" class="pp-in qp-num" data-th="hHi" inputmode="decimal" aria-label="Hill slope high"></span></label>
+        <label><span data-zh="复孔 SD 上限">REPLICATE SD ABOVE</span><span><input type="text" class="pp-in qp-num" id="sdMax" inputmode="decimal"> <small class="ic-sdunit"></small></span></label>
+        <label><span data-zh="R² 低于">R² BELOW</span><span><input type="text" class="pp-in qp-num" data-th="r2" inputmode="decimal"></span></label>
+        <label><span data-zh="各板 IC50 相差超过">PLATES DISAGREE ABOVE</span><span><input type="text" class="pp-in qp-num" data-th="spread" inputmode="decimal"> <small data-zh="倍">-fold</small></span></label>
+        <label><span data-zh="板质控：Z′ 低于">PLATE QC: Z′ BELOW</span><span><input type="text" class="pp-in qp-num" data-th="z" inputmode="decimal"></span></label>
+        <label><span data-zh="板质控：溶剂 CV 高于">PLATE QC: VEHICLE CV ABOVE</span><span><input type="text" class="pp-in qp-num" data-th="vehCv" inputmode="decimal"> <small>%</small></span></label>
+        <label><span data-zh="板质控：S/B 低于">PLATE QC: S/B BELOW</span><span><input type="text" class="pp-in qp-num" data-th="sb" inputmode="decimal"></span></label>
+      </div>
+      <p class="cs-hint"><button type="button" class="lm-link" id="thReset" data-zh="恢复默认值">RESET TO DEFAULTS</button> <span data-zh="默认值：30%、10 倍、80%、0.5–3、15%、0.9、3 倍、Z′ 0.5、CV 15%、S/B 3。改过的阈值会保存在这个浏览器里，也会写进记录和方法段落。">Defaults: 30%, 10-fold, 80%, 0.5–3, 15%, 0.9, 3-fold, Z′ 0.5, CV 15%, S/B 3. Changed thresholds are kept in this browser and written into the record and the methods paragraph.</span></p>
+    </details>
     <div class="presets-k qp-gap" data-zh="各板质控">PLATE QC</div>
     <div class="mm-wrap">
       <table class="pp-table el-res ic-qc">
@@ -455,7 +470,7 @@ Cisplatin	100	3
 <script src="../../assets/calc-core.js?v=1"></script>
 <script src="../../assets/grid-core.js?v=1"></script>
 <script src="../elisa/elisa-core.js?v=3"></script>
-<script src="ic50-core.js?v=1"></script>
-<script src="ic50.js?v=1"></script>
+<script src="ic50-core.js?v=2"></script>
+<script src="ic50.js?v=2"></script>
 </body>
 </html>

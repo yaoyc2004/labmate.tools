@@ -25,18 +25,19 @@
 
   // ---------------------------------------------------------------- state
   function newPlate() { return { src: null, reads: [], sig: 0, ref: -1, wells: {}, ex: {} }; }
+  function thDefaults() { var t = {}; Object.keys(I.TH).forEach(function (k) { t[k] = String(I.TH[k]); }); return t; }
   function fresh() {
     return {
       plates: [newPlate()], cur: 0, compounds: {}, tables: [],
       brush: "cmp", cid: "", npts: 10, rep: 3, dir: "right",
-      set: { norm: "vehicle", zero: "auto", top: "free", topVal: "100", bot: "free", botVal: "0", hill: "free", hillVal: "1", sdMax: "15", unit: "µM", ref: "", assay: "cck8" },
+      set: { norm: "vehicle", zero: "auto", top: "free", topVal: "100", bot: "free", botVal: "0", hill: "free", hillVal: "1", sdMax: "15", unit: "µM", ref: "", assay: "cck8", th: thDefaults() },
       meta: { cells: "", seed: "", time: "", veh: "", op: "", date: "", notes: "" },
       preset: "rows3", example: false, split: "auto", load: null
     };
   }
   var state = LM.load(KEY);
   if (!state || !Array.isArray(state.plates) || !state.plates.length || !state.set) state = fresh();
-  (function fill() { var f = fresh(); Object.keys(f).forEach(function (k) { if (state[k] == null) state[k] = f[k]; }); Object.keys(f.set).forEach(function (k) { if (state.set[k] == null) state.set[k] = f.set[k]; }); Object.keys(f.meta).forEach(function (k) { if (state.meta[k] == null) state.meta[k] = f.meta[k]; }); })();
+  (function fill() { var f = fresh(); Object.keys(f).forEach(function (k) { if (state[k] == null) state[k] = f[k]; }); Object.keys(f.set).forEach(function (k) { if (state.set[k] == null) state.set[k] = f.set[k]; }); Object.keys(f.set.th).forEach(function (k) { if (state.set.th[k] == null) state.set.th[k] = f.set.th[k]; }); Object.keys(f.meta).forEach(function (k) { if (state.meta[k] == null) state.meta[k] = f.meta[k]; }); })();
   if (state.cur >= state.plates.length) state.cur = 0;
   var res = null, sel = null, lastMsgs = null, recordCheck = null;
   function save() { LM.save(KEY, state); }
@@ -225,9 +226,11 @@
     var s = state.set;
     return I.analyse({
       plates: plates, compounds: coreCompounds(), tables: state.tables,
-      set: { norm: s.norm, zero: s.zero, top: s.top, topVal: LM.parse(s.topVal), bot: s.bot, botVal: LM.parse(s.botVal), hill: s.hill, hillVal: LM.parse(s.hillVal), sdMax: LM.parse(s.sdMax), unit: s.unit, ref: s.ref }
+      set: { norm: s.norm, zero: s.zero, top: s.top, topVal: LM.parse(s.topVal), bot: s.bot, botVal: LM.parse(s.botVal), hill: s.hill, hillVal: LM.parse(s.hillVal), sdMax: LM.parse(s.sdMax), unit: s.unit, ref: s.ref, th: thParsed() }
     });
   }
+  function thParsed() { var t = {}; Object.keys(I.TH).forEach(function (k) { var v = LM.parse(state.set.th[k]); t[k] = isFinite(v) ? v : null; }); return t; }
+  function thChanged() { var t = I.th({ th: thParsed() }); return Object.keys(I.TH).filter(function (k) { return t[k] !== I.TH[k]; }).concat(LM.parse(state.set.sdMax) !== 15 ? ["sdMax"] : []); }
   function plateName(k) { return L("Plate ", "板 ") + (k + 1); }
 
   // ---------------------------------------------------------------- formatting
@@ -276,8 +279,8 @@
       case "nobottom": return ["NO BOTTOM PLATEAU", "没到底", "At the top dose the curve has covered only " + Math.round(q.pct) + "% of the way from Top to Bottom, so Bottom" + (o.fit && o.fit.free[1] ? " (" + f1(o.fit.p.bot) + ")" : "") + " is extrapolated and the relative IC50 depends on it.", "最高浓度处曲线只走完了从顶部到底部的 " + Math.round(q.pct) + "%，底部" + (o.fit && o.fit.free[1] ? "（" + f1(o.fit.p.bot) + "）" : "") + "是外推出来的，相对 IC50 依赖于它。", "Extend the top dose; if the drug kills every cell at high doses, constrain Bottom = 0." + absNote(o, true), "提高最高浓度；如果高浓度药物能杀死全部细胞，可约束底部 = 0。" + absNote(o, false)];
       case "notop": return ["NO TOP PLATEAU", "没到顶", "By the lowest dose " + Math.round(q.pct) + "% of the drop has already happened.", "在最低浓度时已经下降了 " + Math.round(q.pct) + "%。", "Add lower doses, or constrain Top = 100.", "增加更低的浓度，或约束顶部 = 100。"];
       case "trans": return ["FEW DOSES ON SLOPE", "斜坡上浓度少", "Only " + q.n + " dose" + (q.n === 1 ? "" : "s") + " between 20% and 80% of the drop.", "落在下降 20%–80% 之间的浓度只有 " + q.n + " 个。", "Use a 2-fold series centred on the IC50.", "以 IC50 为中心改用 2 倍梯度。"];
-      case "shallow": return ["SHALLOW HILL", "Hill 斜率过缓", "Hill slope " + fc(q.h, 2) + " (|h| < 0.5).", "Hill 斜率 " + fc(q.h, 2) + "（|h| < 0.5）。", "Possible mixed populations, drug instability or a poor fit — look at the points.", "可能是细胞群体不均一、药物不稳定或拟合不好——看一下数据点。"];
-      case "steep": return ["STEEP HILL", "Hill 斜率过陡", "Hill slope " + fc(q.h, 2) + " (|h| > 3).", "Hill 斜率 " + fc(q.h, 2) + "（|h| > 3）。", "Few doses on the slope, precipitation or non-specific toxicity; use a finer series.", "斜坡上浓度太少、药物析出或非特异性毒性；改用更细的梯度。"];
+      case "shallow": return ["SHALLOW HILL", "Hill 斜率过缓", "Hill slope " + fc(q.h, 2) + " (|h| < " + res.th.hLo + ").", "Hill 斜率 " + fc(q.h, 2) + "（|h| < " + res.th.hLo + "）。", "Possible mixed populations, drug instability or a poor fit — look at the points.", "可能是细胞群体不均一、药物不稳定或拟合不好——看一下数据点。"];
+      case "steep": return ["STEEP HILL", "Hill 斜率过陡", "Hill slope " + fc(q.h, 2) + " (|h| > " + res.th.hHi + ").", "Hill 斜率 " + fc(q.h, 2) + "（|h| > " + res.th.hHi + "）。", "Few doses on the slope, precipitation or non-specific toxicity; use a finer series.", "斜坡上浓度太少、药物析出或非特异性毒性；改用更细的梯度。"];
       case "r2": return ["POOR FIT", "拟合度低", "R² = " + q.r2.toFixed(3) + ".", "R² = " + q.r2.toFixed(3) + "。", "Look for outlier wells or a layout mistake.", "检查异常孔或布局错误。"];
       case "sd": return ["REPLICATES DISAGREE", "复孔不一致", "Replicate SD above " + res.sdMax + (normd() ? "% of vehicle" : "% of the top signal") + " at " + xs(q.xs) + " (up to " + f1(q.max) + ").", "在 " + xs(q.xs) + " 处复孔 SD 超过" + (normd() ? "溶剂对照的 " : "最高信号的 ") + res.sdMax + "%（最大 " + f1(q.max) + "）。", "Look at those wells below; exclude a clear pipetting error, otherwise repeat.", "看下面这些孔；明显的加样错误可以排除，否则重做。"];
       case "sat": return ["SATURATED WELLS", "饱和孔", q.n + " saturated well(s) left out.", "有 " + q.n + " 个饱和孔未参与拟合。", "Lower the gain or read time.", "降低增益或读数时间。"];
@@ -394,6 +397,15 @@
     $("normSeg").parentNode.classList.toggle("ic-off", false);
     $("zeroSel").value = state.set.zero;
     ["topVal", "botVal", "hillVal", "sdMax"].forEach(function (id) { if (document.activeElement !== $(id)) $(id).value = state.set[id]; });
+    var tEff = I.th({ th: thParsed() });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-th]"), function (inp) {
+      var k = inp.getAttribute("data-th");
+      if (document.activeElement !== inp) inp.value = state.set.th[k];
+      inp.classList.toggle("is-changed", tEff[k] !== I.TH[k]);
+    });
+    $("sdMax").classList.toggle("is-changed", LM.parse(state.set.sdMax) !== 15);
+    var nCh = thChanged().length;
+    $("thSum").textContent = nCh ? L(nCh + " changed from the defaults — results below use your thresholds", "有 " + nCh + " 项与默认值不同——下面的结果按你的阈值判定") : L("when a compound is called inactive, not reliable or use with caution — change them to suit your assay", "什么情况下标为无活性、不可信或需谨慎——可按你的实验调整");
     $("topVal").disabled = state.set.top !== "fix"; $("botVal").disabled = state.set.bot !== "fix"; $("hillVal").disabled = state.set.hill !== "fix";
     $("unitSel").value = state.set.unit;
     $("assaySel").value = state.set.assay;
@@ -471,7 +483,7 @@
       var fl = [];
       if (!np.ok) fl.push('<span class="ic-f ic-f-bad">' + (np.why === "noveh" ? L("NO VEHICLE WELLS — can't normalise", "没有溶剂对照孔——无法归一化") : L("VEHICLE = 0% REF.", "溶剂对照 = 0% 参照")) + "</span>");
       np.flags.forEach(function (q) {
-        var t = { zbad: ["Z′ < 0: CONTROLS OVERLAP", "Z′ < 0：对照重叠", "bad"], zlow: ["Z′ < 0.5", "Z′ < 0.5", "warn"], vehcv: ["VEHICLE CV > 15%", "溶剂 CV > 15%", "warn"], sb: ["S/B < 3", "S/B < 3", "warn"], nozero: ["NO 0% WELLS", "没有 0% 参照孔", "warn"], noconc: [q.n + " WELLS WITHOUT CONC.", q.n + " 个孔缺浓度", "warn"] }[q.code];
+        var t = { zbad: ["Z′ < 0: CONTROLS OVERLAP", "Z′ < 0：对照重叠", "bad"], zlow: ["Z′ < " + res.th.z, "Z′ < " + res.th.z, "warn"], vehcv: ["VEHICLE CV > " + res.th.vehCv + "%", "溶剂 CV > " + res.th.vehCv + "%", "warn"], sb: ["S/B < " + res.th.sb, "S/B < " + res.th.sb, "warn"], nozero: ["NO 0% WELLS", "没有 0% 参照孔", "warn"], noconc: [q.n + " WELLS WITHOUT CONC.", q.n + " 个孔缺浓度", "warn"] }[q.code];
         if (t) fl.push('<span class="ic-f ic-f-' + t[2] + '">' + L(t[0], t[1]) + "</span>");
       });
       if (!fl.length) fl.push('<span class="el-ok">OK</span>');
@@ -656,7 +668,7 @@
 
   function methods() {
     if (!res || !res.compounds.length) return "";
-    var s = state.set, m = state.meta, zh = lang === "zh", u = unit();
+    var s = state.set, m = state.meta, zh = lang === "zh", u = unit(), t = res.th;
     var assay = { cck8: ["CCK-8 (WST-8) assay, absorbance at 450 nm", "CCK-8（WST-8）法，450 nm 吸光度"], mtt: ["MTT assay, absorbance at 570 nm", "MTT 法，570 nm 吸光度"], mts: ["MTS/XTT assay, absorbance at 490 nm", "MTS/XTT 法，490 nm 吸光度"], ctg: ["CellTiter-Glo luminescent assay", "CellTiter-Glo 发光法"], resazurin: ["resazurin (alamarBlue) fluorescence", "刃天青（alamarBlue）荧光法"], srb: ["sulforhodamine B (SRB) assay", "磺酰罗丹明 B（SRB）法"], other: ["a cell viability assay", "细胞活力检测"] }[s.assay] || ["a cell viability assay", "细胞活力检测"];
     var refs = []; state.plates.forEach(function (pl) { if (pl.ref >= 0 && pl.reads[pl.ref]) refs.push(E.wavelength(pl.reads[pl.ref].label)); });
     var refWl = refs.filter(Boolean)[0];
@@ -681,13 +693,13 @@
         (nPl && normd() ? "每块板的读数先减去" + (zeroWhat === "kill" ? "全杀对照孔" : zeroWhat === "blk" ? "空白孔（仅培养基）" : "0") + "的均值，再以溶剂对照孔均值为 100% 归一化为存活率。" : "") +
         "每个化合物 " + Math.min.apply(null, doses) + (Math.min.apply(null, doses) !== Math.max.apply(null, doses) ? "–" + Math.max.apply(null, doses) : "") + " 个浓度（" + fc(lo) + "–" + fc(hi) + " " + u + "）" + (repsHi > 1 ? "，每个浓度 " + (reps === repsHi ? reps : reps + "–" + repsHi) + " 复孔" : "") + (nPl > 1 ? "，共 " + nPl + " 块板" : "") + "。" +
         "用最小二乘法（Levenberg–Marquardt）将四参数 logistic 模型 y = Bottom + (Top − Bottom)/(1 + (x/IC50)^h) 拟合到全部复孔" + (fixTxt(false) ? "（" + fixTxt(false) + "）" : "") + (cons.length ? "；单独约束的化合物：" + cons.join("，") : "") + "。相对 IC50 为曲线拐点，绝对 IC50 为存活率等于 50% 时的浓度；95% 置信区间由渐近标准误和 t 分布在对数尺度上计算。" +
-        (nPl > 1 ? "各板单独拟合的 IC50 以几何均值汇总。" : "") + (nEx ? "共排除 " + nEx + " 个孔。" : "") + "计算使用 labmate.tools 剂量反应与 IC50 分析器（算法 " + I.ALGO + "）。";
+        (nPl > 1 ? "各板单独拟合的 IC50 以几何均值汇总。" : "") + (nEx ? "共排除 " + nEx + " 个孔。" : "") + (normd() ? "最大抑制低于 " + t.inact + "% 的化合物判为无活性；" : "") + "IC50 超出测试浓度范围或 95% 置信区间宽于 " + t.ciFold + " 倍时判为不可信。计算使用 labmate.tools 剂量反应与 IC50 分析器（算法 " + I.ALGO + "）。";
     }
     return (m.cells ? m.cells + " cells were seeded in 96-well plates" + (m.seed ? " at " + m.seed + " cells per well" : "") + (m.time ? " and treated for " + m.time : "") + (m.veh ? " (vehicle: " + m.veh + ")" : "") + ". " : "") + "Viability was measured by " + assay[0] + (refWl ? " with the " + refWl + " nm reference subtracted" : "") + ". " +
       (nPl && normd() ? "On each plate, the mean of the " + (zeroWhat === "kill" ? "kill-control wells" : zeroWhat === "blk" ? "medium-only blank wells" : "zero reference") + " was subtracted and values were expressed as a percentage of the mean vehicle control. " : "") +
       "Each compound was tested at " + Math.min.apply(null, doses) + (Math.min.apply(null, doses) !== Math.max.apply(null, doses) ? "–" + Math.max.apply(null, doses) : "") + " concentrations (" + fc(lo) + "–" + fc(hi) + " " + u + ")" + (repsHi > 1 ? " in " + (reps === repsHi ? repWord(reps) : repWord(reps) + " to " + repWord(repsHi)) : "") + (nPl > 1 ? " on " + nPl + " plates" : "") + ". " +
       "A four-parameter logistic model, y = Bottom + (Top − Bottom)/(1 + (x/IC50)^h), was fitted to all replicate wells by least squares (Levenberg–Marquardt)" + (fixTxt(true) ? " with " + fixTxt(true) : "") + (cons.length ? "; compounds constrained individually: " + cons.join(", ") : "") + ". The relative IC50 is the inflection point and the absolute IC50 the concentration giving 50% viability; 95% confidence intervals were computed on the log scale from asymptotic standard errors and the t distribution. " +
-      (nPl > 1 ? "Per-plate IC50s were summarised as geometric means. " : "") + (nEx ? nEx + " wells were excluded. " : "") + "Calculated with the labmate.tools Dose-Response & IC50 Analyzer (algorithm " + I.ALGO + ").";
+      (nPl > 1 ? "Per-plate IC50s were summarised as geometric means. " : "") + (nEx ? nEx + " wells were excluded. " : "") + (normd() ? "Compounds with less than " + t.inact + "% maximal inhibition were considered inactive; " : "") + "IC50s outside the tested range or with a 95% CI wider than " + t.ciFold + "-fold were considered not reliable. Calculated with the labmate.tools Dose-Response & IC50 Analyzer (algorithm " + I.ALGO + ").";
   }
   function renderMeta() {
     var m = state.meta;
@@ -837,6 +849,11 @@
   on("refSel", "change", function () { P().ref = +this.value; render(); });
   on("zeroSel", "change", function () { state.set.zero = this.value; render(); });
   ["topVal", "botVal", "hillVal", "sdMax"].forEach(function (id) { on(id, "change", function () { state.set[id] = this.value; render(); }); });
+  on("thBox", "change", function (e) {
+    var k = e.target.getAttribute && e.target.getAttribute("data-th"); if (!k) return;
+    state.set.th[k] = e.target.value.trim(); render();
+  });
+  on("thReset", "click", function () { state.set.th = thDefaults(); state.set.sdMax = "15"; render(); });
   on("unitSel", "change", function () { state.set.unit = this.value; render(); });
   on("assaySel", "change", function () { state.set.assay = this.value; render(); });
   on("refCpd", "change", function () { state.set.ref = this.value; render(); });
@@ -909,8 +926,8 @@
     on(q[0], "input", function () { state.meta[q[1]] = $(q[0]).value; if (res) $("methods").textContent = methods(); save(); });
   });
   on("clear", "click", function () {
-    var u = state.set.unit;
-    state = fresh(); state.set.unit = u; res = null; sel = null; lastMsgs = null; recordCheck = null;
+    var u = state.set.unit, th = state.set.th, sdm = state.set.sdMax;
+    state = fresh(); state.set.unit = u; state.set.th = th; state.set.sdMax = sdm; res = null; sel = null; lastMsgs = null; recordCheck = null;
     try { localStorage.removeItem(KEY); } catch (e) {}
     render();
   });

@@ -346,10 +346,23 @@
     return fx;
   };
 
+  // judgement thresholds (all adjustable on the page); a missing or invalid value falls back to the default
+  I.TH = { inact: 30, ciFold: 10, plat: 80, hLo: 0.5, hHi: 3, r2: 0.9, z: 0.5, vehCv: 15, sb: 3, spread: 3 };
+  I.th = function (set) {
+    var t = {}, s = (set && set.th) || {};
+    Object.keys(I.TH).forEach(function (k) { var v = +s[k]; t[k] = s[k] !== "" && s[k] != null && isFinite(v) && v >= 0 ? v : I.TH[k]; });
+    t.inact = Math.min(t.inact, 100); t.plat = Math.min(Math.max(t.plat, 50), 100); t.r2 = Math.min(t.r2, 1);
+    if (!(t.ciFold > 1)) t.ciFold = I.TH.ciFold;
+    if (!(t.spread > 1)) t.spread = I.TH.spread;
+    if (!(t.hHi > t.hLo)) { t.hLo = I.TH.hLo; t.hHi = I.TH.hHi; }
+    return t;
+  };
+
   I.analyse = function (input) {
     var set = input.set || {}, plates = input.plates || [], comps = input.compounds || {};
     var sdMax = +set.sdMax > 0 ? +set.sdMax : 15;
-    var out = { plates: [], compounds: [], warnings: [], norm: set.norm === "raw" ? "raw" : "vehicle", sdMax: sdMax };
+    var th = I.th(set);
+    var out = { plates: [], compounds: [], warnings: [], norm: set.norm === "raw" ? "raw" : "vehicle", sdMax: sdMax, th: th };
     var pts = {}; // compound id → points
     plates.forEach(function (pl, k) {
       var np = I.normPlate(pl, set);
@@ -358,9 +371,9 @@
       np.flags = [];
       if (np.has && np.ok) {
         if (np.zprime != null && np.zprime < 0) np.flags.push({ code: "zbad", bad: true });
-        else if (np.zprime != null && np.zprime < 0.5) np.flags.push({ code: "zlow" });
-        if (np.veh.wells.length > 1 && np.veh.cv > 15) np.flags.push({ code: "vehcv" });
-        if (np.sb != null && np.sb < 3) np.flags.push({ code: "sb" });
+        else if (np.zprime != null && np.zprime < th.z) np.flags.push({ code: "zlow" });
+        if (np.veh.wells.length > 1 && np.veh.cv > th.vehCv) np.flags.push({ code: "vehcv" });
+        if (np.sb != null && np.sb < th.sb) np.flags.push({ code: "sb" });
         if (np.noZero) np.flags.push({ code: "nozero" });
       }
       var noConc = 0;
@@ -404,7 +417,7 @@
 
   // one compound: levels, fit, absolute IC50, checks, verdict, per-plate IC50s, next range
   I.compound = function (id, cp, allPts, set, ctx) {
-    var sdMax = ctx.sdMax, normd = ctx.norm === "vehicle";
+    var sdMax = ctx.sdMax, normd = ctx.norm === "vehicle", th = ctx.th || I.th(set);
     var use = allPts.filter(function (p) { return !p.ex && !p.sat && p.y != null && isFinite(p.y); });
     var o = { id: id, name: cp.name || id, pts: allPts, n: use.length, flags: [], plates: [] };
     var seen = {}; allPts.forEach(function (p) { seen[p.plate] = 1; }); o.plates = Object.keys(seen).map(Number).sort(function (a, b) { return a - b; });
@@ -432,8 +445,8 @@
     var single = lv.length && lv.every(function (l) { return l.n === 1; });
     if (single) F("single", "info");
 
-    // inactive: the response never falls to 70% of control (normalised data, falling curves)
-    var inactive = normd && lv.length >= 3 && o.minMean > 70 && !(f.ok && f.p.top < f.p.bot);
+    // inactive: the response never falls below (100 − inact)% of control (normalised data, falling curves)
+    var inactive = normd && lv.length >= 3 && o.minMean > 100 - th.inact && !(f.ok && f.p.top < f.p.bot);
     if (!f.ok) {
       o.verdict = inactive ? "inactive" : "nofit";
       if (!inactive) F(f.why === "few" ? "toofew" : "nofit", "bad");
@@ -468,22 +481,22 @@
     if (o.ci) {
       var ratio = o.ci[1] / o.ci[0];
       o.ciFold = ratio;
-      if (!(ratio < 10)) F("ciwide", "bad", { fold: ratio });
+      if (!(ratio < th.ciFold)) F("ciwide", "bad", { fold: ratio });
     }
     if (f.sameMin < 2 && f.nConverged >= 2) F("starts", "warn");
     // plateaus: how much of the fitted curve the doses cover
     var fHi = I.frac(p, o.xmax), fLo = I.frac(p, o.xmin);
     o.cover = { lo: fLo, hi: fHi };
-    if (f.free[1] && fHi < 0.8) F("nobottom", "warn", { pct: 100 * fHi });
-    if (f.free[0] && fLo > 0.2) F("notop", "warn", { pct: 100 * fLo });
+    if (f.free[1] && fHi < th.plat / 100) F("nobottom", "warn", { pct: 100 * fHi });
+    if (f.free[0] && fLo > 1 - th.plat / 100) F("notop", "warn", { pct: 100 * fLo });
     var trans = lv.filter(function (l) { var q = I.frac(p, l.x); return q >= 0.2 && q <= 0.8; }).length;
     o.trans = trans;
     if (inRange && trans < 2) F("trans", "warn", { n: trans });
     if (f.free[3]) {
-      if (p.h < 0.5) F("shallow", "warn", { h: o.hill });
-      else if (p.h > 3) F("steep", "warn", { h: o.hill });
+      if (p.h < th.hLo) F("shallow", "warn", { h: o.hill });
+      else if (p.h > th.hHi) F("steep", "warn", { h: o.hill });
     }
-    if (isFinite(f.r2) && f.r2 < 0.9) F("r2", "warn", { r2: f.r2 });
+    if (isFinite(f.r2) && f.r2 < th.r2) F("r2", "warn", { r2: f.r2 });
     if (normd) {
       if (f.free[0] && (p.top > 120 || p.top < 80)) F("top", "warn", { v: p.top });
       if (f.free[1] && p.bot < -15) F("botneg", "warn", { v: p.bot });
@@ -506,7 +519,7 @@
       if (good.length >= 2) {
         var m = mean(good), s = sd(good), tt = I.tq(good.length - 1);
         o.geo = { n: good.length, mean: Math.pow(10, m), sdLog: s, ci: [Math.pow(10, m - tt * s / Math.sqrt(good.length)), Math.pow(10, m + tt * s / Math.sqrt(good.length))], min: Math.pow(10, Math.min.apply(null, good)), max: Math.pow(10, Math.max.apply(null, good)) };
-        if (o.geo.max / o.geo.min > 3) F("platespread", "warn", { fold: o.geo.max / o.geo.min });
+        if (o.geo.max / o.geo.min > th.spread) F("platespread", "warn", { fold: o.geo.max / o.geo.min });
         o.verdict = o.flags.some(function (q) { return q.sev === "bad"; }) ? "poor" : o.flags.some(function (q) { return q.sev === "warn"; }) ? "caution" : "good";
       }
     }

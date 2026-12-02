@@ -12,6 +12,7 @@ New tool: **Dose-Response & IC50 Analyzer (5.7)** in SECTION 05 — CELLS & PROT
 - Each plate is normalised to its own controls (% of vehicle after subtracting the 0% reference), with Z′, S/B and vehicle CV per plate.
 - Every compound on every plate is fitted with a four-parameter logistic curve in one go: relative IC50 with 95% CI, absolute IC50 (where the curve crosses 50%) with its CI, pIC50, Hill slope, top, bottom and R². Top, bottom and Hill slope can be fixed for all compounds or per compound. Compounds on several plates also get per-plate fits and a geometric mean. Choose a reference compound to get fold differences with a CI and p value.
 - Each result has a verdict (reliable, use with caution, not reliable, inactive, no fit) and plain-language flags with what to do: no bottom or top plateau, IC50 outside the doses, CI wider than 10-fold, Hill slope outside 0.5–3, replicates that disagree, saturated wells, few doses on the slope, partial effect, plates that disagree.
+- JUDGEMENT THRESHOLDS in step 3: every cut-off behind the verdicts and flags can be changed (inactive below 30% inhibition, CI wider than 10-fold, plateau covered to 80%, Hill slope 0.5–3, replicate SD 15%, R² 0.9, plates 3-fold apart, Z′ 0.5, vehicle CV 15%, S/B 3). Changed values are marked, kept in the browser, saved in the record and stated in the methods paragraph; RESET TO DEFAULTS puts them back.
 - Tap a result for its curve and every well; tap a point to exclude it. TRY buttons refit with Bottom = 0, Top = 100 / Bottom = 0 or all free.
 - Suggests the dose range for the next run (IC50 in the middle, at most 10× shift per round, a 2-fold series when few doses fall on the slope) and copies it.
 - Overlay chart of up to 8 compounds; COPY TABLE, results CSV, normalised-data CSV, SVG and PNG of the curves, a print report, a saved record that recalculates when opened, and a methods paragraph for the paper. A table of values already normalised in Excel or Prism can be pasted instead of a plate.
@@ -19,7 +20,7 @@ New tool: **Dose-Response & IC50 Analyzer (5.7)** in SECTION 05 — CELLS & PROT
 
 ### Site (cells & protein)
 - Homepage SECTION 05 entry and index count; structured data lists 27 tools, every tool page says ALL 27 TOOLS; 404 index, `llms.txt`, sitemap, social card (`assets/og/ic50.png`), About page sources, contact topic "5.7 Dose-Response & IC50".
-- Tested: 20 Node tests (fits against SciPy to 1e-4, CIs to 2e-3, normalisation, flags, verdicts, next-run ranges, series painting, table paste) and 15 headless-browser tests (example, detail panel, excluding a well, constraints, language switch, every download, record round-trip, table paste, print, no horizontal scroll at 1440 / 834 / 390 px, no JS errors). The ELISA tests still pass with the shared fitting code.
+- Tested: 21 Node tests (fits against SciPy to 1e-4, CIs to 2e-3, normalisation, flags, verdicts, adjustable thresholds, next-run ranges, series painting, table paste) and 16 headless-browser tests (example, detail panel, excluding a well, constraints, thresholds, language switch, every download, record round-trip, table paste, print, no horizontal scroll at 1440 / 834 / 390 px, no JS errors). The ELISA tests still pass with the shared fitting code.
 
 ## 2026-11-27
 

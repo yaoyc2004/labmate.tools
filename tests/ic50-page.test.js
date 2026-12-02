@@ -86,6 +86,37 @@ const server = http.createServer((req, res) => {
     await page.click('#topSeg button[data-v="free"]');
     c = await C(); assert(c.C1.free.every(Boolean));
   });
+  await t('JUDGEMENT THRESHOLDS: changing one re-judges, survives reload and CLEAR, RESET restores defaults', async () => {
+    await page.click('#thBox summary');
+    assert.strictEqual(await page.inputValue('#thBox [data-th="ciFold"]'), '10');
+    assert((await C()).C2.flags.includes('ciwide'));
+    await page.fill('#thBox [data-th="ciFold"]', '1000');
+    await page.press('#thBox [data-th="ciFold"]', 'Enter');
+    await page.locator('#thBox [data-th="ciFold"]').blur();
+    assert(!(await C()).C2.flags.includes('ciwide'));
+    assert((await page.textContent('#thSum')).includes('1 changed'));
+    assert(await page.locator('#thBox [data-th="ciFold"].is-changed').count());
+    assert((await page.textContent('#methods')).includes('wider than 1000-fold'));
+    await page.fill('#thBox [data-th="z"]', '0.99');
+    await page.locator('#thBox [data-th="z"]').blur();
+    assert((await page.textContent('#qcRows')).includes('Z′ < 0.99'));
+    await page.reload();
+    await page.waitForFunction(() => window.LMT_IC_TEST.api && window.LMT_IC_TEST.api.res());
+    assert.strictEqual(await page.inputValue('#thBox [data-th="ciFold"]'), '1000');
+    const rec = await page.evaluate(() => window.LMT_IC_TEST.api.record());
+    assert.strictEqual(rec.settings.th.ciFold, '1000');
+    await page.click('#clear');
+    assert.strictEqual(await page.evaluate(() => window.LMT_IC_TEST.api.state().set.th.ciFold), '1000');
+    await page.evaluate((r) => window.LMT_IC_TEST.api.openRecord(r), rec);
+    await page.click('#thBox summary');
+    await page.click('#thReset');
+    assert.strictEqual(await page.inputValue('#thBox [data-th="ciFold"]'), '10');
+    assert((await C()).C2.flags.includes('ciwide'));
+    assert(!(await page.textContent('#thSum')).includes('changed'));
+    await page.click('#example');
+    await page.waitForFunction(() => window.LMT_IC_TEST.api.state().example);
+    await page.evaluate(() => window.LMT_IC_TEST.api.select('C2'));
+  });
   await t('中文: the language switch translates the page and the results', async () => {
     await page.click('#langSeg button[data-v="zh"]');
     assert.strictEqual(await page.getAttribute('html', 'lang'), 'zh-CN');

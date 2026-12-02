@@ -121,6 +121,32 @@ t('example: doxorubicin reliable, Cmpd-17 bottom not reached, Cmpd-22 inactive; 
   const a2 = I.analyse({ plates, compounds: { C3: { name: 'Cmpd-22', top: 30, fold: 3 } }, set: {} });
   assert(!a2.compounds[0].flags.some((f) => f.code === 'sd'));
 });
+t('judgement thresholds: defaults, validation, and each one changes the verdicts', () => {
+  assert.deepStrictEqual(I.th({}), I.TH);
+  const v = I.th({ th: { inact: '', ciFold: 0.5, plat: 200, hLo: 4, hHi: 2, r2: 'x', z: 0.3 } });
+  assert.strictEqual(v.inact, 30); assert.strictEqual(v.ciFold, 10); assert.strictEqual(v.plat, 100);
+  assert.strictEqual(v.hLo, 0.5); assert.strictEqual(v.hHi, 3); assert.strictEqual(v.r2, 0.9); assert.strictEqual(v.z, 0.3);
+  const base = exampleAnalysis();
+  const c17 = base.compounds[1];
+  assert(c17.flags.some((f) => f.code === 'ciwide') && c17.ciFold > 10, JSON.stringify(c17.flags));
+  // a looser CI limit drops CI TOO WIDE
+  const wide = exampleAnalysis({ set: { norm: 'vehicle', zero: 'auto', top: 'free', bot: 'free', hill: 'free', sdMax: 15, unit: 'µM', ref: 'C1', th: { ciFold: 1000 } } });
+  assert(!wide.compounds[1].flags.some((f) => f.code === 'ciwide'));
+  // calling only 10% inhibition inactive makes Cmpd-22 active (fitted, not INACTIVE)
+  const set = (th) => ({ set: { norm: 'vehicle', zero: 'auto', top: 'free', bot: 'free', hill: 'free', sdMax: 15, unit: 'µM', ref: 'C1', th } });
+  const c22 = base.compounds[2];
+  assert(c22.minMean < 90 && c22.minMean > 70, String(c22.minMean));
+  assert.notStrictEqual(exampleAnalysis(set({ inact: 10 })).compounds[2].verdict, 'inactive');
+  // a stricter plateau rule flags Doxorubicin; a laxer one clears Cmpd-17's NO BOTTOM PLATEAU
+  assert.strictEqual(base.compounds[0].verdict, 'good');
+  assert(exampleAnalysis(set({ plat: 100 })).compounds[0].flags.some((f) => f.code === 'nobottom' || f.code === 'notop'));
+  assert(!exampleAnalysis(set({ plat: 50 })).compounds[1].flags.some((f) => f.code === 'nobottom'));
+  // Hill range and plate QC
+  const h = Math.abs(base.compounds[0].hill);
+  assert(exampleAnalysis(set({ hLo: h + 0.1, hHi: h + 5 })).compounds[0].flags.some((f) => f.code === 'shallow'));
+  assert(exampleAnalysis(set({ z: 0.99 })).plates.every((p) => p.flags.some((f) => f.code === 'zlow')));
+  assert(base.plates.every((p) => !p.flags.some((f) => f.code === 'zlow')));
+});
 t('constraining Cmpd-17 to bottom = 0 gives an IC50 with a narrower CI', () => {
   const a = exampleAnalysis({ compounds: { C2: { name: 'Cmpd-17', top: 30, fold: 3, fit: 'b0' } } });
   const c = a.compounds[0];
