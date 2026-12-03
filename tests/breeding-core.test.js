@@ -235,6 +235,12 @@ t('route: breeders a cross needs become targets of the cross before; animals on 
   // trios halve the G2 fathers to breed
   const rt = B.solveRoute(route, Object.assign({}, B6, { setup: 'trio' }), 0.9);
   assert.strictEqual(rt[0].targets[0].need, 6);
+  // one bred male serving 2 cages in turn: half the fathers
+  const rr = B.solveRoute(route, Object.assign({}, B6, { reuse: 2 }), 0.9);
+  assert.deepStrictEqual([rr[0].targets[0].need, rr[0].targets[0].n], [6, 3]);
+  // any confidence between the three presets is solved too
+  const r85 = B.solveRoute(route, B6, 0.85);
+  assert(r85[1].byConf[0.85] >= r[1].byConf[0.8] && r85[1].byConf[0.85] <= r[1].byConf[0.9]);
   // enough on hand: nothing to breed in G1
   route.gens[1].sireHave = 20;
   assert.strictEqual(B.solveRoute(route, B6, 0.9)[0].dams, 0);

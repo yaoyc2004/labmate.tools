@@ -244,6 +244,7 @@
   };
 
   // ---------- a whole route (G1 → … → experimental cross) ----------
+  // P.reuse: breeding cages one bred male serves, one after another (1 = a male per cage).
   // route: { loci, gens:[{ dam, sire, damSrc:'stock'|'bred', sireSrc, damHave, sireHave, targets (last gen only) }] }
   // Generations are solved from the last one back: breeders a cross needs become targets of the cross before it.
   B.solveRoute = function (route, P, conf) {
@@ -254,7 +255,7 @@
       else {
         var nx = res[g + 1], ng = route.gens[g + 1];
         targets = [];
-        var needF = nx.dams == null ? null : nx.females, needM = nx.dams == null ? null : nx.males;
+        var needF = nx.dams == null ? null : nx.females, needM = nx.dams == null ? null : Math.ceil(nx.males / Math.max(1, Math.round(+P.reuse || 1))); // a bred male can serve several cages in turn
         if (ng.damSrc === "bred") targets.push({ gt: ng.dam.map(String), sex: "f", n: needF == null ? 0 : Math.max(0, needF - (+ng.damHave || 0)), label: "G" + (g + 2) + " dams", auto: true, need: needF, have: +ng.damHave || 0 });
         if (ng.sireSrc === "bred") targets.push({ gt: ng.sire.map(String), sex: "m", n: needM == null ? 0 : Math.max(0, needM - (+ng.sireHave || 0)), label: "G" + (g + 2) + " sires", auto: true, need: needM, have: +ng.sireHave || 0 });
       }

@@ -41,7 +41,7 @@
     var t = TEMPLATES[0], s = B.strain("b6j");
     return {
       tpl: t.k, loci: clone(t.loci), gens: clone(t.gens),
-      strain: "b6j", P: { born: s.born, wean: s.wean, fert: s.fert, pf: s.pf }, setup: "pair", litters: 1, conf: 0.9,
+      strain: "b6j", P: { born: s.born, wean: s.wean, fert: s.fert, pf: s.pf, reuse: 1, perCage: 5 }, setup: "pair", litters: 1, conf: 0.9,
       T: { start: B.iso(todayDay() + 182), ageMin: 8, ageMax: 10, gestMin: 19, gestMax: 21, latency: 4, wean: 21, genoFrom: 10, genoTo: 14, breedMin: 6, breedMax: 12, interval: 28 },
       fields: { project: "", proto: "", pi: "", room: "", first: "1" }
     };
@@ -66,7 +66,7 @@
     var last = s.gens[s.gens.length - 1];
     if (!Array.isArray(last.targets)) last.targets = [];
     last.targets.forEach(function (t) { t.gt = s.loci.map(function (l, j) { var v = (t.gt || [])[j]; return B.TARGETS.indexOf(String(v)) >= 0 ? String(v) : "any"; }); });
-    if ([0.8, 0.9, 0.95].indexOf(+s.conf) < 0) s.conf = 0.9;
+    s.conf = +s.conf >= 0.5 && +s.conf <= 0.99 ? Math.round(+s.conf * 1000) / 1000 : 0.9;
     s.litters = Math.min(3, Math.max(1, Math.round(+s.litters || 1)));
     if (s.setup !== "trio") s.setup = "pair";
     return s;
@@ -244,41 +244,85 @@
     segFill($("setupSeg"), [{ k: "pair", name: "PAIRS 1♂ 1♀" }, { k: "trio", name: "TRIOS 1♂ 2♀" }], st.setup, function (v) { st.setup = v; });
     segFill($("littersSeg"), [{ k: 1, name: "1" }, { k: 2, name: "2" }, { k: 3, name: "3" }], st.litters, function (v) { st.litters = +v; });
     segFill($("confSeg"), [{ k: 0.8, name: "80%" }, { k: 0.9, name: "90%" }, { k: 0.95, name: "95%" }], st.conf, function (v) { st.conf = +v; });
-    ["born", "wean", "fert", "pf"].forEach(function (k) { var el = $("p" + k[0].toUpperCase() + k.slice(1)); if (document.activeElement !== el) el.value = numStr(st.P[k]); });
-    var s = B.strain(st.strain);
+    var s = B.strain(st.strain), D0 = defaults(), nCh = 0;
+    PF.forEach(function (a) {
+      var el = $(a[0]), ref = a[4] === "strain" ? s[a[1]] : D0.P[a[1]];
+      if (document.activeElement !== el) { el.value = numStr(st.P[a[1]]); el.classList.remove("is-bad"); }
+      var ch = s.k !== "custom" || a[4] !== "strain" ? Math.abs(st.P[a[1]] - ref) > 1e-9 : false;
+      el.classList.toggle("is-changed", ch); if (ch) nCh++;
+    });
+    var confOdd = [0.8, 0.9, 0.95].indexOf(st.conf) < 0;
+    if (document.activeElement !== $("confIn")) $("confIn").value = confOdd ? numStr(st.conf * 100) : "";
+    $("confIn").classList.toggle("is-changed", confOdd);
+    nCh += (confOdd || st.conf !== D0.conf ? 1 : 0) + (st.setup !== D0.setup ? 1 : 0) + (st.litters !== D0.litters ? 1 : 0);
+    $("bChanged").textContent = nCh ? nCh + " CHANGED FROM THE DEFAULTS" + (s.k === "custom" ? "" : " (" + s.name.toUpperCase().split(" (")[0] + " VALUES, 90%, PAIRS, 1 LITTER)") : "";
     var src;
     if (s.src === "jax") src = "<b>" + esc(s.name) + "</b>: " + s.weanedJax + " weaned per litter, wean:born " + s.wb + " (JAX <i>Breeding Strategies</i>, Table 1) → " + s.born + " born, " + s.wean + "% weaned. Productive matings 85% (the manual's worked example; JAX gives no per-strain figure). Genetically altered lines often breed worse — use your colony's numbers when you have them.";
     else if (s.src === "nc3rs") src = "<b>Generic</b>: the NC3Rs “How to plan a colony” worked example — 7.2 pups per litter, 18% neonatal mortality, 90% productive matings.";
     else src = "<b>My colony</b>: type your own litter size, weaning rate and productive matings. They are saved in this browser and in the share link.";
+    var ed = ["born", "wean", "fert", "pf"].filter(function (k) { return s.k !== "custom" && Math.abs(st.P[k] - s[k]) > 1e-9; });
+    if (ed.length) src += " <b>Edited here:</b> " + ed.map(function (k) { return { born: "pups born " + s.born + " → " + st.P.born, wean: "weaned " + s.wean + "% → " + st.P.wean + "%", fert: "productive matings " + s.fert + "% → " + st.P.fert + "%", pf: "females " + s.pf + "% → " + st.P.pf + "%" }[k]; }).join(", ") + ".";
     $("strainSrc").innerHTML = src;
     $("ivBox").hidden = st.litters < 2;
   }
   $("strain").addEventListener("change", function () {
     var s = B.strain(this.value);
     st.strain = s.k;
-    if (s.k !== "custom") st.P = { born: s.born, wean: s.wean, fert: s.fert, pf: s.pf };
+    if (s.k !== "custom") ["born", "wean", "fert", "pf"].forEach(function (k) { st.P[k] = s[k]; });
     syncBreeding(); go();
   });
-  [["pBorn", "born", 0.5, 20], ["pWean", "wean", 1, 100], ["pFert", "fert", 1, 100], ["pPf", "pf", 1, 99]].forEach(function (a) {
+  // [input, key, min, max, compared with: "strain" values or the page defaults, whole numbers]
+  var PF = [["pBorn", "born", 0.5, 20, "strain"], ["pWean", "wean", 1, 100, "strain"], ["pFert", "fert", 1, 100, "strain"], ["pPf", "pf", 1, 99, "strain"],
+    ["pReuse", "reuse", 1, 10, "page", true], ["pPerCage", "perCage", 1, 10, "page", true]];
+  PF.forEach(function (a) {
     $(a[0]).addEventListener("input", function () {
       var v = num(this.value);
-      if (v == null || !(v >= a[2] && v <= a[3])) { this.classList.add("is-bad"); return; }
+      if (v == null || !(v >= a[2] && v <= a[3]) || (a[5] && v !== Math.round(v))) { this.classList.add("is-bad"); return; }
       this.classList.remove("is-bad");
       st.P[a[1]] = v;
-      if (st.strain !== "custom") { st.strain = "custom"; $("strain").value = "custom"; }
       syncBreeding(); go();
     });
+  });
+  $("confIn").addEventListener("input", function () {
+    var v = num(this.value);
+    if (v == null) { if (this.value.trim() === "") { this.classList.remove("is-bad"); } return; }
+    if (!(v >= 50 && v <= 99)) { this.classList.add("is-bad"); return; }
+    this.classList.remove("is-bad");
+    st.conf = Math.round(v * 10) / 1000;
+    syncBreeding(); go();
+  });
+  $("bReset").addEventListener("click", function () {
+    var s = B.strain(st.strain), D0 = defaults();
+    if (s.k !== "custom") ["born", "wean", "fert", "pf"].forEach(function (k) { st.P[k] = s[k]; });
+    st.P.reuse = D0.P.reuse; st.P.perCage = D0.P.perCage; st.conf = D0.conf; st.setup = D0.setup; st.litters = D0.litters;
+    syncBreeding(); go();
   });
 
   // ---------- 4 · dates ----------
   var TF = [["tStart", "start"], ["tAgeMin", "ageMin"], ["tAgeMax", "ageMax"], ["tGestMin", "gestMin"], ["tGestMax", "gestMax"], ["tLat", "latency"], ["tWean", "wean"], ["tGenoFrom", "genoFrom"], ["tGenoTo", "genoTo"], ["tBreedMin", "breedMin"], ["tBreedMax", "breedMax"], ["tIv", "interval"]];
-  function syncDates() { TF.forEach(function (a) { if (document.activeElement !== $(a[0])) $(a[0]).value = a[1] === "start" ? st.T.start : numStr(st.T[a[1]]); }); }
+  function syncDates() {
+    var D0 = defaults().T, nCh = 0;
+    TF.forEach(function (a) {
+      var el = $(a[0]);
+      if (document.activeElement !== el) el.value = a[1] === "start" ? st.T.start : numStr(st.T[a[1]]);
+      if (a[1] === "start") return;
+      var ch = st.T[a[1]] !== D0[a[1]];
+      el.classList.toggle("is-changed", ch); if (ch) nCh++;
+    });
+    $("tChanged").textContent = nCh ? nCh + " CHANGED FROM THE DEFAULTS" : "";
+  }
   TF.forEach(function (a) {
     $(a[0]).addEventListener("input", function () {
       if (a[1] === "start") { if (B.day(this.value) != null) st.T.start = this.value; }
       else { var v = num(this.value); if (v != null && v >= 0 && v <= 400) st.T[a[1]] = v; }
-      go();
+      syncDates(); go();
     });
+  });
+
+  $("tReset").addEventListener("click", function () {
+    var D0 = defaults().T;
+    Object.keys(D0).forEach(function (k) { if (k !== "start") st.T[k] = D0[k]; });
+    syncDates(); go();
   });
 
   // ---------- compute ----------
@@ -294,7 +338,7 @@
     };
   }
   function compute() {
-    var P = { born: st.P.born, wean: st.P.wean, fert: st.P.fert, pf: st.P.pf, litters: st.litters, setup: st.setup };
+    var P = { born: st.P.born, wean: st.P.wean, fert: st.P.fert, pf: st.P.pf, litters: st.litters, setup: st.setup, reuse: st.P.reuse };
     res = B.solveRoute({ loci: st.loci, gens: st.gens }, P, st.conf);
     var tp = tParams();
     sch = tp.start == null ? null : B.schedule(st.gens.length, tp);
@@ -311,7 +355,7 @@
       });
       r.targets.forEach(function (t) { if (t.n > 0 && t.p > 0 && t.p < 1 / 32) warn.push({ level: "info", code: "RARE", say: "G" + (g + 1) + ": only 1 pup in " + LM.fmt(1 / t.p, 3) + " is " + tName(g, t) + ". An extra generation that makes a better parent often needs fewer cages." }); });
     });
-    if (G > 1 && res.every(function (r) { return r.dams != null; })) warn.push({ level: "info", code: "OVERALL", say: "Each generation is planned at " + Math.round(st.conf * 100) + "%; " + (G === 2 ? "both" : "all " + G) + " together come through about " + Math.round(Math.pow(st.conf, G) * 100) + "% of the time." });
+    if (G > 1 && res.every(function (r) { return r.dams != null; })) warn.push({ level: "info", code: "OVERALL", say: "Each generation is planned at " + pctConf(st.conf) + "; " + (G === 2 ? "both" : "all " + G) + " together come through about " + Math.round(Math.pow(st.conf, G) * 100) + "% of the time." });
     if (st.loci.length > 1) warn.push({ level: "info", code: "UNLINKED", say: "Ratios assume the loci are unlinked. Alleles close together on one chromosome (e.g. a flox and Rosa26, both chr 6) rarely separate." });
     if (sch) {
       sch.gens.forEach(function (e, g) {
@@ -319,6 +363,11 @@
       });
       if (sch.lateBy > 0) warn.push({ level: "err", code: "TOO LATE", say: "The last day to pair G1 was " + B.fmtDay(sch.firstLate) + ". Pairing today, the earliest start is " + B.fmtDay(sch.earliestStart) + "." });
     } else warn.push({ level: "err", code: "DATE", say: "Type the date the experiment starts." });
+  }
+  function pctConf(c) { return LM.fmtPlain(c * 100, 3) + "%"; }
+  function assumptions() {
+    var t = st.T;
+    return "Bred males serve " + st.P.reuse + " cage" + (st.P.reuse > 1 ? "s" : "") + " each; up to " + st.P.perCage + " mice per weaning cage. Gestation " + t.gestMin + "–" + t.gestMax + " d, pairing to mating up to " + t.latency + " d, wean at " + t.wean + " d, biopsy P" + t.genoFrom + "–P" + t.genoTo + ", breeders " + t.breedMin + "–" + t.breedMax + " wk, mice " + t.ageMin + "–" + t.ageMax + " wk at start" + (st.litters > 1 ? ", up to " + t.interval + " d between litters" : "") + ".";
   }
   function pct1(p) { var x = p * 100; return (Math.abs(x - Math.round(x)) < 0.05 ? Math.round(x) : x < 10 ? x.toFixed(2).replace(/0$/, "") : x.toFixed(1)) + "%"; }
   function crossName(g) {
@@ -375,8 +424,8 @@
       if (!r.targets.some(function (t) { return t.n > 0; })) { html += '<p class="bp-none">' + (r.blocked ? "Waiting for G" + (g + 2) + "." : "Nothing to breed here — you have enough parents.") + "</p></div>"; return; }
       if (r.dams == null) { html += '<p class="bp-none">No plan — see the messages above.</p></div>'; return; }
       // confidence table
-      var confs = [0.8, 0.9, 0.95];
-      html += '<div class="mm-wrap"><table class="pp-table bp-ctable"><thead><tr><th>CHANCE OF ENOUGH MICE</th>' + confs.map(function (c) { return '<th class="n' + (c === st.conf ? " is-cur" : "") + '">' + Math.round(c * 100) + "%</th>"; }).join("") + '<th class="n">AVERAGES</th></tr></thead><tbody>';
+      var confs = [0.8, 0.9, 0.95].concat([0.8, 0.9, 0.95].indexOf(st.conf) < 0 ? [st.conf] : []).sort(function (a, b) { return a - b; });
+      html += '<div class="mm-wrap"><table class="pp-table bp-ctable"><thead><tr><th>CHANCE OF ENOUGH MICE</th>' + confs.map(function (c) { return '<th class="n' + (c === st.conf ? " is-cur" : "") + '">' + pctConf(c) + "</th>"; }).join("") + '<th class="n">AVERAGES</th></tr></thead><tbody>';
       function rowOf(name, f, naive) {
         return "<tr><th scope=\"row\">" + name + "</th>" + confs.map(function (c) { var d = r.byConf[c]; return '<td class="n' + (c === st.conf ? " is-cur" : "") + '">' + (d == null ? "—" : f(d)) + "</td>"; }).join("") + '<td class="n bp-dim">' + (r.naive == null ? "—" : naive) + "</td></tr>";
       }
@@ -390,14 +439,14 @@
         r.targets.map(function (t, k) {
           return '<tr><td><span class="bp-dot bp-c' + (k % 4) + '"></span>' + esc(t.label || "Group " + (k + 1)) + "</td><td>" + esc(tName(g, t)) + '</td><td class="n">' + (t.p > 0 ? LM.fmt(1 / t.p, 3) : "—") + '</td><td class="n"><b>' + t.n + '</b></td><td class="n">' + (t.expected == null ? "—" : "≈ " + LM.fmt(t.expected, 2)) + "</td></tr>";
         }).join("") + "</tbody></table></div>";
-      html += '<p class="bp-note">With ' + r.dams + " dams expect ≈ " + LM.fmt(r.expLitters, 2) + " litters, " + LM.fmt(r.expBorn, 2) + " pups born, " + LM.fmt(r.expWeaned, 2) + " weaned (" + LM.fmt(r.expF, 2) + " ♀, " + LM.fmt(r.expM, 2) + " ♂) — about " + LM.fmt(r.expSurplus, 2) + " more than the groups need on an average run. Weaning cages at up to 5 per cage, same sex: ≈ " + (Math.ceil(r.expF / 5) + Math.ceil(r.expM / 5)) + ".</p>";
+      html += '<p class="bp-note">With ' + r.dams + " dams expect ≈ " + LM.fmt(r.expLitters, 2) + " litters, " + LM.fmt(r.expBorn, 2) + " pups born, " + LM.fmt(r.expWeaned, 2) + " weaned (" + LM.fmt(r.expF, 2) + " ♀, " + LM.fmt(r.expM, 2) + " ♂) — about " + LM.fmt(r.expSurplus, 2) + " more than the groups need on an average run. Weaning cages at up to " + st.P.perCage + " per cage, same sex: ≈ " + (Math.ceil(r.expF / st.P.perCage) + Math.ceil(r.expM / st.P.perCage)) + ".</p>";
       html += "</div>";
     });
     $("plan").innerHTML = html;
     var ok = res.every(function (r) { return r.dams != null; });
     if (ok) {
       var parts = res.map(function (r, g) { return "G" + (g + 1) + " " + B.cages(r.dams, st.setup).cages + " " + cagesWord().toUpperCase(); });
-      $("sumLine").textContent = parts.join(" · ") + " · " + Math.round(st.conf * 100) + "%" + (sch ? " · PAIR G1 BY " + B.fmtDay(sch.firstLate).toUpperCase() : "");
+      $("sumLine").textContent = parts.join(" · ") + " · " + pctConf(st.conf) + (sch ? " · PAIR G1 BY " + B.fmtDay(sch.firstLate).toUpperCase() : "");
     } else $("sumLine").textContent = "";
   }
   function dr(a) { return a[0] === a[1] ? B.fmtDay(a[0]) : B.fmtDay(a[0]).slice(4) + " – " + B.fmtDay(a[1]).slice(4); }
@@ -446,7 +495,8 @@
     var L = [];
     L.push("Mouse breeding plan — labmate.tools 9.2 (" + B.ALGO + ")");
     if (st.fields.project) L.push("Project: " + st.fields.project);
-    L.push("Strain: " + B.strain(st.strain).name + " — " + st.P.born + " born/litter, " + st.P.wean + "% weaned, " + st.P.fert + "% productive matings, " + st.P.pf + "% female; " + cagesWord() + ", " + st.litters + " litter(s) per dam; " + Math.round(st.conf * 100) + "% confidence");
+    L.push("Strain: " + B.strain(st.strain).name + " — " + st.P.born + " born/litter, " + st.P.wean + "% weaned, " + st.P.fert + "% productive matings, " + st.P.pf + "% female; " + cagesWord() + ", " + st.litters + " litter(s) per dam; " + pctConf(st.conf) + " confidence");
+    L.push(assumptions());
     res.forEach(function (r, g) {
       L.push("");
       L.push("G" + (g + 1) + ": " + crossName(g));
@@ -465,11 +515,14 @@
     rows.push(["settings", "", "productive matings %", st.P.fert, ""]);
     rows.push(["settings", "", "female %", st.P.pf, ""]);
     rows.push(["settings", "", "set-up", cagesWord(), st.litters + " litter(s) per dam"]);
-    rows.push(["settings", "", "confidence", Math.round(st.conf * 100) + "%", B.ALGO]);
+    rows.push(["settings", "", "confidence", pctConf(st.conf), B.ALGO]);
+    rows.push(["settings", "", "cages per bred male", st.P.reuse, ""]);
+    rows.push(["settings", "", "mice per weaning cage", st.P.perCage, ""]);
+    [["experiment start", "start"], ["age at start min (wk)", "ageMin"], ["age at start max (wk)", "ageMax"], ["gestation min (d)", "gestMin"], ["gestation max (d)", "gestMax"], ["pairing to mating max (d)", "latency"], ["wean at (d)", "wean"], ["biopsy from (P)", "genoFrom"], ["biopsy to (P)", "genoTo"], ["breeder age min (wk)", "breedMin"], ["breeder age max (wk)", "breedMax"], ["between litters max (d)", "interval"]].forEach(function (a) { rows.push(["settings", "", a[0], st.T[a[1]], ""]); });
     res.forEach(function (r, g) {
       var G = "G" + (g + 1);
       rows.push(["cross", G, "parents", crossName(g), ""]);
-      [0.8, 0.9, 0.95].forEach(function (c) { var d = r.byConf[c]; rows.push(["cages", G, "dams at " + Math.round(c * 100) + "%", d == null ? "" : d, d == null ? "" : B.cages(d, st.setup).cages + " cages, " + B.cages(d, st.setup).males + " males"]); });
+      Object.keys(r.byConf).map(Number).sort(function (a, b) { return a - b; }).forEach(function (c) { var d = r.byConf[c]; rows.push(["cages", G, "dams at " + pctConf(c), d == null ? "" : d, d == null ? "" : B.cages(d, st.setup).cages + " cages, " + B.cages(d, st.setup).males + " males"]); });
       rows.push(["cages", G, "dams by averages", r.naive == null ? "" : r.naive, r.pMetNaive == null ? "" : "chance of enough " + Math.round(r.pMetNaive * 100) + "%"]);
       r.targets.forEach(function (t) { rows.push(["group", G, t.label || "Group", t.n, tName(g, t) + "; 1 in " + LM.fmtPlain(1 / t.p, 4) + "; expected " + (t.expected == null ? "" : LM.fmtPlain(t.expected, 3))]); });
     });
@@ -516,7 +569,7 @@
   }
   function renderPlanSheet() {
     var html = headBox("BREEDING PLAN");
-    html += '<p class="bp-sh-par">' + esc(B.strain(st.strain).name) + ": " + st.P.born + " pups born per litter, " + st.P.wean + "% weaned, " + st.P.fert + "% productive matings, " + st.P.pf + "% female · " + cagesWord() + " · " + st.litters + " litter(s) per dam · planned at " + Math.round(st.conf * 100) + "% confidence per generation. Printed " + B.fmtDay(todayDay()) + ".</p>";
+    html += '<p class="bp-sh-par">' + esc(B.strain(st.strain).name) + ": " + st.P.born + " pups born per litter, " + st.P.wean + "% weaned, " + st.P.fert + "% productive matings, " + st.P.pf + "% female · " + cagesWord() + " · " + st.litters + " litter(s) per dam · planned at " + pctConf(st.conf) + " confidence per generation. " + esc(assumptions()) + " Printed " + B.fmtDay(todayDay()) + ".</p>";
     html += '<div class="bp-sh-plan">' + $("plan").innerHTML + "</div>";
     html += '<div class="bp-sh-tl">' + $("timeline").innerHTML + "</div>";
     if (warn.length) html += '<ul class="bp-sh-warn">' + warn.map(function (w) { return "<li><b>" + esc(w.code) + "</b> " + esc(w.say) + "</li>"; }).join("") + "</ul>";

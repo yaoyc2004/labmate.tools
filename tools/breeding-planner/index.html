@@ -112,15 +112,18 @@ gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathn
       <div class="dt-opt"><span class="presets-k" id="littersLabel">LITTERS PER DAM</span>
         <div class="lm-seg" role="group" aria-labelledby="littersLabel" id="littersSeg"></div></div>
       <div class="dt-opt"><span class="presets-k" id="confLabel">CONFIDENCE</span>
-        <div class="lm-seg" role="group" aria-labelledby="confLabel" id="confSeg"></div></div>
+        <div class="bp-conf"><div class="lm-seg" role="group" aria-labelledby="confLabel" id="confSeg"></div><span class="ds-unit-in">or <input type="text" class="pp-in" id="confIn" inputmode="decimal" aria-label="Other confidence in percent"> %</span></div></div>
     </div>
     <div class="bp-params">
       <label><span class="presets-k">PUPS BORN / LITTER</span><input type="text" class="pp-in" id="pBorn" inputmode="decimal"></label>
       <label><span class="presets-k">WEANED</span><span class="ds-unit-in"><input type="text" class="pp-in" id="pWean" inputmode="decimal"> %</span></label>
       <label><span class="presets-k">PRODUCTIVE MATINGS</span><span class="ds-unit-in"><input type="text" class="pp-in" id="pFert" inputmode="decimal"> %</span></label>
       <label><span class="presets-k">FEMALES</span><span class="ds-unit-in"><input type="text" class="pp-in" id="pPf" inputmode="decimal"> %</span></label>
+      <label><span class="presets-k">CAGES PER BRED MALE</span><input type="text" class="pp-in" id="pReuse" inputmode="numeric" title="How many breeding cages one male bred in an earlier generation serves, one after another. 1 = one male per cage."></label>
+      <label><span class="presets-k">MICE PER WEANING CAGE</span><input type="text" class="pp-in" id="pPerCage" inputmode="numeric"></label>
     </div>
     <p class="cs-hint pp-hint" id="strainSrc"></p>
+    <div class="bp-reset"><span id="bChanged"></span><button type="button" class="lm-link" id="bReset">RESET TO DEFAULTS</button></div>
   </div>
 
   <!-- 4 · timeline -->
@@ -137,6 +140,7 @@ gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathn
       <label id="ivBox"><span class="presets-k">BETWEEN LITTERS</span><span class="ds-unit-in">up to <input type="text" class="pp-in" id="tIv" inputmode="numeric"> d</span></label>
     </div>
     <p class="cs-hint pp-hint">Pairing to birth takes gestation plus up to one oestrous cycle before mating (4–5 days). Breeders from an earlier generation must have reached the youngest breeder age by the last pairing day; the oldest age keeps first matings before the age at which some strains stop breeding well.</p>
+    <div class="bp-reset"><span id="tChanged"></span><button type="button" class="lm-link" id="tReset">RESET TO DEFAULTS</button></div>
   </div>
 
   <!-- 5 · plan -->

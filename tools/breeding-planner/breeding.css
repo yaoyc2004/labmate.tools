@@ -67,7 +67,14 @@
 .bp-opts { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: flex-end; margin-bottom: 16px; }
 .bp-opts > label.dt-opt { min-width: 0; max-width: 100%; }
 #strain { width: 100%; max-width: 420px; }
+.bp-conf { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.bp-conf .pp-in { width: 48px; }
+.pp-in.is-changed { border-bottom: 2px solid var(--teal); background: #E3ECE6; color: var(--teal); font-weight: 600; }
+.bp-reset { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 10px; }
+.bp-reset span { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--teal); }
+.bp-reset span:empty + .lm-link { display: none; }
 .bp-params, .bp-dates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 18px; }
+.bp-params { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .bp-params label, .bp-dates label { display: flex; flex-direction: column; }
 .bp-params > label > .pp-in { width: 90px; }
 .bp-dates input[type="date"] { width: 170px; font-family: var(--mono); }

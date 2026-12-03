@@ -93,16 +93,41 @@ const server = http.createServer((req, res) => {
     await page.selectOption('.bp-code[data-g="1"][data-w="dam"][data-i="0"]', '0');
   });
 
-  await t('strain: picking FVB/NJ fills its numbers; typing a value switches to My colony', async () => {
+  await t('strain: picking FVB/NJ fills its numbers; an edited value is marked and RESET puts it back', async () => {
     await page.selectOption('#strain', 'fvb');
     assert.strictEqual(await page.inputValue('#pBorn'), '7.4');
     assert.match(await page.textContent('#strainSrc'), /7\.3 weaned per litter, wean:born 0\.98/);
     await page.fill('#pFert', '60');
     const s = await S();
-    assert.strictEqual(s.st.strain, 'custom');
-    assert.strictEqual(await page.inputValue('#strain'), 'custom');
+    assert.strictEqual(s.st.strain, 'fvb');
+    assert.strictEqual(s.st.P.fert, 60);
+    assert(await page.$eval('#pFert', (e) => e.classList.contains('is-changed')));
+    assert(!(await page.$eval('#pBorn', (e) => e.classList.contains('is-changed'))));
+    assert.match(await page.textContent('#bChanged'), /1 CHANGED FROM THE DEFAULTS/);
+    assert.match(await page.textContent('#strainSrc'), /Edited here: productive matings 85% → 60%/);
+    await page.click('#bReset');
+    assert.strictEqual(await page.inputValue('#pFert'), '85');
+    assert.strictEqual(await page.textContent('#bChanged'), '');
     await page.selectOption('#strain', 'b6j');
     assert.deepStrictEqual((await S()).dams, [17, 14]);
+  });
+
+  await t('other confidence, cages per bred male and weaning cage size are adjustable', async () => {
+    await page.fill('#confIn', '85');
+    let s = await S();
+    assert.strictEqual(s.st.conf, 0.85);
+    assert.match(await page.textContent('#plan'), /85%/);
+    assert(await page.$eval('#confIn', (e) => e.classList.contains('is-changed')));
+    await page.click('#confSeg button[data-v="0.9"]');
+    assert.strictEqual(await page.inputValue('#confIn'), '');
+    await page.fill('#pReuse', '2');
+    assert.deepStrictEqual((await S()).need, [7]);
+    await page.fill('#pPerCage', '4');
+    assert.match(await page.textContent('#plan'), /up to 4 per cage/);
+    assert.match(await page.textContent('#bChanged'), /2 CHANGED/);
+    await page.click('#bReset');
+    s = await S();
+    assert.deepStrictEqual([s.st.P.reuse, s.st.P.perCage, s.st.conf, s.need[0]], [1, 5, 0.9, 14]);
   });
 
   await t('templates: het × het (one generation), triple cross, Cre × reporter', async () => {
@@ -154,6 +179,12 @@ const server = http.createServer((req, res) => {
     assert((await S()).codes.includes('AGE WINDOW'));
     await page.fill('#tAgeMax', '10');
     assert(!(await S()).codes.includes('AGE WINDOW'));
+    await page.fill('#tWean', '28');
+    assert(await page.$eval('#tWean', (e) => e.classList.contains('is-changed')));
+    assert.match(await page.textContent('#tChanged'), /1 CHANGED FROM THE DEFAULTS/);
+    await page.click('#tReset');
+    assert.strictEqual(await page.inputValue('#tWean'), '21');
+    assert.strictEqual(await page.inputValue('#tStart'), later);
   });
 
   await t('CSV, copy and the saved record (re-opened, same plan)', async () => {
