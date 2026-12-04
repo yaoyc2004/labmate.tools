@@ -2,6 +2,14 @@
 
 Newest first. One entry per working day; each line says what changed for someone using the site.
 
+## 2026-12-04
+
+### Guided tours and step-by-step PDF guides (pilot: IC50, Breeding Planner, Panel Designer)
+- Under the title of the Dose-Response & IC50 Analyzer (5.7), the Mouse Breeding & Cohort Planner (9.2) and the Panel Designer (7.1): **SHOW ME HOW** walks you through the page on the example data, one box at a time — the box is highlighted, the card says what to do and why, and **DO IT FOR ME** does the step if you'd rather watch. Arrow keys move, Esc stops; on a phone the card sits at the bottom of the screen.
+- Your own work is set aside while the tour runs. At the end, **PUT MY OWN WORK BACK** or **KEEP THE EXAMPLE**; if you leave halfway, the page offers the same choice next time.
+- **STEP-BY-STEP PDF GUIDE**: the same steps as a printable guide, with a picture of the page at every step, the words you'll meet, a checklist for doing it with your own data, and what to do when something looks wrong.
+- Panel Designer: **LOAD EXAMPLE PANEL** puts the 9-colour T-cell example back on the page.
+
 ## 2026-12-02
 
 New tool: **Dose-Response & IC50 Analyzer (5.7)** in SECTION 05 — CELLS & PROTEIN.

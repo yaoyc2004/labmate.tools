@@ -726,6 +726,18 @@
       var fbtn = document.querySelector('#rows tr[data-i="' + i + '"] .fluor-btn'); if (fbtn) fbtn.focus();
     }
   });
+  // the 9-colour T-cell example on the Attune NxT; the guided tour starts from it
+  function loadExample() {
+    state.instId = defaults.instId;
+    state.rows = DEFAULT_ROWS.map(function (r) { return newRow(r[0], r[1], r[2]); });
+    state.sigOff = []; suggestFor = null;
+    save(); renderAll();
+  }
+  window.LMT_PD_EXAMPLE = loadExample;
+  $('exampleRows').addEventListener('click', function () {
+    if (state.rows.length && !window.confirm('Replace your panel with the 9-colour example?')) return;
+    loadExample();
+  });
   $('addRow').addEventListener('click', function () {
     state.rows.push(newRow()); save(); renderAll({ keepSelect: true });
     var inp = document.querySelector('#rows tr:last-child input[data-k="marker"]'); if (inp) inp.focus();
