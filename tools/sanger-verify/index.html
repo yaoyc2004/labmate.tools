@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sanger Sequence Verifier — Check .ab1 Traces Against Your Plasmid, Clone by Clone | labmate.tools</title>
+<meta name="description" content="Free Sanger sequencing check in your browser: drop a batch of .ab1 files and your plasmid (GenBank or FASTA), and every clone gets PASS, REVIEW or FAIL with the chromatogram under each difference and the amino-acid change. Circular plasmids, reverse reads, no upload, no account. English and 中文.">
+<link rel="canonical" href="https://labmate.tools/tools/sanger-verify/">
+<!-- seo:start -->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="labmate.tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sanger Sequence Verifier — free, in your browser | labmate.tools">
+<meta property="og:description" content="A batch of .ab1 traces + your plasmid → PASS / REVIEW / FAIL for every clone, with the peaks under each difference and the amino-acid change.">
+<meta property="og:url" content="https://labmate.tools/tools/sanger-verify/">
+<meta property="og:image" content="https://labmate.tools/assets/og/sanger-verify.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sanger Sequence Verifier — labmate.tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sanger Sequence Verifier — free, in your browser | labmate.tools">
+<meta name="twitter:description" content="A batch of .ab1 traces + your plasmid → PASS / REVIEW / FAIL for every clone, with the peaks under each difference and the amino-acid change.">
+<meta name="twitter:image" content="https://labmate.tools/assets/og/sanger-verify.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://labmate.tools/tools/sanger-verify/#app","name":"Sanger Sequence Verifier","alternateName":["Sanger sequencing alignment","ab1 to plasmid alignment","clone sequence verification","chromatogram viewer","Sanger 测序比对","测序验证","质粒测序结果比对"],"url":"https://labmate.tools/tools/sanger-verify/","description":"Free Sanger sequencing check in your browser: drop a batch of .ab1 files and your plasmid (GenBank or FASTA), and every clone gets PASS, REVIEW or FAIL with the chromatogram under each difference and the amino-acid change.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Sequence analysis","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Reads ABI .ab1 trace files from any 3730, 3500 or 310 sequencer, many at once","Reference from GenBank (.gb) with features, FASTA or a pasted sequence; circular plasmids","Low-quality ends trimmed by the Mott algorithm; reverse reads found and flipped automatically","Reads that run through base 1 of a circular plasmid align in one piece","Each difference judged by Phred quality and the height of the second peak","Reads of the same clone grouped by file name and judged together","PASS, REVIEW or FAIL per clone over the region you choose, with coverage","Amino-acid changes in HGVS style: missense, nonsense, silent, frameshift, in-frame","Chromatogram aligned base by base under the reference","Figure export as SVG or PNG without watermark; CSV of differences; consensus FASTA","English and Chinese interface"],"audience":{"@type":"Audience","audienceType":"Molecular biologists, students and lab technicians who clone, mutate or edit DNA"},"image":"https://labmate.tools/assets/og/sanger-verify.png","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://labmate.tools/#org"},"isPartOf":{"@id":"https://labmate.tools/#website"},"dateModified":"2026-12-05"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Sequences","item":"https://labmate.tools/#sequences"},{"@type":"ListItem","position":3,"name":"Sanger Sequence Verifier","item":"https://labmate.tools/tools/sanger-verify/"}]},{"@type":"FAQPage","@id":"https://labmate.tools/tools/sanger-verify/#faq","mainEntity":[{"@type":"Question","name":"How do I tell a real mutation from sequencing noise?","acceptedAnswer":{"@type":"Answer","text":"Look at the quality and the peaks. A real point mutation shows one clean, tall peak of the new base with a Phred quality of 30 or more, and it is seen the same way in the reverse read. Noise has a low quality score, a short or broad peak, or a second peak underneath. The tool calls a difference confident only at Phred ≥ 30 with a second peak below 25% of the main one, and a high-quality read that agrees with the reference overrules a low-quality miscall in the other read."}},{"@type":"Question","name":"Why is my clone REVIEW and not PASS?","acceptedAnswer":{"@type":"Answer","text":"REVIEW means nothing wrong was proven, but something is not certain: part of the region you chose is not covered by good bases, a difference is low quality or sits in a homopolymer, a double peak suggests a mixed colony, the reads disagree, or the only change is silent. The reasons are listed under the verdict. Usually another read with a primer from the other side settles it."}},{"@type":"Question","name":"What do double peaks mean?","acceptedAnswer":{"@type":"Answer","text":"Two peaks of different colours at the same position mean the template held two sequences: a mixed colony (pick a single colony again), a heterozygous cell line, or the primer bound in two places. One double peak can be a real mixture; double peaks along a whole stretch, often after an indel, mean the template is not clonal."}},{"@type":"Question","name":"Does it work with circular plasmids?","acceptedAnswer":{"@type":"Answer","text":"Yes. A GenBank file marked circular, or the CIRCULAR switch, lets a read run through base 1 and still align in one piece. Positions are always shown in the plasmid's own numbering."}},{"@type":"Question","name":"Which files can I open?","acceptedAnswer":{"@type":"Answer","text":"Traces: ABI .ab1 / .abi files from any Applied Biosystems sequencer, as sent by GENEWIZ/Azenta, Eurofins, Source BioScience, Macrogen, Quintara, core facilities and most others. Reference: GenBank (.gb, .gbk, as exported by SnapGene, Benchling, Addgene or NCBI), FASTA, or a pasted sequence. SnapGene .dna and .scf trace files are not read yet; export the map as GenBank."}},{"@type":"Question","name":"Is my data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Trace files and sequences are read in your browser and never sent anywhere; there is no account. The reference and your settings stay on this device until you press CLEAR; trace files are not kept after you close the page."}}]},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://labmate.tools/contact/","availableLanguage":"en"},"sameAs":["https://www.linkedin.com/company/labmate-tools/"],"description":"Independent, vendor-neutral maker of free browser-based calculators and bench tools for life science labs."},{"@type":"WebSite","@id":"https://labmate.tools/#website","name":"labmate.tools","alternateName":["The Lab Toolbox","labmatetools.com"],"url":"https://labmate.tools/","description":"Free in-browser calculators and bench tools for life science labs.","publisher":{"@id":"https://labmate.tools/#org"},"inLanguage":"en"}]}
+</script>
+<!-- seo:end -->
+<meta name="theme-color" content="#F2EDDF">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/calc.css?v=3">
+<link rel="stylesheet" href="../../assets/more.css?v=3">
+<link rel="stylesheet" href="../qpcr/qpcr.css?v=1">
+<link rel="stylesheet" href="../elisa/elisa.css?v=1">
+<link rel="stylesheet" href="sanger.css?v=1">
+<link rel="stylesheet" href="../../assets/tour.css?v=1">
+<script>/* language before first paint: ?lang=, then the saved choice, then the browser */
+(function () {
+  var l = null;
+  try { var q = new URLSearchParams(location.search).get("lang"); if (q === "zh" || q === "en") l = q; } catch (e) {}
+  if (!l) { try { l = localStorage.getItem("labmate.lang"); } catch (e) {} }
+  if (l !== "zh" && l !== "en") l = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  document.documentElement.setAttribute("data-lang", l);
+  if (l === "zh") document.documentElement.lang = "zh-CN";
+})();</script>
+</head>
+<body class="el-empty">
+
+<header class="lm-top">
+  <a class="lm-brand" href="../../" aria-label="labmate.tools home">
+    <svg width="24" height="28" viewBox="0 0 26 30" aria-hidden="true"><rect x="5" y="1.5" width="10" height="3" fill="#17403D"/><path d="M6.5 4.5 V22 a3.5 3.5 0 0 0 7 0 V4.5" fill="none" stroke="#17403D" stroke-width="1.8"/><path d="M7.4 14 H12.6 V22 a2.6 2.6 0 0 1 -5.2 0 Z" fill="#2E9E5B"/><circle cx="20" cy="22" r="5.5" fill="#2E9E5B"/><path d="M17.4 22.1 l1.8 1.8 l3.4 -3.6" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></svg>
+    <span class="lm-word">labmate<i></i>tools</span>
+  </a>
+  <span class="lm-crumb">/ 11.1 SANGER</span>
+  <span class="lm-spacer"></span>
+  <div class="lm-seg el-lang" role="group" aria-label="Language / 语言" id="langSeg"><button type="button" data-v="en" lang="en">EN</button><button type="button" data-v="zh" lang="zh-CN">中文</button></div>
+  <button type="button" class="lm-link" id="clear" data-zh="清空">CLEAR</button>
+  <a class="lm-link el-hide-s" href="../../#sequences" data-zh="全部工具">ALL TOOLS</a>
+</header>
+
+<main class="lm-page">
+  <div class="lm-head">
+    <figure class="lm-fig" aria-hidden="true">
+      <figcaption>FIG. 11.1</figcaption>
+      <svg width="140" height="64" viewBox="0 0 140 64">
+        <path d="M4 40 H136" stroke="#C9C4B6" stroke-width="1"/>
+        <path d="M6 40 C10 40 11 12 15 12 C19 12 20 40 24 40" fill="none" stroke="#1F9E5B" stroke-width="1.6"/>
+        <path d="M22 40 C26 40 27 18 31 18 C35 18 36 40 40 40" fill="none" stroke="#257DE0" stroke-width="1.6"/>
+        <path d="M38 40 C42 40 43 10 47 10 C51 10 52 40 56 40" fill="none" stroke="#1B2224" stroke-width="1.6"/>
+        <path d="M54 40 C58 40 59 14 63 14 C67 14 68 40 72 40" fill="none" stroke="#E0453A" stroke-width="1.6"/>
+        <path d="M70 40 C74 40 75 16 79 16 C83 16 84 40 88 40" fill="none" stroke="#1F9E5B" stroke-width="1.6"/>
+        <path d="M86 40 C90 40 91 12 95 12 C99 12 100 40 104 40" fill="none" stroke="#257DE0" stroke-width="1.6"/>
+        <path d="M102 40 C106 40 107 15 111 15 C115 15 116 40 120 40" fill="none" stroke="#1B2224" stroke-width="1.6"/>
+        <path d="M118 40 C122 40 123 22 127 22 C131 22 132 40 136 40" fill="none" stroke="#E0453A" stroke-width="1.6"/>
+        <rect x="56" y="2" width="16" height="60" fill="none" stroke="#A3341F" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <g font-family="IBM Plex Mono, monospace" font-size="9" text-anchor="middle"><text x="15" y="52" fill="#1F7A45">A</text><text x="31" y="52" fill="#257DE0">C</text><text x="47" y="52" fill="#1B2224">G</text><text x="63" y="52" fill="#A3341F" font-weight="600">T</text><text x="79" y="52" fill="#1F7A45">A</text><text x="95" y="52" fill="#257DE0">C</text><text x="111" y="52" fill="#1B2224">G</text><text x="127" y="52" fill="#A3341F">T</text></g>
+        <g font-family="IBM Plex Mono, monospace" font-size="9" text-anchor="middle" fill="#6B7472"><text x="15" y="62">A</text><text x="31" y="62">C</text><text x="47" y="62">G</text><text x="63" y="62">C</text><text x="79" y="62">A</text><text x="95" y="62">C</text><text x="111" y="62">G</text><text x="127" y="62">T</text></g>
+      </svg>
+    </figure>
+    <div>
+      <h1 data-zh="Sanger 测序验证比对">Sanger Sequence Verifier</h1>
+      <p class="lm-lede" data-zh="把测序公司发回的一批 .ab1 文件拖进来，再放上你的质粒图谱（GenBank 或 FASTA）。工具自动切掉两端低质量序列、认出反向 read、在环状质粒上跨原点比对，再看每个差异处的峰图和质量值，判断是真突变还是测序噪音。每个克隆得到 通过 / 需复核 / 失败 的结论和氨基酸改变，峰图逐碱基对齐在参考序列下面，可直接导出无水印的图。全部在浏览器里完成，不上传、不注册。">Drop the batch of .ab1 files from your sequencing provider and your plasmid map (GenBank or FASTA). Low-quality ends are trimmed, reverse reads are flipped, circular plasmids align through base 1, and every difference is judged on its quality score and its peaks: real mutation or sequencing noise. Each clone gets PASS, REVIEW or FAIL with the amino-acid change, and the chromatogram lines up base by base under the reference, ready to export as a figure. Nothing leaves your browser; no account.</p>
+    </div>
+  </div>
+
+  <!-- 1 · reference -->
+  <h2 class="lm-bar el-noprint"><span data-zh="1 · 参考序列">1 · REFERENCE</span> <small data-zh="第 11 部分 — 序列 · 11.1">SECTION 11 — SEQUENCES · 11.1</small></h2>
+  <div class="lm-sheet el-noprint">
+    <div class="pp-example" id="exampleNote" hidden data-zh="正在显示示例：GFP 克隆进 pUC19（模拟数据），4 个克隆，每个用 M13 正反向引物各测一次。打开你自己的质粒和 .ab1 文件即可替换。">Showing an example: GFP cloned into pUC19 (simulated data), four clones, each sequenced with M13 fwd and M13 rev. Open your own plasmid and .ab1 files to replace it.</div>
+    <div class="qp-load">
+      <label class="qp-drop" id="refDrop">
+        <input type="file" id="refFile" accept=".gb,.gbk,.genbank,.gbff,.fa,.fasta,.fas,.fna,.txt,.seq,.ape,.dna">
+        <b data-zh="打开或拖入质粒 / 参考序列">OPEN OR DROP THE PLASMID / REFERENCE</b>
+        <span data-zh="GenBank（.gb，带特征注释）· FASTA · 纯文本序列">GenBank (.gb, with its features) · FASTA · plain sequence</span>
+        <span class="qp-inst-list">SnapGene · Benchling · Addgene · NCBI · ApE · Geneious → export as GenBank</span>
+      </label>
+      <div class="qp-load-side">
+        <button type="button" class="btn" id="example" data-zh="试试示例">TRY THE EXAMPLE</button>
+        <a class="lm-link" href="examples/pUC19-GFP.gb" download data-zh="示例质粒 (.gb)">EXAMPLE PLASMID (.gb)</a>
+        <p class="cs-hint"><span data-zh="文件读不对？">File not read right?</span> <a href="../../contact/?topic=sanger" data-zh="告诉我们">Tell us</a><span data-zh="，我们会修好。"> and we'll fix it.</span></p>
+      </div>
+    </div>
+    <details class="pp-paste qp-paste" id="pasteBox">
+      <summary><span class="presets-k" data-zh="粘贴序列">PASTE A SEQUENCE</span> <span data-zh="纯序列、FASTA 或整段 GenBank 文本都可以">Plain sequence, FASTA or a whole GenBank record</span></summary>
+      <div class="qp-paste-body">
+        <textarea id="refText" rows="6" spellcheck="false" placeholder=">my_plasmid
+GCTAGCGTTTAAACTTAAGCTTGGTACCGAGCTCGGATCC…"></textarea>
+        <div>
+          <p class="cs-hint" data-zh="数字、空格和换行会被忽略，U 当作 T。">Numbers, spaces and line breaks are ignored; U is read as T.</p>
+          <button type="button" class="btn" id="refUse" data-zh="使用这个序列">USE THIS SEQUENCE</button>
+        </div>
+      </div>
+    </details>
+    <div class="qp-msg" id="refMsg" role="status"></div>
+    <div class="sg-refinfo" id="refInfo" hidden>
+      <div class="sg-refname"><span class="presets-k" data-zh="参考">REFERENCE</span> <b id="refName"></b> <span id="refLen"></span></div>
+      <div class="dt-opt"><span class="presets-k" id="topoLabel" data-zh="拓扑">TOPOLOGY</span>
+        <div class="lm-seg" role="group" aria-labelledby="topoLabel" id="topoSeg"><button type="button" data-v="circ" data-zh="环状质粒">CIRCULAR</button><button type="button" data-v="lin" data-zh="线性">LINEAR</button></div></div>
+    </div>
+    <div class="sg-roi" id="roiBox" hidden>
+      <div class="presets-k"><span data-zh="要判断的区域">REGION TO JUDGE</span> <span class="sg-roi-now" id="roiNow"></span></div>
+      <div class="sg-feats" id="featList"></div>
+      <div class="sg-roi-in">
+        <label class="el-sel el-num"><span class="presets-k" data-zh="从">FROM</span><input type="text" class="pp-in qp-num" id="roiFrom" inputmode="numeric" aria-label="Region start (bp)"></label>
+        <label class="el-sel el-num"><span class="presets-k" data-zh="到">TO</span><input type="text" class="pp-in qp-num" id="roiTo" inputmode="numeric" aria-label="Region end (bp)"></label>
+        <div class="dt-opt"><span class="presets-k" id="cdsLabel" data-zh="编码序列（翻译）">CODING (TRANSLATE)</span>
+          <div class="lm-seg" role="group" aria-labelledby="cdsLabel" id="cdsSeg"><button type="button" data-v="+" data-zh="是，正链 →">YES, → STRAND</button><button type="button" data-v="-" data-zh="是，负链 ←">YES, ← STRAND</button><button type="button" data-v="no" data-zh="否">NO</button></div></div>
+        <button type="button" class="lm-link" id="roiClear" data-zh="不设区域（看 read 覆盖的全部）">NO REGION (ALL THE READS COVER)</button>
+      </div>
+      <p class="cs-hint pp-hint" data-zh="点上面的一个特征（比如你的插入片段或 CDS）就会把它设为要判断的区域。结论只看这个区域：它必须被高质量碱基全部覆盖，并且没有差异。">Tap a feature above (your insert or its CDS, say) to make it the region. The verdict looks only at this region: it must be fully covered by good bases and carry no difference.</p>
+    </div>
+  </div>
+
+  <!-- 2 · reads -->
+  <h2 class="lm-bar el-noprint"><span data-zh="2 · 测序文件">2 · TRACES</span> <small data-zh="多个 .ab1 一起拖入 · 按文件名分到克隆">DROP ALL THE .ab1 FILES · GROUPED INTO CLONES BY NAME</small></h2>
+  <div class="lm-sheet el-noprint">
+    <label class="qp-drop sg-drop" id="readDrop">
+      <input type="file" id="readFile" accept=".ab1,.abi,.ab!" multiple>
+      <b data-zh="打开或拖入 .ab1 测序文件（可多选）">OPEN OR DROP THE .ab1 TRACE FILES (SEVERAL AT ONCE)</b>
+      <span data-zh="ABI 3730 / 3500 / 310 · GENEWIZ / Azenta、Eurofins、Macrogen、擎科、生工等测序公司发回的原始文件">ABI 3730 / 3500 / 310 · the raw files from GENEWIZ / Azenta, Eurofins, Macrogen, Source BioScience, Quintara or your core facility</span>
+    </label>
+    <div class="qp-msg" id="readMsg" role="status"></div>
+    <div class="mm-wrap" id="readsWrap" hidden>
+      <table class="pp-table sg-reads">
+        <thead><tr><th data-zh="文件">FILE</th><th data-zh="克隆">CLONE</th><th data-zh="方向">STRAND</th><th class="n" data-zh="可用碱基">USABLE BASES</th><th class="n" data-zh="平均 Q">MEAN Q</th><th data-zh="状态">STATUS</th><th></th></tr></thead>
+        <tbody id="readRows"></tbody>
+      </table>
+    </div>
+    <p class="cs-hint pp-hint" id="readHint" hidden data-zh="同一个克隆的几条 read（比如 C3_M13F 和 C3_M13R）会一起判断。分组不对时直接改“克隆”一栏。">Reads of the same clone (C3_M13F and C3_M13R, say) are judged together. If the grouping is wrong, edit the CLONE cell.</p>
+  </div>
+
+  <!-- 3 · results -->
+  <h2 class="lm-bar"><span data-zh="3 · 结果">3 · RESULTS</span> <small data-zh="每个克隆 · 通过 / 需复核 / 失败">EVERY CLONE · PASS / REVIEW / FAIL</small></h2>
+  <div class="lm-sheet">
+    <div class="el-wait" id="wait" data-zh="放入参考序列和 .ab1 文件，或者先试试示例。">Add the reference and the .ab1 files, or try the example first.</div>
+    <div class="el-summary el-needs" id="summary"></div>
+    <div class="mm-wrap el-needs">
+      <table class="pp-table el-res sg-res">
+        <thead><tr><th data-zh="克隆">CLONE</th><th data-zh="结论">VERDICT</th><th class="n" data-zh="区域覆盖">REGION COVERED</th><th data-zh="差异">DIFFERENCES</th><th data-zh="蛋白改变">PROTEIN</th><th class="n" data-zh="read 数">READS</th></tr></thead>
+        <tbody id="resRows"></tbody>
+      </table>
+    </div>
+    <p class="cs-hint pp-hint el-needs el-noprint" data-zh="点一行查看这个克隆：为什么是这个结论、覆盖图、每个差异，以及对齐在参考序列下的峰图。">Tap a row for that clone: why it got its verdict, the coverage map, each difference and the chromatogram lined up under the reference.</p>
+
+    <details class="pp-paste qp-paste sg-th el-needs el-noprint" id="thBox">
+      <summary><span class="presets-k" data-zh="判定阈值">JUDGEMENT THRESHOLDS</span> <span id="thSum"></span></summary>
+      <div class="sg-th-g">
+        <label><span data-zh="可信差异：Phred 至少">CONFIDENT DIFFERENCE: PHRED AT LEAST</span><input type="text" class="pp-in qp-num" data-th="qHi" inputmode="numeric"></label>
+        <label><span data-zh="…且第二峰低于主峰的">…AND SECOND PEAK BELOW</span><span><input type="text" class="pp-in qp-num" data-th="mix" inputmode="decimal"> <small data-zh="× 主峰">× MAIN PEAK</small></span></label>
+        <label><span data-zh="高质量碱基：Phred 至少（覆盖按这个算）">GOOD BASE: PHRED AT LEAST (COUNTS AS COVERED)</span><input type="text" class="pp-in qp-num" data-th="qLo" inputmode="numeric"></label>
+        <label><span data-zh="同聚物长度（≥ 时 indel 只记为需复核）">HOMOPOLYMER RUN (INDEL ONLY REVIEW AT ≥)</span><input type="text" class="pp-in qp-num" data-th="hp" inputmode="numeric"></label>
+        <label><span data-zh="混合模板：双峰碱基超过">MIXED TEMPLATE: DOUBLE PEAKS ABOVE</span><span><input type="text" class="pp-in qp-num" data-th="mixFrac" inputmode="decimal"> <small>%</small></span></label>
+        <label><span data-zh="修剪后少于这么多碱基算测序失败">FAILED READ: FEWER USABLE BASES THAN</span><input type="text" class="pp-in qp-num" data-th="minLen" inputmode="numeric"></label>
+        <label><span data-zh="修剪：Mott 错误率上限">TRIMMING: MOTT ERROR LIMIT</span><input type="text" class="pp-in qp-num" data-th="mott" inputmode="decimal"></label>
+      </div>
+      <p class="cs-hint"><button type="button" class="lm-link" id="thReset" data-zh="恢复默认值">RESET TO DEFAULTS</button> <span data-zh="默认值：Q30、0.25、Q20、6、10%、50、0.05。改过的阈值保存在这个浏览器里，并写进方法段落。">Defaults: Q30, 0.25, Q20, 6, 10%, 50, 0.05. Changed thresholds are kept in this browser and written into the methods paragraph.</span></p>
+    </details>
+
+    <div class="sg-detail el-needs" id="detail" aria-live="polite"></div>
+
+    <div class="sg-viewwrap el-needs" id="viewWrap">
+      <div class="sg-viewbar el-noprint">
+        <span class="presets-k" id="viewTitle" data-zh="峰图与比对">CHROMATOGRAM &amp; ALIGNMENT</span>
+        <button type="button" class="lm-link" id="prevDiff" data-zh="← 上一个差异">← PREVIOUS DIFFERENCE</button>
+        <button type="button" class="lm-link" id="nextDiff" data-zh="下一个差异 →">NEXT DIFFERENCE →</button>
+        <label class="sg-goto"><span class="presets-k" data-zh="跳到碱基">GO TO BASE</span><input type="text" class="pp-in qp-num" id="gotoIn" inputmode="numeric" aria-label="Go to base"></label>
+        <div class="lm-seg sg-zoom" role="group" aria-label="Zoom" id="zoomSeg"><button type="button" data-v="9">S</button><button type="button" data-v="14">M</button><button type="button" data-v="22">L</button></div>
+      </div>
+      <div class="sg-view" id="view">
+        <canvas id="cv" aria-label="Chromatogram aligned to the reference"></canvas>
+        <div class="sg-scroll" id="scroller" tabindex="0" aria-label="Scroll the alignment"><div id="spacer"></div></div>
+      </div>
+      <div class="sg-info" id="viewInfo" role="status"></div>
+      <div class="sg-legend el-noprint" id="viewLegend"></div>
+    </div>
+
+    <div class="ans-actions dt-actions el-needs el-noprint">
+      <button type="button" class="btn" id="copy" data-zh="复制结果表">COPY TABLE</button>
+      <button type="button" class="lm-link" id="csv" data-zh="结果 CSV">RESULTS CSV</button>
+      <button type="button" class="lm-link" id="csvDiff" data-zh="差异 CSV">DIFFERENCES CSV</button>
+      <button type="button" class="lm-link" id="fasta" data-zh="共识序列 FASTA">CONSENSUS FASTA</button>
+      <button type="button" class="lm-link" id="svg" data-zh="峰图 SVG">FIGURE SVG</button>
+      <button type="button" class="lm-link" id="png" data-zh="峰图 PNG">FIGURE PNG</button>
+      <button type="button" class="lm-link" id="print" data-zh="打印报告 / PDF">PRINT REPORT / PDF</button>
+      <button type="button" class="lm-link" id="copyMethods" data-zh="复制方法段落">COPY METHODS</button>
+      <span class="btn-copied" id="copied" role="status"></span>
+    </div>
+    <p class="cs-hint pp-hint el-needs el-noprint" data-zh="图片导出的是当前克隆、以选中差异为中心的 41 个碱基（没有选中时为当前看到的部分）。">The figure is the open clone, 41 bases centred on the selected difference (or the part on screen when none is selected).</p>
+    <div class="qp-methods el-needs">
+      <div class="presets-k" data-zh="方法段落——请对照你的实际操作核对">METHODS PARAGRAPH — check it against what you did</div>
+      <p id="methods"></p>
+    </div>
+    <p class="el-algo el-needs" id="algo"></p>
+  </div>
+
+  <section class="lm-about">
+    <div class="lm-sec" data-zh="关于这个工具">ABOUT THIS TOOL</div>
+    <div class="lm-cols i18n-en">
+      <div>
+        <h2>How to use</h2>
+        <ol class="lm-num">
+          <li>Open your plasmid map as <b>GenBank</b> (SnapGene, Benchling and Addgene all export it) or paste the sequence. Check <b>CIRCULAR</b> for a plasmid.</li>
+          <li>Tap the feature you cloned or mutated (the insert or its CDS) to make it the <b>region to judge</b>, and say whether it codes for protein and on which strand.</li>
+          <li>Drop <b>all the .ab1 files</b> from the run at once. Reads are grouped into clones by file name (C3_M13F + C3_M13R → C3); fix a group in the CLONE cell.</li>
+          <li>Read the <b>verdict</b> for each clone. Tap a clone to see why, the coverage map, every difference with its quality and amino-acid change, and the peaks under the reference.</li>
+          <li>Export the figure (SVG/PNG), the tables (CSV), the consensus (FASTA) and the methods paragraph.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>How a difference is judged</h2>
+        <div class="formula">
+          <span class="eq">Q = −10 · log<sub>10</sub> P(wrong base)</span>
+          <table>
+            <tr><td>Q ≥ 30</td><td>1 in 1000 chance the base is wrong: a difference here is <b>confident</b> if the second peak is below 25% of the main one</td></tr>
+            <tr><td>Q 20–29</td><td>1 in 100–1000: <b>check</b> by eye or with the other read</td></tr>
+            <tr><td>Q &lt; 20</td><td><b>low quality</b>: not counted as covered; overruled by a Q ≥ 30 read that agrees with the reference</td></tr>
+            <tr><td>2nd peak</td><td>height of the next-tallest channel ÷ the tallest, at the base's peak</td></tr>
+          </table>
+        </div>
+        <p class="example"><b>Example.</b> Clone C2 reads <b>C</b> where the plasmid has T at base 256, at Q59 in the forward read and Q57 in the reverse read, with second peaks of 7% and 5%. Base 256 is the first base of GFP codon 66 (TAC, Tyr); CAC is His. Verdict: <b>FAIL, p.Y66H</b>.</p>
+        <h2>Good to know</h2>
+        <ol class="lm-num">
+          <li>Free, no account, not tied to any provider. Files are read in your browser and never uploaded. The reference and settings stay on this device until you press CLEAR; trace files are not kept after the page closes.</li>
+          <li>The tool never hides a difference: noise that another read overrules is still listed, in grey.</li>
+          <li>PASS needs the whole region covered by bases of Q ≥ 20. Read it from both ends for inserts longer than about 700 bp.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="lm-cols i18n-zh" lang="zh-CN">
+      <div>
+        <h2>使用步骤</h2>
+        <ol class="lm-num">
+          <li>打开质粒图谱的 <b>GenBank</b> 文件（SnapGene、Benchling、Addgene 都能导出），或者直接粘贴序列。质粒请选<b>环状</b>。</li>
+          <li>点你克隆或突变的那个特征（插入片段或它的 CDS），把它设为<b>要判断的区域</b>，并说明它是否编码蛋白、在哪条链上。</li>
+          <li>把这次测序的<b>所有 .ab1 文件</b>一起拖进来。read 会按文件名分到克隆（C3_M13F + C3_M13R → C3）；分错了就改“克隆”一栏。</li>
+          <li>看每个克隆的<b>结论</b>。点一个克隆可以看到原因、覆盖图、每个差异的质量值和氨基酸改变，以及对齐在参考序列下的峰图。</li>
+          <li>导出图片（SVG/PNG）、表格（CSV）、共识序列（FASTA）和方法段落。</li>
+        </ol>
+      </div>
+      <div>
+        <h2>怎样判断一个差异</h2>
+        <div class="formula">
+          <span class="eq">Q = −10 · log<sub>10</sub> P（碱基读错）</span>
+          <table>
+            <tr><td>Q ≥ 30</td><td>读错的概率为千分之一：如果第二峰低于主峰的 25%，这个差异就是<b>可信的</b></td></tr>
+            <tr><td>Q 20–29</td><td>百分之一到千分之一：<b>需要复核</b>，看峰图或另一条 read</td></tr>
+            <tr><td>Q &lt; 20</td><td><b>低质量</b>：不算覆盖；另一条 read 以 Q ≥ 30 与参考一致时视为噪音</td></tr>
+            <tr><td>第二峰</td><td>在该碱基峰位处，第二高通道的高度 ÷ 最高通道</td></tr>
+          </table>
+        </div>
+        <p class="example"><b>例子。</b>克隆 C2 在质粒第 256 位读到 <b>C</b>（参考是 T），正向 read 质量 Q59、反向 Q57，第二峰分别只有 7% 和 5%。第 256 位是 GFP 第 66 个密码子（TAC，酪氨酸）的第一个碱基；CAC 是组氨酸。结论：<b>失败，p.Y66H</b>。</p>
+        <h2>须知</h2>
+        <ol class="lm-num">
+          <li>免费、免登录，不绑定任何测序公司。文件在浏览器里读取，从不上传。参考序列和设置保存在本机，按“清空”即删除；测序文件关闭页面后不保留。</li>
+          <li>工具不会隐藏任何差异：被另一条 read 否定的噪音也会列出，用灰色显示。</li>
+          <li>“通过”要求整个区域都被 Q ≥ 20 的碱基覆盖。插入片段长于约 700 bp 时，请从两端各测一次。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+<!-- ref:start -->
+<section class="lm-ref" id="reference" aria-label="Reference">
+  <div class="i18n-en">
+  <div class="lm-more-k">REFERENCE · SANGER VERIFICATION</div>
+  <h2>Verdicts</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Verdict</th><th scope="col">When</th><th scope="col">What to do</th></tr></thead><tbody>
+  <tr><th scope="row">PASS</th><td>Every base of the region is covered at Q ≥ 20 by at least one read, and no difference is left after noise is overruled</td><td>Use the clone. Keep the figure and the consensus for your records</td></tr>
+  <tr><th scope="row">REVIEW</th><td>Part of the region is not covered; a difference is Q 20–29, has a second peak ≥ 25%, sits in a homopolymer or the reads disagree; the only change is silent; double peaks along the read; a read failed or matched elsewhere</td><td>Open the clone and look at the peaks. Sequence the uncovered part, from the other side if needed</td></tr>
+  <tr><th scope="row">FAIL</th><td>A confident difference (Q ≥ 30, clean peak) in the region that changes the protein, or any confident difference when the region is not coding; or no read matches the reference</td><td>Discard the clone or re-check the reference you opened</td></tr>
+  </tbody></table></div>
+  <h2>Sources</h2><p>File format: Applied Biosystems <i>Genetic Analysis Data File Format</i> (ABIF), 2009. Base qualities: Ewing &amp; Green, <i>Genome Res</i> 8:186–194 (1998). Trimming: the modified Mott algorithm as in Phred and Biopython (error limit 0.05). Alignment: Gotoh, <i>J Mol Biol</i> 162:705–708 (1982), semi-global with affine gaps. Protein changes follow HGVS notation (den Dunnen et al., <i>Hum Mutat</i> 37:564–569, 2016). The .ab1 reader and the alignment scores were checked against Biopython; the example traces are simulated.</p>
+  </div>
+  <div class="i18n-zh" lang="zh-CN">
+  <div class="lm-more-k">参考 · SANGER 测序验证</div>
+  <h2>结论的含义</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">结论</th><th scope="col">条件</th><th scope="col">怎么办</th></tr></thead><tbody>
+  <tr><th scope="row">通过</th><td>区域内每个碱基至少被一条 read 以 Q ≥ 20 覆盖，排除噪音后没有任何差异</td><td>可以使用这个克隆。保存图片和共识序列备查</td></tr>
+  <tr><th scope="row">需复核</th><td>区域有部分没覆盖；某个差异质量为 Q 20–29、第二峰 ≥ 25%、位于同聚物或两条 read 不一致；只有同义突变；整条 read 都是双峰；有 read 测序失败或比对到别处</td><td>打开这个克隆看峰图。补测没覆盖的部分，必要时从另一端测</td></tr>
+  <tr><th scope="row">失败</th><td>区域内有可信差异（Q ≥ 30、峰形干净）且改变蛋白；区域不编码时任何可信差异；或者没有 read 能比对上参考</td><td>放弃这个克隆，或者检查打开的参考序列对不对</td></tr>
+  </tbody></table></div>
+  <h2>来源</h2><p>文件格式：Applied Biosystems《Genetic Analysis Data File Format》（ABIF），2009。碱基质量值：Ewing 和 Green，<i>Genome Res</i> 8:186–194 (1998)。修剪：Phred 和 Biopython 使用的改良 Mott 算法（错误率上限 0.05）。比对：Gotoh，<i>J Mol Biol</i> 162:705–708 (1982)，仿射缺口的半全局比对。蛋白改变按 HGVS 命名（den Dunnen 等，<i>Hum Mutat</i> 37:564–569, 2016）。.ab1 读取和比对得分已用 Biopython 核对；示例峰图是模拟数据。</p>
+  </div>
+  <p class="lm-upd">LAST UPDATED <time datetime="2026-12-05">5 DECEMBER 2026</time> · <a href="../../about/#sources">HOW VALUES ARE CHECKED</a> · <a href="../../about/">ABOUT LABMATE.TOOLS</a></p>
+</section>
+<!-- ref:end -->
+<!-- more:start -->
+<section class="lm-more" aria-label="Questions and related tools">
+  <div class="lm-more-grid">
+    <div class="lm-faq i18n-en">
+      <div class="lm-more-k">QUESTIONS · SANGER SEQUENCE VERIFIER</div>
+      <h2>Frequently asked</h2>
+      <details open><summary>How do I tell a real mutation from sequencing noise?</summary><p>Look at the quality and the peaks. A real point mutation shows one clean, tall peak of the new base with a Phred quality of 30 or more, and it is seen the same way in the reverse read. Noise has a low quality score, a short or broad peak, or a second peak underneath. The tool calls a difference confident only at Phred ≥ 30 with a second peak below 25% of the main one, and a high-quality read that agrees with the reference overrules a low-quality miscall in the other read.</p></details>
+      <details><summary>Why is my clone REVIEW and not PASS?</summary><p>REVIEW means nothing wrong was proven, but something is not certain: part of the region you chose is not covered by good bases, a difference is low quality or sits in a homopolymer, a double peak suggests a mixed colony, the reads disagree, or the only change is silent. The reasons are listed under the verdict. Usually another read with a primer from the other side settles it.</p></details>
+      <details><summary>What do double peaks mean?</summary><p>Two peaks of different colours at the same position mean the template held two sequences: a mixed colony (pick a single colony again), a heterozygous cell line, or the primer bound in two places. One double peak can be a real mixture; double peaks along a whole stretch, often after an indel, mean the template is not clonal.</p></details>
+      <details><summary>Does it work with circular plasmids?</summary><p>Yes. A GenBank file marked circular, or the CIRCULAR switch, lets a read run through base 1 and still align in one piece. Positions are always shown in the plasmid's own numbering.</p></details>
+      <details><summary>Which files can I open?</summary><p>Traces: ABI .ab1 / .abi files from any Applied Biosystems sequencer, as sent by GENEWIZ/Azenta, Eurofins, Source BioScience, Macrogen, Quintara, core facilities and most others. Reference: GenBank (.gb, .gbk, as exported by SnapGene, Benchling, Addgene or NCBI), FASTA, or a pasted sequence. SnapGene .dna and .scf trace files are not read yet; export the map as GenBank.</p></details>
+      <details><summary>Is my data uploaded?</summary><p>No. Trace files and sequences are read in your browser and never sent anywhere; there is no account. The reference and your settings stay on this device until you press CLEAR; trace files are not kept after you close the page.</p></details>
+    </div>
+    <div class="lm-faq i18n-zh" lang="zh-CN">
+      <div class="lm-more-k">常见问题 · SANGER 测序验证比对</div>
+      <h2>常见问题</h2>
+      <details open><summary>怎么区分真突变和测序噪音？</summary><p>看质量值和峰图。真的点突变是一个干净、高耸的新碱基峰，Phred 质量值 30 以上，并且反向 read 里也一样。噪音的质量值低、峰矮或宽，或者下面还有第二个峰。工具只在 Phred ≥ 30 且第二峰低于主峰 25% 时才把差异记为可信；另一条 read 以高质量与参考一致时，会否定这条 read 的低质量错读。</p></details>
+      <details><summary>为什么我的克隆是“需复核”而不是“通过”？</summary><p>“需复核”的意思是没有证明有错，但有不确定的地方：选定区域有部分没被高质量碱基覆盖、某个差异质量偏低或位于同聚物、双峰提示菌落不纯、两条 read 不一致，或者只有同义突变。具体原因列在结论下面。通常用另一端的引物再测一次就能确定。</p></details>
+      <details><summary>双峰是什么意思？</summary><p>同一位置出现两种颜色的峰，说明模板里有两种序列：菌落不纯（重新挑单克隆）、杂合细胞系，或者引物结合在两个位置。单个双峰可能是真实的混合；一整段都是双峰（常在某个 indel 之后）说明模板不是单克隆。</p></details>
+      <details><summary>支持环状质粒吗？</summary><p>支持。GenBank 文件标为 circular，或者选“环状质粒”，read 跨过第 1 位也能完整比对。位置始终按质粒自己的编号显示。</p></details>
+      <details><summary>能打开哪些文件？</summary><p>测序文件：任何 Applied Biosystems 测序仪产生的 ABI .ab1 / .abi 文件，GENEWIZ/Azenta、Eurofins、Macrogen、擎科、生工、各大平台发回的原始文件都是这种格式。参考序列：GenBank（.gb、.gbk，SnapGene、Benchling、Addgene、NCBI 都能导出）、FASTA 或直接粘贴。暂不支持 SnapGene .dna 和 .scf 测序文件；请把图谱导出为 GenBank。</p></details>
+      <details><summary>数据会上传吗？</summary><p>不会。测序文件和序列都在浏览器里读取，不会发送到任何地方，也不需要账号。参考序列和设置保存在本机，按“清空”即删除；测序文件关闭页面后不保留。</p></details>
+    </div>
+    <nav class="lm-rel" aria-label="Related tools">
+      <div class="lm-more-k" data-zh="相关工具">SEE ALSO</div>
+      <h2 data-zh="相关工具">Related tools</h2>
+      <ul>
+        <li><a href="../cloning/"><span class="n">2.6</span><span class="t" data-zh="克隆反应配样">Cloning Reaction Calculator</span><span class="d" data-zh="连接、Gibson/HiFi、Golden Gate 的摩尔比和加样量。">Ligation, Gibson/HiFi and Golden Gate ratios and volumes.</span></a></li>
+        <li><a href="../nucleic-acid-normalization/"><span class="n">2.8</span><span class="t" data-zh="DNA/RNA 定量归一化">DNA &amp; RNA Normalization</span><span class="d" data-zh="送测前把 miniprep 稀释到测序公司要求的浓度。">Dilute minipreps to the concentration your provider asks for.</span></a></li>
+        <li><a href="../protocol-timeline/"><span class="n">10.1</span><span class="t" data-zh="实验流程时间线">Protocol Timeline Planner</span><span class="d" data-zh="排好转化、挑克隆、摇菌和 miniprep 的时间。">Time the transformation, colony picks, cultures and minipreps.</span></a></li>
+      </ul>
+      <a class="all" href="../../#sequences" data-zh="全部 29 个工具 →">ALL 29 TOOLS →</a>
+      <a class="all" href="../../contact/?topic=sanger" data-zh="有问题？联系我们 →">QUESTION OR PROBLEM? CONTACT US →</a>
+    </nav>
+  </div>
+</section>
+<!-- more:end -->
+</main>
+
+<footer class="lm-foot lm-foot-in">
+  <span>LABMATE.TOOLS · VOL. 1</span>
+  <span><a href="../../">INDEX</a> · <a href="../cloning/">CLONING</a> · <a href="../../contact/?topic=sanger">CONTACT</a> · <a href="../../privacy/">PRIVACY</a> · <a href="https://unjamkit.com">UNJAMKIT</a></span>
+  <span>P. 11.1</span>
+</footer>
+
+<script src="../../assets/calc-core.js?v=1"></script>
+<script src="abif.js?v=1"></script>
+<script src="sanger-core.js?v=1"></script>
+<script src="sanger.js?v=1"></script>
+<script src="../../assets/tour.js?v=1"></script>
+<script src="tutorial.js?v=1"></script>
+</body>
+</html>

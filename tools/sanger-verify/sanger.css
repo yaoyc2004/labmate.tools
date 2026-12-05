@@ -1,0 +1,109 @@
+/* labmate.tools — 11.1 Sanger Sequence Verifier (on top of calc.css, more.css, qpcr.css and elisa.css) */
+
+/* reference */
+.sg-refinfo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin: 14px 0 0; padding: 10px 12px; border: 1px dotted var(--dot); background: #FBF9F2; }
+.sg-refinfo[hidden], .sg-roi[hidden], #readsWrap[hidden], #readHint[hidden], .sg-viewwrap[hidden] { display: none; }
+.sg-refname { font-size: 15px; }
+.sg-refname b { font-family: var(--mono); font-size: 14px; margin-right: 6px; overflow-wrap: anywhere; }
+.sg-refname .presets-k { margin-right: 6px; }
+.sg-refname span:last-child { color: var(--muted); font-size: 13px; }
+.sg-roi { margin: 14px 0 0; }
+.sg-roi-now { letter-spacing: .02em; color: var(--ink); text-transform: none; }
+.sg-feats { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.sg-feat { min-height: 36px; padding: 3px 10px; border: 1.5px solid var(--ink); background: #fff; cursor: pointer; text-align: left; line-height: 1.25; }
+.sg-feat b { font-family: var(--mono); font-size: 12px; }
+.sg-feat small { display: block; font-size: 11px; color: var(--muted); }
+.sg-feat.is-cds { border-left: 6px solid #9CC7B6; }
+.sg-feat.is-on { background: var(--ink); color: var(--paper); }
+.sg-feat.is-on small { color: var(--mint); }
+.sg-roi-in { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 18px; }
+.sg-roi-in .el-sel { margin: 0; }
+.sg-roi-in .qp-num { width: 96px; }
+.sg-roi-in .lm-seg button:disabled { opacity: .4; cursor: default; }
+
+/* reads */
+.sg-drop { min-height: 110px; margin: 0 0 10px; }
+.sg-reads td { height: 40px; font-size: 14px; }
+.sg-file { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; max-width: 260px; }
+.sg-grp { width: 120px; font-family: var(--mono); font-size: 13px; }
+.sg-st { font-size: 13px; color: var(--muted); }
+.sg-st.ok { color: var(--pass-dark); }
+.sg-st.bad { color: var(--err); }
+
+/* results */
+.el-summary .sg-s-pass b { color: var(--pass-dark); }
+.el-summary .sg-s-review b { color: var(--warn); }
+.el-summary .sg-s-fail b { color: var(--err); }
+.sg-res td { height: 42px; font-size: 14px; }
+.sg-res tbody tr { cursor: pointer; }
+.sg-res tbody tr:hover td { background: #FBF9F2; }
+.sg-res tr.is-sel td { background: #E3ECE6; }
+.sg-res td.nm, .sg-diffs td.nm { font-family: var(--mono); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.sg-res small { color: var(--muted); font-size: 11px; }
+.sg-aa { font-family: var(--mono); font-size: 13px; }
+.sg-v { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .06em; padding: 2px 7px; white-space: nowrap; border: 1.5px solid currentColor; vertical-align: 2px; }
+.sg-v-pass { color: var(--pass-dark); background: #E3F1E8; }
+.sg-v-review { color: var(--warn); background: var(--warn-bg); }
+.sg-v-fail { color: var(--err); background: #FBECE8; }
+.sg-c { display: inline-block; font-family: var(--mono); font-size: 10px; letter-spacing: .05em; padding: 1px 5px; white-space: nowrap; }
+.sg-c-conf { color: var(--err); background: #FBECE8; }
+.sg-c-review { color: var(--warn); background: var(--warn-bg); }
+.sg-c-low, .sg-c-noise { color: var(--muted); background: var(--card); }
+.sg-th { margin: 14px 0 0; }
+.sg-th-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px 18px; padding: 12px; }
+.sg-th-g label { display: flex; flex-direction: column; gap: 4px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--muted); }
+.sg-th-g .qp-num { width: 90px; }
+
+/* clone detail */
+.sg-detail { margin: 18px 0 0; }
+.sg-detail:empty { display: none; }
+.sg-dhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; border-top: 3px double var(--ink); padding-top: 12px; }
+.sg-dhead h3 { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 600; }
+.sg-dhead span { font-size: 14px; color: var(--muted); }
+.sg-why { margin: 10px 0 12px; padding-left: 20px; font-size: 15px; }
+.sg-why li { margin: 3px 0; }
+.sg-map { margin: 0 0 12px; padding: 6px 4px; border: 1px solid var(--ink); background: #fff; cursor: crosshair; }
+.sg-map svg { display: block; }
+.sg-mt { font-family: var(--mono); font-size: 11px; fill: #4A5655; }
+.sg-diffs td { height: 38px; font-size: 13px; }
+.sg-diffs tbody tr { cursor: pointer; }
+.sg-diffs tbody tr:hover td { background: #FBF9F2; }
+.sg-diffs tr.is-sel td { background: #E3ECE6; }
+.sg-diffs tr.sg-out td { color: var(--muted); }
+.sg-diffs small { color: var(--muted); font-size: 11px; }
+.sg-whyc { display: block; margin-top: 2px; }
+.sg-nodiff { margin: 6px 0; }
+
+/* chromatogram view */
+.sg-viewwrap { margin: 16px 0 0; }
+.sg-viewbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 0 0 6px; }
+.sg-viewbar .presets-k { margin: 0; flex: 1 1 100%; }
+.sg-goto { display: inline-flex; align-items: center; gap: 6px; }
+.sg-goto .presets-k { flex: none; }
+.sg-goto .qp-num { width: 80px; min-height: 34px; }
+.sg-zoom button { min-width: 36px; }
+.sg-view { position: relative; border: 1.5px solid var(--ink); background: #fff; overflow: hidden; }
+.sg-view canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
+.sg-scroll { position: absolute; inset: 0; overflow-x: auto; overflow-y: hidden; cursor: pointer; -webkit-overflow-scrolling: touch; }
+.sg-scroll:focus-visible { outline: 3px solid var(--pass); outline-offset: -3px; }
+.sg-info { min-height: 22px; margin: 6px 0 0; font-size: 13px; color: var(--ink-2); font-family: var(--mono); overflow-wrap: anywhere; }
+.sg-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+.sg-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.sg-legend i { display: inline-block; width: 14px; height: 10px; }
+.sg-lg-conf { background: #F6D5CD; }
+.sg-lg-review { background: #F6E7C8; }
+.sg-lg-low { background: #E4E2DA; }
+.sg-lg-roi { background: #EEF6F0; border: 1px solid #9CC7B6; }
+
+@media (max-width: 700px) {
+  .sg-reads th:nth-child(3), .sg-reads td:nth-child(3), .sg-reads th:nth-child(5), .sg-reads td:nth-child(5) { display: none; }
+  .sg-grp { width: 80px; }
+  .sg-file { max-width: 130px; }
+  .sg-roi-in .qp-num { width: 80px; }
+}
+
+@media print {
+  .sg-viewbar, .sg-scroll, .sg-th, #readsWrap, .sg-legend { display: none !important; }
+  .sg-view { border: 1px solid #000; }
+  .sg-res tr.is-sel td { background: none; }
+}
