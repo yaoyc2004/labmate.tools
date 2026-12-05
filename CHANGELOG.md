@@ -2,6 +2,23 @@
 
 Newest first. One entry per working day; each line says what changed for someone using the site.
 
+## 2026-12-05
+
+New tool: **Sanger Sequence Verifier (11.1)** in a new SECTION 11 — SEQUENCES.
+
+### Sanger Sequence Verifier (11.1) — new
+- Drop a batch of .ab1 files from the sequencing core together with your plasmid (GenBank, FASTA or a pasted sequence). Reads are grouped into clones by file name (C2_M13F and C2_M13R are one clone); the grouping can be edited per read.
+- Every read is trimmed by quality (Mott, error limit 0.05), turned round if it is a reverse read, and aligned to the plasmid — including reads that run across the origin of a circular plasmid. Failed reads and reads that don't match the plasmid are named as such.
+- Pick the region that matters (the one coding feature that is not a resistance gene is picked for you, or choose any feature or type positions). Each clone gets **PASS**, **REVIEW** or **FAIL** on that region, with the reason: confident amino-acid changes (missense, nonsense, frameshift, in-frame insertions and deletions, lost stop or start), silent changes, mixed peaks, indels in homopolymer runs, reads that disagree, and parts of the region no good read covers.
+- A difference is **confident** at Phred Q ≥ 30 with the second peak below 25% of the main peak; lower-quality or double-peak calls are CHECK, and very low quality is set aside. All cut-offs (also good-base Q 20, homopolymer length, mixed-template share, failed-read length, trimming limit) are in JUDGEMENT THRESHOLDS; changed values are marked and stated in the methods text.
+- The trace viewer shows the reference, every read's chromatogram and the consensus base by base. Tap a difference to jump to its peaks; NEXT / PREVIOUS, go to position and three zoom levels.
+- Export the clone table and the list of differences (CSV, or copy to Excel), the consensus of every clone (FASTA), the trace around the selected difference as SVG or PNG for a slide, a printable report and a methods paragraph. No watermark; nothing is uploaded.
+- Example: pUC19 with a GFP insert and four clones (one clean, one with p.Y66H, one with a mixed peak, one with a failed read) opens on the first visit. SHOW ME HOW and the STEP-BY-STEP PDF GUIDE cover it as for the other piloted tools.
+
+### Site (sequences)
+- Homepage SECTION 11 entry and index; structured data lists 29 tools, every tool page says ALL 29 TOOLS; 404 index, `llms.txt`, sitemap, social card (`assets/og/sanger-verify.png`), About page sources, contact topic "11.1 Sanger Verifier".
+- Tested: 25 Node tests (the .ab1 reader against Biopython on three instrument files, alignment scores against Biopython's PairwiseAligner in 42 cases, trimming, orientation, origin-crossing reads, amino-acid effects and verdicts) and 18 headless-browser tests (example verdicts, detail and viewer, stepping through differences, thresholds and reset, 中文, every export, uploading files, regrouping and removing reads, a broken file, reload, print, no horizontal scroll at 1440 / 834 / 390 px, no JS errors), plus the guided-tour tests for all four piloted tools.
+
 ## 2026-12-04
 
 ### Guided tours and step-by-step PDF guides (pilot: IC50, Breeding Planner, Panel Designer)
