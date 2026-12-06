@@ -2,6 +2,14 @@
 
 Newest first. One entry per working day; each line says what changed for someone using the site.
 
+## 2026-12-06
+
+### Guided tours on six more tools
+- **SHOW ME HOW** now sits under the title of the ELISA Standard Curve Analyzer (5.5), qPCR Relative Quantification (2.5), Flow Antibody Titration (7.2), DNA & RNA Normalization (2.8), Microscopy Nyquist Calculator (8.2) and Protocol Timeline Planner (10.1). Each walks through the page on its example, one box at a time: what to do, why it matters, and **DO IT FOR ME** where a step loads or opens something (open sample S5 in ELISA, the LPS_1 working in qPCR, a 1.5× camera adapter in Nyquist, the overnight primary in the timeline).
+- These six have the on-page tour only, no PDF guide yet.
+- Your own work on these pages is set aside while the tour runs and can be put back at the end, as on the other toured tools — including the titration, normalization and Nyquist pages, whose saved settings the tour did not cover before.
+- Tested: the guided-tour tests now run on all ten toured tools (every step finds its box, every action runs, own work put back, leaving halfway, phone width, no JS errors).
+
 ## 2026-12-05
 
 New tool: **Sanger Sequence Verifier (11.1)** in a new SECTION 11 — SEQUENCES.
