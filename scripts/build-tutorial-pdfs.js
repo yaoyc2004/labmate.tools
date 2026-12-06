@@ -172,7 +172,8 @@ ${steps}
 
 (async () => {
   const want = process.argv.slice(2);
-  const tools = fs.readdirSync(path.join(ROOT, "tools")).filter((t) => fs.existsSync(path.join(ROOT, "tools", t, "tutorial.js")) && (!want.length || want.includes(t)));
+  const tools = fs.readdirSync(path.join(ROOT, "tools")).filter((t) => fs.existsSync(path.join(ROOT, "tools", t, "tutorial.js")) && (!want.length || want.includes(t)))
+    .filter((t) => /^\s*pdf:/m.test(fs.readFileSync(path.join(ROOT, "tools", t, "tutorial.js"), "utf8")));   // tours without a PDF guide are skipped
   if (!tools.length) { console.error("No tool with a tutorial.js matched."); process.exit(1); }
   const srv = await serve();
   const port = srv.address().port;

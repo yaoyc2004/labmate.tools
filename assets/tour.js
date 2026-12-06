@@ -12,7 +12,8 @@
      results, trouble[[problem, fix]], own[] — the same steps with your own data.
    body / why / tip / intro are trusted HTML written in this repo.
 
-   While the tour runs, the page's own saved work (localStorage "labmate.*") is
+   While the tour runs, the page's own saved work (localStorage "labmate.*", and the
+   older "lm-<tool>-v1" keys) is
    set aside; at the end the user keeps the example or puts their work back. */
 (function () {
   "use strict";
@@ -49,7 +50,7 @@
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
-        if (k && k.indexOf("labmate.") === 0 && k.indexOf("labmate.tour") !== 0 && k !== "labmate.lang") o[k] = localStorage.getItem(k);
+        if (k && (k.indexOf("labmate.") === 0 || /^lm-.+-v\d+$/.test(k)) && k.indexOf("labmate.tour") !== 0 && k !== "labmate.lang") o[k] = localStorage.getItem(k);
       }
     } catch (e) {}
     return o;

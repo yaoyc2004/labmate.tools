@@ -1,5 +1,5 @@
 /* Guided tour (assets/tour.js) on every tool with a tutorial.js: the "new here?" strip and PDF link,
-   every step finds its box and runs its action, the user's own saved work is set aside and put back,
+   every step finds its box and runs its action (a tutorial without pdf: shows no PDF link), the user's own saved work is set aside and put back,
    "you left halfway" notice, Esc / arrow keys, phone width, no JS errors.
    Run from the repo root:  NODE_PATH=$(npm root -g) node tests/tour.test.js
    Needs Playwright with Chromium. */
@@ -39,8 +39,9 @@ const TOOLS = fs.readdirSync(path.join(ROOT, 'tools')).filter((t) => fs.existsSy
     await page.waitForTimeout(600);
     const cfg = await page.evaluate(() => ({ pdf: LMTour._cfg().pdf, n: LMTour._cfg().steps.length }));
 
-    await t(tool + ': strip with tour button and a PDF that exists', async () => {
+    await t(tool + ': strip with tour button' + (cfg.pdf ? ' and a PDF that exists' : ', no PDF link'), async () => {
       assert(await page.isVisible('#lmtStart'));
+      if (!cfg.pdf) { assert(!(await page.$('#lmtPdf')), 'PDF link without a PDF'); return; }
       const href = await page.getAttribute('#lmtPdf', 'href');
       assert.strictEqual(href, cfg.pdf);
       assert(fs.existsSync(path.join(ROOT, 'tools', tool, cfg.pdf)), cfg.pdf + ' missing — run scripts/build-tutorial-pdfs.js');
@@ -48,7 +49,7 @@ const TOOLS = fs.readdirSync(path.join(ROOT, 'tools')).filter((t) => fs.existsSy
     });
 
     // something of the user's own, to be set aside and put back
-    const mine = await page.evaluate(() => { localStorage.setItem('labmate.zzmine', 'x'); const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.indexOf('labmate.') === 0 && k.indexOf('labmate.tour') !== 0) o[k] = localStorage.getItem(k); } return o; });
+    const mine = await page.evaluate(() => { localStorage.setItem('labmate.zzmine', 'x'); const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if ((k.indexOf('labmate.') === 0 || /^lm-.+-v\d+$/.test(k)) && k.indexOf('labmate.tour') !== 0) o[k] = localStorage.getItem(k); } return o; });
 
     await t(tool + ': every step finds its box; NEXT runs each action', async () => {
       await page.click('#lmtStart');
@@ -70,7 +71,7 @@ const TOOLS = fs.readdirSync(path.join(ROOT, 'tools')).filter((t) => fs.existsSy
       assert(await page.isVisible('.lmt [data-a=restore]'));
       await Promise.all([page.waitForEvent('load'), page.click('.lmt [data-a=restore]')]);
       await page.waitForTimeout(400);
-      const now = await page.evaluate(() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.indexOf('labmate.') === 0 && k.indexOf('labmate.tour') !== 0) o[k] = localStorage.getItem(k); } return o; });
+      const now = await page.evaluate(() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if ((k.indexOf('labmate.') === 0 || /^lm-.+-v\d+$/.test(k)) && k.indexOf('labmate.tour') !== 0) o[k] = localStorage.getItem(k); } return o; });
       assert.strictEqual(now['labmate.zzmine'], 'x');
       assert.strictEqual(await page.evaluate((t) => localStorage.getItem('labmate.tour.snap.' + t), tool), null);
       assert(!(await page.isVisible('.lmt')));
