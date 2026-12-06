@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bacterial Growth Curve Analyzer — Growth Rate, Doubling Time &amp; Lag from Plate Reader OD600 | labmate.tools</title>
+<meta name="description" content="Free growth curve analysis in your browser: open the kinetic OD600 export from BioTek Gen5, Tecan, BMG or SoftMax Pro, tap the plate layout, and get µmax, doubling time, lag, max OD and AUC for every well and strain, with flags for no growth, contamination, diauxie and saturation. English and 中文.">
+<link rel="canonical" href="https://labmate.tools/tools/growth-curve/">
+<!-- seo:start -->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="labmate.tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Microbial Growth Curve Analyzer — free, in your browser | labmate.tools">
+<meta property="og:description" content="Kinetic plate reader export → blank → ln(OD) → µmax, doubling time, lag, max OD and AUC for every well, replicates averaged, and a flag for no growth, contamination, diauxie or saturation.">
+<meta property="og:url" content="https://labmate.tools/tools/growth-curve/">
+<meta property="og:image" content="https://labmate.tools/assets/og/growth-curve.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Microbial Growth Curve Analyzer — labmate.tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Microbial Growth Curve Analyzer — free, in your browser | labmate.tools">
+<meta name="twitter:description" content="Kinetic plate reader export → blank → ln(OD) → µmax, doubling time, lag, max OD and AUC for every well, replicates averaged, and a flag for no growth, contamination, diauxie or saturation.">
+<meta name="twitter:image" content="https://labmate.tools/assets/og/growth-curve.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://labmate.tools/tools/growth-curve/#app","name":"Microbial Growth Curve Analyzer","alternateName":["bacterial growth curve analysis","growth rate calculator OD600","doubling time from plate reader","lag time calculator","微生物生长曲线分析","细菌生长曲线","比生长速率 倍增时间 计算"],"url":"https://labmate.tools/tools/growth-curve/","description":"Free growth curve analysis in your browser: open the kinetic OD600 export from BioTek Gen5, Tecan, BMG or SoftMax Pro, tap the plate layout, and get µmax, doubling time, lag, max OD and AUC for every well and strain, with flags for no growth, contamination, diauxie and saturation.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Laboratory calculator","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Reads kinetic exports from BioTek Gen5, Tecan i-control and SparkControl, BMG MARS and SoftMax Pro, or any time × well table, CSV or .xlsx; 96- and 384-well plates","Tap or drag to set groups of replicate wells and medium blanks; paste a layout from Excel","Time-matched blank subtraction; contaminated blanks found and left out; optional path-length correction to 1 cm","Maximum specific growth rate (µmax) from the steepest ln(OD) window, doubling time, lag time (tangent method), max OD and area under the curve","Optional logistic and modified Gompertz fits","Every well's window shown on the curve and adjustable by dragging","Replicates averaged per group with SD and CV; µmax compared with a reference strain (Welch t-test)","Flags for no growth, contamination, diauxie, saturation, decline, noisy points and replicates that disagree; adjustable thresholds","Curves as SVG or PNG, per-well and per-group CSV, methods paragraph, re-openable record","English and Chinese interface"],"audience":{"@type":"Audience","audienceType":"Microbiologists, students and lab technicians who measure bacterial or yeast growth in plate readers"},"image":"https://labmate.tools/assets/og/growth-curve.png","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://labmate.tools/#org"},"isPartOf":{"@id":"https://labmate.tools/#website"},"dateModified":"2026-12-06"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Microbiology","item":"https://labmate.tools/#microbiology"},{"@type":"ListItem","position":3,"name":"Microbial Growth Curve Analyzer","item":"https://labmate.tools/tools/growth-curve/"}]},{"@type":"FAQPage","@id":"https://labmate.tools/tools/growth-curve/#faq","mainEntity":[{"@type":"Question","name":"How is the maximum growth rate (µmax) calculated?","acceptedAnswer":{"@type":"Answer","text":"From the natural log of the blanked OD. A straight line is fitted to every run of consecutive readings that spans one hour (at least 5 readings), using only readings above the detection limit and below 80% of the well's highest OD. The steepest line with R² ≥ 0.95 gives µmax in h⁻¹; doubling time = ln 2 ÷ µmax. The window is shaded on each well's curve and you can drag it."}},{"@type":"Question","name":"Why ln(OD) and not OD?","acceptedAnswer":{"@type":"Answer","text":"In exponential growth OD rises by the same factor in every time step, so ln(OD) rises in a straight line whose slope is the specific growth rate. On a linear OD scale the curve keeps getting steeper and there is no single slope to read."}},{"@type":"Question","name":"How is the lag time defined?","acceptedAnswer":{"@type":"Answer","text":"By the tangent method (Zwietering et al., 1990): the time where the straight line through the µmax window, extended backwards, crosses the starting ln(OD). It is reported from the first reading. If the culture is already growing at the first reading the lag is 0 and flagged."}},{"@type":"Question","name":"Do I need blank wells?","acceptedAnswer":{"@type":"Answer","text":"Yes, ideally: wells with medium only, on the same plate. Their mean at each time point is subtracted, which also removes slow drifts from condensation or evaporation. A blank that grows is flagged as contaminated and left out. Without blanks the tool subtracts each well's own first readings, which keeps the growth rate but makes the lag and the starting OD less accurate."}},{"@type":"Question","name":"Why is my max OD lower than in a cuvette?","acceptedAnswer":{"@type":"Answer","text":"A 96-well plate is read through the liquid, so the path is the liquid height (about 0.6 cm for 200 µL), not 1 cm. Turn on path-length correction to scale to 1 cm. Above an OD of about 1 most plate readers are no longer linear, so dense cultures read too low; the tool flags wells that pass the threshold you set. Growth rates are unaffected by a constant path length."}},{"@type":"Question","name":"Is my data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Files are read and analysed in your browser and never sent anywhere; there is no account. Your layout and settings stay on this device until you press CLEAR; the readings are not kept after you close the page unless you save a record."}}]},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://labmate.tools/contact/","availableLanguage":"en"},"sameAs":["https://www.linkedin.com/company/labmate-tools/"],"description":"Independent, vendor-neutral maker of free browser-based calculators and bench tools for life science labs."},{"@type":"WebSite","@id":"https://labmate.tools/#website","name":"labmate.tools","alternateName":["The Lab Toolbox","labmatetools.com"],"url":"https://labmate.tools/","description":"Free in-browser calculators and bench tools for life science labs.","publisher":{"@id":"https://labmate.tools/#org"},"inLanguage":"en"}]}
+</script>
+<!-- seo:end -->
+<meta name="theme-color" content="#F2EDDF">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/calc.css?v=3">
+<link rel="stylesheet" href="../../assets/more.css?v=3">
+<link rel="stylesheet" href="../qpcr/qpcr.css?v=1">
+<link rel="stylesheet" href="../elisa/elisa.css?v=1">
+<link rel="stylesheet" href="../ic50/ic50.css?v=2">
+<link rel="stylesheet" href="growth.css?v=1">
+<link rel="stylesheet" href="../../assets/tour.css?v=1">
+<script>/* language before first paint: ?lang=, then the saved choice, then the browser */
+(function () {
+  var l = null;
+  try { var q = new URLSearchParams(location.search).get("lang"); if (q === "zh" || q === "en") l = q; } catch (e) {}
+  if (!l) { try { l = localStorage.getItem("labmate.lang"); } catch (e) {} }
+  if (l !== "zh" && l !== "en") l = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  document.documentElement.setAttribute("data-lang", l);
+  if (l === "zh") document.documentElement.lang = "zh-CN";
+})();</script>
+</head>
+<body class="el-empty">
+
+<header class="lm-top">
+  <a class="lm-brand" href="../../" aria-label="labmate.tools home">
+    <svg width="24" height="28" viewBox="0 0 26 30" aria-hidden="true"><rect x="5" y="1.5" width="10" height="3" fill="#17403D"/><path d="M6.5 4.5 V22 a3.5 3.5 0 0 0 7 0 V4.5" fill="none" stroke="#17403D" stroke-width="1.8"/><path d="M7.4 14 H12.6 V22 a2.6 2.6 0 0 1 -5.2 0 Z" fill="#2E9E5B"/><circle cx="20" cy="22" r="5.5" fill="#2E9E5B"/><path d="M17.4 22.1 l1.8 1.8 l3.4 -3.6" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></svg>
+    <span class="lm-word">labmate<i></i>tools</span>
+  </a>
+  <span class="lm-crumb">/ 12.1 GROWTH</span>
+  <span class="lm-spacer"></span>
+  <div class="lm-seg el-lang" role="group" aria-label="Language / 语言" id="langSeg"><button type="button" data-v="en" lang="en">EN</button><button type="button" data-v="zh" lang="zh-CN">中文</button></div>
+  <button type="button" class="lm-link" id="clear" data-zh="清空">CLEAR</button>
+  <a class="lm-link el-hide-s" href="../../#microbiology" data-zh="全部工具">ALL TOOLS</a>
+</header>
+
+<main class="lm-page">
+  <div class="lm-head">
+    <figure class="lm-fig" aria-hidden="true">
+      <figcaption>FIG. 12.1</figcaption>
+      <svg width="140" height="64" viewBox="0 0 140 64">
+        <path d="M6 58 H92 M6 58 V4" stroke="#1B2224" stroke-width="1.4" fill="none"/>
+        <path d="M8 55 C22 55 26 54 32 46 C38 36 42 16 52 11 C60 8 74 8 90 8" fill="none" stroke="#257DE0" stroke-width="1.8"/>
+        <path d="M8 56 C30 56 36 55 44 48 C52 40 56 26 64 21 C72 17 80 17 90 17" fill="none" stroke="#F47230" stroke-width="1.8"/>
+        <path d="M8 56 H90" fill="none" stroke="#8A918C" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <rect x="31" y="4" width="11" height="54" fill="#257DE0" fill-opacity=".1"/>
+        <path d="M24 60 L50 2" stroke="#257DE0" stroke-width="0.9" stroke-dasharray="3 2"/>
+        <g stroke="#1B2224" stroke-width="0.9"><rect x="102" y="8" width="32" height="48" fill="#fff"/><path d="M102 20 H134 M102 32 H134 M102 44 H134 M110 8 V56 M118 8 V56 M126 8 V56"/></g>
+        <g fill="none" stroke-width="1.1"><path d="M103 18 C106 18 106 11 109 10" stroke="#257DE0"/><path d="M111 18 C114 18 114 11 117 10" stroke="#257DE0"/><path d="M103 30 C107 30 107 25 109 24" stroke="#F47230"/><path d="M111 30 C115 30 115 25 117 24" stroke="#F47230"/><path d="M119 30 H125" stroke="#8A918C"/></g>
+      </svg>
+    </figure>
+    <div>
+      <h1 data-zh="微生物生长曲线分析">Microbial Growth Curve Analyzer</h1>
+      <p class="lm-lede" data-zh="把酶标仪的动力学 OD600 导出文件拖进来（BioTek Gen5、Tecan、BMG、SoftMax Pro 都行），在板图上点出菌株或条件的复孔和空白孔，每个孔都会算出最大比生长速率 µmax、倍增时间、迟滞期、最大 OD 和曲线下面积，复孔自动汇总均值和 SD。未生长、空白污染、二次生长（diauxie）、OD 饱和、复孔不一致都会直接标出来；每个孔用来算 µmax 的对数期窗口都画在曲线上，可以拖动调整。全部在浏览器里完成，不上传、不注册。">Drop the kinetic OD600 export from your plate reader (BioTek Gen5, Tecan, BMG, SoftMax Pro), tap which wells hold which strain or condition and which are medium blanks, and every well gets its maximum specific growth rate (µmax), doubling time, lag, max OD and area under the curve, with replicates averaged. Wells that didn't grow, blanks that did, two-phase (diauxic) growth, saturated ODs and replicates that disagree are flagged — and the exponential window behind each µmax is drawn on the curve, where you can drag it. Nothing leaves your browser; no account.</p>
+    </div>
+  </div>
+
+  <!-- 1 · load -->
+  <h2 class="lm-bar el-noprint"><span data-zh="1 · 读数">1 · READINGS</span> <small data-zh="第 12 部分 — 微生物 · 12.1">SECTION 12 — MICROBIOLOGY · 12.1</small></h2>
+  <div class="lm-sheet el-noprint">
+    <div class="pp-example" id="exampleNote" hidden data-zh="正在显示示例：模拟的大肠杆菌 96 孔板，OD600 每 10 分钟读一次、共 18 小时、37 °C。A–C 行和 D–F 行各有 4 组，每组 3 列 × 3 行共 9 个复孔（野生型、两个突变株、加氨苄、葡萄糖+乳糖二次生长、TB 培养基饱和、一株有一个复孔异常、亚 MIC 环丙沙星后裂解），G 行是培养基空白（G12 被污染），H 行没用。打开或粘贴你自己的文件即可替换。">Showing an example: a simulated E. coli plate, OD600 every 10 min for 18 h at 37 °C. Rows A–C and D–F hold four groups each, 3 columns × 3 rows = 9 replicate wells per group (wild type, two mutants, ampicillin, a glucose + lactose diauxie, TB that saturates, an isolate with one odd replicate, and sub-MIC ciprofloxacin with lysis); row G is medium blanks (G12 is contaminated); row H is unused. Open or paste your own file to replace it.</div>
+    <div class="qp-load">
+      <label class="qp-drop" id="drop">
+        <input type="file" id="fileIn" accept=".csv,.tsv,.txt,.xlsx,.json,text/csv,text/plain">
+        <b data-zh="打开或拖入酶标仪的动力学导出文件">OPEN OR DROP THE KINETIC PLATE READER EXPORT</b>
+        <span data-zh=".csv · .txt · .xlsx — 时间 × 孔的表格，96 孔或 384 孔">.csv · .txt · .xlsx — a time × well table, 96 or 384 wells</span>
+        <span class="qp-inst-list">BioTek Gen5 · Tecan i-control / SparkControl · BMG MARS · SoftMax Pro · any time × well CSV</span>
+      </label>
+      <div class="qp-load-side">
+        <button type="button" class="btn" id="example" data-zh="试试示例">TRY THE EXAMPLE</button>
+        <a class="lm-link" href="example-gen5.txt" download data-zh="示例文件">EXAMPLE FILE</a>
+        <p class="cs-hint"><span data-zh="读不对你的酶标仪文件？">File not read right?</span> <a href="../../contact/?topic=growth-curve" data-zh="告诉我们">Tell us</a><span data-zh="，我们会修好。"> and we'll fix it.</span></p>
+      </div>
+    </div>
+    <details class="pp-paste qp-paste" id="pasteBox">
+      <summary><span class="presets-k" data-zh="粘贴表格">PASTE A TABLE</span> <span data-zh="从 Excel 复制：第一列时间，第一行孔号（A1、A2 …），或者孔号在第一列、时间在第一行">From Excel: time in the first column and well names (A1, A2 …) across the top — or wells down the first column and times across</span></summary>
+      <div class="qp-paste-body">
+        <textarea id="pasteText" rows="8" spellcheck="false" placeholder="Time (h)	A1	A2	A3	…
+0	0.091	0.090	0.090	…
+0.167	0.092	0.093	0.094	…
+…"></textarea>
+        <div>
+          <p class="cs-hint" data-zh="时间可以是 0:10:00、10 min、600（表头写明单位，如 Time [s]）或小时数。逗号小数点会被识别；OVRFLW、Over 等溢出标记按饱和处理。">Times can be 0:10:00, 10 min, 600 (with the unit in the header, e.g. Time [s]) or hours. Decimal commas are read; overflow marks such as OVRFLW or Over count as saturated readings.</p>
+          <button type="button" class="btn" id="pasteUse" data-zh="使用这个表格">USE THIS TABLE</button>
+        </div>
+      </div>
+    </details>
+    <div class="qp-msg" id="loadMsg" role="status"></div>
+    <div class="el-blocks el-needs" id="readBox">
+      <label id="tableWrap"><span class="presets-k" data-zh="读数">READ</span><select id="tableSel"></select></label>
+      <label id="unitWrap"><span class="presets-k" data-zh="时间单位">TIME UNIT</span>
+        <select id="unitSel"><option value="s" data-zh="秒">seconds</option><option value="min" data-zh="分钟">minutes</option><option value="h" data-zh="小时">hours</option><option value="d" data-zh="天（Excel 时间）">days (Excel time)</option></select></label>
+      <label id="ivWrap"><span class="presets-k" data-zh="读数间隔（分钟）">INTERVAL (MIN)</span><input type="text" class="pp-in qp-num" id="ivIn" inputmode="decimal"></label>
+      <span class="el-src" id="srcInfo"></span>
+    </div>
+  </div>
+
+  <!-- 2 · layout -->
+  <h2 class="lm-bar el-needs el-noprint"><span data-zh="2 · 板布局">2 · LAYOUT</span> <small data-zh="点出各组复孔 · 空白">TAP THE REPLICATE GROUPS · BLANKS</small></h2>
+  <div class="lm-sheet el-needs el-noprint" id="layoutSheet">
+    <div class="el-tools">
+      <div class="dt-opt"><span class="presets-k" id="brushLabel" data-zh="点选或拖选设为">TAP OR DRAG TO SET</span>
+        <div class="lm-seg el-brush gc-brush" role="group" aria-labelledby="brushLabel" id="brushSeg">
+          <button type="button" data-v="grp" data-zh="组（复孔）">GROUP</button><button type="button" data-v="blk" data-zh="空白（只有培养基）">BLANK (MEDIUM)</button><button type="button" data-v="off" data-zh="不用">NOT USED</button></div></div>
+      <label class="el-sel gc-gsel"><span class="presets-k" data-zh="组">GROUP</span><select id="gidSel"></select></label>
+      <p class="cs-hint ic-hint" id="brushHint"></p>
+    </div>
+    <div class="el-plate-wrap">
+      <div class="el-plate gc-plate" id="plate" role="grid" aria-label="Plate layout"></div>
+    </div>
+    <div class="qp-legend el-legend" id="legend"></div>
+    <div class="el-preset">
+      <span class="presets-k" data-zh="常用布局">COMMON LAYOUTS</span>
+      <select id="presetSel">
+        <option value="trip" data-zh="3 × 3 方块：A–C 和 D–F 行，每 3 列一组（共 8 组，每组 9 孔）；G 行空白">3 × 3 blocks: rows A–C and D–F, every 3 columns one group (8 groups of 9 wells); row G blank</option>
+        <option value="cols" data-zh="每列一组（A–G 行为复孔）；H 行空白">Each column one group (rows A–G replicates); row H blank</option>
+        <option value="rows" data-zh="每行一组（第 1–11 列为复孔）；第 12 列空白">Each row one group (columns 1–11 replicates); column 12 blank</option>
+        <option value="hint" data-zh="按文件里的 Content / 样品名">From the file's Content / sample names</option>
+      </select>
+      <button type="button" class="lm-link" id="presetUse" data-zh="套用">APPLY</button>
+      <button type="button" class="lm-link" id="layoutOpen" data-zh="粘贴布局">PASTE A LAYOUT</button>
+      <button type="button" class="lm-link" id="layoutClear" data-zh="清空布局">CLEAR LAYOUT</button>
+    </div>
+    <div class="el-names" id="layoutBox" hidden>
+      <textarea id="layoutText" rows="6" spellcheck="false" placeholder="	1	2	3	4	…
+A	WT	WT	WT	ΔsdhA	…
+B	WT	WT	WT	ΔsdhA	…
+…
+G	blank	blank	blank	blank	…"></textarea>
+      <p class="cs-hint" data-zh="从 Excel 复制板图（8 行 × 12 列或 16 × 24，带不带 A–H / 1–12 标签都行）。同名的孔为一组；写 blank、BLK、medium、空白 的孔是空白；空格不用。">Copy the plate map from Excel (8 × 12 or 16 × 24, with or without the A–H / 1–12 labels). Wells with the same name form a group; blank, BLK, medium or 空白 marks a blank; empty cells are not used.</p>
+      <button type="button" class="btn" id="layoutUse" data-zh="使用这个布局">USE THIS LAYOUT</button>
+    </div>
+    <div class="presets-k"><span data-zh="组">GROUPS</span> <span class="dt-count" id="grpCount"></span> <button type="button" class="lm-link" id="addGrp" data-zh="+ 新组">+ NEW GROUP</button></div>
+    <div class="mm-wrap">
+      <table class="pp-table gc-grp-t">
+        <thead><tr><th>ID</th><th data-zh="名称（菌株、条件）">NAME (STRAIN, CONDITION)</th><th data-zh="孔">WELLS</th><th></th></tr></thead>
+        <tbody id="grpRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3 · settings -->
+  <h2 class="lm-bar el-needs el-noprint"><span data-zh="3 · 设置">3 · SETTINGS</span> <small data-zh="扣空白 · 光程 · µmax 窗口 · 模型">BLANK · PATH LENGTH · µMAX WINDOW · MODELS</small></h2>
+  <div class="lm-sheet el-needs el-noprint" id="setSheet">
+    <div class="el-opts">
+      <div class="dt-opt"><span class="presets-k" id="blankLabel" data-zh="扣除空白">SUBTRACT</span>
+        <div class="lm-seg" role="group" aria-labelledby="blankLabel" id="blankSeg"><button type="button" data-v="plate" data-zh="空白孔（逐时间点）">BLANK WELLS (PER TIME POINT)</button><button type="button" data-v="start" data-zh="各孔自己的起点">EACH WELL'S START</button><button type="button" data-v="const" data-zh="固定值">A CONSTANT</button><button type="button" data-v="none" data-zh="不扣除">NOTHING</button></div></div>
+      <label class="el-sel" id="constWrap"><span class="presets-k" data-zh="空白 OD">BLANK OD</span><input type="text" class="pp-in qp-num" id="constIn" inputmode="decimal" placeholder="0.088"></label>
+    </div>
+    <div class="el-opts">
+      <div class="dt-opt"><span class="presets-k" id="pathLabel" data-zh="光程">PATH LENGTH</span>
+        <div class="lm-seg" role="group" aria-labelledby="pathLabel" id="pathSeg"><button type="button" data-v="off" data-zh="按读数（孔板）">AS READ (PLATE)</button><button type="button" data-v="on" data-zh="换算到 1 cm">CONVERT TO 1 cm</button></div></div>
+      <label class="el-sel gc-path"><span class="presets-k" data-zh="每孔体积 (µL)">VOLUME (µL)</span><input type="text" class="pp-in qp-num" id="volIn" inputmode="decimal"></label>
+      <label class="el-sel gc-path"><span class="presets-k" data-zh="孔板">PLATE</span>
+        <select id="areaSel">
+          <option value="96" data-zh="96 孔平底（0.32 cm²）">96-well flat (0.32 cm²)</option>
+          <option value="96h" data-zh="96 孔半面积（0.16 cm²）">96-well half-area (0.16 cm²)</option>
+          <option value="384" data-zh="384 孔（0.056 cm²）">384-well (0.056 cm²)</option>
+          <option value="48" data-zh="48 孔（0.95 cm²）">48-well (0.95 cm²)</option>
+          <option value="24" data-zh="24 孔（1.9 cm²）">24-well (1.9 cm²)</option>
+        </select></label>
+      <span class="el-src gc-path" id="pathInfo"></span>
+    </div>
+    <div class="el-opts">
+      <label class="el-sel"><span class="presets-k" data-zh="µmax 窗口（小时）">µMAX WINDOW (H)</span><input type="text" class="pp-in qp-num" id="winIn" inputmode="decimal"></label>
+      <div class="dt-opt"><span class="presets-k" id="modelLabel" data-zh="模型拟合">MODEL FITS</span>
+        <div class="lm-seg" role="group" aria-labelledby="modelLabel" id="modelSeg"><button type="button" data-v="off" data-zh="不拟合">OFF</button><button type="button" data-v="on" data-zh="Logistic + Gompertz">LOGISTIC + GOMPERTZ</button></div></div>
+      <label class="el-sel"><span class="presets-k" data-zh="AUC 截止（小时）">AUC UP TO (H)</span><input type="text" class="pp-in qp-num" id="aucIn" inputmode="decimal" placeholder="end"></label>
+      <label class="el-sel"><span class="presets-k" data-zh="参照组">REFERENCE GROUP</span><select id="refSel"></select></label>
+    </div>
+    <details class="pp-paste qp-paste ic-th" id="thBox">
+      <summary><span class="presets-k" data-zh="判定阈值">JUDGEMENT THRESHOLDS</span> <span id="thSum"></span></summary>
+      <div class="ic-th-g">
+        <label><span data-zh="未生长：ΔOD 低于">NO GROWTH: ΔOD BELOW</span><span><input type="text" class="pp-in qp-num" data-th="noGrowth" inputmode="decimal"></span></label>
+        <label><span data-zh="空白污染：ΔOD 达到">BLANK CONTAMINATED: ΔOD FROM</span><span><input type="text" class="pp-in qp-num" data-th="contam" inputmode="decimal"></span></label>
+        <label><span data-zh="µmax 窗口 R² 至少">µMAX WINDOW R² AT LEAST</span><span><input type="text" class="pp-in qp-num" data-th="r2" inputmode="decimal"></span></label>
+        <label><span data-zh="窗口至少几个读数">WINDOW: AT LEAST</span><span><input type="text" class="pp-in qp-num" data-th="minPts" inputmode="numeric"> <small data-zh="个读数">readings</small></span></label>
+        <label><span data-zh="饱和 / 非线性：原始 OD 达到">SATURATED: RAW OD FROM</span><span><input type="text" class="pp-in qp-num" data-th="satOD" inputmode="decimal"></span></label>
+        <label><span data-zh="窗口只用到最大 OD 的">WINDOW USES OD UP TO</span><span><input type="text" class="pp-in qp-num" data-th="satFrac" inputmode="decimal"> <small data-zh="× 最大 OD">× MAX OD</small></span></label>
+        <label><span data-zh="检测下限（扣空白后 OD）">DETECTION LIMIT (BLANKED OD)</span><span><input type="text" class="pp-in qp-num" data-th="lod" inputmode="decimal"></span></label>
+        <label><span data-zh="二次生长：第二个速率峰达到">DIAUXIE: 2ND RATE PEAK FROM</span><span><input type="text" class="pp-in qp-num" data-th="diaux" inputmode="decimal"> <small data-zh="% 第一个峰">% OF 1ST</small></span></label>
+        <label><span data-zh="下降 / 裂解：比最大 OD 低">DECLINE: BELOW MAX BY</span><span><input type="text" class="pp-in qp-num" data-th="decline" inputmode="decimal"> <small>%</small></span></label>
+        <label><span data-zh="空白漂移超过">BLANK DRIFT ABOVE</span><span><input type="text" class="pp-in qp-num" data-th="evap" inputmode="decimal"> <small>OD</small></span></label>
+        <label><span data-zh="噪点：偏离超过">NOISY POINT: OFF BY</span><span><input type="text" class="pp-in qp-num" data-th="spike" inputmode="decimal"> <small data-zh="倍稳健 SD">× ROBUST SD</small></span></label>
+        <label><span data-zh="模型与窗口 µ 相差超过">MODEL vs WINDOW µ ABOVE</span><span><input type="text" class="pp-in qp-num" data-th="modelDiff" inputmode="decimal"> <small>%</small></span></label>
+      </div>
+      <p class="cs-hint"><button type="button" class="lm-link" id="thReset" data-zh="恢复默认值">RESET TO DEFAULTS</button> <span data-zh="默认值：ΔOD 0.05、污染 0.05、R² 0.95、5 个读数、OD 1.0、0.8 × 最大 OD、0.005、25%、20%、0.03、5、30%。改过的阈值会保存在这个浏览器里，也会写进记录和方法段落。">Defaults: ΔOD 0.05, contamination 0.05, R² 0.95, 5 readings, OD 1.0, 0.8 × max OD, 0.005, 25%, 20%, 0.03, 5, 30%. Changed thresholds are kept in this browser and written into the record and the methods paragraph.</span></p>
+    </details>
+  </div>
+
+  <!-- 4 · results -->
+  <h2 class="lm-bar"><span data-zh="4 · 结果">4 · RESULTS</span> <small data-zh="µmax · 倍增时间 · 迟滞期 · 能不能信">µMAX · DOUBLING TIME · LAG · CAN YOU TRUST IT</small></h2>
+  <div class="lm-sheet">
+    <div class="el-wait" id="wait" data-zh="打开或粘贴读数，或者先试试示例。">Open or paste your readings, or try the example first.</div>
+    <ul class="dt-work-flags qp-warn" id="warnings"></ul>
+    <div class="el-summary el-needs" id="summary"></div>
+    <div class="gc-chart-tools el-needs el-noprint">
+      <div class="dt-opt"><span class="presets-k" id="scaleLabel" data-zh="纵轴">Y AXIS</span>
+        <div class="lm-seg" role="group" aria-labelledby="scaleLabel" id="scaleSeg"><button type="button" data-v="lin">OD</button><button type="button" data-v="log" data-zh="OD（对数）">OD (LOG)</button></div></div>
+      <div class="dt-opt"><span class="presets-k" id="showLabel" data-zh="显示">SHOW</span>
+        <div class="lm-seg" role="group" aria-labelledby="showLabel" id="showSeg"><button type="button" data-v="mean" data-zh="组均值 ± SD">GROUP MEAN ± SD</button><button type="button" data-v="wells" data-zh="每个孔">EVERY WELL</button></div></div>
+    </div>
+    <figure class="el-chart gc-chart el-needs" id="chart"></figure>
+    <div class="mm-wrap el-needs">
+      <table class="pp-table el-res gc-res">
+        <thead><tr><th data-zh="组">GROUP</th><th class="n">n</th><th class="n"><span data-zh="µmax">µMAX</span> <small>h⁻¹</small></th><th class="n"><span data-zh="倍增时间">DOUBLING</span> <small>min</small></th><th class="n"><span data-zh="迟滞期">LAG</span> <small>h</small></th><th class="n"><span data-zh="最大 OD">MAX OD</span></th><th class="n">AUC <small>OD·h</small></th><th class="n" id="relHead"><span data-zh="相对 µ">REL. µ</span></th><th data-zh="判定">VERDICT</th></tr></thead>
+        <tbody id="resRows"></tbody>
+      </table>
+    </div>
+    <p class="cs-hint pp-hint el-needs el-noprint" data-zh="点一组看每个孔；点一个孔看它的曲线，拖动蓝色窗口的两边可以改用来算 µmax 的对数期。">Tap a group to see its wells; tap a well for its curve, where you can drag the edges of the blue window to change the exponential phase used for µmax.</p>
+    <div class="ic-detail el-needs" id="detail" aria-live="polite"></div>
+
+    <div class="presets-k qp-gap el-needs" data-zh="板图概览（颜色 = 判定，点孔查看）">PLATE OVERVIEW (COLOUR = VERDICT, TAP A WELL)</div>
+    <div class="el-plate-wrap el-needs"><div class="el-plate gc-plate gc-map" id="map" role="grid" aria-label="Plate overview"></div></div>
+    <div class="qp-legend el-legend el-needs" id="mapLegend"></div>
+    <figure class="el-chart gc-dots el-needs" id="dots"></figure>
+
+    <div class="ans-actions dt-actions el-needs el-noprint">
+      <button type="button" class="btn" id="copy" data-zh="复制结果表">COPY TABLE</button>
+      <button type="button" class="lm-link" id="csvGroups" data-zh="各组 CSV">GROUPS CSV</button>
+      <button type="button" class="lm-link" id="csvWells" data-zh="各孔 CSV">WELLS CSV</button>
+      <button type="button" class="lm-link" id="csvCurves" data-zh="扣空白后曲线 CSV">BLANKED CURVES CSV</button>
+      <button type="button" class="lm-link" id="svg" data-zh="曲线 SVG">CURVES SVG</button>
+      <button type="button" class="lm-link" id="png" data-zh="曲线 PNG">CURVES PNG</button>
+      <button type="button" class="lm-link" id="svgDots" data-zh="µmax 点图 SVG">µMAX PLOT SVG</button>
+      <button type="button" class="lm-link" id="print" data-zh="打印报告 / PDF">PRINT REPORT / PDF</button>
+      <button type="button" class="lm-link" id="copyMethods" data-zh="复制方法段落">COPY METHODS</button>
+      <button type="button" class="lm-link" id="json" title="Readings, layout, settings and results in one file you can open here again" data-zh="保存记录 (.json)">SAVE RECORD (.json)</button>
+      <span class="btn-copied" id="copied" role="status"></span>
+    </div>
+
+    <details class="el-meta el-needs" id="metaBox">
+      <summary><span class="presets-k" data-zh="报告信息">FOR THE REPORT</span> <span data-zh="菌种、培养基、温度、操作人——会写进方法段落、报告和记录">organism, medium, temperature, operator — used in the methods paragraph, the report and the record</span></summary>
+      <div class="el-meta-g">
+        <label><span data-zh="菌种 / 菌株">ORGANISM</span><input type="text" class="pp-in" id="mOrg" placeholder="E. coli K-12 MG1655"></label>
+        <label><span data-zh="培养基">MEDIUM</span><input type="text" class="pp-in" id="mMed" placeholder="LB"></label>
+        <label><span data-zh="温度 / 振荡">TEMPERATURE / SHAKING</span><input type="text" class="pp-in" id="mTemp" placeholder="37 °C, double orbital"></label>
+        <label><span data-zh="读板仪">READER</span><input type="text" class="pp-in" id="mReader" placeholder="Synergy H1"></label>
+        <label><span data-zh="操作人">OPERATOR</span><input type="text" class="pp-in" id="mOp"></label>
+        <label><span data-zh="实验日期">RUN DATE</span><input type="text" class="pp-in" id="mDate" placeholder="2026-12-06"></label>
+        <label class="el-meta-w"><span data-zh="备注">NOTES</span><input type="text" class="pp-in" id="mNotes"></label>
+      </div>
+    </details>
+    <div class="qp-methods el-needs">
+      <div class="presets-k" data-zh="方法段落——请对照你的实际操作核对">METHODS PARAGRAPH — check it against what you did</div>
+      <p id="methods"></p>
+    </div>
+    <p class="el-algo el-needs" id="algo"></p>
+  </div>
+
+  <section class="lm-about">
+    <div class="lm-sec" data-zh="关于这个工具">ABOUT THIS TOOL</div>
+    <div class="lm-cols i18n-en">
+      <div>
+        <h2>How to use</h2>
+        <ol class="lm-num">
+          <li>Export the kinetic run from the reader software as text, CSV or .xlsx and drop it here. If the file has several reads (e.g. OD600 and GFP), pick the OD read under <b>READ</b>.</li>
+          <li>Set the <b>layout</b>: choose GROUP and drag across the replicate wells of one strain or condition, then <b>+ NEW GROUP</b> for the next. Mark medium-only wells as BLANK. A common layout or a plate map pasted from Excel does it in one go.</li>
+          <li>Check the <b>settings</b>: blank wells per time point is best; convert to 1 cm only if you need cuvette-equivalent ODs. The µmax window is 1 hour by default.</li>
+          <li>Read the <b>results</b>: µmax, doubling time, lag, max OD and AUC per group (mean ± SD). Tap a group, then a well, to see the curve and the window; drag the window if it sits in the wrong place, or exclude a bad well.</li>
+          <li>Export the curves (SVG/PNG), the CSVs and the methods paragraph, or save a record to reopen later.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>The formulas</h2>
+        <div class="formula">
+          <span class="eq">ln OD(t) = a + µ<sub>max</sub> · t &nbsp;(steepest 1-h window)</span>
+          <table>
+            <tr><td>OD</td><td>reading − mean of the blank wells at the same time point</td></tr>
+            <tr><td>µ<sub>max</sub></td><td>maximum specific growth rate, h⁻¹ (slope of ln OD)</td></tr>
+            <tr><td>t<sub>d</sub></td><td>doubling time = ln 2 ÷ µ<sub>max</sub></td></tr>
+            <tr><td>λ</td><td>lag = (ln OD<sub>0</sub> − a) ÷ µ<sub>max</sub> − t<sub>0</sub></td></tr>
+            <tr><td>AUC</td><td>Σ (t<sub>i+1</sub> − t<sub>i</sub>)(OD<sub>i</sub> + OD<sub>i+1</sub>) ÷ 2</td></tr>
+          </table>
+        </div>
+        <p class="example"><b>Example.</b> Blanked OD 0.040 at 2.0 h and 0.168 at 3.0 h: µ = (ln 0.168 − ln 0.040) ÷ 1 h = (−1.784 + 3.219) ÷ 1 = <b>1.435 h⁻¹</b>; doubling time = 0.693 ÷ 1.435 h = 0.483 h = <b>29 min</b>. Starting OD 0.0038: lag = (ln 0.0038 − ln 0.040) ÷ 1.435 + 2.0 = (−5.573 + 3.219) ÷ 1.435 + 2.0 = <b>0.36 h</b>.</p>
+        <h2>Good to know</h2>
+        <ol class="lm-num">
+          <li>Free, no account, not tied to any reader. Files are read in your browser and never uploaded; your layout and settings stay on this device until you press CLEAR.</li>
+          <li>Each well is analysed on its own and the groups are averaged from the wells, so a doubling time comes from the mean µmax, never from averaged curves.</li>
+          <li>The tool never drops a well by itself: replicates that disagree and noisy points are flagged, and you decide.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="lm-cols i18n-zh" lang="zh-CN">
+      <div>
+        <h2>使用步骤</h2>
+        <ol class="lm-num">
+          <li>在读板软件里把动力学数据导出为文本、CSV 或 .xlsx，拖到这里。文件里有几个读数（比如 OD600 和 GFP）时，在<b>“读数”</b>里选 OD 那一个。</li>
+          <li>设定<b>板布局</b>：选“组”，拖过同一个菌株或条件的复孔，再点<b>“+ 新组”</b>做下一组。只有培养基的孔标为“空白”。常用布局或者从 Excel 粘贴的板图可以一次设好。</li>
+          <li>检查<b>设置</b>：扣空白最好用“空白孔（逐时间点）”；需要和比色皿可比的 OD 时才换算到 1 cm。µmax 窗口默认 1 小时。</li>
+          <li>查看<b>结果</b>：每组的 µmax、倍增时间、迟滞期、最大 OD 和 AUC（均值 ± SD）。点一组再点一个孔，可以看到曲线和窗口；窗口位置不对就拖动它，坏孔可以排除。</li>
+          <li>导出曲线（SVG/PNG）、CSV 和方法段落，或者保存记录以后再打开。</li>
+        </ol>
+      </div>
+      <div>
+        <h2>公式</h2>
+        <div class="formula">
+          <span class="eq">ln OD(t) = a + µ<sub>max</sub> · t &nbsp;（最陡的 1 小时窗口）</span>
+          <table>
+            <tr><td>OD</td><td>读数 − 同一时间点空白孔的均值</td></tr>
+            <tr><td>µ<sub>max</sub></td><td>最大比生长速率，h⁻¹（ln OD 的斜率）</td></tr>
+            <tr><td>t<sub>d</sub></td><td>倍增时间 = ln 2 ÷ µ<sub>max</sub></td></tr>
+            <tr><td>λ</td><td>迟滞期 = (ln OD<sub>0</sub> − a) ÷ µ<sub>max</sub> − t<sub>0</sub></td></tr>
+            <tr><td>AUC</td><td>Σ (t<sub>i+1</sub> − t<sub>i</sub>)(OD<sub>i</sub> + OD<sub>i+1</sub>) ÷ 2</td></tr>
+          </table>
+        </div>
+        <p class="example"><b>例子。</b>扣空白后 2.0 小时 OD 0.040，3.0 小时 0.168：µ = (ln 0.168 − ln 0.040) ÷ 1 h = (−1.784 + 3.219) ÷ 1 = <b>1.435 h⁻¹</b>；倍增时间 = 0.693 ÷ 1.435 h = 0.483 h = <b>29 分钟</b>。起始 OD 0.0038：迟滞期 = (ln 0.0038 − ln 0.040) ÷ 1.435 + 2.0 = (−5.573 + 3.219) ÷ 1.435 + 2.0 = <b>0.36 小时</b>。</p>
+        <h2>须知</h2>
+        <ol class="lm-num">
+          <li>免费、免登录，不绑定任何读板仪。文件在浏览器里读取，从不上传；板布局和设置保存在本机，按“清空”即删除。</li>
+          <li>每个孔单独分析，组的结果由各孔平均得到；倍增时间来自平均 µmax，而不是平均后的曲线。</li>
+          <li>工具不会自己剔除任何孔：复孔不一致和噪点只做标记，由你决定。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+<!-- ref:start -->
+<section class="lm-ref" id="reference" aria-label="Reference">
+  <div class="i18n-en">
+  <div class="lm-more-k">REFERENCE · GROWTH CURVES</div>
+  <h2>Checks the tool runs</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Flag</th><th scope="col">When (default)</th><th scope="col">What to do</th></tr></thead><tbody>
+  <tr><th scope="row">No growth</th><td>Max OD less than 0.05 above the start</td><td>Expected for a kill or a dead strain; otherwise check the inoculum, medium and antibiotic</td></tr>
+  <tr><th scope="row">Blank contaminated</th><td>A medium-only well rises 0.05 or more; it is left out of the blank</td><td>Check sterility of the medium and the plate seal; repeat if many blanks grew</td></tr>
+  <tr><th scope="row">No clean exponential phase</th><td>No 1-h window of ln OD reaches R² 0.95</td><td>Look at the curve; drag the window by hand, read more often, or lower the R² threshold</td></tr>
+  <tr><th scope="row">Saturated / non-linear</th><td>Raw OD reaches 1.0, or the reader wrote an overflow mark</td><td>Max OD and AUC read low. Dilute, use less volume, or calibrate the reader; µmax is protected by using OD up to 0.8 × max</td></tr>
+  <tr><th scope="row">Diauxie</th><td>The growth rate has a second peak ≥ 25% of the first, after a dip</td><td>µmax is the faster phase; both phases are shown. Report them separately if they matter</td></tr>
+  <tr><th scope="row">Decline</th><td>OD ends more than 20% below its maximum</td><td>Lysis, aggregation or settling; read the max OD, not the final OD</td></tr>
+  <tr><th scope="row">Growth from the start</th><td>The steepest window starts at the first reading</td><td>Lag can't be measured: inoculate from a lower density or read sooner</td></tr>
+  <tr><th scope="row">Noisy point</th><td>A reading jumps more than 5 robust SDs (and 0.03 OD) off its neighbours</td><td>Bubbles or condensation; shake, use a breathable seal or a lid warmed to the run temperature</td></tr>
+  <tr><th scope="row">Replicate disagrees</th><td>µmax more than 3.5 robust SDs and 15% from the group median</td><td>Look at the well; exclude a pipetting or edge-well problem, otherwise keep it</td></tr>
+  <tr><th scope="row">Blank drift</th><td>Blank wells change more than 0.03 OD over the run</td><td>Evaporation or condensation; seal the plate, fill the edge wells with water</td></tr>
+  </tbody></table></div>
+  <h2>Typical doubling times</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Organism</th><th scope="col">Conditions</th><th scope="col">Doubling time</th></tr></thead><tbody>
+  <tr><th scope="row"><i>E. coli</i> K-12</th><td>LB, 37 °C, shaking</td><td>~20–30 min</td></tr>
+  <tr><th scope="row"><i>E. coli</i> K-12</th><td>M9 glucose, 37 °C</td><td>~50–70 min</td></tr>
+  <tr><th scope="row"><i>B. subtilis</i></th><td>LB, 37 °C</td><td>~25–35 min</td></tr>
+  <tr><th scope="row"><i>P. aeruginosa</i></th><td>LB, 37 °C</td><td>~30–45 min</td></tr>
+  <tr><th scope="row"><i>S. aureus</i></th><td>TSB, 37 °C</td><td>~25–40 min</td></tr>
+  <tr><th scope="row"><i>S. cerevisiae</i></th><td>YPD, 30 °C</td><td>~90–120 min</td></tr>
+  </tbody></table></div>
+  <p class="lm-note">Typical ranges from textbooks and published growth curves; plate readers with small volumes and limited aeration often give somewhat slower growth than flasks.</p>
+  <h2>Sources</h2><p>Sliding-window µmax on ln OD and the tangent lag: Zwietering, Jongenburger, Rombouts &amp; van 't Riet, <i>Appl Environ Microbiol</i> 56:1875–1881 (1990); Hall, Acar, Nandipati &amp; Barlow, <i>Mol Biol Evol</i> 31:232–238 (2014). Logistic fit as in Growthcurver: Sprouffske &amp; Wagner, <i>BMC Bioinformatics</i> 17:172 (2016). Plate-reader workflows: Blazanin, <i>BMC Bioinformatics</i> 25:232 (2024, gcplyr); Wirth et al., <i>Nucleic Acids Res</i> (2023, QurvE). Numbers were checked against NumPy and SciPy on simulated plates.</p>
+  </div>
+  <div class="i18n-zh" lang="zh-CN">
+  <div class="lm-more-k">参考 · 生长曲线</div>
+  <h2>工具做的检查</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">标记</th><th scope="col">条件（默认）</th><th scope="col">怎么办</th></tr></thead><tbody>
+  <tr><th scope="row">未生长</th><td>最大 OD 比起始高不到 0.05</td><td>杀菌处理或死菌时属正常；否则检查接种量、培养基和抗生素</td></tr>
+  <tr><th scope="row">空白污染</th><td>只有培养基的孔上升 0.05 以上；该孔不参与扣空白</td><td>检查培养基无菌和封板；很多空白都长了就重做</td></tr>
+  <tr><th scope="row">没有干净的对数期</th><td>没有任何 1 小时窗口的 ln OD 达到 R² 0.95</td><td>看一下曲线；手动拖动窗口、加密读数，或降低 R² 阈值</td></tr>
+  <tr><th scope="row">饱和 / 非线性</th><td>原始 OD 达到 1.0，或读板仪写了溢出标记</td><td>最大 OD 和 AUC 偏低。稀释、减少体积或校准读板仪；µmax 只用到 0.8 × 最大 OD，不受影响</td></tr>
+  <tr><th scope="row">二次生长（diauxie）</th><td>生长速率在一个低谷之后出现第二个峰，≥ 第一个峰的 25%</td><td>µmax 是较快的那一相；两相都会显示，必要时分别报告</td></tr>
+  <tr><th scope="row">下降</th><td>结束时 OD 比最大值低 20% 以上</td><td>裂解、聚集或沉降；报告最大 OD 而不是最终 OD</td></tr>
+  <tr><th scope="row">一开始就在生长</th><td>最陡的窗口从第一个读数开始</td><td>迟滞期测不出来：降低接种密度或更早开始读数</td></tr>
+  <tr><th scope="row">噪点</th><td>某个读数偏离相邻读数超过 5 倍稳健 SD（且超过 0.03 OD）</td><td>气泡或冷凝；振荡、用透气封膜或预热的盖子</td></tr>
+  <tr><th scope="row">复孔不一致</th><td>µmax 偏离组中位数超过 3.5 倍稳健 SD 且超过 15%</td><td>看一下这个孔；加样或边缘孔问题可以排除，否则保留</td></tr>
+  <tr><th scope="row">空白漂移</th><td>空白孔在整个过程中变化超过 0.03 OD</td><td>蒸发或冷凝；封好板，边缘孔加水</td></tr>
+  </tbody></table></div>
+  <h2>常见倍增时间</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">菌种</th><th scope="col">条件</th><th scope="col">倍增时间</th></tr></thead><tbody>
+  <tr><th scope="row">大肠杆菌 K-12</th><td>LB，37 °C，振荡</td><td>约 20–30 分钟</td></tr>
+  <tr><th scope="row">大肠杆菌 K-12</th><td>M9 葡萄糖，37 °C</td><td>约 50–70 分钟</td></tr>
+  <tr><th scope="row">枯草芽孢杆菌</th><td>LB，37 °C</td><td>约 25–35 分钟</td></tr>
+  <tr><th scope="row">铜绿假单胞菌</th><td>LB，37 °C</td><td>约 30–45 分钟</td></tr>
+  <tr><th scope="row">金黄色葡萄球菌</th><td>TSB，37 °C</td><td>约 25–40 分钟</td></tr>
+  <tr><th scope="row">酿酒酵母</th><td>YPD，30 °C</td><td>约 90–120 分钟</td></tr>
+  </tbody></table></div>
+  <p class="lm-note">典型范围来自教科书和已发表的生长曲线；读板仪孔体积小、通气有限，生长通常比摇瓶慢一些。</p>
+  <h2>来源</h2><p>ln OD 滑动窗口求 µmax 和切线法迟滞期：Zwietering、Jongenburger、Rombouts 和 van 't Riet，<i>Appl Environ Microbiol</i> 56:1875–1881 (1990)；Hall、Acar、Nandipati 和 Barlow，<i>Mol Biol Evol</i> 31:232–238 (2014)。Logistic 拟合同 Growthcurver：Sprouffske 和 Wagner，<i>BMC Bioinformatics</i> 17:172 (2016)。读板仪流程：Blazanin，<i>BMC Bioinformatics</i> 25:232 (2024, gcplyr)；Wirth 等，<i>Nucleic Acids Res</i> (2023, QurvE)。数值已用 NumPy 和 SciPy 在模拟板上核对。</p>
+  </div>
+  <p class="lm-upd">LAST UPDATED <time datetime="2026-12-06">6 DECEMBER 2026</time> · <a href="../../about/#sources">HOW VALUES ARE CHECKED</a> · <a href="../../about/">ABOUT LABMATE.TOOLS</a></p>
+</section>
+<!-- ref:end -->
+<!-- more:start -->
+<section class="lm-more" aria-label="Questions and related tools">
+  <div class="lm-more-grid">
+    <div class="lm-faq i18n-en">
+      <div class="lm-more-k">QUESTIONS · MICROBIAL GROWTH CURVE ANALYZER</div>
+      <h2>Frequently asked</h2>
+      <details open><summary>How is the maximum growth rate (µmax) calculated?</summary><p>From the natural log of the blanked OD. A straight line is fitted to every run of consecutive readings that spans one hour (at least 5 readings), using only readings above the detection limit and below 80% of the well's highest OD. The steepest line with R² ≥ 0.95 gives µmax in h⁻¹; doubling time = ln 2 ÷ µmax. The window is shaded on each well's curve and you can drag it.</p></details>
+      <details><summary>Why ln(OD) and not OD?</summary><p>In exponential growth OD rises by the same factor in every time step, so ln(OD) rises in a straight line whose slope is the specific growth rate. On a linear OD scale the curve keeps getting steeper and there is no single slope to read.</p></details>
+      <details><summary>How is the lag time defined?</summary><p>By the tangent method (Zwietering et al., 1990): the time where the straight line through the µmax window, extended backwards, crosses the starting ln(OD). It is reported from the first reading. If the culture is already growing at the first reading the lag is 0 and flagged.</p></details>
+      <details><summary>Do I need blank wells?</summary><p>Yes, ideally: wells with medium only, on the same plate. Their mean at each time point is subtracted, which also removes slow drifts from condensation or evaporation. A blank that grows is flagged as contaminated and left out. Without blanks the tool subtracts each well's own first readings, which keeps the growth rate but makes the lag and the starting OD less accurate.</p></details>
+      <details><summary>Why is my max OD lower than in a cuvette?</summary><p>A 96-well plate is read through the liquid, so the path is the liquid height (about 0.6 cm for 200 µL), not 1 cm. Turn on path-length correction to scale to 1 cm. Above an OD of about 1 most plate readers are no longer linear, so dense cultures read too low; the tool flags wells that pass the threshold you set. Growth rates are unaffected by a constant path length.</p></details>
+      <details><summary>Should I use the logistic or Gompertz fit?</summary><p>For comparing strains the window µmax is usually the better number: it uses only the exponential phase and makes no assumption about the shape of the curve. The models are there as a check and for people who report their parameters (carrying capacity K, Gompertz µm and λ). If the Gompertz µ differs from the window µ by more than 30%, the well is flagged so you can look at why.</p></details>
+      <details><summary>Is my data uploaded?</summary><p>No. Files are read and analysed in your browser and never sent anywhere; there is no account. Your layout and settings stay on this device until you press CLEAR; the readings are not kept after you close the page unless you save a record.</p></details>
+    </div>
+    <div class="lm-faq i18n-zh" lang="zh-CN">
+      <div class="lm-more-k">常见问题 · 微生物生长曲线分析</div>
+      <h2>常见问题</h2>
+      <details open><summary>最大比生长速率 µmax 是怎么算的？</summary><p>用扣空白后 OD 的自然对数。对每一段跨度 1 小时（至少 5 个读数）的连续读数拟合直线，只用高于检测下限、低于该孔最大 OD 80% 的读数。R² ≥ 0.95 的直线中最陡的那条，斜率就是 µmax（h⁻¹）；倍增时间 = ln 2 ÷ µmax。窗口在每个孔的曲线上用阴影标出，可以拖动。</p></details>
+      <details><summary>为什么用 ln(OD) 而不是 OD？</summary><p>指数生长时，OD 每个时间步都乘上同一个倍数，所以 ln(OD) 随时间呈直线上升，斜率就是比生长速率。在线性 OD 坐标上曲线越来越陡，没有一个固定的斜率可读。</p></details>
+      <details><summary>迟滞期怎么定义？</summary><p>用切线法（Zwietering 等，1990）：把通过 µmax 窗口的直线向前延长，与起始 ln(OD) 相交的时间，从第一个读数开始计。如果第一个读数时就已经在生长，迟滞期记为 0 并标出。</p></details>
+      <details><summary>一定要有空白孔吗？</summary><p>最好有：同一块板上只加培养基的孔。每个时间点减去它们的均值，冷凝或蒸发带来的缓慢漂移也一起扣掉。长了菌的空白会被标为污染并排除。没有空白时，工具会减去每个孔自己最初的读数，生长速率不受影响，但迟滞期和起始 OD 会不太准。</p></details>
+      <details><summary>为什么最大 OD 比比色皿测的低？</summary><p>96 孔板是穿过液面读的，光程是液体高度（200 µL 约 0.6 cm），不是 1 cm。打开光程换算可以折算到 1 cm。OD 超过约 1 时多数读板仪不再线性，浓的菌液会读低；超过你设的阈值的孔会被标出。光程固定时不影响生长速率。</p></details>
+      <details><summary>该用 Logistic 还是 Gompertz 拟合？</summary><p>比较菌株时通常用窗口法 µmax 更好：它只用对数期，不对曲线形状做假设。模型是用来对照的，也方便需要报告模型参数（环境容纳量 K、Gompertz µm 和 λ）的人。Gompertz µ 与窗口 µ 相差超过 30% 时会标出，方便你查原因。</p></details>
+      <details><summary>数据会上传吗？</summary><p>不会。文件在浏览器中读取和分析，不会发送到任何地方，也不需要账号。板布局和设置保存在本机，按“清空”即删除；读数在关闭页面后不保留，除非你保存了记录。</p></details>
+    </div>
+    <nav class="lm-rel" aria-label="Related tools">
+      <div class="lm-more-k" data-zh="相关工具">SEE ALSO</div>
+      <h2 data-zh="相关工具">Related tools</h2>
+      <ul>
+        <li><a href="../doubling-time/"><span class="n">5.4</span><span class="t" data-zh="倍增时间与生长速率">Doubling Time &amp; Growth Rate</span><span class="d" data-zh="只有两个时间点的计数或 OD 时用它。">For two counts or ODs instead of a whole curve.</span></a></li>
+        <li><a href="../plate-layout/"><span class="n">1.2</span><span class="t" data-zh="孔板布局设计">Plate Layout Maker</span><span class="d" data-zh="上机前排好菌株、条件、复孔和空白。">Map strains, conditions, replicates and blanks before the run.</span></a></li>
+        <li><a href="../ic50/"><span class="n">5.7</span><span class="t" data-zh="药物剂量反应与 IC50">Dose-Response &amp; IC50 Analyzer</span><span class="d" data-zh="终点 OD 或活力读数的剂量反应曲线。">Dose-response curves from end-point readings.</span></a></li>
+        <li><a href="../serial-dilution/"><span class="n">2.4</span><span class="t" data-zh="梯度稀释计算器">Serial Dilution Calculator</span><span class="d" data-zh="配抗生素梯度或接种稀释。">Antibiotic series or inoculum dilutions, tube by tube.</span></a></li>
+      </ul>
+      <a class="all" href="../../#microbiology" data-zh="全部 30 个工具 →">ALL 30 TOOLS →</a>
+      <a class="all" href="../../contact/?topic=growth-curve" data-zh="有问题？联系我们 →">QUESTION OR PROBLEM? CONTACT US →</a>
+    </nav>
+  </div>
+</section>
+<!-- more:end -->
+</main>
+
+<footer class="lm-foot lm-foot-in">
+  <span>LABMATE.TOOLS · VOL. 1</span>
+  <span><a href="../../">INDEX</a> · <a href="../doubling-time/">DOUBLING TIME</a> · <a href="../../contact/?topic=growth-curve">CONTACT</a> · <a href="../../privacy/">PRIVACY</a> · <a href="https://unjamkit.com">UNJAMKIT</a></span>
+  <span>P. 12.1</span>
+</footer>
+
+<script src="../../assets/calc-core.js?v=1"></script>
+<script src="../../assets/grid-core.js?v=1"></script>
+<script src="../elisa/elisa-core.js?v=3"></script>
+<script src="kinetic-read.js?v=1"></script>
+<script src="growth-core.js?v=1"></script>
+<script src="growth.js?v=1"></script>
+<script src="../../assets/tour.js?v=2"></script>
+<script src="tutorial.js?v=1"></script>
+</body>
+</html>

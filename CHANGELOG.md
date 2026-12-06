@@ -4,6 +4,21 @@ Newest first. One entry per working day; each line says what changed for someone
 
 ## 2026-12-06
 
+New tool: **Microbial Growth Curve Analyzer (12.1)** in a new SECTION 12 — MICROBIOLOGY.
+
+### Microbial Growth Curve Analyzer (12.1) — new
+- Drop the kinetic OD export from the plate reader as it comes: BioTek Gen5, Tecan i-control / SparkControl (also rotated and with decimal commas), BMG MARS, SoftMax Pro (plate or time format), any time × well table or a long table, as .xlsx, .csv or text, 96 or 384 wells. Times in clock format, seconds, minutes or hours are recognised; overflow marks count as saturated readings. A file with several reads (e.g. OD600 and GFP) lets you pick the read.
+- Tap or drag the replicate groups and the medium blanks on a plate that shows each well's curve; rows and columns fill with one tap, common layouts and pasted plate maps fill the whole plate, and the layout is reused for the next file of the same plate size.
+- Every well gets µmax (steepest 1-hour window of ln OD with R² ≥ 0.95), doubling time, lag (tangent method), max OD, AUC and generations; logistic and modified Gompertz fits are optional. Blanks are subtracted per time point, and a blank that grew is left out and named.
+- Flags: no growth, no clean exponential phase, saturated readings, two-phase (diauxic) growth, decline after the peak, noisy points, too few readings and replicates that disagree. Every threshold is adjustable under JUDGEMENT THRESHOLDS.
+- Each group shows mean ± SD and the fold µ against a reference group with Welch's t-test. Open a well to see its OD and ln OD curves; drag the edges of the µmax window, use the arrow keys or type it, or exclude the well.
+- Export the groups and wells as CSV (or copy to Excel), the blanked curves, the curves and the µmax plot as SVG or PNG, a printable report and a methods paragraph; save a record to reopen later. Nothing is uploaded.
+- Example: a simulated E. coli plate (eight strains and conditions, a contaminated blank, one odd replicate) opens on the first visit. SHOW ME HOW and the STEP-BY-STEP PDF GUIDE walk through it.
+
+### Site (microbiology)
+- Homepage SECTION 12 entry and index; structured data lists 30 tools, every tool page says ALL 30 TOOLS; 404 index, `llms.txt`, sitemap, social card (`assets/og/growth-curve.png`), About page sources, contact topic "12.1 Growth Curve Analyzer"; related links from Doubling Time, IC50 and Plate Layout.
+- Tested: 14 Node tests (the reader on ten export layouts, window fits, lag, AUC and model fits against NumPy/SciPy, path length, flags and verdicts) and 28 headless-browser tests (example verdicts, excluding a well, the window typed, dragged and moved with the keyboard, layout painting, settings, thresholds, 中文, every export, record round-trip, every fixture file including .xlsx and 384 wells, error messages, no horizontal scroll at 1440 / 834 / 390 px, no JS errors), plus the guided-tour tests on all eleven toured tools.
+
 ### Guided tours on six more tools
 - **SHOW ME HOW** now sits under the title of the ELISA Standard Curve Analyzer (5.5), qPCR Relative Quantification (2.5), Flow Antibody Titration (7.2), DNA & RNA Normalization (2.8), Microscopy Nyquist Calculator (8.2) and Protocol Timeline Planner (10.1). Each walks through the page on its example, one box at a time: what to do, why it matters, and **DO IT FOR ME** where a step loads or opens something (open sample S5 in ELISA, the LPS_1 working in qPCR, a 1.5× camera adapter in Nyquist, the overnight primary in the timeline).
 - These six have the on-page tour only, no PDF guide yet.
