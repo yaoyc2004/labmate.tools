@@ -64,6 +64,10 @@
 
 - [Sanger Sequence Verifier — Check .ab1 Traces Against Your Plasmid, Clone by Clone](https://labmate.tools/tools/sanger-verify/): Free Sanger sequencing check in the browser. Drop a batch of .ab1 files and the plasmid (GenBank, FASTA or plain sequence): reads are quality-trimmed (Mott), oriented, aligned to the circular reference, grouped by clone and called PASS, REVIEW or FAIL on the region you choose, with amino-acid changes (missense, nonsense, frameshift), mixed-peak and homopolymer flags, the chromatogram under each difference and adjustable thresholds (Q ≥ 30, secondary peak < 25% by default). Exports CSV, FASTA consensus and SVG/PNG figures; nothing is uploaded.
 
+## Microbiology
+
+- [Microbial Growth Curve Analyzer — µmax, Doubling Time & Lag from Plate Reader Kinetics](https://labmate.tools/tools/growth-curve/): Free bacterial and yeast growth curve analysis in the browser. Reads kinetic OD exports from BioTek Gen5, Tecan i-control/SparkControl, BMG MARS and SoftMax Pro (.xlsx, .csv, .txt; 96 or 384 wells) or any time × well table. Tap or drag the replicate groups and medium blanks; each well gets the maximum specific growth rate µmax (steepest 1-hour sliding-window fit of ln OD, R² ≥ 0.95), doubling time, tangent lag, max OD, AUC and generations, plus optional logistic and Zwietering-Gompertz fits. Flags no growth, contaminated blanks, saturated ODs, diauxie, decline after the peak, noisy points and replicates that disagree (all thresholds adjustable); the exponential window can be dragged on each curve. Group mean ± SD, fold µ against a reference with Welch's t-test, CSV/SVG/PNG exports and a methods paragraph; nothing is uploaded.
+
 ## About
 
 - [About labmate.tools](https://labmate.tools/about/): who makes it, where values come from and how they are checked.
