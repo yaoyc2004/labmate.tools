@@ -2,6 +2,15 @@
 
 Newest first. One entry per working day; each line says what changed for someone using the site.
 
+## 2026-12-07
+
+### Guided tours on every tool
+- **SHOW ME HOW** is now on all 30 tools. The nineteen that had no tour yet got one: Plate Tracker (1.1), Plate Layout (1.2), Master Mix (2.1), Dilution (2.2), Molarity (2.3), Serial Dilution (2.4), Cloning Reaction (2.6), Buffer Recipes (2.7), RPM ↔ g (3.1), Cryo Labels (4.1), Cell Count & Seeding (5.1), Protein Loading (5.2), Blot Densitometry (5.3), Doubling Time (5.4), SDS-PAGE Gel (5.6), Poster Check (6.1), Staining Cocktail (7.3), Scale Bar (8.1) and the Rodent Dosing Sheet (9.1).
+- Each walks through the page on its example, one box at a time, with **DO IT FOR ME** where a step changes something: ask Dilution for 10 nM to see the two-step plan, switch Protein Loading to a quadratic fit, add three genes in Master Mix, skip the edge wells in Plate Layout, use a Hamilton syringe on the dosing sheet, fix a low-contrast bar in Scale Bar, load the wrong-shape poster in Poster Check.
+- On the calculators that remember your last values, the tour sets them aside and opens on the page's own example; at the end you can put them back. Plate Tracker's tour only points at things and never touches the plate you are pipetting.
+- On-page tours only; no PDF guides for these.
+- Tested: the guided-tour tests now run on all 30 tools (every step finds its box, every action runs, own work set aside and put back, leaving halfway, phone width, no horizontal scroll, no JS errors).
+
 ## 2026-12-06
 
 New tool: **Microbial Growth Curve Analyzer (12.1)** in a new SECTION 12 — MICROBIOLOGY.

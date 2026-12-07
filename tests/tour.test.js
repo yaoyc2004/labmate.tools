@@ -19,7 +19,28 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
   fs.createReadStream(f).pipe(res);
 });
-const TOOLS = fs.readdirSync(path.join(ROOT, 'tools')).filter((t) => fs.existsSync(path.join(ROOT, 'tools', t, 'tutorial.js')));
+// Pages that load libraries from cdnjs (Poster Check's sample needs jsPDF and pdf.js) get them from a local
+// npm folder when LMT_CDN_MODULES points at one, e.g.
+//   npm i --prefix /tmp/cdn jspdf@2.5.1 pdfjs-dist@3.11.174 pdf-lib@1.17.1 jszip@3.10.1 qrcode-generator@1.4.4
+//   LMT_CDN_MODULES=/tmp/cdn/node_modules NODE_PATH=$(npm root -g) node tests/tour.test.js
+// Without it, tools whose tour needs such a library (cfg.needsCdn) are skipped with a note.
+const CDN_MODULES = process.env.LMT_CDN_MODULES || '';
+const CDN_MAP = {
+  'jspdf/2.5.1/jspdf.umd.min.js': 'jspdf/dist/jspdf.umd.min.js',
+  'pdf.js/3.11.174/pdf.min.js': 'pdfjs-dist/build/pdf.min.js',
+  'pdf.js/3.11.174/pdf.worker.min.js': 'pdfjs-dist/build/pdf.worker.min.js',
+  'pdf-lib/1.17.1/pdf-lib.min.js': 'pdf-lib/dist/pdf-lib.min.js',
+  'jszip/3.10.1/jszip.min.js': 'jszip/dist/jszip.min.js',
+  'qrcode-generator/1.4.4/qrcode.min.js': 'qrcode-generator/qrcode.js'
+};
+function cdnLocal(url) {
+  const m = /^https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/(.+)$/.exec(url);
+  if (!CDN_MODULES || !m || !CDN_MAP[m[1]]) return null;
+  const f = path.join(CDN_MODULES, CDN_MAP[m[1]]);
+  return fs.existsSync(f) ? f : null;
+}
+const ONLY = process.argv.slice(2);   // optional: tool names to test, e.g. node tests/tour.test.js dilution molarity
+const TOOLS = fs.readdirSync(path.join(ROOT, 'tools')).filter((t) => fs.existsSync(path.join(ROOT, 'tools', t, 'tutorial.js')) && (!ONLY.length || ONLY.includes(t)));
 
 (async () => {
   await new Promise((r) => server.listen(0, r));
@@ -34,10 +55,14 @@ const TOOLS = fs.readdirSync(path.join(ROOT, 'tools')).filter((t) => fs.existsSy
     const page = await ctx.newPage();
     page.on('pageerror', (e) => errors.push(String(e)));
     page.on('dialog', (d) => { errors.push('dialog: ' + d.message()); d.dismiss(); });
-    await page.route((u) => !u.href.startsWith('http://localhost'), (r) => r.abort());
+    await page.route((u) => !u.href.startsWith('http://localhost'), (r) => {
+      const local = cdnLocal(r.request().url());
+      return local ? r.fulfill({ path: local, contentType: 'text/javascript' }) : r.abort();
+    });
     await page.goto(base + tool + '/');
     await page.waitForTimeout(600);
-    const cfg = await page.evaluate(() => ({ pdf: LMTour._cfg().pdf, n: LMTour._cfg().steps.length }));
+    const cfg = await page.evaluate(() => ({ pdf: LMTour._cfg().pdf, n: LMTour._cfg().steps.length, needsCdn: !!LMTour._cfg().needsCdn, fresh: LMTour._cfg().fresh || null }));
+    if (cfg.needsCdn && !CDN_MODULES) { console.log('skip ' + tool + ': its tour needs cdnjs libraries — set LMT_CDN_MODULES'); await ctx.close(); continue; }
 
     await t(tool + ': strip with tour button' + (cfg.pdf ? ' and a PDF that exists' : ', no PDF link'), async () => {
       assert(await page.isVisible('#lmtStart'));
@@ -94,6 +119,23 @@ const TOOLS = fs.readdirSync(path.join(ROOT, 'tools')).filter((t) => fs.existsSy
       await page.click('#lmtKeep');
       assert(!(await page.isVisible('#lmtLeft')));
       assert.strictEqual(await page.evaluate((t) => localStorage.getItem('labmate.tour.snap.' + t), tool), null);
+    });
+
+    if (cfg.fresh) await t(tool + ': the page\'s own last values are set aside, the example is shown, and they come back', async () => {
+      // mark the page's saved state as the user's own; the tour must reload on the built-in example and put it back at the end
+      const marked = await page.evaluate((keys) => { const k = keys.find((k) => localStorage.getItem(k) !== null) || keys[0]; let v = {}; try { v = JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) {} v.zzMine = 1; localStorage.setItem(k, JSON.stringify(v)); return k; }, cfg.fresh);
+      await Promise.all([page.waitForEvent('load'), page.click('#lmtStart')]);
+      await page.waitForSelector('.lmt-pop.is-center');
+      assert(!/[?&]tour=1/.test(page.url()), 'tour=1 left in the address');
+      assert(!/zzMine/.test(await page.evaluate((k) => localStorage.getItem(k) || '', marked)), 'own values still in use during the tour');
+      const held = await page.evaluate(([t, k]) => { const s = JSON.parse(localStorage.getItem('labmate.tour.snap.' + t) || 'null'); return s && s.data && s.data[k]; }, [tool, marked]);
+      assert(/zzMine/.test(held || ''), 'own values not set aside in the snapshot');
+      await page.click('.lmt [data-a=begin]');
+      await page.keyboard.press('Escape');
+      await Promise.all([page.waitForEvent('load'), page.click('.lmt [data-a=restore]')]);
+      await page.waitForTimeout(400);
+      assert.strictEqual(await page.evaluate((t) => localStorage.getItem('labmate.tour.snap.' + t), tool), null);
+      assert(!(await page.isVisible('.lmt')));
     });
 
     await t(tool + ': phone width — bottom sheet, no horizontal scroll', async () => {
