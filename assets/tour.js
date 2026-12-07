@@ -5,8 +5,10 @@
 
    Definition:
      tool, title, minutes, pdf (file name next to the page), mount (selector the
-     "new here?" strip goes after), intro, need[], get[], terms[[term, meaning]],
+     "new here?" strip goes after), strip (its text, if not the usual one), intro, need[], get[], terms[[term, meaning]],
      prepare(api) — puts the example on the page,
+     fresh[] — the page's own localStorage keys; if any is set when the tour starts, they are
+       set aside with the rest and the page reloads once (?tour=1) so it shows its built-in example,
      steps: [{ el, title, body, why, tip, do(api), doLabel, pdfBefore }],
      (pdfBefore: the PDF picture is taken before the step's action instead of after)
      results, trouble[[problem, fix]], own[] — the same steps with your own data.
@@ -83,7 +85,7 @@
     strip.setAttribute("data-tour-ui", "");
     strip.innerHTML = '<span class="lmt-strip-k">NEW TO THIS TOOL?</span>' +
       '<button type="button" class="lmt-go" id="lmtStart"><span aria-hidden="true">▶</span> SHOW ME HOW</button>' +
-      '<span class="lmt-strip-t">A ' + cfg.minutes + '-minute guided tour on the example data, one box at a time.</span>' +
+      '<span class="lmt-strip-t">' + (cfg.strip || "A " + cfg.minutes + "-minute guided tour on the example data, one box at a time.") + "</span>" +
       (cfg.pdf ? '<a class="lmt-pdf" id="lmtPdf" href="' + cfg.pdf + '" download><span aria-hidden="true">↓</span> STEP-BY-STEP PDF GUIDE</a>' : "") +
       '<div class="lmt-left" id="lmtLeft" hidden><b>YOU LEFT THE TOUR HALFWAY.</b> The example is still on the page. <button type="button" class="lmt-a" id="lmtBack">PUT MY OWN WORK BACK</button> <button type="button" class="lmt-a" id="lmtKeep">KEEP THE EXAMPLE</button></div>';
     if (after && after.parentNode) after.parentNode.insertBefore(strip, after.nextSibling);
@@ -263,8 +265,18 @@
 
   function start() {
     if (ui) return;
-    track("tour_start");
+    var auto = /[?&]tour=1\b/.test(location.search), again = false;
+    try { again = sessionStorage.getItem("labmate.tour.reload") === cfg.tool; sessionStorage.removeItem("labmate.tour.reload"); } catch (e) {}
+    if (!(auto && again)) track("tour_start");
     takeSnap();
+    if (!auto && cfg.fresh && cfg.fresh.some(function (k) { try { return localStorage.getItem(k) !== null; } catch (e) { return false; } })) {
+      // the page keeps the user's last values: clear them (they are in the snapshot) and reload on the built-in example
+      try { cfg.fresh.forEach(function (k) { localStorage.removeItem(k); }); sessionStorage.setItem("labmate.tour.reload", cfg.tool); } catch (e) {}
+      location.replace(location.pathname + (location.search ? location.search + "&" : "?") + "tour=1" + location.hash);
+      return;
+    }
+    if (auto) { try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])tour=1\b&?/, "$1").replace(/[?&]$/, "") + location.hash); } catch (e) {} }
+    var left = $("#lmtLeft"); if (left) left.hidden = true;
     done = {};
     build();
     busy = true;
