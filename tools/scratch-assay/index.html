@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scratch Assay Analyzer — Wound Healing Closure %, Migration Rate &amp; Gap Width from Images | labmate.tools</title>
+<meta name="description" content="Free wound healing (scratch) assay analysis in your browser: drop the 0 / 12 / 24 / 48 h phase-contrast images, the gap is found automatically and you can correct it with a brush, then get wound area, mean gap width, closure %, migration rate (µm/h) and time to half closure per well and group, with a Welch t-test. Images are never uploaded.">
+<link rel="canonical" href="https://labmate.tools/tools/scratch-assay/">
+<!-- seo:start -->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="labmate.tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scratch Assay Analyzer — free, in your browser | labmate.tools">
+<meta property="og:description" content="Phase-contrast images at 0, 12, 24, 48 h → gap found automatically, corrected with a brush → wound area, gap width, closure %, migration rate and half-closure time per well and group. Never uploaded.">
+<meta property="og:url" content="https://labmate.tools/tools/scratch-assay/">
+<meta property="og:image" content="https://labmate.tools/assets/og/scratch-assay.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scratch Assay Analyzer — labmate.tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scratch Assay Analyzer — free, in your browser | labmate.tools">
+<meta name="twitter:description" content="Phase-contrast images at 0, 12, 24, 48 h → gap found automatically, corrected with a brush → wound area, gap width, closure %, migration rate and half-closure time per well and group. Never uploaded.">
+<meta name="twitter:image" content="https://labmate.tools/assets/og/scratch-assay.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://labmate.tools/tools/scratch-assay/#app","name":"Scratch Assay Analyzer","alternateName":["wound healing assay analysis","scratch assay image analysis","wound closure calculator","cell migration assay analysis","划痕实验分析","细胞划痕愈合率计算","伤口愈合实验 迁移速度"],"url":"https://labmate.tools/tools/scratch-assay/","description":"Free wound healing (scratch) assay analysis in your browser: drop the 0 / 12 / 24 / 48 h phase-contrast images, the gap is found automatically and you can correct it with a brush, then get wound area, mean gap width, closure %, migration rate (µm/h) and time to half closure per well and group, with a Welch t-test. Images are never uploaded.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Laboratory image analysis","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Opens a batch of TIFF (8- or 16-bit, LZW, Deflate), PNG, JPG or BMP images and pairs them into wells and time points from the file names","Finds the cell-free gap automatically (local texture, Otsu threshold, morphology) in a background thread; checked against 165 hand-traced images of the BBBC019 benchmark","Every mask shown on its image; correct it with an add / erase brush or a per-image sensitivity slider","Wound area, mean and minimum gap width, closure %, migration rate (µm/h), front speed and time to half closure","µm per pixel typed, read from ImageJ / OME-TIFF files or taken from the Scale Bar Maker","Groups of replicate wells: mean ± SD at each time point and a Welch t-test against a reference group","Closure curve as SVG or PNG, overlay images as a ZIP, per-image and per-group CSV and a methods paragraph","English and Chinese interface"],"audience":{"@type":"Audience","audienceType":"Cell biologists, students and lab technicians who run wound healing / scratch migration assays"},"image":"https://labmate.tools/assets/og/scratch-assay.png","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://labmate.tools/#org"},"isPartOf":{"@id":"https://labmate.tools/#website"},"dateModified":"2026-12-09"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Imaging","item":"https://labmate.tools/#imaging"},{"@type":"ListItem","position":3,"name":"Scratch Assay Analyzer","item":"https://labmate.tools/tools/scratch-assay/"}]},{"@type":"FAQPage","@id":"https://labmate.tools/tools/scratch-assay/#faq","mainEntity":[{"@type":"Question","name":"How does the tool find the scratch?","acceptedAnswer":{"@type":"Answer","text":"Cells in phase contrast or DIC look grainy and the empty gap looks smooth, so the tool measures how much the brightness varies in a small window around every pixel (local standard deviation), splits smooth from grainy with Otsu's threshold, closes the small spaces between cells and drops specks and stray cells. In the first image of each well it keeps the scratch itself; in later images it only counts gaps inside that scratch. The same approach is used by the ImageJ Wound Healing Size Tool and MRI Wound Healing Tool."}},{"@type":"Question","name":"How accurate is it?","acceptedAnswer":{"@type":"Answer","text":"On BBBC019, a public benchmark of 165 hand-traced wound healing images in eight sets (phase contrast and DIC), the masks overlap the hand tracings with a mean Dice coefficient of 0.84; the published tools TScratch, TopMan and MultiCellSeg reach 0.70, 0.70 and 0.77 on the same images. Faint, low-contrast DIC images are the hardest (Dice 0.66), which is why every mask is shown and can be corrected."}},{"@type":"Question","name":"Closure %, migration rate, front speed — which should I report?","acceptedAnswer":{"@type":"Answer","text":"Closure % = (A0 − At) ÷ A0 × 100 is the most common and needs no calibration. The gap closure rate is how fast the mean gap width shrinks (µm/h, slope of width against time); the front speed is half of it, because two fronts move towards each other. Rates are better than closure % when the starting scratches differ in width. Report the one your field uses, and the n."}},{"@type":"Question","name":"Do I need µm per pixel?","acceptedAnswer":{"@type":"Answer","text":"Only for areas in µm² and rates in µm/h. Closure % and half-closure time don't need it. Type it, let the tool read it from an ImageJ or OME-TIFF file, or take a preset you saved in the Scale Bar Maker. Without it, widths and rates are given in pixels."}},{"@type":"Question","name":"How do I name the files so they pair up?","acceptedAnswer":{"@type":"Answer","text":"Put the well or condition and the time in the name, e.g. DMSO-1_0h.tif, DMSO-1_24h.tif, siRNA-2_48h.tif. Times written as 24h, 24 hr, 30min, 2d, T03 or a trailing number are recognised. Everything else in the name becomes the well. You can correct the well and time of any image in the table."}},{"@type":"Question","name":"Are my images uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Images are read and analysed in your browser and never sent anywhere; there is no account. Only your settings (µm per pixel, group names, sensitivity) are kept on this device; images and masks are gone when you close the page."}}]},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://labmate.tools/contact/","availableLanguage":"en"},"sameAs":["https://www.linkedin.com/company/labmate-tools/"],"description":"Independent, vendor-neutral maker of free browser-based calculators and bench tools for life science labs."},{"@type":"WebSite","@id":"https://labmate.tools/#website","name":"labmate.tools","alternateName":["The Lab Toolbox","labmatetools.com"],"url":"https://labmate.tools/","description":"Free in-browser calculators and bench tools for life science labs.","publisher":{"@id":"https://labmate.tools/#org"},"inLanguage":"en"}]}
+</script>
+<!-- seo:end -->
+<meta name="theme-color" content="#F2EDDF">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/calc.css?v=3">
+<link rel="stylesheet" href="../../assets/more.css?v=3">
+<link rel="stylesheet" href="../qpcr/qpcr.css?v=1">
+<link rel="stylesheet" href="../elisa/elisa.css?v=1">
+<link rel="stylesheet" href="../ic50/ic50.css?v=2">
+<link rel="stylesheet" href="scratch.css?v=1">
+<link rel="stylesheet" href="../../assets/tour.css?v=1">
+<script>/* language before first paint: ?lang=, then the saved choice, then the browser */
+(function () {
+  var l = null;
+  try { var q = new URLSearchParams(location.search).get("lang"); if (q === "zh" || q === "en") l = q; } catch (e) {}
+  if (!l) { try { l = localStorage.getItem("labmate.lang"); } catch (e) {} }
+  if (l !== "zh" && l !== "en") l = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  document.documentElement.setAttribute("data-lang", l);
+  if (l === "zh") document.documentElement.lang = "zh-CN";
+})();</script>
+</head>
+<body class="el-empty">
+
+<header class="lm-top">
+  <a class="lm-brand" href="../../" aria-label="labmate.tools home">
+    <svg width="24" height="28" viewBox="0 0 26 30" aria-hidden="true"><rect x="5" y="1.5" width="10" height="3" fill="#17403D"/><path d="M6.5 4.5 V22 a3.5 3.5 0 0 0 7 0 V4.5" fill="none" stroke="#17403D" stroke-width="1.8"/><path d="M7.4 14 H12.6 V22 a2.6 2.6 0 0 1 -5.2 0 Z" fill="#2E9E5B"/><circle cx="20" cy="22" r="5.5" fill="#2E9E5B"/><path d="M17.4 22.1 l1.8 1.8 l3.4 -3.6" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></svg>
+    <span class="lm-word">labmate<i></i>tools</span>
+  </a>
+  <span class="lm-crumb">/ 8.3 SCRATCH</span>
+  <span class="lm-spacer"></span>
+  <div class="lm-seg el-lang" role="group" aria-label="Language / 语言" id="langSeg"><button type="button" data-v="en" lang="en">EN</button><button type="button" data-v="zh" lang="zh-CN">中文</button></div>
+  <button type="button" class="lm-link" id="clear" data-zh="清空">CLEAR</button>
+  <a class="lm-link el-hide-s" href="../../#imaging" data-zh="全部工具">ALL TOOLS</a>
+</header>
+
+<main class="lm-page">
+  <div class="lm-head">
+    <figure class="lm-fig" aria-hidden="true">
+      <figcaption>FIG. 8.3</figcaption>
+      <svg width="140" height="64" viewBox="0 0 140 64">
+        <rect x="2" y="4" width="40" height="56" fill="#1B2224"/><rect x="16" y="4" width="12" height="56" fill="#3F6FA8" fill-opacity=".55"/>
+        <g fill="#9CC7B6"><circle cx="8" cy="12" r="3"/><circle cx="10" cy="26" r="3.4"/><circle cx="7" cy="40" r="2.8"/><circle cx="11" cy="52" r="3"/><circle cx="35" cy="10" r="3"/><circle cx="33" cy="24" r="3.4"/><circle cx="36" cy="38" r="2.8"/><circle cx="34" cy="52" r="3.2"/></g>
+        <path d="M16 4 V60 M28 4 V60" stroke="#257DE0" stroke-width="1.2"/>
+        <rect x="48" y="4" width="40" height="56" fill="#1B2224"/><rect x="65" y="4" width="6" height="56" fill="#3F6FA8" fill-opacity=".55"/>
+        <g fill="#9CC7B6"><circle cx="54" cy="12" r="3"/><circle cx="60" cy="26" r="3.4"/><circle cx="56" cy="40" r="2.8"/><circle cx="61" cy="52" r="3"/><circle cx="80" cy="10" r="3"/><circle cx="76" cy="24" r="3.4"/><circle cx="82" cy="38" r="2.8"/><circle cx="76" cy="52" r="3.2"/></g>
+        <path d="M65 4 V60 M71 4 V60" stroke="#257DE0" stroke-width="1.2"/>
+        <path d="M96 58 H138 M96 58 V6" stroke="#1B2224" stroke-width="1.2" fill="none"/>
+        <path d="M98 56 L108 46 L118 30 L128 18 L136 12" fill="none" stroke="#257DE0" stroke-width="1.8"/>
+        <path d="M98 56 L108 52 L118 44 L128 38 L136 34" fill="none" stroke="#F47230" stroke-width="1.8"/>
+      </svg>
+    </figure>
+    <div>
+      <h1 data-zh="划痕实验（伤口愈合）分析">Scratch Assay Analyzer</h1>
+      <p class="lm-lede" data-zh="把划痕实验在 0 / 12 / 24 / 48 小时拍的相差或 DIC 图一次拖进来，工具会按文件名配好孔位和时间点，自动找出无细胞的划痕区域，并把边界画在每张图上；分错的地方用画笔补上或擦掉就行。每个孔和每组都会算出伤口面积、平均宽度、闭合率、迁移速度（µm/h）和半闭合时间，组间做 Welch t 检验，导出闭合曲线、带轮廓的叠加图、CSV 和方法段落。全部在浏览器里完成，图像不上传、不注册。">Drop the phase-contrast or DIC images of your wound healing assay — 0, 12, 24, 48 h, every well — and the tool pairs them into wells and time points from the file names, finds the cell-free gap in each one and draws it on the image. Fix any image it got wrong with a brush. Every well and group gets its wound area, mean gap width, closure %, migration rate (µm/h) and time to half closure, groups are compared with a Welch t-test, and you can export the closure curve, overlay images, CSVs and a methods paragraph. Nothing leaves your browser; no account.</p>
+    </div>
+  </div>
+
+  <!-- 1 · images -->
+  <h2 class="lm-bar el-noprint"><span data-zh="1 · 图像">1 · IMAGES</span> <small data-zh="第 8 部分 — 成像 · 8.3">SECTION 08 — IMAGING · 8.3</small></h2>
+  <div class="lm-sheet el-noprint">
+    <div class="pp-example" id="exampleNote" hidden data-zh="正在显示示例：模拟的相差图，两组（对照、药物 X）各 3 个孔，0、12、24、48 小时各一张，0.65 µm/像素。对照组 48 小时基本长满，药物组明显变慢。拖入你自己的图像即可替换。">Showing an example: simulated phase-contrast images of two groups (Control, Drug X) with 3 wells each, imaged at 0, 12, 24 and 48 h, 0.65 µm per pixel. Control is almost closed at 48 h, Drug X is clearly slower. Drop your own images to replace it.</div>
+    <div class="qp-load">
+      <label class="qp-drop" id="drop">
+        <input type="file" id="fileIn" multiple accept=".tif,.tiff,.png,.jpg,.jpeg,.bmp,image/tiff,image/png,image/jpeg,image/bmp">
+        <b data-zh="打开或拖入所有时间点的图像">OPEN OR DROP THE IMAGES OF ALL TIME POINTS</b>
+        <span data-zh=".tif（8 或 16 位）· .png · .jpg · .bmp — 可以一次选很多张">.tif (8- or 16-bit) · .png · .jpg · .bmp — select as many as you like</span>
+        <span class="qp-inst-list" data-zh="文件名里写上孔或条件和时间，例如 DMSO-1_0h.tif、DMSO-1_24h.tif">Name them by well or condition and time, e.g. DMSO-1_0h.tif, DMSO-1_24h.tif</span>
+      </label>
+      <div class="qp-load-side">
+        <button type="button" class="btn" id="example" data-zh="试试示例">TRY THE EXAMPLE</button>
+        <p class="cs-hint"><span data-zh="分不准或读不了你的图像？">Images not read or segmented right?</span> <a href="../../contact/?topic=scratch-assay" data-zh="告诉我们">Tell us</a><span data-zh="，我们会改进。"> and we'll improve it.</span></p>
+      </div>
+    </div>
+    <div class="qp-msg" id="loadMsg" role="status"></div>
+    <div class="el-blocks sa-cal" id="calBox">
+      <label><span class="presets-k" data-zh="µm / 像素">µm PER PIXEL</span><input type="text" class="pp-in qp-num" id="umppIn" inputmode="decimal" placeholder="0.65"></label>
+      <label id="presetWrap" hidden><span class="presets-k" data-zh="比例尺工具里的预设">FROM THE SCALE BAR MAKER</span><select id="presetSel"></select></label>
+      <span class="el-src" id="calInfo"></span>
+    </div>
+  </div>
+
+  <!-- 2 · wells and times -->
+  <h2 class="lm-bar el-needs el-noprint"><span data-zh="2 · 孔位和时间">2 · WELLS &amp; TIMES</span> <small data-zh="按文件名配对 · 可以改">PAIRED FROM THE FILE NAMES · EDIT IF NEEDED</small></h2>
+  <div class="lm-sheet el-needs el-noprint" id="pairSheet">
+    <p class="cs-hint" id="pairHint"></p>
+    <div class="mm-wrap">
+      <table class="pp-table sa-wells">
+        <thead><tr><th data-zh="孔 / 视野">WELL / FIELD</th><th data-zh="组（同名为一组）">GROUP (SAME NAME = SAME GROUP)</th><th data-zh="时间点（小时）">TIME POINTS (H)</th></tr></thead>
+        <tbody id="wellRows"></tbody>
+      </table>
+    </div>
+    <details class="pp-paste qp-paste" id="imgBox">
+      <summary><span class="presets-k" data-zh="逐张核对">EVERY IMAGE</span> <span data-zh="文件名配错了？在这里改孔和时间">Paired wrong? Change the well and time of any image here</span></summary>
+      <div class="mm-wrap">
+        <table class="pp-table sa-imgs">
+          <thead><tr><th data-zh="文件">FILE</th><th data-zh="孔 / 视野">WELL / FIELD</th><th data-zh="时间（小时）">TIME (H)</th><th data-zh="大小">SIZE</th><th></th></tr></thead>
+          <tbody id="imgRows"></tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+
+  <!-- 3 · settings -->
+  <h2 class="lm-bar el-needs el-noprint"><span data-zh="3 · 设置">3 · SETTINGS</span> <small data-zh="分割 · 比较">SEGMENTATION · COMPARISON</small></h2>
+  <div class="lm-sheet el-needs el-noprint" id="setSheet">
+    <div class="el-opts">
+      <div class="dt-opt"><span class="presets-k" id="modeLabel" data-zh="测量">MEASURE</span>
+        <div class="lm-seg" role="group" aria-labelledby="modeLabel" id="modeSeg"><button type="button" data-v="main" data-zh="划痕本身">THE SCRATCH</button><button type="button" data-v="all" data-zh="所有空白区域">EVERY OPEN AREA</button></div></div>
+      <label class="el-sel sa-sens"><span class="presets-k" data-zh="灵敏度">SENSITIVITY</span>
+        <span class="sa-range"><input type="range" id="sensIn" min="-10" max="10" step="1" value="0"><output id="sensOut">0</output></span></label>
+      <label class="el-sel"><span class="presets-k" data-zh="参照组">REFERENCE GROUP</span><select id="refSel"></select></label>
+      <label class="el-sel"><span class="presets-k" data-zh="比较的时间点">COMPARE AT</span><select id="tCmpSel"></select></label>
+    </div>
+    <p class="cs-hint" id="modeHint"></p>
+    <details class="pp-paste qp-paste ic-th" id="advBox">
+      <summary><span class="presets-k" data-zh="高级设置和判定阈值">ADVANCED &amp; JUDGEMENT THRESHOLDS</span> <span id="advSum"></span></summary>
+      <div class="ic-th-g">
+        <label><span data-zh="分析分辨率（长边像素）">ANALYSIS SIZE (LONG SIDE, PX)</span><span><input type="text" class="pp-in qp-num" data-seg="maxSide" inputmode="numeric"></span></label>
+        <label><span data-zh="纹理窗口半径（长边的比例）">TEXTURE RADIUS (× LONG SIDE)</span><span><input type="text" class="pp-in qp-num" data-seg="rFrac" inputmode="decimal"></span></label>
+        <label><span data-zh="闭运算半径（长边的比例）">CLOSING RADIUS (× LONG SIDE)</span><span><input type="text" class="pp-in qp-num" data-seg="closeFrac" inputmode="decimal"></span></label>
+        <label><span data-zh="小于此比例的碎块忽略">IGNORE PIECES BELOW (× FIELD)</span><span><input type="text" class="pp-in qp-num" data-seg="minFrac" inputmode="decimal"></span></label>
+        <label><span data-zh="后续时间点：只看 0 h 划痕加宽">LATER TIMES: INSIDE THE 0 h SCRATCH +</span><span><input type="text" class="pp-in qp-num" data-seg="band" inputmode="decimal"> <small data-zh="× 长边">× LONG SIDE</small></span></label>
+        <label><span data-zh="已闭合：闭合率达到">CLOSED: CLOSURE FROM</span><span><input type="text" class="pp-in qp-num" data-th="closed" inputmode="decimal"> <small>%</small></span></label>
+        <label><span data-zh="划痕变宽：闭合率低于">GAP WIDENED: CLOSURE BELOW</span><span><input type="text" class="pp-in qp-num" data-th="widen" inputmode="decimal"> <small>%</small></span></label>
+        <label><span data-zh="宽度不均：宽度 CV 超过">UNEVEN SCRATCH: WIDTH CV ABOVE</span><span><input type="text" class="pp-in qp-num" data-th="cvW" inputmode="decimal"> <small>%</small></span></label>
+        <label><span data-zh="没找到划痕：0 h 面积低于">NO SCRATCH: FIRST-IMAGE GAP BELOW</span><span><input type="text" class="pp-in qp-num" data-th="minFrac" inputmode="decimal"> <small data-zh="% 视野">% OF FIELD</small></span></label>
+        <label><span data-zh="复孔不一致：偏离组中位数超过">REPLICATE OFF: FROM GROUP MEDIAN BY</span><span><input type="text" class="pp-in qp-num" data-th="sdRep" inputmode="decimal"> <small data-zh="个百分点">POINTS</small></span></label>
+      </div>
+      <p class="cs-hint"><button type="button" class="lm-link" id="advReset" data-zh="恢复默认值">RESET TO DEFAULTS</button> <span data-zh="默认值来自在 BBBC019 公开数据集上的测试。改过的设置会保存在这个浏览器里，也会写进方法段落。">Defaults come from testing on the public BBBC019 benchmark. Changed settings are kept in this browser and written into the methods paragraph.</span></p>
+    </details>
+  </div>
+
+  <!-- 4 · review -->
+  <h2 class="lm-bar el-needs"><span data-zh="4 · 复查">4 · REVIEW</span> <small data-zh="每张图的划痕 · 点开修正">THE GAP IN EVERY IMAGE · TAP TO CORRECT</small></h2>
+  <div class="lm-sheet el-needs" id="reviewSheet">
+    <div class="qp-msg" id="segMsg" role="status"></div>
+    <div class="sa-grid" id="grid"></div>
+    <p class="cs-hint el-noprint" data-zh="蓝色是工具认为没有细胞的区域。点一张图放大修正：用“补上空隙”涂没被识别的空白，用“擦掉”去掉被误认的细胞区；也可以只调这张图的灵敏度。">Blue is where the tool sees no cells. Tap an image to correct it: paint ADD GAP over empty space it missed, ERASE over cells it took for gap, or change the sensitivity of that image only.</p>
+    <div class="sa-editor el-noprint" id="editor" hidden>
+      <div class="sa-ed-head">
+        <b id="edTitle"></b>
+        <span class="lm-spacer"></span>
+        <button type="button" class="lm-link" id="edPrev" data-zh="← 上一张">← PREV</button>
+        <button type="button" class="lm-link" id="edNext" data-zh="下一张 →">NEXT →</button>
+        <button type="button" class="lm-link" id="edClose" data-zh="关闭">CLOSE</button>
+      </div>
+      <div class="sa-ed-tools">
+        <div class="lm-seg" role="group" aria-label="Brush" id="brushSeg"><button type="button" data-v="add" aria-pressed="true" data-zh="补上空隙">ADD GAP</button><button type="button" data-v="erase" data-zh="擦掉">ERASE</button><button type="button" data-v="look" data-zh="只看">LOOK</button></div>
+        <label class="el-sel"><span class="presets-k" data-zh="笔刷">BRUSH</span><span class="sa-range"><input type="range" id="brushIn" min="2" max="80" value="18"><output id="brushOut">18</output></span></label>
+        <label class="el-sel"><span class="presets-k" data-zh="这张图的灵敏度">THIS IMAGE'S SENSITIVITY</span><span class="sa-range"><input type="range" id="edSens" min="-10" max="10" step="1" value="0"><output id="edSensOut">0</output></span></label>
+        <button type="button" class="lm-link" id="edUndo" data-zh="撤销">UNDO</button>
+        <button type="button" class="lm-link" id="edReset" data-zh="回到自动结果">BACK TO AUTO</button>
+        <label class="sa-chk"><input type="checkbox" id="edOverlay" checked> <span data-zh="显示划痕">SHOW GAP</span></label>
+      </div>
+      <div class="sa-canvas-wrap"><canvas id="edCanvas"></canvas></div>
+      <p class="sa-ed-info" id="edInfo"></p>
+    </div>
+  </div>
+
+  <!-- 5 · results -->
+  <h2 class="lm-bar"><span data-zh="5 · 结果">5 · RESULTS</span> <small data-zh="闭合率 · 迁移速度 · 半闭合时间">CLOSURE · MIGRATION RATE · HALF-CLOSURE TIME</small></h2>
+  <div class="lm-sheet">
+    <div class="el-wait" id="wait" data-zh="拖入你的图像，或者先试试示例。">Drop your images, or try the example first.</div>
+    <ul class="dt-work-flags qp-warn" id="warnings"></ul>
+    <div class="el-summary el-needs" id="summary"></div>
+    <div class="gc-chart-tools el-needs el-noprint">
+      <div class="dt-opt"><span class="presets-k" id="yLabel" data-zh="纵轴">Y AXIS</span>
+        <div class="lm-seg" role="group" aria-labelledby="yLabel" id="ySeg"><button type="button" data-v="closure" data-zh="闭合率 %">CLOSURE %</button><button type="button" data-v="width" data-zh="平均宽度">MEAN WIDTH</button><button type="button" data-v="rel" data-zh="相对面积 %">RELATIVE AREA %</button></div></div>
+      <div class="dt-opt"><span class="presets-k" id="showLabel" data-zh="显示">SHOW</span>
+        <div class="lm-seg" role="group" aria-labelledby="showLabel" id="showSeg"><button type="button" data-v="mean" data-zh="组均值 ± SD">GROUP MEAN ± SD</button><button type="button" data-v="wells" data-zh="每个孔">EVERY WELL</button></div></div>
+    </div>
+    <figure class="el-chart sa-chart el-needs" id="chart"></figure>
+    <div class="mm-wrap el-needs">
+      <table class="pp-table el-res sa-res">
+        <thead id="resHead"></thead>
+        <tbody id="resRows"></tbody>
+      </table>
+    </div>
+    <div class="presets-k qp-gap el-needs" data-zh="每个孔">EVERY WELL</div>
+    <div class="mm-wrap el-needs">
+      <table class="pp-table el-res sa-wres">
+        <thead id="wellHead"></thead>
+        <tbody id="wellRes"></tbody>
+      </table>
+    </div>
+
+    <div class="ans-actions dt-actions el-needs el-noprint">
+      <button type="button" class="btn" id="copy" data-zh="复制结果表">COPY TABLE</button>
+      <button type="button" class="lm-link" id="csvImages" data-zh="每张图 CSV">IMAGES CSV</button>
+      <button type="button" class="lm-link" id="csvWells" data-zh="每个孔 CSV">WELLS CSV</button>
+      <button type="button" class="lm-link" id="csvGroups" data-zh="各组 CSV">GROUPS CSV</button>
+      <button type="button" class="lm-link" id="svg" data-zh="曲线 SVG">CURVE SVG</button>
+      <button type="button" class="lm-link" id="png" data-zh="曲线 PNG">CURVE PNG</button>
+      <button type="button" class="lm-link" id="zip" data-zh="叠加图 ZIP">OVERLAYS ZIP</button>
+      <button type="button" class="lm-link" id="print" data-zh="打印报告 / PDF">PRINT REPORT / PDF</button>
+      <button type="button" class="lm-link" id="copyMethods" data-zh="复制方法段落">COPY METHODS</button>
+      <span class="btn-copied" id="copied" role="status"></span>
+    </div>
+
+    <details class="el-meta el-needs" id="metaBox">
+      <summary><span class="presets-k" data-zh="报告信息">FOR THE REPORT</span> <span data-zh="细胞、培养条件、显微镜——会写进方法段落和报告">cells, conditions, microscope — used in the methods paragraph and the report</span></summary>
+      <div class="el-meta-g">
+        <label><span data-zh="细胞">CELLS</span><input type="text" class="pp-in" id="mCells" placeholder="MDA-MB-231"></label>
+        <label><span data-zh="划痕方式">SCRATCH MADE WITH</span><input type="text" class="pp-in" id="mTool" placeholder="200 µL pipette tip"></label>
+        <label><span data-zh="培养基 / 处理">MEDIUM / TREATMENT</span><input type="text" class="pp-in" id="mMed" placeholder="1% FBS, mitomycin C 10 µg/mL 2 h"></label>
+        <label><span data-zh="显微镜 / 物镜">MICROSCOPE / OBJECTIVE</span><input type="text" class="pp-in" id="mScope" placeholder="Nikon Ti2, 10× phase"></label>
+        <label><span data-zh="操作人">OPERATOR</span><input type="text" class="pp-in" id="mOp"></label>
+        <label><span data-zh="实验日期">RUN DATE</span><input type="text" class="pp-in" id="mDate" placeholder="2026-12-09"></label>
+      </div>
+    </details>
+    <div class="qp-methods el-needs">
+      <div class="presets-k" data-zh="方法段落——请对照你的实际操作核对">METHODS PARAGRAPH — check it against what you did</div>
+      <p id="methods"></p>
+    </div>
+    <p class="el-algo el-needs" id="algo"></p>
+  </div>
+
+  <section class="lm-about">
+    <div class="lm-sec" data-zh="关于这个工具">ABOUT THIS TOOL</div>
+    <div class="lm-cols i18n-en">
+      <div>
+        <h2>How to use</h2>
+        <ol class="lm-num">
+          <li>Image the same spot of each well at every time point (mark the plate under the scratch). Save the images with the well and the time in the name, e.g. <code>DMSO-1_0h.tif</code>.</li>
+          <li>Drop all of them here at once. Check the <b>wells &amp; times</b>: give replicate wells the same group name.</li>
+          <li>Enter <b>µm per pixel</b> (or let the tool read it from the TIFF, or pick a Scale Bar Maker preset) to get µm and µm/h.</li>
+          <li><b>Review</b> the blue gap on every image. Tap one that is wrong and paint or erase; the numbers update at once.</li>
+          <li>Read closure %, migration rate and half-closure time per group, and export the curve, overlays, CSVs and methods.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>The formulas</h2>
+        <div class="formula">
+          <span class="eq">Closure % = (A<sub>0</sub> − A<sub>t</sub>) ÷ A<sub>0</sub> × 100</span>
+          <table>
+            <tr><td>A<sub>t</sub></td><td>gap area at time t (µm² or px²)</td></tr>
+            <tr><td>W<sub>t</sub></td><td>mean gap width: area ÷ scratch length, measured across the scratch every few pixels</td></tr>
+            <tr><td>rate</td><td>gap closure rate = −slope of W against t (µm/h, least squares)</td></tr>
+            <tr><td>v</td><td>front speed = rate ÷ 2 (two fronts close the gap)</td></tr>
+            <tr><td>t<sub>½</sub></td><td>time to 50% closure, interpolated between the time points around it</td></tr>
+          </table>
+        </div>
+        <p class="example"><b>Example.</b> Gap 412 µm wide at 0 h and 178 µm at 24 h: rate = (412 − 178) ÷ 24 = <b>9.75 µm/h</b>, front speed = <b>4.9 µm/h</b>. Areas 0.53 and 0.23 mm²: closure = (0.53 − 0.23) ÷ 0.53 × 100 = <b>56.6%</b>; with 31.2% at 12 h, t½ = 12 + (50 − 31.2) ÷ (56.6 − 31.2) × 12 = <b>20.9 h</b>.</p>
+        <h2>Good to know</h2>
+        <ol class="lm-num">
+          <li>Free, no account, not tied to any microscope. Images are read in your browser and never uploaded; only your settings are kept on this device.</li>
+          <li>Each well is measured on its own and groups are the mean ± SD of their wells, so n is the number of wells (or independent experiments), not images.</li>
+          <li>The tool never drops an image by itself: odd replicates, widened gaps and uneven scratches are flagged, and you decide.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="lm-cols i18n-zh" lang="zh-CN">
+      <div>
+        <h2>使用步骤</h2>
+        <ol class="lm-num">
+          <li>每个时间点都拍每个孔的同一个位置（在板底划痕下面做个记号）。文件名里写上孔和时间，例如 <code>DMSO-1_0h.tif</code>。</li>
+          <li>把所有图一次拖进来。核对<b>孔位和时间</b>：同一处理的复孔填同一个组名。</li>
+          <li>填上 <b>µm/像素</b>（或者让工具从 TIFF 里读，或者选比例尺工具里存的预设），结果才会以 µm 和 µm/h 给出。</li>
+          <li>在<b>复查</b>里看每张图上的蓝色划痕区域。哪张不对就点开，用画笔补上或擦掉，数字马上更新。</li>
+          <li>读取每组的闭合率、迁移速度和半闭合时间，导出曲线、叠加图、CSV 和方法段落。</li>
+        </ol>
+      </div>
+      <div>
+        <h2>公式</h2>
+        <div class="formula">
+          <span class="eq">闭合率 % = (A<sub>0</sub> − A<sub>t</sub>) ÷ A<sub>0</sub> × 100</span>
+          <table>
+            <tr><td>A<sub>t</sub></td><td>t 时刻的划痕面积（µm² 或像素²）</td></tr>
+            <tr><td>W<sub>t</sub></td><td>平均宽度：每隔几个像素横跨划痕量一次，取平均（≈ 面积 ÷ 划痕长度）</td></tr>
+            <tr><td>速率</td><td>划痕闭合速率 = −(W 对 t 的斜率)（µm/h，最小二乘）</td></tr>
+            <tr><td>v</td><td>迁移前沿速度 = 速率 ÷ 2（两侧前沿相向移动）</td></tr>
+            <tr><td>t<sub>½</sub></td><td>闭合 50% 的时间，在前后两个时间点之间线性内插</td></tr>
+          </table>
+        </div>
+        <p class="example"><b>例子。</b>0 小时划痕宽 412 µm，24 小时 178 µm：速率 = (412 − 178) ÷ 24 = <b>9.75 µm/h</b>，前沿速度 = <b>4.9 µm/h</b>。面积 0.53 和 0.23 mm²：闭合率 = (0.53 − 0.23) ÷ 0.53 × 100 = <b>56.6%</b>；12 小时是 31.2%，t½ = 12 + (50 − 31.2) ÷ (56.6 − 31.2) × 12 = <b>20.9 小时</b>。</p>
+        <h2>须知</h2>
+        <ol class="lm-num">
+          <li>免费、免登录，不绑定任何显微镜。图像在浏览器里读取，从不上传；只有设置保存在本机。</li>
+          <li>每个孔单独测量，组的结果是各孔的均值 ± SD，所以 n 是孔数（或独立实验数），不是图像张数。</li>
+          <li>工具不会自己剔除任何图像：复孔不一致、划痕变宽、宽度不均只做标记，由你决定。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+<!-- ref:start -->
+<section class="lm-ref" id="reference" aria-label="Reference">
+  <div class="i18n-en">
+  <div class="lm-more-k">REFERENCE · SCRATCH ASSAYS</div>
+  <h2>How accurate is the automatic gap?</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">BBBC019 set</th><th scope="col">Images</th><th scope="col">This tool</th><th scope="col">TScratch</th><th scope="col">TopMan</th><th scope="col">MultiCellSeg</th></tr></thead><tbody>
+  <tr><th scope="row">TScratch (phase contrast)</th><td>24</td><td><b>0.90</b></td><td>0.85</td><td>0.75</td><td>0.86</td></tr>
+  <tr><th scope="row">Melanoma (phase contrast)</th><td>20</td><td><b>0.84</b></td><td>0.76</td><td>0.85</td><td>0.65</td></tr>
+  <tr><th scope="row">SN15 (DIC, multi-well)</th><td>54</td><td><b>0.87</b></td><td>0.74</td><td>0.77</td><td>0.86</td></tr>
+  <tr><th scope="row">Init (DIC, faint)</th><td>22</td><td>0.66</td><td>0.51</td><td>0.67</td><td><b>0.77</b></td></tr>
+  <tr><th scope="row">MDCK (DIC)</th><td>14</td><td>0.77</td><td>0.59</td><td>0.27</td><td><b>0.79</b></td></tr>
+  <tr><th scope="row">HEK293 (DIC)</th><td>12</td><td><b>0.90</b></td><td>0.70</td><td>0.41</td><td>0.90</td></tr>
+  <tr><th scope="row">Microfluidics (DIC)</th><td>13</td><td><b>0.95</b></td><td>0.78</td><td>0.92</td><td>0.35</td></tr>
+  <tr><th scope="row">Scatter (DIC, sparse)</th><td>6</td><td><b>0.78</b></td><td>0.43</td><td>0.58</td><td>0.67</td></tr>
+  <tr><th scope="row">All 165 images</th><td>165</td><td><b>0.84</b></td><td>0.70</td><td>0.70</td><td>0.77</td></tr>
+  </tbody></table></div>
+  <p class="lm-note">Mean Dice overlap between the automatic gap and the hand tracing (1 = identical), default settings, no corrections. Data: Broad Bioimage Benchmark Collection BBBC019 (Zaritsky et al., <i>PLoS ONE</i> 2011), which also provides the TScratch, TopMan and MultiCellSeg masks. The closure % between paired time points was within 4–9 percentage points of the hand tracings on the scratch sets.</p>
+  <h2>Checks the tool runs</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Flag</th><th scope="col">When (default)</th><th scope="col">What to do</th></tr></thead><tbody>
+  <tr><th scope="row">No scratch found</th><td>The gap in the first image is under 2% of the field</td><td>Check the image is the 0 h one and in focus; raise the sensitivity or paint the gap</td></tr>
+  <tr><th scope="row">Gap widened</th><td>Closure below −5% at a later time</td><td>Cells peeled off at the edges, the field moved, or the mask is wrong: look at both images</td></tr>
+  <tr><th scope="row">Uneven scratch</th><td>Width CV along the scratch above 35%</td><td>A ragged or crooked scratch; rates are less reliable — use closure % or redo the scratch</td></tr>
+  <tr><th scope="row">Closed</th><td>Closure ≥ 95%</td><td>Later time points add nothing; the rate is fitted up to the first closed point</td></tr>
+  <tr><th scope="row">t½ extrapolated</th><td>50% closure not reached by the last image</td><td>Shown in italics from the width line; image longer if you need it measured</td></tr>
+  <tr><th scope="row">Replicate off</th><td>Closure more than 15 points from the group median (n ≥ 3)</td><td>Look at the images; exclude a bad scratch only with a reason</td></tr>
+  </tbody></table></div>
+  <h2>Good practice</h2><ul class="lm-list"><li>Grow cells to a confluent monolayer; block proliferation (low serum, or mitomycin C) if you want migration rather than migration + division.</li><li>Use the same tip and angle for every scratch; wash off floating cells before the 0 h image.</li><li>Mark the plate so you image the same field each time; 2–3 fields per well, 3 or more wells per condition, and repeat the experiment.</li><li>Choose time points so the control is roughly half closed at one of them: closure % compresses as the gap shuts.</li></ul>
+  <h2>Sources</h2><p>Liang, Park &amp; Guan, <i>Nat Protoc</i> 2:329–333 (2007); Jonkman et al., <i>Cell Adh Migr</i> 8:440–451 (2014); Zaritsky et al., <i>PLoS ONE</i> 6:e19866 (2011) and BBBC019; Suarez-Arnedo et al., <i>PLoS ONE</i> 15:e0232565 (2020) (Wound Healing Size Tool); Gebäck et al., <i>BioTechniques</i> 46:265–274 (2009) (TScratch); Otsu, <i>IEEE Trans SMC</i> 9:62–66 (1979).</p>
+  </div>
+  <div class="i18n-zh" lang="zh-CN">
+  <div class="lm-more-k">参考 · 划痕实验</div>
+  <h2>自动划痕有多准？</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">BBBC019 数据集</th><th scope="col">图像数</th><th scope="col">本工具</th><th scope="col">TScratch</th><th scope="col">TopMan</th><th scope="col">MultiCellSeg</th></tr></thead><tbody>
+  <tr><th scope="row">TScratch（相差）</th><td>24</td><td><b>0.90</b></td><td>0.85</td><td>0.75</td><td>0.86</td></tr>
+  <tr><th scope="row">Melanoma（相差）</th><td>20</td><td><b>0.84</b></td><td>0.76</td><td>0.85</td><td>0.65</td></tr>
+  <tr><th scope="row">SN15（DIC，多孔板）</th><td>54</td><td><b>0.87</b></td><td>0.74</td><td>0.77</td><td>0.86</td></tr>
+  <tr><th scope="row">Init（DIC，对比度低）</th><td>22</td><td>0.66</td><td>0.51</td><td>0.67</td><td><b>0.77</b></td></tr>
+  <tr><th scope="row">MDCK（DIC）</th><td>14</td><td>0.77</td><td>0.59</td><td>0.27</td><td><b>0.79</b></td></tr>
+  <tr><th scope="row">HEK293（DIC）</th><td>12</td><td><b>0.90</b></td><td>0.70</td><td>0.41</td><td>0.90</td></tr>
+  <tr><th scope="row">Microfluidics（DIC）</th><td>13</td><td><b>0.95</b></td><td>0.78</td><td>0.92</td><td>0.35</td></tr>
+  <tr><th scope="row">Scatter（DIC，稀疏）</th><td>6</td><td><b>0.78</b></td><td>0.43</td><td>0.58</td><td>0.67</td></tr>
+  <tr><th scope="row">全部 165 张</th><td>165</td><td><b>0.84</b></td><td>0.70</td><td>0.70</td><td>0.77</td></tr>
+  </tbody></table></div>
+  <p class="lm-note">自动划痕区域与人工描绘的平均 Dice 重叠系数（1 = 完全一致），默认设置，未做任何修正。数据：Broad Bioimage Benchmark Collection BBBC019（Zaritsky 等，<i>PLoS ONE</i> 2011），其中也提供了 TScratch、TopMan 和 MultiCellSeg 的分割结果。在划痕数据集上，配对时间点之间的闭合率与人工描绘相差 4–9 个百分点。</p>
+  <h2>工具做的检查</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">标记</th><th scope="col">条件（默认）</th><th scope="col">怎么办</th></tr></thead><tbody>
+  <tr><th scope="row">没找到划痕</th><td>第一张图的划痕面积不到视野的 2%</td><td>确认这是 0 小时的图、对焦清楚；调高灵敏度或手动涂出划痕</td></tr>
+  <tr><th scope="row">划痕变宽</th><td>后续时间点闭合率低于 −5%</td><td>边缘细胞脱落、视野移动或分割错了：对比两张图看一下</td></tr>
+  <tr><th scope="row">宽度不均</th><td>沿划痕方向的宽度 CV 超过 35%</td><td>划痕歪或不齐；速率不太可靠，用闭合率或重新划</td></tr>
+  <tr><th scope="row">已闭合</th><td>闭合率 ≥ 95%</td><td>之后的时间点不再提供信息；速率只拟合到第一个闭合的点</td></tr>
+  <tr><th scope="row">t½ 为外推</th><td>到最后一张图还没闭合到 50%</td><td>用宽度直线外推，以斜体显示；需要实测就延长拍摄时间</td></tr>
+  <tr><th scope="row">复孔不一致</th><td>闭合率偏离组中位数超过 15 个百分点（n ≥ 3）</td><td>看一下图像；只有有理由时才排除划坏的孔</td></tr>
+  </tbody></table></div>
+  <h2>操作建议</h2><ul class="lm-list"><li>细胞长成完全汇合的单层；只想看迁移、不想算进增殖时，用低血清或丝裂霉素 C 抑制增殖。</li><li>每道划痕用同样的枪头和角度；拍 0 小时之前把漂浮细胞洗掉。</li><li>在板底做记号，保证每次拍同一个视野；每孔 2–3 个视野，每个条件至少 3 个孔，并重复实验。</li><li>时间点的选择要让对照组在某个时间点大约闭合一半：快长满时闭合率会被压缩。</li></ul>
+  <h2>来源</h2><p>Liang、Park 和 Guan，<i>Nat Protoc</i> 2:329–333 (2007)；Jonkman 等，<i>Cell Adh Migr</i> 8:440–451 (2014)；Zaritsky 等，<i>PLoS ONE</i> 6:e19866 (2011) 及 BBBC019；Suarez-Arnedo 等，<i>PLoS ONE</i> 15:e0232565 (2020)（Wound Healing Size Tool）；Gebäck 等，<i>BioTechniques</i> 46:265–274 (2009)（TScratch）；Otsu，<i>IEEE Trans SMC</i> 9:62–66 (1979)。</p>
+  </div>
+  <p class="lm-upd">LAST UPDATED <time datetime="2026-12-09">9 DECEMBER 2026</time> · <a href="../../about/#sources">HOW VALUES ARE CHECKED</a> · <a href="../../about/">ABOUT LABMATE.TOOLS</a></p>
+</section>
+<!-- ref:end -->
+<!-- more:start -->
+<section class="lm-more" aria-label="Questions and related tools">
+  <div class="lm-more-grid">
+    <div class="lm-faq i18n-en">
+      <div class="lm-more-k">QUESTIONS · SCRATCH ASSAY ANALYZER</div>
+      <h2>Frequently asked</h2>
+      <details open><summary>How does the tool find the scratch?</summary><p>Cells in phase contrast or DIC look grainy and the empty gap looks smooth, so the tool measures how much the brightness varies in a small window around every pixel (local standard deviation), splits smooth from grainy with Otsu's threshold, closes the small spaces between cells and drops specks and stray cells. In the first image of each well it keeps the scratch itself; in later images it only counts gaps inside that scratch. The same approach is used by the ImageJ Wound Healing Size Tool and MRI Wound Healing Tool.</p></details>
+      <details><summary>How accurate is it?</summary><p>On BBBC019, a public benchmark of 165 hand-traced wound healing images in eight sets (phase contrast and DIC), the masks overlap the hand tracings with a mean Dice coefficient of 0.84; the published tools TScratch, TopMan and MultiCellSeg reach 0.70, 0.70 and 0.77 on the same images. Faint, low-contrast DIC images are the hardest (Dice 0.66), which is why every mask is shown and can be corrected.</p></details>
+      <details><summary>Closure %, migration rate, front speed — which should I report?</summary><p>Closure % = (A0 − At) ÷ A0 × 100 is the most common and needs no calibration. The gap closure rate is how fast the mean gap width shrinks (µm/h, slope of width against time); the front speed is half of it, because two fronts move towards each other. Rates are better than closure % when the starting scratches differ in width. Report the one your field uses, and the n.</p></details>
+      <details><summary>Do I need µm per pixel?</summary><p>Only for areas in µm² and rates in µm/h. Closure % and half-closure time don't need it. Type it, let the tool read it from an ImageJ or OME-TIFF file, or take a preset you saved in the Scale Bar Maker. Without it, widths and rates are given in pixels.</p></details>
+      <details><summary>How do I name the files so they pair up?</summary><p>Put the well or condition and the time in the name, e.g. DMSO-1_0h.tif, DMSO-1_24h.tif, siRNA-2_48h.tif. Times written as 24h, 24 hr, 30min, 2d, T03 or a trailing number are recognised. Everything else in the name becomes the well. You can correct the well and time of any image in the table.</p></details>
+      <details><summary>Are my images uploaded?</summary><p>No. Images are read and analysed in your browser and never sent anywhere; there is no account. Only your settings (µm per pixel, group names, sensitivity) are kept on this device; images and masks are gone when you close the page.</p></details>
+    </div>
+    <div class="lm-faq i18n-zh" lang="zh-CN">
+      <div class="lm-more-k">常见问题 · 划痕实验分析</div>
+      <h2>常见问题</h2>
+      <details open><summary>工具是怎么找到划痕的？</summary><p>相差或 DIC 图里，细胞区域看起来颗粒感强，空白的划痕很平滑。工具在每个像素周围的小窗口里计算亮度的变化程度（局部标准差），用 Otsu 阈值把平滑和粗糙分开，再用形态学运算填上细胞之间的小缝、去掉碎点和游离的单个细胞。每个孔的第一张图只保留划痕本身；之后的图只统计这条划痕范围内的空隙。ImageJ 的 Wound Healing Size Tool 和 MRI Wound Healing Tool 用的也是这类方法。</p></details>
+      <details><summary>准确度怎么样？</summary><p>在公开的 BBBC019 数据集上（8 套共 165 张人工描绘的划痕图，相差和 DIC 都有），自动结果与人工描绘的平均 Dice 重叠系数是 0.84；已发表的 TScratch、TopMan 和 MultiCellSeg 在同一批图上分别是 0.70、0.70 和 0.77。对比度很低的 DIC 图最难（Dice 0.66），所以每张图的结果都会显示出来，可以手动修正。</p></details>
+      <details><summary>闭合率、迁移速度、前沿速度，该报告哪个？</summary><p>闭合率 = (A0 − At) ÷ A0 × 100 最常用，也不需要标定。划痕闭合速率是平均宽度缩小的速度（µm/h，宽度对时间的斜率）；前沿速度是它的一半，因为两侧前沿相向移动。各孔初始划痕宽度不一样时，速率比闭合率更合适。按你所在领域的习惯报告，并写明 n。</p></details>
+      <details><summary>一定要有 µm/像素吗？</summary><p>只有面积要以 µm²、速率要以 µm/h 给出时才需要。闭合率和半闭合时间不需要。可以直接输入，让工具从 ImageJ 或 OME-TIFF 文件里读取，或者选比例尺工具里保存的预设。没有标定时，宽度和速率以像素为单位。</p></details>
+      <details><summary>文件怎么命名才能自动配对？</summary><p>文件名里写上孔或条件和时间，例如 DMSO-1_0h.tif、DMSO-1_24h.tif、siRNA-2_48h.tif。24h、24 hr、30min、2d、T03 或结尾的数字都能识别为时间，名字里其余部分作为孔名。任何一张图的孔和时间都可以在表格里改。</p></details>
+      <details><summary>图像会上传吗？</summary><p>不会。图像在浏览器中读取和分析，不会发送到任何地方，也不需要账号。只有设置（µm/像素、组名、灵敏度）保存在本机；关闭页面后图像和分割结果都不保留。</p></details>
+    </div>
+    <nav class="lm-rel" aria-label="Related tools">
+      <div class="lm-more-k" data-zh="相关工具">SEE ALSO</div>
+      <h2 data-zh="相关工具">Related tools</h2>
+      <ul>
+        <li><a href="../scale-bar/"><span class="n">8.1</span><span class="t" data-zh="显微图像比例尺">Scale Bar Maker</span><span class="d" data-zh="标定 µm/像素，给同一批图加同样的比例尺。">Calibrate µm per pixel and put the same bar on a batch of images.</span></a></li>
+        <li><a href="../cell-seeding/"><span class="n">5.1</span><span class="t" data-zh="细胞铺板计算器">Cell Seeding Calculator</span><span class="d" data-zh="铺到汇合需要多少细胞。">How many cells to seed for a confluent monolayer.</span></a></li>
+        <li><a href="../doubling-time/"><span class="n">5.4</span><span class="t" data-zh="倍增时间与生长速率">Doubling Time &amp; Growth Rate</span><span class="d" data-zh="判断闭合有多少来自增殖。">How much of the closure could be proliferation.</span></a></li>
+        <li><a href="../plate-layout/"><span class="n">1.2</span><span class="t" data-zh="孔板布局设计">Plate Layout Maker</span><span class="d" data-zh="排好处理、复孔和对照。">Map treatments, replicates and controls.</span></a></li>
+      </ul>
+      <a class="all" href="../../#imaging" data-zh="全部 31 个工具 →">ALL 31 TOOLS →</a>
+      <a class="all" href="../../contact/?topic=scratch-assay" data-zh="有问题？联系我们 →">QUESTION OR PROBLEM? CONTACT US →</a>
+    </nav>
+  </div>
+</section>
+<!-- more:end -->
+</main>
+
+<footer class="lm-foot lm-foot-in">
+  <span>LABMATE.TOOLS · VOL. 1</span>
+  <span><a href="../../">INDEX</a> · <a href="../scale-bar/">SCALE BAR</a> · <a href="../../contact/?topic=scratch-assay">CONTACT</a> · <a href="../../privacy/">PRIVACY</a> · <a href="https://unjamkit.com">UNJAMKIT</a></span>
+  <span>P. 8.3</span>
+</footer>
+
+<script src="../../assets/calc-core.js?v=1"></script>
+<script src="../../assets/grid-core.js?v=1"></script>
+<script src="../elisa/elisa-core.js?v=3"></script>
+<script src="tiff-read.js?v=1"></script>
+<script src="scratch-core.js?v=1"></script>
+<script src="scratch.js?v=1"></script>
+<script src="../../assets/tour.js?v=3"></script>
+<script src="tutorial.js?v=1"></script>
+</body>
+</html>

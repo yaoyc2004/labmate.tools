@@ -2,6 +2,16 @@
 
 Newest first. One entry per working day; each line says what changed for someone using the site.
 
+## 2026-12-09
+
+### New: Scratch Assay Analyzer (8.3)
+- **Scratch Assay Analyzer** in Imaging: drop wound healing (scratch, insert-gap) images, TIFF, PNG or JPG, and it pairs them by well and time from the file names. You can fix any pairing in the table.
+- The open gap is outlined on every image. Check them on one grid, then fix any image with a brush (ADD GAP / ERASE) or a per-image sensitivity slider. Later time points of a well follow the first image's scratch, so debris elsewhere is not counted.
+- Per well: wound area, mean width, closure %, migration rate in µm/h (and front speed per edge) and t½. Per group: mean ± SD and a Welch t-test against your reference group at the time you pick. Flags for no scratch found, gap widening, uneven edges, closed gaps and replicate outliers.
+- Uses the µm per pixel saved in Scale Bar Maker, or read from the TIFF. Exports overlays (PNG, ZIP), CSV per image, well and group, a chart and a methods paragraph.
+- Checked on the public BBBC019 set (165 images with hand-drawn masks): mean Dice 0.84, versus 0.70–0.77 for TScratch, TopMan and MultiCellSeg. The weakest set (low-texture DIC) is shown on the page.
+- **SHOW ME HOW** tour and a step-by-step PDF guide. Images never leave your browser.
+
 ## 2026-12-07
 
 ### Guided tours on every tool

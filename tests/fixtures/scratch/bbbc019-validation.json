@@ -1,0 +1,127 @@
+{
+ "what": "Mean Dice of the automatic gap vs the BBBC019 manual masks (mode all, default settings, no corrections); the three published tools' masks come with BBBC019.",
+ "dataset": "https://bbbc.broadinstitute.org/BBBC019",
+ "algorithm": "labmate-scratch-1",
+ "date": "2026-12-09",
+ "settings": {
+  "mode": "all",
+  "maxSide": 1024,
+  "rFrac": 0.003,
+  "thrK": 1,
+  "closeFrac": 0.012,
+  "openFrac": 0.008,
+  "minFrac": 0.004,
+  "grow": 1
+ },
+ "sets": {
+  "HEK293": {
+   "n": 12,
+   "us": 0.9,
+   "usMedian": 0.902,
+   "usAbsAreaErr": 0.051,
+   "tscratch": 0.696,
+   "topman": 0.407,
+   "multiCellSeg": 0.899
+  },
+  "Init": {
+   "n": 22,
+   "us": 0.658,
+   "usMedian": 0.771,
+   "usAbsAreaErr": 0.025,
+   "tscratch": 0.509,
+   "topman": 0.67,
+   "multiCellSeg": 0.774
+  },
+  "MDCK": {
+   "n": 14,
+   "us": 0.765,
+   "usMedian": 0.929,
+   "usAbsAreaErr": 0.068,
+   "tscratch": 0.59,
+   "topman": 0.274,
+   "multiCellSeg": 0.789
+  },
+  "Melanoma": {
+   "n": 20,
+   "us": 0.839,
+   "usMedian": 0.877,
+   "usAbsAreaErr": 0.044,
+   "tscratch": 0.757,
+   "topman": 0.849,
+   "multiCellSeg": 0.647
+  },
+  "Microfluidic": {
+   "n": 13,
+   "us": 0.949,
+   "usMedian": 0.952,
+   "usAbsAreaErr": 0.046,
+   "tscratch": 0.775,
+   "topman": 0.915,
+   "multiCellSeg": 0.354
+  },
+  "SN15": {
+   "n": 54,
+   "us": 0.87,
+   "usMedian": 0.914,
+   "usAbsAreaErr": 0.024,
+   "tscratch": 0.738,
+   "topman": 0.767,
+   "multiCellSeg": 0.864
+  },
+  "Scatter": {
+   "n": 6,
+   "us": 0.776,
+   "usMedian": 0.905,
+   "usAbsAreaErr": 0.185,
+   "tscratch": 0.431,
+   "topman": 0.578,
+   "multiCellSeg": 0.672
+  },
+  "TScratch": {
+   "n": 24,
+   "us": 0.901,
+   "usMedian": 0.952,
+   "usAbsAreaErr": 0.033,
+   "tscratch": 0.851,
+   "topman": 0.75,
+   "multiCellSeg": 0.855
+  }
+ },
+ "all": {
+  "us": 0.839,
+  "tscratch": 0.702,
+  "topman": 0.698,
+  "multiCellSeg": 0.773
+ },
+ "closureAbsErrorPoints": {
+  "note": "|closure % (tool) \u2212 closure % (manual)| on paired time points; first image mode main, later ones inside its scratch +5%",
+  "SN15": {
+   "n": 26,
+   "us": 4.3,
+   "tscratch": 13.8,
+   "topman": 12.0,
+   "multiCellSeg": 12.9
+  },
+  "TScratch": {
+   "n": 11,
+   "us": 9.3,
+   "tscratch": 13.3,
+   "topman": 26.3,
+   "multiCellSeg": 9.3
+  },
+  "Melanoma": {
+   "n": 10,
+   "us": 6.1,
+   "tscratch": 15.7,
+   "topman": 7.8,
+   "multiCellSeg": 163.8
+  },
+  "Microfluidic": {
+   "n": 6,
+   "us": 8.6,
+   "tscratch": 17.0,
+   "topman": 6.3,
+   "multiCellSeg": 87.7
+  }
+ }
+}
