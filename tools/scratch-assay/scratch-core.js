@@ -11,12 +11,14 @@
   // default segmentation settings; user-adjustable on the page
   C.SEG = {
     maxSide: 1024,   // images are analysed at this long side (px); masks are scaled back for display
-    rFrac: 0.006,    // texture window radius as a fraction of the analysed long side (≈6 px at 1024)
+    rFrac: 0.003,    // texture window radius as a fraction of the analysed long side (3 px at 1024; BBBC019 best)
     thrK: 1.0,       // multiplier on the Otsu threshold of log(local SD); <1 finds more wound, >1 less
     closeFrac: 0.012,// closing radius (cells) as a fraction of the long side
     openFrac: 0.008, // opening radius (wound) as a fraction of the long side
     minFrac: 0.004,  // wound pieces smaller than this fraction of the image are cells; cell islands too
-    mode: "main"     // "main": the scratch only (largest gap + pieces along it); "all": every open area
+    mode: "all",     // "main": the scratch only (largest gap + pieces along it); "all": every open area
+    grow: 1,         // widen the gap by this many texture radii afterwards (the SD window spills r px past each cell edge)
+    band: 0.05       // later time points: only gaps inside the first image's scratch widened by this fraction of the long side (0 = off)
   };
   C.seg = function (o) {
     var s = {}, k;
@@ -24,7 +26,8 @@
     for (k in C.SEG) s[k] = o[k] != null && o[k] !== "" && (typeof C.SEG[k] !== "number" || isFinite(+o[k])) ? (typeof C.SEG[k] === "number" ? +o[k] : o[k]) : C.SEG[k];
     s.maxSide = Math.max(128, Math.min(4096, Math.round(s.maxSide)));
     if (!(s.thrK > 0)) s.thrK = C.SEG.thrK;
-    if (s.mode !== "all") s.mode = "main";
+    if (s.mode !== "main") s.mode = "all";
+    if (!(s.band >= 0)) s.band = C.SEG.band;
     return s;
   };
 
@@ -186,6 +189,9 @@
     wound = C.open(wound, w, h, ro);
     wound = C.dropSmall(wound, w, h, minA);          // specks of empty space inside the monolayer
     wound = not(C.dropSmall(not(wound), w, h, minA)); // debris / single cells inside the gap
+    // the texture window reaches r px past the cell edge: give that rim back to the gap
+    var rg = Math.round(s.grow * r);
+    if (rg > 0) wound = C.dilate(wound, w, h, rg);
     if (s.mode === "main") wound = C.mainGap(wound, w, h);
     return { wound: wound, sd: sd, thr: Math.exp(thr) - 0.5, otsu: Math.exp(t0) - 0.5, r: r, rc: rc, ro: ro, set: s };
   };
@@ -258,6 +264,204 @@
     var wmin = widths.length ? Math.min.apply(null, widths) : 0;
     return { area: area, frac: area / (w * h), width: wm, widthSd: wsd, widthMin: wmin, nLines: widths.length,
       axis: { ux: ux, uy: uy, angle: Math.atan2(uy, ux) * 180 / Math.PI }, own: ax };
+  };
+
+  // keep only wound pixels inside ref dilated by r px (a later time point inside the first image's scratch)
+  C.restrict = function (m, ref, w, h, r) {
+    var band = C.dilate(ref, w, h, Math.max(1, Math.round(r))), o = new Uint8Array(w * h);
+    for (var i = 0; i < o.length; i++) o[i] = m[i] && band[i] ? 1 : 0;
+    return o;
+  };
+
+  // ------------------------------------------------------------------ file names → well + time
+  // "B3_24h.tif", "ctrl-1 t=12 hr.png", "EXP1_2_27HRS_001.tif", "well A1 T03.tif", "siRNA_2_48.jpg"
+  var TIME_RE = [
+    /(?:^|[^a-z0-9])(?:t\s*=?\s*)?(\d+(?:[.,]\d+)?)\s*(h|hr|hrs|hour|hours|小时)(?![a-z])/i,
+    /(?:^|[^a-z0-9])(?:t\s*=?\s*)?(\d+(?:[.,]\d+)?)\s*(min|mins|minute|minutes|m)(?![a-z])/i,
+    /(?:^|[^a-z0-9])(?:t\s*=?\s*)?(\d+(?:[.,]\d+)?)\s*(d|day|days|天)(?![a-z])/i
+  ];
+  var UNIT_H = { h: 1, hr: 1, hrs: 1, hour: 1, hours: 1, "小时": 1, min: 1 / 60, mins: 1 / 60, minute: 1 / 60, minutes: 1 / 60, m: 1 / 60, d: 24, day: 24, days: 24, "天": 24 };
+  C.parseName = function (name) {
+    var base = String(name).replace(/^.*[\\/]/, "").replace(/\.(tiff?|png|jpe?g|bmp|gif|webp)$/i, "");
+    var t = null, key = base, how = "";
+    for (var i = 0; i < TIME_RE.length && t == null; i++) {
+      var m = TIME_RE[i].exec(base);
+      if (m) { t = parseFloat(m[1].replace(",", ".")) * UNIT_H[m[2].toLowerCase()]; key = base.slice(0, m.index) + base.slice(m.index + m[0].length); how = "unit"; }
+    }
+    if (t == null) { // "T03" / "t3" frame index, or a trailing number after a separator
+      var f = /(?:^|[^a-z0-9])t(\d{1,4})(?![0-9])/i.exec(base);
+      if (f) { t = +f[1]; key = base.slice(0, f.index) + base.slice(f.index + f[0].length); how = "index"; }
+      else {
+        var n = /^(.*?)[\s_\-]+(\d{1,3})$/.exec(base);
+        if (n && /[a-z]/i.test(n[1])) { t = +n[2]; key = n[1]; how = "trailing"; }
+      }
+    }
+    key = key.replace(/[\s_\-.]+$/g, "").replace(/^[\s_\-.]+/g, "").replace(/[\s_\-.]{2,}/g, "_");
+    return { base: base, well: key || base, t: t, how: how };
+  };
+
+  // ------------------------------------------------------------------ time course per well
+  C.TH = {
+    closed: 95,     // closure % at or above this: closed (later points don't add information)
+    widen: -5,      // closure % below this: the gap got wider — check the image or the mask
+    cvW: 35,        // width CV % above this: uneven scratch
+    minFrac: 2,     // wound area below this % of the field at the first time point: no scratch found
+    sdRep: 15       // replicate closure more than this many points from the group median: check
+  };
+  C.th = function (o) {
+    var t = {}, s = o || {};
+    Object.keys(C.TH).forEach(function (k) { var v = +s[k]; t[k] = s[k] !== "" && s[k] != null && isFinite(v) ? v : C.TH[k]; });
+    return t;
+  };
+  function fin(x) { return x != null && isFinite(x); }
+  function mean(a) { var v = a.filter(fin); return v.length ? v.reduce(function (p, q) { return p + q; }, 0) / v.length : null; }
+  function sd(a) { var v = a.filter(fin); if (v.length < 2) return null; var m = mean(v), s = 0; v.forEach(function (x) { s += (x - m) * (x - m); }); return Math.sqrt(s / (v.length - 1)); }
+  function median(a) { var v = a.filter(fin).sort(function (x, y) { return x - y; }); if (!v.length) return null; var k = v.length >> 1; return v.length % 2 ? v[k] : (v[k - 1] + v[k]) / 2; }
+  C.mean = mean; C.sd = sd; C.median = median;
+  function ols(x, y) {
+    var n = x.length; if (n < 2) return null;
+    var mx = mean(x), my = mean(y), sxx = 0, sxy = 0, syy = 0;
+    for (var i = 0; i < n; i++) { sxx += (x[i] - mx) * (x[i] - mx); sxy += (x[i] - mx) * (y[i] - my); syy += (y[i] - my) * (y[i] - my); }
+    if (!(sxx > 0)) return null;
+    var b = sxy / sxx; return { slope: b, icept: my - b * mx, r2: syy > 0 ? (sxy * sxy) / (sxx * syy) : 1, n: n };
+  }
+  C.ols = ols;
+
+  // pts: [{t (h), area (µm² or px²), width (µm or px), widthSd}] for one well, any order.
+  // Returns per point closure %, relative area %, migration rate (µm/h, from the start), and per well
+  // gap closure rate (regression of width on time), front speed (= half of it), t½ and flags.
+  C.series = function (pts, th) {
+    th = C.th(th);
+    var p = pts.filter(function (q) { return fin(q.t) && fin(q.area); }).slice().sort(function (a, b) { return a.t - b.t; });
+    var out = { pts: [], flags: [], rate: null, speed: null, r2: null, t50: null, t50How: null, a0: null, w0: null };
+    if (!p.length) { out.flags.push({ code: "nodata" }); return out; }
+    var a0 = p[0].area, w0 = p[0].width, t0 = p[0].t;
+    out.a0 = a0; out.w0 = w0; out.t0 = t0;
+    p.forEach(function (q) {
+      var c = a0 > 0 ? (a0 - q.area) / a0 * 100 : null;
+      var mr = q.t > t0 && fin(w0) && fin(q.width) ? (w0 - q.width) / (2 * (q.t - t0)) : null;
+      out.pts.push({ t: q.t, area: q.area, width: q.width, widthSd: q.widthSd, closure: c, rel: a0 > 0 ? q.area / a0 * 100 : null, migr: mr, id: q.id });
+    });
+    // regression of width on time, up to and including the first point that is closed
+    var xs = [], ys = [];
+    for (var i = 0; i < out.pts.length; i++) {
+      var q = out.pts[i]; if (!fin(q.width)) continue;
+      xs.push(q.t); ys.push(q.width);
+      if (q.closure != null && q.closure >= th.closed) break;
+    }
+    var f = xs.length >= 2 ? ols(xs, ys) : null;
+    if (f) { out.rate = -f.slope; out.speed = -f.slope / 2; out.r2 = xs.length > 2 ? f.r2 : null; out.nFit = xs.length; }
+    // time to 50% closure: interpolate between the points around it, else extrapolate the width line
+    for (i = 1; i < out.pts.length; i++) {
+      var A = out.pts[i - 1], B = out.pts[i];
+      if (A.closure != null && B.closure != null && A.closure < 50 && B.closure >= 50) {
+        out.t50 = A.t + (50 - A.closure) / (B.closure - A.closure) * (B.t - A.t); out.t50How = "interp"; break;
+      }
+    }
+    if (out.t50 == null && out.pts[0].closure != null && out.pts[out.pts.length - 1].closure < 50 && f && f.slope < 0 && fin(w0) && w0 > 0) {
+      out.t50 = t0 + (w0 / 2 - (f.icept + f.slope * t0)) / f.slope; out.t50How = "extrap";
+      if (out.t50 > t0 + 3 * (out.pts[out.pts.length - 1].t - t0)) { out.t50 = null; out.t50How = "never"; }
+    }
+    // flags
+    var first = out.pts[0];
+    if (p[0].frac != null && p[0].frac * 100 < th.minFrac) out.flags.push({ code: "noscratch", t: first.t });
+    out.pts.forEach(function (q) {
+      if (q.closure != null && q.closure < th.widen && q.t > t0) out.flags.push({ code: "widen", t: q.t, v: q.closure });
+      if (fin(q.width) && q.width > 0 && fin(q.widthSd) && q.widthSd / q.width * 100 > th.cvW) out.flags.push({ code: "uneven", t: q.t, v: q.widthSd / q.width * 100 });
+    });
+    var closedAt = out.pts.filter(function (q) { return q.closure != null && q.closure >= th.closed; })[0];
+    if (closedAt) out.flags.push({ code: "closed", t: closedAt.t });
+    if (out.t50How === "extrap") out.flags.push({ code: "t50extrap" });
+    return out;
+  };
+
+  // groups: {gid: [series...]} → per group: per time point mean ± SD closure, rate, speed, t½; Welch vs ref
+  C.groups = function (bySeries, ref, tCmp, th, pF) {
+    th = C.th(th);
+    var res = {}, gids = Object.keys(bySeries);
+    gids.forEach(function (g) {
+      var S = bySeries[g], times = {};
+      S.forEach(function (s) { s.pts.forEach(function (q) { var k = String(+q.t.toFixed(4)); (times[k] = times[k] || []).push(q); }); });
+      var tp = Object.keys(times).map(Number).sort(function (a, b) { return a - b; }).map(function (t) {
+        var q = times[String(t)], c = q.map(function (x) { return x.closure; });
+        return { t: t, n: c.filter(fin).length, closure: mean(c), closureSd: sd(c), rel: mean(q.map(function (x) { return x.rel; })),
+          width: mean(q.map(function (x) { return x.width; })), widthSd: sd(q.map(function (x) { return x.width; })), vals: c };
+      });
+      var o = { n: S.length, tp: tp,
+        rate: { mean: mean(S.map(function (s) { return s.rate; })), sd: sd(S.map(function (s) { return s.rate; })), n: S.filter(function (s) { return fin(s.rate); }).length, vals: S.map(function (s) { return s.rate; }) },
+        speed: { mean: mean(S.map(function (s) { return s.speed; })), sd: sd(S.map(function (s) { return s.speed; })) },
+        t50: { mean: mean(S.map(function (s) { return s.t50; })), sd: sd(S.map(function (s) { return s.t50; })), n: S.filter(function (s) { return fin(s.t50); }).length },
+        outliers: [] };
+      // replicate that disagrees with the group at the comparison time
+      var at = tp.filter(function (x) { return Math.abs(x.t - tCmp) < 1e-6; })[0];
+      if (at && at.n >= 3) {
+        var md = median(at.vals);
+        S.forEach(function (s, i) { var q = s.pts.filter(function (x) { return Math.abs(x.t - tCmp) < 1e-6; })[0]; if (q && fin(q.closure) && Math.abs(q.closure - md) > th.sdRep) o.outliers.push(i); });
+      }
+      res[g] = o;
+    });
+    // Welch t-test against the reference group: closure % at tCmp, and gap closure rate
+    var R = res[ref];
+    if (R && pF) gids.forEach(function (g) {
+      if (g === ref) return;
+      var o = res[g];
+      var a = (o.tp.filter(function (x) { return Math.abs(x.t - tCmp) < 1e-6; })[0] || {}).vals || [];
+      var b = (R.tp.filter(function (x) { return Math.abs(x.t - tCmp) < 1e-6; })[0] || {}).vals || [];
+      o.cmpClosure = C.welch(a, b, pF);
+      o.cmpRate = C.welch(o.rate.vals, R.rate.vals, pF);
+    });
+    return res;
+  };
+  C.welch = function (a, b, pF) {
+    a = a.filter(fin); b = b.filter(fin);
+    if (a.length < 2 || b.length < 2) return null;
+    var ma = mean(a), mb = mean(b), va = Math.pow(sd(a), 2) / a.length, vb = Math.pow(sd(b), 2) / b.length;
+    if (!(va + vb > 0)) return { diff: ma - mb, t: null, df: null, p: null };
+    var t = (ma - mb) / Math.sqrt(va + vb), df = (va + vb) * (va + vb) / (va * va / (a.length - 1) + vb * vb / (b.length - 1));
+    return { diff: ma - mb, t: t, df: df, p: pF(t * t, 1, df), na: a.length, nb: b.length };
+  };
+
+  // ------------------------------------------------------------------ synthetic phase-contrast scratch images
+  // for the page example and the tests. Returns {g Float32 0–255, w, h, truth Uint8 (1 = gap)}
+  function rng(seed) { var s = (seed >>> 0) || 1; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  C.synth = function (o) {
+    o = o || {};
+    var w = o.w || 640, h = o.h || 480, R = rng(o.seed || 7), gap = o.gap != null ? o.gap : 200, ang = (o.angle || 0) * Math.PI / 180;
+    var cell = o.cell || 9, g = new Float32Array(w * h), truth = new Uint8Array(w * h), x, y, i;
+    // ragged front: a smooth random offset along the scratch for each edge
+    var K = 8, ph = [], am = [];
+    for (i = 0; i < 2 * K; i++) { ph.push(R() * 6.283); am.push((R() - 0.5) * (o.rough != null ? o.rough : 0.06) * gap / (1 + (i % K) * 0.6)); }
+    var ux = -Math.sin(ang), uy = Math.cos(ang); // along the scratch (vertical when angle 0)
+    var cx = w / 2 + (o.shift || 0), cy = h / 2, L = Math.max(w, h);
+    function edge(t, side) { var s = 0; for (var k = 0; k < K; k++) s += am[side * K + k] * Math.sin(2 * Math.PI * (k + 1) * t / L + ph[side * K + k]); return s; }
+    function inGap(px, py) {
+      var dx = px - cx, dy = py - cy, t = dx * ux + dy * uy, d = dx * uy - dy * ux;
+      return d > -gap / 2 + edge(t, 0) && d < gap / 2 + edge(t, 1);
+    }
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+      truth[y * w + x] = inGap(x, y) ? 1 : 0;
+      g[y * w + x] = 128 + 10 * (x / w - 0.5) + 6 * (y / h - 0.5) + (R() - 0.5) * 3;   // smooth background + shot noise
+    }
+    // cells: dark body with a bright halo, placed on a jittered grid outside the gap; a few stray cells inside
+    var step = cell * 1.45, stray = o.stray != null ? o.stray : 0.02;
+    for (var gy = -step; gy < h + step; gy += step) for (var gx = -step; gx < w + step; gx += step) {
+      var px = gx + (R() - 0.5) * step * 0.7, py = gy + (R() - 0.5) * step * 0.7;
+      var ig = inGap(Math.max(0, Math.min(w - 1, px)), Math.max(0, Math.min(h - 1, py)));
+      if (ig && R() > stray) continue;
+      var edgeCell = !ig;
+      var r = cell * (0.75 + R() * 0.5), e = 0.7 + R() * 0.6, rot = R() * 3.14, cr = Math.cos(rot), sr = Math.sin(rot);
+      var x0 = Math.max(0, Math.floor(px - 2 * r)), x1 = Math.min(w - 1, Math.ceil(px + 2 * r));
+      var y0 = Math.max(0, Math.floor(py - 2 * r)), y1 = Math.min(h - 1, Math.ceil(py + 2 * r));
+      var dark = 35 + R() * 30;
+      for (y = y0; y <= y1; y++) for (x = x0; x <= x1; x++) {
+        var dx = x - px, dy = y - py, a = (dx * cr + dy * sr) / e, b = (-dx * sr + dy * cr) * e, q = Math.sqrt(a * a + b * b) / r;
+        if (q < 1) g[y * w + x] -= dark * (1 - q * q) * (0.6 + 0.4 * Math.sin(5 * q + rot));
+        else if (q < 1.35) g[y * w + x] += 45 * (1 - Math.abs(q - 1.15) / 0.2);
+        if (q < 1.2 && edgeCell) truth[y * w + x] = 0;   // the gap ends where the edge cells' bodies end
+      }
+    }
+    for (i = 0; i < g.length; i++) g[i] = g[i] < 0 ? 0 : g[i] > 255 ? 255 : g[i];
+    return { g: g, w: w, h: h, truth: truth };
   };
 
   // ------------------------------------------------------------------ comparison metrics (for validation)
