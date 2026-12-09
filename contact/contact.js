@@ -12,7 +12,7 @@
   // Older links or loose spellings → option values
   var ALIAS = { "qpcr-relative-quantification": "qpcr", "ddcq": "qpcr", "ddct": "qpcr", "rpm": "rpm-to-g", "cell-count": "cell-seeding",
     "western": "protein-loading", "4pl": "elisa", "5pl": "elisa", "densitometry": "blot-densitometry", "poster": "poster-check", "panel": "panel-designer",
-    "scalebar": "scale-bar", "nyquist-calculator": "nyquist", "microscopy": "nyquist", "tool-request": "request", "breeding-planner": "breeding", "sanger-verify": "sanger", "sanger-verifier": "sanger", "growth": "growth-curve", "growth-curves": "growth-curve", "growthcurve": "growth-curve", "new-tool": "request", "home": "general", "about": "general" };
+    "scalebar": "scale-bar", "nyquist-calculator": "nyquist", "microscopy": "nyquist", "tool-request": "request", "breeding-planner": "breeding", "sanger-verify": "sanger", "sanger-verifier": "sanger", "growth": "growth-curve", "growth-curves": "growth-curve", "growthcurve": "growth-curve", "scratch": "scratch-assay", "wound-healing": "scratch-assay", "scratch-assay-analyzer": "scratch-assay", "migration": "scratch-assay", "new-tool": "request", "home": "general", "about": "general" };
 
   // Message templates a page can ask for with ?about=
   var TEMPLATES = {

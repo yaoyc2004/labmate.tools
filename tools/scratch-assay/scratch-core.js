@@ -16,7 +16,7 @@
     closeFrac: 0.012,// closing radius (cells) as a fraction of the long side
     openFrac: 0.008, // opening radius (wound) as a fraction of the long side
     minFrac: 0.004,  // wound pieces smaller than this fraction of the image are cells; cell islands too
-    mode: "all",     // "main": the scratch only (largest gap + pieces along it); "all": every open area
+    mode: "main",    // "main": the scratch (first image: largest gap + pieces along it; later: inside it); "all": every open area
     grow: 1,         // widen the gap by this many texture radii afterwards (the SD window spills r px past each cell edge)
     band: 0.05       // later time points: only gaps inside the first image's scratch widened by this fraction of the long side (0 = off)
   };
@@ -26,7 +26,7 @@
     for (k in C.SEG) s[k] = o[k] != null && o[k] !== "" && (typeof C.SEG[k] !== "number" || isFinite(+o[k])) ? (typeof C.SEG[k] === "number" ? +o[k] : o[k]) : C.SEG[k];
     s.maxSide = Math.max(128, Math.min(4096, Math.round(s.maxSide)));
     if (!(s.thrK > 0)) s.thrK = C.SEG.thrK;
-    if (s.mode !== "main") s.mode = "all";
+    if (s.mode !== "all") s.mode = "main";
     if (!(s.band >= 0)) s.band = C.SEG.band;
     return s;
   };
@@ -194,6 +194,17 @@
     if (rg > 0) wound = C.dilate(wound, w, h, rg);
     if (s.mode === "main") wound = C.mainGap(wound, w, h);
     return { wound: wound, sd: sd, thr: Math.exp(thr) - 0.5, otsu: Math.exp(t0) - 0.5, r: r, rc: rc, ro: ro, set: s };
+  };
+
+  // one image as the page runs it: the first time point of a well keeps the scratch only (mode "main"),
+  // later ones keep only gaps inside the first one's mask widened by band × long side; mode "all" keeps everything
+  C.run = function (g, w, h, opts, ref, first) {
+    var s = C.seg(opts), o = {}, k;
+    for (k in s) o[k] = s[k];
+    if (s.mode === "main" && !first && ref) o.mode = "all";
+    var r = C.segment(g, w, h, o);
+    if (s.mode === "main" && !first && ref && s.band > 0) r.wound = C.restrict(r.wound, ref, w, h, s.band * Math.max(w, h));
+    return r;
   };
 
   // keep the scratch: the largest wound piece plus any other piece that lies along the same line
@@ -367,7 +378,7 @@
     if (p[0].frac != null && p[0].frac * 100 < th.minFrac) out.flags.push({ code: "noscratch", t: first.t });
     out.pts.forEach(function (q) {
       if (q.closure != null && q.closure < th.widen && q.t > t0) out.flags.push({ code: "widen", t: q.t, v: q.closure });
-      if (fin(q.width) && q.width > 0 && fin(q.widthSd) && q.widthSd / q.width * 100 > th.cvW) out.flags.push({ code: "uneven", t: q.t, v: q.widthSd / q.width * 100 });
+      if (fin(q.width) && q.width > 0 && fin(q.widthSd) && (q.closure == null || q.closure < 50) && q.widthSd / q.width * 100 > th.cvW) out.flags.push({ code: "uneven", t: q.t, v: q.widthSd / q.width * 100 });
     });
     var closedAt = out.pts.filter(function (q) { return q.closure != null && q.closure >= th.closed; })[0];
     if (closedAt) out.flags.push({ code: "closed", t: closedAt.t });
@@ -457,7 +468,7 @@
         var dx = x - px, dy = y - py, a = (dx * cr + dy * sr) / e, b = (-dx * sr + dy * cr) * e, q = Math.sqrt(a * a + b * b) / r;
         if (q < 1) g[y * w + x] -= dark * (1 - q * q) * (0.6 + 0.4 * Math.sin(5 * q + rot));
         else if (q < 1.35) g[y * w + x] += 45 * (1 - Math.abs(q - 1.15) / 0.2);
-        if (q < 1.2 && edgeCell) truth[y * w + x] = 0;   // the gap ends where the edge cells' bodies end
+        if (q < 1.35 && edgeCell) truth[y * w + x] = 0;   // the gap ends where the edge cells (with their phase halo) end
       }
     }
     for (i = 0; i < g.length; i++) g[i] = g[i] < 0 ? 0 : g[i] > 255 ? 255 : g[i];

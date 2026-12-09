@@ -4,6 +4,7 @@
 // Runs in a browser page on https://bbbc.broadinstitute.org (the zips are on data.broadinstitute.org and
 // readable from there). Paste into the console after loading tiff-read.js and scratch-core.js, then:
 //   await BBBC.load(); await BBBC.run({}, 'TScratch')   // or BBBC.run(opts) for every set
+// Results of the default settings are kept in tests/fixtures/scratch/bbbc019-validation.json.
 // Masks in BBBC019 are white = cells ("foreground"); the wound is the black part.
 (function () {
   "use strict";
@@ -76,7 +77,7 @@
 
   // opts → LMSA.segment options; returns per-set summary (mean/median Dice and |area error| for us and each tool)
   async function run(opts, only, detail) {
-    opts = opts || {};
+    opts = Object.assign({ mode: "all" }, opts || {}); // the hand tracings mark every open area
     var maxSide = (opts.maxSide || 1024), out = {};
     for (var set of (only ? [].concat(only) : SETS)) {
       await load([set]);
