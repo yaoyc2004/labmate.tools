@@ -4,8 +4,8 @@
 
 ## Blog guides
 
-- [Labmate Blog](https://labmate.tools/blog/) — Practical guides for life science labs.
-- [How to Add a Scale Bar to a Microscope Image](https://labmate.tools/blog/microscopy-scale-bar/) — Find the horizontal pixel size, divide the desired bar length in micrometres by µm/px, and apply the calibrated scale bar to one image or a batch.
+- [Labmate Blog](https://labmate.tools/blog/): Practical guides for life science labs.
+- [How to Add a Scale Bar to a Microscope Image](https://labmate.tools/blog/microscopy-scale-bar/): Find the horizontal pixel size, divide the desired bar length in micrometres by µm/px, and apply the calibrated scale bar to one image or a batch.
 
 ## Plates
 
