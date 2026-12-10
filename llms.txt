@@ -2,6 +2,11 @@
 
 > Free, browser-based calculators and bench tools for life science labs. Independent and vendor-neutral; no sign-up; what users type stays in their browser. Each tool page shows its formula, a worked example, reference values and an FAQ.
 
+## Blog guides
+
+- [Labmate Blog](https://labmate.tools/blog/) — Practical guides for life science labs.
+- [How to Add a Scale Bar to a Microscope Image](https://labmate.tools/blog/microscopy-scale-bar/) — Find the horizontal pixel size, divide the desired bar length in micrometres by µm/px, and apply the calibrated scale bar to one image or a batch.
+
 ## Plates
 
 - [Well Plate Pipetting Tracker (96 & 384)](https://labmate.tools/tools/plate-tracker/): Free well plate pipetting tracker for iPad, laptop and phone. Tap each well as you load a 96 or 384 well plate and track up to 8 reagents in rounds.
