@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Add a Scale Bar to a Microscope Image | labmate.tools</title>
+  <meta name="description" content="Find your microscope image’s pixel size, convert micrometres to pixels, and add a calibrated scale bar to one image or a batch.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#F2EDDF">
+  <link rel="canonical" href="https://labmate.tools/blog/microscopy-scale-bar/">
+  <meta property="og:site_name" content="labmate.tools">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Add a Scale Bar to a Microscope Image">
+  <meta property="og:description" content="Find your microscope image’s pixel size, convert micrometres to pixels, and add a calibrated scale bar to one image or a batch.">
+  <meta property="og:url" content="https://labmate.tools/blog/microscopy-scale-bar/">
+  <meta property="og:image" content="https://labmate.tools/blog/microscopy-scale-bar/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluorescence micrographs of the same cells before and after adding a 50 micrometre scale bar.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Add a Scale Bar to a Microscope Image">
+  <meta name="twitter:description" content="Find your microscope image’s pixel size, convert micrometres to pixels, and add a calibrated scale bar to one image or a batch.">
+  <meta name="twitter:image" content="https://labmate.tools/blog/microscopy-scale-bar/share.jpg">
+  <meta name="twitter:image:alt" content="Fluorescence micrographs of the same cells before and after adding a 50 micrometre scale bar.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css?v=2">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <meta property="article:published_time" content="2026-12-09">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://labmate.tools/blog/microscopy-scale-bar/#article","url":"https://labmate.tools/blog/microscopy-scale-bar/","mainEntityOfPage":"https://labmate.tools/blog/microscopy-scale-bar/","headline":"How to Add a Scale Bar to a Microscope Image","description":"Find your microscope image’s pixel size, convert micrometres to pixels, and add a calibrated scale bar to one image or a batch.","inLanguage":"en","datePublished":"2026-12-09","author":{"@id":"https://labmate.tools/#org"},"publisher":{"@id":"https://labmate.tools/#org"},"image":[{"@id":"https://labmate.tools/blog/microscopy-scale-bar/scale-bar-comparison.png#image"},"https://labmate.tools/blog/microscopy-scale-bar/share.jpg"],"articleSection":"Microscopy","citation":["https://commons.wikimedia.org/wiki/File:CHO_HeLa-myc_DAPI_DL20221106.png","https://imagej.net/ij/docs/menus/image.html#properties","https://imagej.net/ij/docs/menus/analyze.html#set-scale"]},{"@type":"ImageObject","@id":"https://labmate.tools/blog/microscopy-scale-bar/scale-bar-comparison.png#image","contentUrl":"https://labmate.tools/blog/microscopy-scale-bar/scale-bar-comparison.png","width":1304,"height":478,"caption":"Fluorescence micrographs of the same cells before and after adding a 50 micrometre scale bar.","creditText":"Adapted from Darja Lavogina, Wikimedia Commons","creator":{"@type":"Person","name":"Darja Lavogina"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isBasedOn":"https://commons.wikimedia.org/wiki/File:CHO_HeLa-myc_DAPI_DL20221106.png"},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://labmate.tools/blog/"},{"@type":"ListItem","position":3,"name":"How to Add a Scale Bar to a Microscope Image","item":"https://labmate.tools/blog/microscopy-scale-bar/"}]}]}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="labmate.tools home">
+      <img src="/assets/logo.svg" alt="" width="38" height="38">
+      <span class="wordmark"><b>labmate</b><span class="dot">.</span><span class="tld">tools</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/">ALL TOOLS</a>
+      <a href="/blog/">BLOG</a>
+    </nav>
+  </header>
+  <main id="main" class="blog-main" tabindex="-1">
+    <article>
+      <header class="blog-intro">
+        <h1>How to Add a Scale Bar to a Microscope Image</h1>
+        <p class="blog-lede">Divide the desired scale bar length in micrometres by the horizontal pixel size in µm/px. At 0.5 µm/px, a 50 µm bar is 100 px long. If all you know is that you used a 40× objective, start by finding the pixel size of the image you’ll annotate.</p>
+        <p class="blog-date">By <a rel="author" href="/about/">labmate.tools</a> · <time datetime="2026-12-09">December 9, 2026</time></p>
+      </header>
+      <div class="blog-prose">
+        <h2>Find the pixel size of your image</h2>
+        <p>A horizontal scale bar needs the image’s <strong>pixel width in micrometres per pixel (µm/px)</strong>. The same objective can produce different pixel sizes if you change the camera, binning, or imaging zoom. Start with one of these two sources.</p>
+        <ul>
+          <li><strong>Already have a calibrated image?</strong> Read the pixel width and its unit in the acquisition software or under <strong>Image → Properties</strong> in Fiji/ImageJ. Check that the calibration applies to the file you’re annotating, especially if it was exported or resized. <a href="https://imagej.net/ij/docs/menus/image.html#properties">ImageJ image properties</a></li>
+          <li><strong>Need to measure it?</strong> Image a stage micrometer using the same settings as your sample. Draw a horizontal line across a known distance and divide that distance in micrometres by the length of the line in pixels. <a href="https://imagej.net/ij/docs/menus/analyze.html#set-scale">ImageJ spatial calibration</a></li>
+        </ul>
+
+        <h2>Convert 50 µm to pixels</h2>
+        <p>Open the Scale Bar Maker and choose <strong>Sample Batch</strong>. The tool loads a simulated stage micrometer with a line already drawn across <strong>400 µm</strong>. The line spans <strong>800 px</strong>, so the pixel size is <strong>400 ÷ 800 = 0.5 µm/px</strong>. <a href="/tools/scale-bar/">Open the Scale Bar Maker</a></p>
+        <p>Under <strong>Scale Bar</strong>, choose <strong>Fixed</strong> and set the length to <strong>50 µm</strong>. In the image strip, select <code>dapi_field01.png</code>. Divide the desired length by the pixel size. In this example, <strong>50 µm ÷ 0.5 µm/px = 100 px</strong>. The preview shows <strong>BAR 100 PX</strong>.</p>
+        <figure>
+          <img src="scale-bar-comparison.png" width="1304" height="478" decoding="async" alt="Two views of the same fluorescence micrograph of DAPI-stained Chinese hamster ovary cells. The left view has no scale bar. The right view has a white 50 micrometre scale bar.">
+          <figcaption>Fluorescence micrograph of DAPI-stained Chinese hamster ovary (CHO) cells. The source’s 50 µm reference spans 287 px, giving a pixel width of about 0.174 µm/px in the published image. Both panels show the same crop at the same display size. Cropped, resized and re-annotated from <a href="https://commons.wikimedia.org/wiki/File:CHO_HeLa-myc_DAPI_DL20221106.png">Darja Lavogina’s panel A on Wikimedia Commons</a>. The comparison is shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption>
+        </figure>
+        <p>Back in the Labmate sample, if you downsample <code>dapi_field01.png</code> from 1,024 to 512 pixels wide and keep the same field of view, each output pixel now covers <strong>1 µm</strong>. On that resized file, a 50 µm bar spans <strong>50 px</strong>. Cropping without resampling leaves the pixel size unchanged.</p>
+
+        <h2>Apply the bar across a batch</h2>
+        <p>Load your images. For images with the same calibration, enter one value under <strong>I Know µm/px</strong> or measure a micrometer image. If your files have different pixel sizes, set the calibration for each image. A 50 µm bar can span different numbers of pixels across the batch.</p>
+        <p>Check that each bar is readable at the size you’ll use in the figure. If a white bar blends into a bright panel, try a dark background box. Choose <strong>Download All (ZIP + CSV)</strong> to save annotated copies and <code>calibration.csv</code>, which records the scale used for each file and the bar length in micrometres and pixels. Keep the original image files for analysis. <a href="/tools/scale-bar/">Add a scale bar to your images</a></p>
+      </div>
+    </article>
+  </main>
+  <footer class="colophon blog-footer">
+    <span>LABMATE.TOOLS</span>
+    <span><a href="/about/">ABOUT</a> · <a href="/contact/">CONTACT</a> · <a href="/privacy/">PRIVACY</a></span>
+  </footer>
+</div>
+</body>
+</html>
