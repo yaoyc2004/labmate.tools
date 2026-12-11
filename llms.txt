@@ -5,6 +5,7 @@
 ## Blog guides
 
 - [Labmate Blog](https://labmate.tools/blog/): Practical guides for life science labs.
+- [What Does a Fluorophore Brightness Score Mean in Flow Cytometry?](https://labmate.tools/blog/flow-cytometry-fluorophore-brightness/): How to read relative dye ratings, understand spillover spreading, and check brightness sources in a panel CSV.
 - [How to Add a Scale Bar to a Microscope Image](https://labmate.tools/blog/microscopy-scale-bar/): Find the horizontal pixel size, divide the desired bar length in micrometres by µm/px, and apply the calibrated scale bar to one image or a batch.
 
 ## Plates
