@@ -3,7 +3,8 @@
 (function () {
   "use strict";
   var Q = (window.LMQ = {});
-  Q.ALGO = "labmate-qpcr-1";
+  Q.ALGO = "labmate-qpcr-2";
+  Q.ALGO_CURVE = "labmate-qpcr-curve-1";
 
   // ===================================================================
   // 1. Small statistics
@@ -96,7 +97,7 @@
     if (!(sxx > 0)) return null;
     var b = sxy / sxx, a = my - b * mx, ssr = 0;
     for (i = 0; i < n; i++) { var r = ys[i] - a - b * xs[i]; ssr += r * r; }
-    return { slope: b, intercept: a, r2: syy > 0 ? 1 - ssr / syy : 1, seSlope: n > 2 ? Math.sqrt(ssr / (n - 2) / sxx) : NaN, n: n };
+    return { slope: b, intercept: a, r2: syy > 0 ? 1 - ssr / syy : 1, seSlope: n > 2 ? Math.sqrt(ssr / (n - 2) / sxx) : NaN, syx: n > 2 ? Math.sqrt(ssr / (n - 2)) : NaN, n: n };
   };
 
   // ===================================================================
@@ -145,7 +146,7 @@
       var cfg = inp.targets[t], std = inp.wells.filter(function (w) {
         return w.target === t && w.task === "standard" && !w.omit && !excluded[w.uid] && w.qty > 0 && w.cq != null;
       }).map(function (w) { return { qty: w.qty, cq: w.cq, uid: w.uid }; });
-      var curve = std.length >= 3 ? Q.curveEff(std) : null;
+      var curve = inp.curves && inp.curves[t] ? inp.curves[t] : std.length >= 3 ? Q.curveEff(std) : null;
       var o = { E: 2, src: "default", curve: curve, flags: [] };
       var typed = cfg.eff && cfg.eff !== "auto" && cfg.eff !== "curve" ? Q.parseEff(cfg.eff) : null;
       if (cfg.eff === "curve") {
@@ -736,6 +737,235 @@
     }
     return { instrument: Q.instrument(best.sheet.grid, best.det), grid: best.sheet.grid, det: best.det, sheet: best.sheet.name, format: label || "text" };
   }
+
+  // ===================================================================
+  // 5. Standard curve: efficiency, linear range, LOD, absolute quantity
+  // ===================================================================
+  // Quantity from a sample name: "1e6", "1E+06", "1x10^6", "10^5", "250 copies", "10 ng", "1:100", "1/1000".
+  // Names that only number a standard ("Std1", "S3", "D2") are not quantities and give null.
+  Q.qtyFromName = function (s) {
+    var t = String(s == null ? "" : s).trim().replace(/\s+/g, " ");
+    var m = /^1\s*[:\/]\s*([0-9][0-9,.]*(?:e\+?\d+)?)$/i.exec(t);
+    if (m) { var d = parseFloat(m[1].replace(/,/g, "")); return d >= 1 ? { qty: 1 / d, unit: "rel" } : null; }
+    m = /^((?:\d+(?:\.\d+)?\s*[x×*]\s*)?10\s*\^\s*[+-]?\d+|\d+(?:\.\d+)?(?:e[+-]?\d+)?)\s*(copies|copy|cp|ng|pg|fg)?(?:\s*\/\s*(?:rxn|reaction|µl|ul))?$/i.exec(t);
+    if (!m) return null;
+    var v, x = m[1].replace(/\s+/g, "");
+    var p = /^(?:(\d+(?:\.\d+)?)[x×*])?10\^([+-]?\d+)$/i.exec(x);
+    v = p ? (p[1] ? parseFloat(p[1]) : 1) * Math.pow(10, +p[2]) : parseFloat(x);
+    if (!(v > 0) || !isFinite(v)) return null;
+    var u = (m[2] || "").toLowerCase();
+    return { qty: v, unit: u === "ng" || u === "pg" || u === "fg" ? u : u ? "copies" : "" };
+  };
+  // typed quantity: "1e6", "1 000 000", "1x10^6", "2,5" → number; "" → null; nonsense → NaN
+  Q.parseQty = function (s) {
+    var t = String(s == null ? "" : s).trim();
+    if (!t) return null;
+    if (/^\d{1,3}([ ,]\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/[ ,]/g, "");
+    else if (/^\d+,\d+$/.test(t)) t = t.replace(",", ".");
+    var g = Q.qtyFromName(t);
+    return g ? g.qty : NaN;
+  };
+
+  // mass of one molecule → copies. kind: ds (dsDNA, plasmid, PCR product), ss (ssDNA), rna (ssRNA).
+  // Molecular weights as in the NEB / Thermo calculators.
+  Q.AVOGADRO = 6.02214076e23;
+  Q.molWeight = function (len, kind) {
+    if (!(len > 0)) return NaN;
+    return kind === "ss" ? len * 303.7 + 79 : kind === "rna" ? len * 320.5 + 159 : len * 617.96 + 36.04;
+  };
+  Q.copiesFromMass = function (ng, len, kind) {
+    var mw = Q.molWeight(len, kind);
+    return ng > 0 && mw > 0 ? ng * 1e-9 * Q.AVOGADRO / mw : NaN;
+  };
+  Q.MASS_UNITS = { ng: 1, pg: 1e-3, fg: 1e-6 };
+
+  function levelKey(q) { return (+q).toPrecision(6); }
+
+  // points: [{uid, qty, cq (null = no amplification), well, excluded}]
+  // opts: {range:{hi, lo} (quantities) or null for automatic, r2Min, resid, lodRate, sdMax, effLo, effHi, conf}
+  Q.stdCurve = function (points, opts) {
+    opts = opts || {};
+    var r2Min = opts.r2Min > 0 ? opts.r2Min : 0.98, maxRes = opts.resid > 0 ? opts.resid : 0.5;
+    var lodRate = opts.lodRate > 0 ? opts.lodRate : 0.95, sdMax = opts.sdMax > 0 ? opts.sdMax : 0.3;
+    var effLo = isFinite(opts.effLo) ? opts.effLo : 90, effHi = isFinite(opts.effHi) ? opts.effHi : 110;
+    var by = {};
+    points.forEach(function (p) {
+      if (!(p.qty > 0)) return;
+      var k = levelKey(p.qty);
+      (by[k] = by[k] || { qty: +k, wells: [] }).wells.push(p);
+    });
+    var levels = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.qty - a.qty; });
+    levels.forEach(function (L) {
+      L.lg = Math.log10(L.qty);
+      var live = L.wells.filter(function (w) { return !w.excluded; });
+      L.n = live.length;
+      L.used = live.filter(function (w) { return w.cq != null; });
+      L.nDet = L.used.length;
+      L.rate = L.n ? L.nDet / L.n : NaN;
+      var cq = L.used.map(function (w) { return w.cq; });
+      L.mean = cq.length ? mean(cq) : null;
+      L.sd = cq.length > 1 ? sd(cq) : NaN;
+      if (cq.length >= 3 && L.sd > sdMax) { // same rule as the replicate check: suggest the far well only if that fixes the SD
+        var med = median(cq), far = null;
+        L.used.forEach(function (w) { if (!far || Math.abs(w.cq - med) > Math.abs(far.cq - med)) far = w; });
+        var rest = L.used.filter(function (w) { return w !== far; }).map(function (w) { return w.cq; });
+        if (far && sd(rest) < 0.2) L.suggest = far.uid;
+      }
+      L.eligible = L.nDet > 0 && L.rate >= lodRate - 1e-9;
+    });
+    var out = { levels: levels, flags: [], opts: { r2Min: r2Min, resid: maxRes, lodRate: lodRate, sdMax: sdMax, effLo: effLo, effHi: effHi } };
+    if (levels.length < 2) { out.error = levels.length ? "Only one dilution level — a curve needs at least three." : "No standard wells with a quantity."; return out; }
+
+    function fitRange(i, j) {
+      var xs = [], ys = [];
+      for (var k = i; k <= j; k++) levels[k].used.forEach(function (w) { xs.push(levels[k].lg); ys.push(w.cq); });
+      var f = Q.linfit(xs, ys);
+      if (!f) return null;
+      var worst = 0;
+      for (k = i; k <= j; k++) if (levels[k].mean != null) worst = Math.max(worst, Math.abs(levels[k].mean - (f.intercept + f.slope * levels[k].lg)));
+      return { i: i, j: j, fit: f, worst: worst, nLev: j - i + 1 };
+    }
+    // automatic linear range: the widest run of neighbouring levels, all of them detected in (almost) every well,
+    // where the line fits with R² ≥ r2Min and no level's mean Cq is more than `resid` cycles off it.
+    var best = null, auto = true, i, j;
+    for (i = 0; i < levels.length; i++) {
+      if (!levels[i].eligible) continue;
+      for (j = i; j < levels.length && levels[j].eligible; j++) {
+        if (j - i < 2) continue;
+        var c = fitRange(i, j);
+        if (!c || !(c.fit.slope < 0) || c.fit.r2 < r2Min || c.worst > maxRes) continue;
+        if (!best || c.nLev > best.nLev || (c.nLev === best.nLev && c.fit.r2 > best.fit.r2)) best = c;
+      }
+    }
+    out.autoFound = !!best;
+    if (!best) { // nothing passes: use the longest run of detected levels and say so
+      var run = null;
+      for (i = 0; i < levels.length; i++) {
+        if (!levels[i].eligible) continue;
+        for (j = i; j + 1 < levels.length && levels[j + 1].eligible; j++);
+        if (!run || j - i > run[1] - run[0]) run = [i, j];
+        i = j;
+      }
+      best = run && run[1] - run[0] >= 1 ? fitRange(run[0], run[1]) : null;
+    }
+    out.autoRange = best ? { hi: levels[best.i].qty, lo: levels[best.j].qty } : null;
+    if (opts.range && opts.range.hi > 0 && opts.range.lo > 0) {
+      var ih = -1, il = -1;
+      levels.forEach(function (L, k) { if (levelKey(L.qty) === levelKey(opts.range.hi)) ih = k; if (levelKey(L.qty) === levelKey(opts.range.lo)) il = k; });
+      if (ih >= 0 && il >= ih + 1) { var man = fitRange(ih, il); if (man) { best = man; auto = false; } }
+    }
+    out.auto = auto;
+    if (!best) { out.error = "No two neighbouring levels amplified in every well — no line can be drawn."; return out; }
+    var f = best.fit;
+    out.fit = f; out.hiIdx = best.i; out.loIdx = best.j;
+    out.range = { hi: levels[best.i].qty, lo: levels[best.j].qty, logs: levels[best.i].lg - levels[best.j].lg };
+    levels.forEach(function (L, k) {
+      L.inRange = k >= best.i && k <= best.j;
+      L.pred = f.intercept + f.slope * L.lg;
+      L.resid = L.mean != null ? L.mean - L.pred : null;
+      if (L.inRange) return;
+      if (!L.nDet) L.why = L.n ? "nothing amplified" : "every well excluded";
+      else if (!L.eligible) L.why = L.nDet + " of " + L.n + " wells amplified";
+      else if (!auto) L.why = "outside the range you set";
+      else if (L.resid != null && Math.abs(L.resid) > maxRes) L.why = Math.abs(L.resid).toFixed(2) + " cycles " + (L.resid > 0 ? "late" : "early") + (k < best.i ? ", inhibition or saturation?" : ", plateau?");
+      else L.why = "breaks the linear run";
+    });
+    out.nLevels = best.nLev;
+    out.E = f.slope < 0 ? Math.pow(10, -1 / f.slope) : NaN;
+    out.pct = (out.E - 1) * 100;
+    var tc = f.n > 2 ? Q.tCrit(opts.conf || 0.95, f.n - 2) : NaN;
+    if (isFinite(tc) && isFinite(f.seSlope)) {
+      var s1 = f.slope - tc * f.seSlope, s2 = f.slope + tc * f.seSlope;
+      var e1 = s1 < 0 ? (Math.pow(10, -1 / s1) - 1) * 100 : NaN, e2 = s2 < 0 ? (Math.pow(10, -1 / s2) - 1) * 100 : Infinity;
+      out.pctCI = [Math.min(e1, e2), Math.max(e1, e2)];
+    }
+    out.seE = out.E * Math.LN10 * f.seSlope / (f.slope * f.slope);
+    // LOD: the lowest level that, like every level above it, amplified in ≥ lodRate of its wells
+    var lod = null;
+    for (i = 0; i < levels.length; i++) { if (levels[i].n && levels[i].rate >= lodRate - 1e-9) lod = levels[i]; else if (levels[i].n) break; }
+    out.lod = lod ? lod.qty : null;
+    out.lodAtBottom = !!lod && lod === levels[levels.length - 1];
+    out.lodLevel = lod;
+
+    var F = out.flags;
+    if (!out.autoFound && auto) F.push(["warn", "NO CLEAN LINEAR RANGE", "No run of 3 or more levels fits with R² ≥ " + r2Min + " and every level within " + maxRes + " cycles of the line. All detected levels are used — check the dilutions."]);
+    if (isFinite(out.pct) && (out.pct < effLo || out.pct > effHi)) F.push(["warn", "EFFICIENCY " + Math.round(out.pct) + "%", "Outside " + effLo + "–" + effHi + "%. " + (out.pct > effHi ? "Above 100% usually means inhibition in the concentrated points, primer-dimer, or a pipetting error in the series." : "Low efficiency: check primer design, annealing temperature and the amplicon length.")]);
+    if (!(f.slope < 0)) F.push(["warn", "NO SLOPE", "Cq does not fall as the quantity rises — check the quantities."]);
+    if (f.r2 < r2Min) F.push(["warn", "R² " + f.r2.toFixed(3), "Below " + r2Min + ": the points scatter around the line."]);
+    if (best.nLev < 5) F.push(["warn", "FEW LEVELS", best.nLev + " dilution levels in the range; MIQE asks for at least 5."]);
+    if (out.range.logs < 3 - 1e-9) F.push(["info", "NARROW RANGE", "The linear range spans " + out.range.logs.toFixed(1) + " log₁₀ units; 3 or more gives a steadier slope, and sample quantities outside it are extrapolated."]);
+    var noisy = levels.filter(function (L) { return L.inRange && L.sd > sdMax; });
+    if (noisy.length) F.push(["warn", "HIGH SD", "Replicates disagree by more than " + sdMax + " cycles at " + noisy.length + " level" + (noisy.length > 1 ? "s" : "") + " in the range."]);
+    var single = levels.filter(function (L) { return L.inRange && L.nDet === 1; });
+    if (single.length) F.push(["info", "SINGLE WELLS", single.length + " level" + (single.length > 1 ? "s have" : " has") + " one well only; replicates make the slope and the LOD more trustworthy."]);
+    var dropped = levels.filter(function (L) { return !L.inRange && L.n; });
+    if (dropped.length) F.push(["info", "LEVEL" + (dropped.length > 1 ? "S" : "") + " LEFT OUT", dropped.map(function (L) { return Q.fmtQty(L.qty) + " (" + L.why + ")"; }).join("; ") + "."]);
+    if (lod && out.lodAtBottom) F.push(["info", "LOD BELOW SERIES", "Every level amplified, so the LOD is at or below the lowest standard (" + Q.fmtQty(lod.qty) + "). Add lower dilutions to find it."]);
+    return out;
+  };
+  // shape that Q.analyze takes as a curve override (see res.eff)
+  Q.curveForEff = function (sc) {
+    if (!sc || !sc.fit) return null;
+    var pts = [];
+    sc.levels.forEach(function (L) { if (L.inRange) L.used.forEach(function (w) { pts.push({ qty: L.qty, cq: w.cq, uid: w.uid }); }); });
+    return { fit: sc.fit, E: sc.E, pct: sc.pct, seE: sc.seE, levels: sc.nLevels, points: pts, fromCurve: true };
+  };
+  // Cq → quantity on the curve
+  Q.qtyAt = function (fit, cq) { return fit && fit.slope < 0 && cq != null ? Math.pow(10, (cq - fit.intercept) / fit.slope) : NaN; };
+  // a sample's replicate wells → quantity per reaction and where it sits against the curve
+  Q.quantify = function (sc, wells, sdMax) {
+    var live = wells.filter(function (w) { return !w.excluded; }), used = live.filter(function (w) { return w.cq != null; });
+    var cq = used.map(function (w) { return w.cq; });
+    var o = { n: live.length, nDet: used.length, mean: cq.length ? mean(cq) : null, sd: cq.length > 1 ? sd(cq) : NaN, flags: [] };
+    if (!sc || !sc.fit) return o;
+    if (o.mean == null) { o.flags.push(["warn", live.length ? "NOT DETECTED" : "EXCLUDED", live.length ? "No well amplified" + (sc.lod ? " (LOD " + Q.fmtQty(sc.lod) + ")." : ".") : "Every well excluded."]); return o; }
+    o.qty = Q.qtyAt(sc.fit, o.mean);
+    o.wellQty = cq.map(function (c) { return Q.qtyAt(sc.fit, c); });
+    if (o.wellQty.length > 1) o.cv = sd(o.wellQty) / mean(o.wellQty) * 100;
+    var hi = sc.range.hi, lo = sc.range.lo;
+    if (o.qty > hi * 1.000001) o.flags.push(["warn", "ABOVE RANGE", "More than the top standard in the linear range (" + Q.fmtQty(hi) + "): dilute the sample and run it again."]);
+    else if (o.qty < lo / 1.000001) {
+      if (sc.lod && o.qty < sc.lod / 1.000001) o.flags.push(["warn", "BELOW LOD", "Below the lowest level that amplified reliably (" + Q.fmtQty(sc.lod) + "): present, but not a number to report."]);
+      else o.flags.push(["warn", "BELOW RANGE", "Below the linear range (" + Q.fmtQty(lo) + "): detected, but the number is extrapolated."]);
+    }
+    if (used.length < live.length) o.flags.push(["warn", used.length + "/" + live.length + " DETECTED", "Some wells did not amplify: near the detection limit."]);
+    if (used.length > 1 && o.sd > (sdMax || 0.3)) o.flags.push(["warn", "HIGH SD", "Replicate SD " + o.sd.toFixed(2) + " cycles."]);
+    return o;
+  };
+  // a pasted dilution series: one row per level or per well, "quantity  Cq  [Cq …]".
+  // Rows whose first cell is not a quantity are samples to quantify: "name  Cq  [Cq …]". A header row is skipped.
+  Q.parseSeries = function (text, gene) {
+    var grid = Q.textGrid(text), wells = [], row = 0, bad = 0;
+    gene = String(gene || "").trim() || "Assay";
+    grid.forEach(function (r, i) {
+      var cells = r.filter(function (c) { return c !== ""; });
+      if (cells.length < 2) return;
+      var vals = cells.slice(1), cqs = vals.map(function (v) { return UND.test(v) ? null : cqNum(v); });
+      if (cqs.some(function (c) { return c !== null && !(c > 0); })) { if (i > 0 || wells.length) bad++; return; } // header or text
+      var q = Q.parseQty(cells[0]);
+      cqs.forEach(function (c, j) {
+        var base = { row: row++, well: "", target: gene, cq: c, und: c == null, cqRaw: vals[j], omit: false };
+        if (q > 0) { base.sample = "Std " + Q.fmtQty(q); base.task = "standard"; base.qty = q; }
+        else { base.sample = cells[0]; base.task = /^(ntc|no.?template|h2o|water|blank)$/i.test(cells[0]) ? "ntc" : "unknown"; base.qty = NaN; }
+        wells.push(base);
+      });
+    });
+    return { wells: wells, bad: bad };
+  };
+  // 1234567 → "1.23 × 10⁶"; 25 → "25"; 0.0123 → "0.0123"
+  Q.fmtQty = function (v, sig) {
+    if (v == null || !isFinite(v)) return "—";
+    sig = sig || 3;
+    if (v === 0) return "0";
+    var a = Math.abs(v);
+    if (a >= 1e4 || a < 1e-3) {
+      var e = Math.floor(Math.log10(a)), m = v / Math.pow(10, e);
+      if (+m.toPrecision(sig) >= 10) { e++; m = v / Math.pow(10, e); }
+      var sup = String(e).split("").map(function (ch) { return { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" }[ch]; }).join("");
+      return (+m.toPrecision(sig)) + " × 10" + sup;
+    }
+    return String(+v.toPrecision(Math.max(sig, Math.floor(Math.log10(a)) + 1)));
+  };
 
   // sample name → group + replicate: "Ctrl_1", "KO-2", "WT 3", "LPS rep2"
   Q.splitName = function (s) {

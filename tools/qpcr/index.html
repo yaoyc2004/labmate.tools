@@ -12,29 +12,29 @@ gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathn
 </script>
 <!-- ga:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>qPCR ΔΔCt Calculator — relative quantification with efficiency &amp; multiple reference genes | labmate.tools</title>
-<meta name="description" content="Free qPCR relative quantification in your browser: open the Cq export from Bio-Rad CFX, QuantStudio, LightCycler or Rotor-Gene, average replicates, flag outliers, correct for efficiency (Pfaffl), normalise to several reference genes and get fold changes with proper error bars, p-values, CSV and a chart.">
+<title>qPCR ΔΔCt Calculator &amp; Standard Curve — relative quantification, primer efficiency, copy number | labmate.tools</title>
+<meta name="description" content="Free qPCR analysis in your browser: open the Cq export from Bio-Rad CFX, QuantStudio, LightCycler or Rotor-Gene. Fold changes (ΔΔCq / Pfaffl) normalised to several reference genes with proper error bars, or a standard curve: primer efficiency, R², linear range, LOD and absolute copy number.">
 <link rel="canonical" href="https://labmate.tools/tools/qpcr/">
 <!-- seo:start -->
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:site_name" content="labmate.tools">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
-<meta property="og:title" content="qPCR Relative Quantification (ΔΔCq / Pfaffl) — free, in your browser | labmate.tools">
-<meta property="og:description" content="Drop in the Cq export from your qPCR instrument → fold changes normalised to several reference genes, efficiency-corrected, with honest error bars.">
+<meta property="og:title" content="qPCR Relative Quantification &amp; Standard Curve — free, in your browser | labmate.tools">
+<meta property="og:description" content="Drop in the Cq export from your qPCR instrument → fold changes with honest error bars, or a standard curve with primer efficiency, LOD and copy number.">
 <meta property="og:url" content="https://labmate.tools/tools/qpcr/">
 <meta property="og:image" content="https://labmate.tools/assets/og/qpcr.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="qPCR Relative Quantification — labmate.tools">
+<meta property="og:image:alt" content="qPCR Relative Quantification &amp; Standard Curve — labmate.tools">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="qPCR Relative Quantification (ΔΔCq / Pfaffl) — free, in your browser | labmate.tools">
-<meta name="twitter:description" content="Drop in the Cq export from your qPCR instrument → fold changes normalised to several reference genes, efficiency-corrected, with honest error bars.">
+<meta name="twitter:title" content="qPCR Relative Quantification &amp; Standard Curve — free, in your browser | labmate.tools">
+<meta name="twitter:description" content="Drop in the Cq export from your qPCR instrument → fold changes with honest error bars, or a standard curve with primer efficiency, LOD and copy number.">
 <meta name="twitter:image" content="https://labmate.tools/assets/og/qpcr.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://labmate.tools/tools/qpcr/#app","name":"qPCR Relative Quantification","alternateName":["ΔΔCt calculator","Pfaffl calculator","qPCR fold change calculator"],"url":"https://labmate.tools/tools/qpcr/","description":"Free qPCR relative quantification in your browser: open the Cq export from Bio-Rad CFX, QuantStudio, LightCycler or Rotor-Gene, average replicates, flag outliers, correct for efficiency (Pfaffl), normalise to several reference genes and get fold changes with proper error bars, p-values, CSV and a chart.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Laboratory calculator","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Reads Bio-Rad CFX, Thermo QuantStudio / 7500 / StepOne, Roche LightCycler 480 / 96, Qiagen Rotor-Gene and RDML exports, .csv, .txt or .xlsx","Technical replicate averaging with outlier flags and one-click exclusion","Efficiency from standard wells or entered per gene (Pfaffl / qbase method)","Geometric mean of several reference genes and geNorm M","Error bars on the log scale from biological replicates (SEM, SD or 95% CI)","Welch t-test against the control group with Holm correction","Fold-change chart as PNG or SVG, CSV with every intermediate value, methods paragraph"],"audience":{"@type":"Audience","audienceType":"Life science researchers, lab technicians and students"},"image":"https://labmate.tools/assets/og/qpcr.png","inLanguage":"en","publisher":{"@id":"https://labmate.tools/#org"},"isPartOf":{"@id":"https://labmate.tools/#website"},"dateModified":"2026-11-18"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://labmate.tools/#calculators"},{"@type":"ListItem","position":3,"name":"qPCR Relative Quantification","item":"https://labmate.tools/tools/qpcr/"}]},{"@type":"FAQPage","@id":"https://labmate.tools/tools/qpcr/#faq","mainEntity":[{"@type":"Question","name":"How do I calculate fold change with the ΔΔCt method?","acceptedAnswer":{"@type":"Answer","text":"For each sample, ΔCt = Ct(target gene) − Ct(reference gene). ΔΔCt = ΔCt(sample) − ΔCt(calibrator, usually the mean of the control group). Fold change = 2^−ΔΔCt. Example: target Ct 25.0 and reference 18.0 in treated cells (ΔCt 7.0), 27.0 and 18.0 in control (ΔCt 9.0): ΔΔCt = −2.0, fold change = 4."}},{"@type":"Question","name":"When should I use the Pfaffl method instead of 2^−ΔΔCt?","acceptedAnswer":{"@type":"Answer","text":"2^−ΔΔCt assumes every assay doubles its product each cycle (efficiency 100%, E = 2). If your standard curves give efficiencies that differ from 100% or from each other, use the efficiency-corrected (Pfaffl) calculation: RQ = E^(Cq calibrator − Cq sample) for each gene, then target RQ ÷ reference RQ. With E = 2 for every gene the two give the same answer."}},{"@type":"Question","name":"How do I normalise to more than one reference gene?","acceptedAnswer":{"@type":"Answer","text":"Divide the target's relative quantity by the geometric mean of the reference genes' relative quantities (Vandesompele 2002, Hellemans 2007). If the efficiencies differ, averaging the reference Ct values first is not the same thing — compute each reference's efficiency-corrected quantity, then take the geometric mean."}},{"@type":"Question","name":"How should I calculate error bars for qPCR fold change?","acceptedAnswer":{"@type":"Answer","text":"Work on the log scale. Compute log₂ relative expression (−ΔΔCq) for each biological replicate, then take the mean and SD or SEM of those values. The fold change is 2^mean and the error bar runs from 2^(mean − SEM) to 2^(mean + SEM), so it is not symmetric. Averaging fold changes directly, or putting the SD of the fold changes on the bar, overstates up-regulation and understates down-regulation."}},{"@type":"Question","name":"Which calibrator should I use?","acceptedAnswer":{"@type":"Answer","text":"Usually the mean of the control group. Then the control group's geometric mean is exactly 1 but each control replicate keeps its own value, so the control bar has an error bar too. Picking a single control sample as the calibrator makes every result depend on that one sample."}},{"@type":"Question","name":"What should I do with a replicate well that is far from the others?","acceptedAnswer":{"@type":"Answer","text":"Look at it before you drop it. Technical replicates usually agree within 0.2–0.3 cycles. The tool flags sets with SD above your limit and, for triplicates, points to the well furthest from the median when dropping it brings the SD below 0.2. It never removes a well by itself; the wells you exclude are listed in the CSV and the methods text."}},{"@type":"Question","name":"What does 'Undetermined' mean, and should I set it to 40?","acceptedAnswer":{"@type":"Answer","text":"Undetermined means the well never crossed the threshold. Replacing it with 40 invents a number. The tool leaves such wells out of the mean and flags the set; if a gene is undetermined in every well of a sample, that sample is not calculated for that gene."}},{"@type":"Question","name":"Is my data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Files are read and calculated in your browser and are not sent anywhere. The last analysis is kept on this device until you press CLEAR."}}]},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://labmate.tools/contact/","availableLanguage":"en"},"sameAs":["https://www.linkedin.com/company/labmate-tools/"],"description":"Independent, vendor-neutral maker of free browser-based calculators and bench tools for life science labs."},{"@type":"WebSite","@id":"https://labmate.tools/#website","name":"labmate.tools","alternateName":["The Lab Toolbox","labmatetools.com"],"url":"https://labmate.tools/","description":"Free in-browser calculators and bench tools for life science labs.","publisher":{"@id":"https://labmate.tools/#org"},"inLanguage":"en"}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://labmate.tools/tools/qpcr/#app","name":"qPCR Relative Quantification","alternateName":["ΔΔCt calculator","Pfaffl calculator","qPCR fold change calculator","qPCR standard curve calculator","primer efficiency calculator","qPCR copy number calculator"],"url":"https://labmate.tools/tools/qpcr/","description":"Free qPCR analysis in your browser: open the Cq export from Bio-Rad CFX, QuantStudio, LightCycler or Rotor-Gene. Fold changes (ΔΔCq / Pfaffl) normalised to several reference genes with proper error bars, or a standard curve: primer efficiency, R², linear range, LOD and absolute copy number.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Laboratory calculator","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Reads Bio-Rad CFX, Thermo QuantStudio / 7500 / StepOne, Roche LightCycler 480 / 96, Qiagen Rotor-Gene and RDML exports, .csv, .txt or .xlsx","Technical replicate averaging with outlier flags and one-click exclusion","Efficiency from standard wells or entered per gene (Pfaffl / qbase method)","Efficiency from standard wells or entered per gene (Pfaffl / qbase method)","Error bars on the log scale from biological replicates (SEM, SD or 95% CI)","Welch t-test against the control group with Holm correction","Fold-change chart as PNG or SVG, CSV with every intermediate value, methods paragraph","Standard curve from a dilution series: slope, efficiency % with 95% CI, R², y-intercept","Automatic linear dynamic range that drops plateau, inhibited and stochastic levels; LOD from the detection rate","Absolute quantification: copies per reaction and per µL of sample, ng to copies from the molecule length"],"audience":{"@type":"Audience","audienceType":"Life science researchers, lab technicians and students"},"image":"https://labmate.tools/assets/og/qpcr.png","inLanguage":"en","publisher":{"@id":"https://labmate.tools/#org"},"isPartOf":{"@id":"https://labmate.tools/#website"},"dateModified":"2026-12-11"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://labmate.tools/#calculators"},{"@type":"ListItem","position":3,"name":"qPCR Relative Quantification","item":"https://labmate.tools/tools/qpcr/"}]},{"@type":"FAQPage","@id":"https://labmate.tools/tools/qpcr/#faq","mainEntity":[{"@type":"Question","name":"How do I calculate fold change with the ΔΔCt method?","acceptedAnswer":{"@type":"Answer","text":"For each sample, ΔCt = Ct(target gene) − Ct(reference gene). ΔΔCt = ΔCt(sample) − ΔCt(calibrator, usually the mean of the control group). Fold change = 2^−ΔΔCt. Example: target Ct 25.0 and reference 18.0 in treated cells (ΔCt 7.0), 27.0 and 18.0 in control (ΔCt 9.0): ΔΔCt = −2.0, fold change = 4."}},{"@type":"Question","name":"When should I use the Pfaffl method instead of 2^−ΔΔCt?","acceptedAnswer":{"@type":"Answer","text":"2^−ΔΔCt assumes every assay doubles its product each cycle (efficiency 100%, E = 2). If your standard curves give efficiencies that differ from 100% or from each other, use the efficiency-corrected (Pfaffl) calculation: RQ = E^(Cq calibrator − Cq sample) for each gene, then target RQ ÷ reference RQ. With E = 2 for every gene the two give the same answer."}},{"@type":"Question","name":"How do I normalise to more than one reference gene?","acceptedAnswer":{"@type":"Answer","text":"Divide the target's relative quantity by the geometric mean of the reference genes' relative quantities (Vandesompele 2002, Hellemans 2007). If the efficiencies differ, averaging the reference Ct values first is not the same thing — compute each reference's efficiency-corrected quantity, then take the geometric mean."}},{"@type":"Question","name":"How should I calculate error bars for qPCR fold change?","acceptedAnswer":{"@type":"Answer","text":"Work on the log scale. Compute log₂ relative expression (−ΔΔCq) for each biological replicate, then take the mean and SD or SEM of those values. The fold change is 2^mean and the error bar runs from 2^(mean − SEM) to 2^(mean + SEM), so it is not symmetric. Averaging fold changes directly, or putting the SD of the fold changes on the bar, overstates up-regulation and understates down-regulation."}},{"@type":"Question","name":"Which calibrator should I use?","acceptedAnswer":{"@type":"Answer","text":"Usually the mean of the control group. Then the control group's geometric mean is exactly 1 but each control replicate keeps its own value, so the control bar has an error bar too. Picking a single control sample as the calibrator makes every result depend on that one sample."}},{"@type":"Question","name":"What should I do with a replicate well that is far from the others?","acceptedAnswer":{"@type":"Answer","text":"Look at it before you drop it. Technical replicates usually agree within 0.2–0.3 cycles. The tool flags sets with SD above your limit and, for triplicates, points to the well furthest from the median when dropping it brings the SD below 0.2. It never removes a well by itself; the wells you exclude are listed in the CSV and the methods text."}},{"@type":"Question","name":"What does 'Undetermined' mean, and should I set it to 40?","acceptedAnswer":{"@type":"Answer","text":"Undetermined means the well never crossed the threshold. Replacing it with 40 invents a number. The tool leaves such wells out of the mean and flags the set; if a gene is undetermined in every well of a sample, that sample is not calculated for that gene."}},{"@type":"Question","name":"Is my data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Files are read and calculated in your browser and are not sent anywhere. The last analysis is kept on this device until you press CLEAR."}},{"@type":"Question","name":"How do I calculate primer efficiency from a standard curve?","acceptedAnswer":{"@type":"Answer","text":"Run a dilution series (at least 5 levels, ideally 10-fold, in replicate), plot Cq against log₁₀ of the quantity and fit a straight line. Efficiency = 10^(−1/slope) − 1. A slope of −3.32 is 100%; −3.6 is about 90% and −3.1 about 110%. 90–110% with R² ≥ 0.98 is the usual acceptance range."}},{"@type":"Question","name":"Why is my qPCR efficiency above 100%?","acceptedAnswer":{"@type":"Answer","text":"Usually because the most concentrated standards come up late (inhibitors carried over with the template, or too much DNA), which flattens the slope. Primer-dimer signal in SYBR assays and pipetting errors in the series do the same. Leave the inhibited levels out of the linear range, or start the series one dilution lower."}},{"@type":"Question","name":"How do I convert ng of DNA to copy number?","acceptedAnswer":{"@type":"Answer","text":"Copies = mass (g) × 6.022 × 10²³ ÷ molecular weight (g/mol). For double-stranded DNA the molecular weight is length (bp) × 617.96 + 36.04; use the length of the whole molecule you weighed, so the full plasmid, not just the amplicon. Example: 1 ng of a 3,200 bp plasmid ≈ 3.05 × 10⁸ copies."}},{"@type":"Question","name":"How is the limit of detection (LOD) found from a standard curve?","acceptedAnswer":{"@type":"Answer","text":"The tool reports the lowest dilution level at which at least 95% of the replicate wells amplified (and every level above it did too). With three replicates per level this is a rough estimate; MIQE recommends many replicates near the limit, or a probit fit, for a formal LOD."}}]},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://labmate.tools/contact/","availableLanguage":"en"},"sameAs":["https://www.linkedin.com/company/labmate-tools/"],"description":"Independent, vendor-neutral maker of free browser-based calculators and bench tools for life science labs."},{"@type":"WebSite","@id":"https://labmate.tools/#website","name":"labmate.tools","alternateName":["The Lab Toolbox","labmatetools.com"],"url":"https://labmate.tools/","description":"Free in-browser calculators and bench tools for life science labs.","publisher":{"@id":"https://labmate.tools/#org"},"inLanguage":"en"}]}
 </script>
 <!-- seo:end -->
 <meta name="theme-color" content="#F2EDDF">
@@ -44,7 +44,7 @@ gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathn
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/calc.css?v=3">
 <link rel="stylesheet" href="../../assets/more.css?v=3">
-<link rel="stylesheet" href="qpcr.css?v=1">
+<link rel="stylesheet" href="qpcr.css?v=2">
 <link rel="stylesheet" href="../../assets/tour.css?v=1">
 </head>
 <body>
@@ -54,7 +54,7 @@ gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathn
     <svg width="24" height="28" viewBox="0 0 26 30" aria-hidden="true"><rect x="5" y="1.5" width="10" height="3" fill="#17403D"/><path d="M6.5 4.5 V22 a3.5 3.5 0 0 0 7 0 V4.5" fill="none" stroke="#17403D" stroke-width="1.8"/><path d="M7.4 14 H12.6 V22 a2.6 2.6 0 0 1 -5.2 0 Z" fill="#2E9E5B"/><circle cx="20" cy="22" r="5.5" fill="#2E9E5B"/><path d="M17.4 22.1 l1.8 1.8 l3.4 -3.6" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></svg>
     <span class="lm-word">labmate<i></i>tools</span>
   </a>
-  <span class="lm-crumb">/ 2.5 qPCR ΔΔCq</span>
+  <span class="lm-crumb">/ 2.5 qPCR ΔΔCq · standard curve</span>
   <span class="lm-spacer"></span>
   <button type="button" class="lm-link" id="clear">CLEAR</button>
   <a class="lm-link" href="../../#calculators">ALL TOOLS</a>
@@ -77,15 +77,20 @@ gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathn
       </svg>
     </figure>
     <div>
-      <h1>qPCR Relative Quantification</h1>
-      <p class="lm-lede">Open the Cq export from your instrument. Replicates are averaged and checked, each gene is corrected for its efficiency, targets are normalised to the geometric mean of your reference genes, and fold changes come out with error bars done on the log scale — every step shown.</p>
+      <h1>qPCR Relative Quantification &amp; Standard Curve</h1>
+      <p class="lm-lede">Open the Cq export from your instrument. Replicates are averaged and checked, each gene is corrected for its efficiency, targets are normalised to the geometric mean of your reference genes, and fold changes come out with error bars done on the log scale — every step shown. Or switch to <b>STANDARD CURVE</b> for primer efficiency, the linear range, LOD and copy numbers from a dilution series.</p>
     </div>
+  </div>
+
+  <div class="qp-tabs qp-noprint" role="tablist" aria-label="What to calculate">
+    <button type="button" role="tab" id="tabRel" data-mode="rel" aria-selected="true" aria-controls="relPanel"><b>RELATIVE QUANTIFICATION</b><small>ΔΔCq · Pfaffl · fold change</small></button>
+    <button type="button" role="tab" id="tabCur" data-mode="curve" aria-selected="false" aria-controls="curPanel"><b>STANDARD CURVE</b><small>primer efficiency · LOD · copy number</small></button>
   </div>
 
   <!-- 1 · load -->
   <h2 class="lm-bar qp-noprint"><span>1 · LOAD</span> <small>SECTION 02 — CALCULATORS · 2.5</small></h2>
   <div class="lm-sheet qp-noprint">
-    <div class="pp-example" id="exampleNote" hidden>Showing an example run (QuantStudio export, LPS-stimulated macrophages, IL6 and MYC against GAPDH and ACTB). Open your own file to replace it.</div>
+    <div class="pp-example" id="exampleNote" hidden></div>
     <div class="qp-load">
       <label class="qp-drop" id="drop">
         <input type="file" id="fileIn" multiple accept=".csv,.tsv,.txt,.xlsx,.rdml,.xml,.json,text/csv,text/plain">
@@ -113,13 +118,28 @@ Ctrl_1	IL6	27.40
         </div>
       </div>
     </details>
+    <details class="pp-paste qp-paste qp-cur" id="seriesPaste">
+      <summary><span class="presets-k">PASTE A DILUTION SERIES</span> Quantity and Cq, straight from Excel</summary>
+      <div class="qp-paste-body">
+        <textarea id="seriesText" rows="7" spellcheck="false" placeholder="1e6	16.21	16.25	16.30
+1e5	19.60	19.58	19.66
+1e4	23.01	22.95	23.04
+…
+Sample_A	21.40	21.47	21.38"></textarea>
+        <div>
+          <p class="cs-hint">One row per dilution: the quantity per reaction (1e6, 1x10^6, 250 copies, 10 ng or 1:100), then the Cq of each replicate well. Rows that start with a name instead of a quantity are samples to quantify. “Undetermined” is fine.</p>
+          <label class="qp-ft"><span class="presets-k">GENE / ASSAY</span> <input type="text" class="pp-in" id="seriesGene" value="" placeholder="e.g. GAPDH"></label>
+          <button type="button" class="btn" id="seriesUse">USE THIS SERIES</button>
+        </div>
+      </div>
+    </details>
     <div class="qp-msg" id="loadMsg" role="status"></div>
     <div id="files"></div>
   </div>
 
   <!-- 2 · design -->
-  <h2 class="lm-bar qp-needs qp-noprint"><span>2 · DESIGN</span> <small>GROUPS · GENES · EFFICIENCY</small></h2>
-  <div class="lm-sheet qp-needs qp-noprint">
+  <h2 class="lm-bar qp-rel qp-needs qp-noprint"><span>2 · DESIGN</span> <small>GROUPS · GENES · EFFICIENCY</small></h2>
+  <div class="lm-sheet qp-rel qp-needs qp-noprint" id="relPanel">
     <div class="qp-two">
       <div>
         <div class="presets-k">SAMPLES = BIOLOGICAL REPLICATES <span class="dt-count" id="sampleCount"></span></div>
@@ -151,8 +171,8 @@ Ctrl_1	IL6	27.40
   </div>
 
   <!-- 3 · QC -->
-  <h2 class="lm-bar qp-needs qp-noprint"><span>3 · CHECK</span> <small id="qcSum"></small></h2>
-  <div class="lm-sheet qp-needs qp-noprint">
+  <h2 class="lm-bar qp-rel qp-needs qp-noprint"><span>3 · CHECK</span> <small id="qcSum"></small></h2>
+  <div class="lm-sheet qp-rel qp-needs qp-noprint">
     <div class="presets-k">PLATE — tap a well to exclude it or use it again</div>
     <div id="plates"></div>
     <div class="qp-legend" id="plateLegend"></div>
@@ -176,8 +196,8 @@ Ctrl_1	IL6	27.40
   </div>
 
   <!-- 4 · results -->
-  <h2 class="lm-bar"><span>4 · RESULTS</span> <small>FOLD CHANGE = 2 ^ MEAN log₂ NRQ</small></h2>
-  <div class="lm-sheet">
+  <h2 class="lm-bar qp-rel"><span>4 · RESULTS</span> <small>FOLD CHANGE = 2 ^ MEAN log₂ NRQ</small></h2>
+  <div class="lm-sheet qp-rel">
     <ul class="dt-work-flags qp-warn" id="warnings"></ul>
     <div class="qp-chart-opts qp-needs">
       <div class="dt-opt"><span class="presets-k" id="errLabel">ERROR BARS</span>
@@ -222,6 +242,108 @@ Ctrl_1	IL6	27.40
     </div>
   </div>
 
+  <!-- standard curve tab -->
+  <h2 class="lm-bar qp-cur qp-needs qp-noprint"><span>2 · DILUTION SERIES</span> <small>WHICH WELLS ARE STANDARDS · QUANTITIES</small></h2>
+  <div class="lm-sheet qp-cur qp-needs qp-noprint" id="curPanel">
+    <div class="qp-gene-pick"><span class="presets-k" id="curGeneLabel">GENE</span>
+      <div class="lm-seg qp-genes" role="group" aria-labelledby="curGeneLabel" id="curGenes"></div></div>
+    <div class="qp-two">
+      <div>
+        <div class="presets-k">STANDARDS <span class="dt-count" id="serCount"></span></div>
+        <div class="mm-wrap qp-scroll">
+          <table class="pp-table qp-ser">
+            <thead><tr><th class="u">STD</th><th>WELLS</th><th class="n">n</th><th class="n">MEAN Cq</th><th>QUANTITY / REACTION</th></tr></thead>
+            <tbody id="serRows"></tbody>
+          </table>
+        </div>
+        <p class="cs-hint pp-hint">Wells marked as standards in the instrument software come in with their quantities. Tick <b>STD</b> for any other sample that is part of the dilution series and type its quantity, or fill the whole series on the right.</p>
+      </div>
+      <div>
+        <div class="qp-opts qp-cur-opts">
+          <label><span class="presets-k">UNIT</span><select id="curUnit">
+            <option value="copies">copies</option><option value="ng">ng</option><option value="pg">pg</option><option value="fg">fg</option><option value="rel">relative (dilution only)</option></select></label>
+          <label class="qp-mass"><span class="presets-k">LENGTH OF THE STANDARD</span><input type="text" class="pp-in qp-num" id="curLen" inputmode="numeric" placeholder="e.g. 3200"> bp</label>
+          <label class="qp-mass"><span class="presets-k">MOLECULE</span><select id="curKind"><option value="ds">dsDNA (plasmid, PCR product, gBlock)</option><option value="ss">ssDNA (oligo)</option><option value="rna">RNA (in vitro transcript)</option></select></label>
+        </div>
+        <p class="cs-hint qp-mass">Length of the whole molecule you weighed: the full plasmid, not just the amplicon. Copies = mass × 6.022 × 10²³ ÷ molecular weight (dsDNA: bp × 617.96 + 36.04 g/mol).</p>
+        <div class="presets-k qp-gap">FILL THE SERIES</div>
+        <div class="qp-fill">
+          <label>highest <input type="text" class="pp-in qp-num" id="fillTop" inputmode="decimal" placeholder="1e7"></label>
+          <label>dilution 1 : <input type="text" class="pp-in qp-num" id="fillFactor" inputmode="decimal" value="10"></label>
+          <button type="button" class="btn" id="fillGo">FILL</button>
+        </div>
+        <p class="cs-hint">Fills the ticked standards in order of Cq: the earliest gets the highest quantity, each next one is divided by the dilution factor.</p>
+        <details class="pp-paste qp-c2m">
+          <summary><span class="presets-k">COPIES FROM ng</span> for the top standard</summary>
+          <div class="qp-c2m-b">
+            <label>stock <input type="text" class="pp-in qp-num" id="c2mConc" inputmode="decimal" placeholder="25"> ng/µL</label>
+            <label>length <input type="text" class="pp-in qp-num" id="c2mLen" inputmode="numeric" placeholder="3200"> bp</label>
+            <label><select id="c2mKind"><option value="ds">dsDNA</option><option value="ss">ssDNA</option><option value="rna">RNA</option></select></label>
+            <output id="c2mOut" class="qp-c2m-o"></output>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="lm-bar qp-cur qp-needs"><span>3 · CURVE</span> <small id="curSum">EFFICIENCY = 10 ^ (−1 ÷ SLOPE) − 1</small></h2>
+  <div class="lm-sheet qp-cur qp-needs">
+    <ul class="dt-work-flags qp-warn" id="curFlags"></ul>
+    <div class="qp-stats" id="curStats"></div>
+    <div class="qp-cchart" id="curChart"></div>
+    <div class="qp-range qp-noprint">
+      <span class="presets-k">LINEAR RANGE</span>
+      <label>from <select id="rangeHi"></select></label>
+      <label>to <select id="rangeLo"></select></label>
+      <span class="cs-hint" id="rangeNote"></span>
+    </div>
+    <div class="mm-wrap qp-scroll">
+      <table class="pp-table qp-lev">
+        <thead><tr><th>LEVEL</th><th>WELLS (Cq) — tap to exclude</th><th class="n">AMPLIFIED</th><th class="n">MEAN Cq</th><th class="n">SD</th><th class="n">ΔCq</th><th class="n">OFF LINE</th><th>USED</th></tr></thead>
+        <tbody id="levRows"></tbody>
+      </table>
+    </div>
+    <div class="qp-useeff qp-noprint" id="useEff"></div>
+    <details class="pp-paste qp-th qp-noprint">
+      <summary><span class="presets-k">JUDGEMENT THRESHOLDS</span> <span id="thNote">defaults</span></summary>
+      <div class="qp-th-g">
+        <label><span class="presets-k">EFFICIENCY FROM</span><input type="text" class="pp-in qp-num" id="thEffLo" inputmode="decimal"> to <input type="text" class="pp-in qp-num" id="thEffHi" inputmode="decimal"> %</label>
+        <label><span class="presets-k">R² AT LEAST</span><input type="text" class="pp-in qp-num" id="thR2" inputmode="decimal"></label>
+        <label><span class="presets-k">LEVEL OFF THE LINE BY</span><input type="text" class="pp-in qp-num" id="thResid" inputmode="decimal"> cycles at most</label>
+        <label><span class="presets-k">LOD: WELLS AMPLIFIED</span><input type="text" class="pp-in qp-num" id="thLod" inputmode="decimal"> % at least</label>
+        <button type="button" class="lm-link" id="thReset">DEFAULTS</button>
+      </div>
+    </details>
+  </div>
+
+  <h2 class="lm-bar qp-cur qp-needs"><span>4 · SAMPLES</span> <small>QUANTITY READ OFF THE CURVE</small></h2>
+  <div class="lm-sheet qp-cur qp-needs">
+    <div class="qp-opts qp-abs-opts qp-noprint">
+      <label><span class="presets-k">TEMPLATE PER REACTION</span><input type="text" class="pp-in qp-num" id="tplVol" inputmode="decimal"> µL</label>
+      <label><span class="presets-k">SAMPLE DILUTED BEFORE qPCR</span>1 : <input type="text" class="pp-in qp-num" id="preDil" inputmode="decimal"></label>
+    </div>
+    <div class="mm-wrap qp-scroll">
+      <table class="pp-table qp-abs">
+        <thead id="absHead"></thead>
+        <tbody id="absRows"></tbody>
+      </table>
+    </div>
+    <div class="ans-actions dt-actions">
+      <button type="button" class="btn" id="curCopy">COPY TABLE</button>
+      <button type="button" class="lm-link" id="curCsv">CSV</button>
+      <button type="button" class="lm-link" id="curPng">CURVE PNG</button>
+      <button type="button" class="lm-link" id="curSvg">CURVE SVG</button>
+      <button type="button" class="lm-link" id="curMethodsCopy">COPY METHODS</button>
+      <button type="button" class="lm-link" id="curJson" title="Wells, settings and results in one file you can open here again">SAVE RECORD (.json)</button>
+      <button type="button" class="lm-link" id="curPrint">PRINT</button>
+      <span class="btn-copied" id="curCopied" role="status"></span>
+    </div>
+    <div class="qp-methods">
+      <div class="presets-k">METHODS PARAGRAPH — check it against what you did</div>
+      <p id="curMethods"></p>
+    </div>
+  </div>
+
   <section class="lm-about">
     <div class="lm-sec">ABOUT THIS TOOL</div>
     <div class="lm-cols">
@@ -233,6 +355,13 @@ Ctrl_1	IL6	27.40
           <li>Set the <b>efficiency</b> per gene if you have measured it. Standard-curve wells in the file are picked up and fitted.</li>
           <li>In step 3, look at the flagged replicate sets. Tap a Cq to leave that well out — nothing is removed for you.</li>
           <li>Read the fold changes, then take the chart (PNG/SVG), the CSV with every intermediate value and the methods paragraph. <b>SAVE RECORD</b> keeps the wells and your choices so you can reopen the analysis later.</li>
+        </ol>
+        <h2>Standard curve</h2>
+        <ol class="lm-num">
+          <li>Open the <b>STANDARD CURVE</b> tab and load the run with the dilution series, or paste quantity and Cq columns under <b>PASTE A DILUTION SERIES</b>.</li>
+          <li>Standard wells come in with their quantities. Samples named like <i>1e6</i>, <i>10^5</i> or <i>1:100</i> are recognised; tick any other wells of the series and type or <b>FILL</b> the quantities.</li>
+          <li>Read the slope, efficiency and R². The linear range is chosen for you: levels that plateau, come up late (inhibition) or don't amplify in every well are left out and say why. Tap a Cq to drop a bad well.</li>
+          <li><b>USE … IN RELATIVE QUANTIFICATION</b> sends the measured efficiency to the Pfaffl calculation. Sample wells of the same gene get copies per reaction and per µL of sample.</li>
         </ol>
       </div>
       <div>
@@ -246,6 +375,16 @@ Ctrl_1	IL6	27.40
             <tr><td>error bar</td><td>2 ^ (mean ± SEM), on the log₂ scale</td></tr>
           </table>
         </div>
+        <div class="formula">
+          <span class="eq">Cq = slope × log₁₀ q + b</span>
+          <table>
+            <tr><td>efficiency</td><td>10 ^ (−1 ÷ slope) − 1; slope −3.32 = 100%</td></tr>
+            <tr><td>sample q</td><td>10 ^ ((mean Cq − b) ÷ slope)</td></tr>
+            <tr><td>copies</td><td>ng × 10⁻⁹ × 6.022 × 10²³ ÷ (bp × 617.96 + 36.04)</td></tr>
+            <tr><td>LOD</td><td>lowest level with ≥ 95% of wells amplified</td></tr>
+          </table>
+        </div>
+        <p class="example"><b>Standard curve example.</b> 10-fold series, mean Cq 15.32, 18.72, 22.40, 25.53, 28.86, 32.23: slope −3.375 → 10<sup>1/3.375</sup> − 1 = <b>97.8%</b>. A sample at Cq 20.17 on Cq = −3.375 log q + 39.03 is 10<sup>(20.17 − 39.03) / −3.375</sup> ≈ <b>3.9 × 10⁵ copies</b>.</p>
         <p class="example"><b>Example.</b> With E = 2: target Cq 25.0 and reference 18.0 in treated cells, 27.0 and 18.0 in the control. log₂ RQ target = 27 − 25 = 2, reference = 18 − 18 = 0, log₂ NRQ = 2 → <b>4-fold</b>. With a target efficiency of 1.90 instead: log₂ 1.90 × 2 = 1.852 → <b>3.61-fold</b>.</p>
         <h2>Good to know</h2>
         <ol class="lm-num">
@@ -261,7 +400,8 @@ Ctrl_1	IL6	27.40
   <div class="lm-more-k">REFERENCE · qPCR RELATIVE QUANTIFICATION</div>
   <h2>Exporting from your instrument</h2><p>Open the results table (one Cq per well), not the run file. Menu names change between software versions; these are the usual routes.</p><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Instrument</th><th scope="col">Export</th><th scope="col">What the tool reads</th></tr></thead><tbody><tr><th scope="row">Bio-Rad CFX (Maestro, CFX Manager)</th><td>Export → all data sheets, then open the “Quantification Cq Results” file (.csv or .xlsx)</td><td>Well, Target (or Fluor), Content (Unkn / Std / NTC / NRT), Sample, Biological Set Name, Cq, Starting Quantity</td></tr><tr><th scope="row">Thermo QuantStudio, ViiA 7, 7500, StepOne</th><td>Export → Results, as .xlsx or .txt (an old .xls: save it as .xlsx first)</td><td>Well Position, Omit, Sample Name, Target Name or Detector, Task, CT / Cq, Quantity — the [Results] section of a text export</td></tr><tr><th scope="row">Roche LightCycler 480</th><td>Abs Quant results table → export as text; one file per channel</td><td>Include, Pos, Name, Cp, Standard. There is no gene column — name the gene for each file after opening</td></tr><tr><th scope="row">Roche LightCycler 96</th><td>Export the analysis results to Excel</td><td>Well, Sample Name, Gene Name, Cq</td></tr><tr><th scope="row">Qiagen Rotor-Gene Q</th><td>Quantitation results → export to Excel or .csv</td><td>No., Name, Type, Ct, Given Conc</td></tr><tr><th scope="row">Any instrument</th><td>RDML (.rdml) from the instrument or RDML tools; or paste from Excel</td><td>Sample, target, Cq per reaction; sample type and standard quantity</td></tr></tbody></table></div><p class="lm-note">Not on the list, or the columns aren't found? <a class="qp-req" href="../../contact/?topic=qpcr&amp;about=instrument">Tell us the instrument</a> and we'll add it — we'll ask for an example export by email. Old binary .xls and run files (.eds, .pcrd, .ixo) can't be read — export the results table instead.</p>
   <h2>Checks the tool runs</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Flag</th><th scope="col">When</th><th scope="col">What to do</th></tr></thead><tbody><tr><th scope="row">HIGH SD</th><td>Replicate SD above your limit (0.3 cycles by default)</td><td>Look at the wells. For triplicates the tool points to the well furthest from the median when dropping it brings the SD below 0.2.</td></tr><tr><th scope="row">NO AMP / NOT DETECTED</th><td>Undetermined wells</td><td>Left out of the mean, never set to 40. A gene not detected in a sample is not calculated for it.</td></tr><tr><th scope="row">LATE Cq</th><td>Mean Cq above 35 (adjustable)</td><td>Low copy number: expect more scatter; consider more template.</td></tr><tr><th scope="row">EFFICIENCY / R² / FEW POINTS</th><td>Standard curve outside 90–110%, R² below 0.98, fewer than 5 dilution levels</td><td>Check the dilutions and primer design; MIQE asks for a curve over at least 5 points.</td></tr><tr><th scope="row">geNorm M</th><td>Two or more reference genes</td><td>Below 0.5 is stable for homogeneous samples, below 1 acceptable for tissue.</td></tr><tr><th scope="row">REFERENCE SHIFT</th><td>Reference level differs by more than 0.5 log₂ units between groups</td><td>The treatment may change your reference genes — validate them.</td></tr><tr><th scope="row">NTC AMPLIFIED</th><td>NTC or no-RT well within 5 cycles of the latest sample</td><td>Contamination or genomic DNA; primer dimers show in the melt curve.</td></tr></tbody></table></div>
-  <p class="lm-upd">LAST UPDATED <time datetime="2026-11-18">18 NOVEMBER 2026</time> · <a href="../../about/#sources">HOW VALUES ARE CHECKED</a> · <a href="../../about/">ABOUT LABMATE.TOOLS</a></p>
+  <h2>Standard curve checks</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Flag</th><th scope="col">When</th><th scope="col">What to do</th></tr></thead><tbody><tr><th scope="row">EFFICIENCY</th><td>Outside 90–110% (adjustable)</td><td>Above 110%: inhibition in the concentrated points, primer-dimer or a pipetting error. Below 90%: primer design, annealing temperature, amplicon length.</td></tr><tr><th scope="row">R² / FEW LEVELS / NARROW RANGE</th><td>R² below 0.98, fewer than 5 levels or under 3 log₁₀ units in the linear range</td><td>MIQE asks for at least 5 levels; a wider range gives a steadier slope.</td></tr><tr><th scope="row">LEVEL LEFT OUT</th><td>A level at either end is more than 0.5 cycles off the line, or not every well amplified</td><td>Late concentrated points usually mean inhibition; flattening dilute points are the plateau of stochastic detection. Override the range by hand if you disagree.</td></tr><tr><th scope="row">LOD</th><td>Lowest level with ≥ 95% of wells amplified</td><td>With 3 replicates it is a rough estimate; run more replicates near the limit for a formal LOD.</td></tr><tr><th scope="row">ABOVE RANGE / BELOW RANGE / BELOW LOD</th><td>A sample's mean Cq falls outside the linear range</td><td>Above: dilute and rerun. Below: report as detected but not quantified.</td></tr></tbody></table></div>
+  <p class="lm-upd">LAST UPDATED <time datetime="2026-12-11">11 DECEMBER 2026</time> · <a href="../../about/#sources">HOW VALUES ARE CHECKED</a> · <a href="../../about/">ABOUT LABMATE.TOOLS</a></p>
 </section>
 <!-- ref:end -->
 <!-- more:start -->
@@ -277,6 +417,10 @@ Ctrl_1	IL6	27.40
       <details><summary>Which calibrator should I use?</summary><p>Usually the mean of the control group. Then the control group's geometric mean is exactly 1 but each control replicate keeps its own value, so the control bar has an error bar too. Picking a single control sample as the calibrator makes every result depend on that one sample.</p></details>
       <details><summary>What should I do with a replicate well that is far from the others?</summary><p>Look at it before you drop it. Technical replicates usually agree within 0.2–0.3 cycles. The tool flags sets with SD above your limit and, for triplicates, points to the well furthest from the median when dropping it brings the SD below 0.2. It never removes a well by itself; the wells you exclude are listed in the CSV and the methods text.</p></details>
       <details><summary>What does “Undetermined” mean, and should I set it to 40?</summary><p>Undetermined means the well never crossed the threshold. Replacing it with 40 invents a number. The tool leaves such wells out of the mean and flags the set; if a gene is undetermined in every well of a sample, that sample is not calculated for that gene.</p></details>
+      <details><summary>How do I calculate primer efficiency from a standard curve?</summary><p>Run a dilution series (at least 5 levels, ideally 10-fold, in replicate), plot Cq against log₁₀ of the quantity and fit a straight line. Efficiency = 10<sup>−1/slope</sup> − 1. A slope of −3.32 is 100%; −3.6 is about 90% and −3.1 about 110%. 90–110% with R² ≥ 0.98 is the usual acceptance range.</p></details>
+      <details><summary>Why is my qPCR efficiency above 100%?</summary><p>Usually because the most concentrated standards come up late (inhibitors carried over with the template, or too much DNA), which flattens the slope. Primer-dimer signal in SYBR assays and pipetting errors in the series do the same. Leave the inhibited levels out of the linear range, or start the series one dilution lower.</p></details>
+      <details><summary>How do I convert ng of DNA to copy number?</summary><p>Copies = mass (g) × 6.022 × 10²³ ÷ molecular weight (g/mol). For double-stranded DNA the molecular weight is length (bp) × 617.96 + 36.04; use the length of the whole molecule you weighed, so the full plasmid, not just the amplicon. Example: 1 ng of a 3,200 bp plasmid ≈ 3.05 × 10⁸ copies.</p></details>
+      <details><summary>How is the limit of detection (LOD) found from a standard curve?</summary><p>The tool reports the lowest dilution level at which at least 95% of the replicate wells amplified (and every level above it did too). With three replicates per level this is a rough estimate; MIQE recommends many replicates near the limit, or a probit fit, for a formal LOD.</p></details>
       <details><summary>Is my data uploaded?</summary><p>No. Files are read and calculated in your browser and are not sent anywhere. The last analysis is kept on this device until you press CLEAR.</p></details>
     </div>
     <nav class="lm-rel" aria-label="Related tools">
@@ -302,9 +446,9 @@ Ctrl_1	IL6	27.40
 </footer>
 
 <script src="../../assets/calc-core.js?v=1"></script>
-<script src="qpcr-core.js?v=1"></script>
-<script src="qpcr.js?v=1"></script>
+<script src="qpcr-core.js?v=2"></script>
+<script src="qpcr.js?v=2"></script>
 <script src="../../assets/tour.js?v=3"></script>
-<script src="tutorial.js?v=1"></script>
+<script src="tutorial.js?v=2"></script>
 </body>
 </html>

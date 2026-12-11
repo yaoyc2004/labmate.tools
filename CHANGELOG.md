@@ -2,6 +2,20 @@
 
 Newest first. One entry per working day; each line says what changed for someone using the site.
 
+## 2026-12-11
+
+### qPCR (2.5): new STANDARD CURVE tab
+- The qPCR tool now has two tabs: **RELATIVE QUANTIFICATION** (as before) and **STANDARD CURVE**. Still one tool, 2.5; the page is now called qPCR Relative Quantification & Standard Curve. A link to the tab: `/tools/qpcr/#standard-curve`.
+- Open the export with your dilution series (the same instrument files as before), or paste a quantity and the Cq of each well under **PASTE A DILUTION SERIES**. Standard wells come in with their quantities; samples named like 1e6, 10^5, 250 copies or 1:100 are recognised as a series; any other wells (Std1…Std7) can be ticked and filled from the top amount and the dilution factor.
+- You get the slope, the efficiency (10^(−1/slope) − 1) with its 95% confidence interval, R², the y-intercept, the linear dynamic range and the LOD (the lowest level at which ≥ 95% of the wells amplified), on a chart with every well.
+- The linear range is picked for you: levels at the top that come up late (inhibition), levels at the bottom that flatten or don't amplify in every well are left out, each with the reason. Set the range by hand if you disagree; tap a Cq to drop a bad well (an outlier is pointed out, never removed for you).
+- Flags for efficiency outside 90–110%, R² below 0.98, fewer than 5 levels, a range under 3 log units and replicate SD above 0.3 cycles. The limits are adjustable under JUDGEMENT THRESHOLDS.
+- Absolute quantification: sample wells of the same gene are read off the curve as copies (or ng) per reaction and per µL of sample, from the template volume and any dilution before qPCR. Samples above the range, below it or below the LOD are flagged instead of quietly extrapolated. Standards weighed in ng, pg or fg are turned into copies from the length of the molecule (dsDNA, ssDNA or RNA, NEB molecular weights); a small calculator gives copies per µL of a stock.
+- **USE … IN RELATIVE QUANTIFICATION** sends the measured efficiency to the Pfaffl calculation. In relative quantification, "From standard curve" now uses the curve with its linear range and excluded wells; standard curves in the CHECK step link to the tab.
+- Exports: the sample table (copy or CSV with the curve, every level and every well), the curve as PNG or SVG, a methods paragraph, and the record file, which now keeps the standard-curve settings too.
+- Example: a Bio-Rad CFX run with a 16S rRNA gene plasmid standard (10⁸ to 10 copies in triplicate, an inhibited top level, an outlier well, a stochastic bottom level) and eight stool DNA samples. **SHOW ME HOW** has six new steps for the tab.
+- Tested: 14 Node tests (curve, CI and interpolation against SciPy, automatic range, LOD, flags, names read as quantities, ng → copies, pasted series, efficiency passed to the relative calculation) and 17 headless-browser tests (both examples, tabs and the link, excluding a well, manual range, thresholds, units and copies, FILL, pasted tables and series, exports, record round-trip, no horizontal scroll at 1440 / 834 / 390 px, no JS errors), plus the guided-tour tests. The relative-quantification example gives the same fold changes as before.
+
 ## 2026-12-09
 
 ### New: Scratch Assay Analyzer (8.3)
