@@ -108,3 +108,27 @@
 .blog-footer {
   gap: 8px 24px;
 }
+
+.blog-prose table {
+  width: 100%;
+  margin-block: 18px;
+  border-collapse: collapse;
+}
+
+.blog-prose caption {
+  margin-block-end: 8px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.blog-prose th,
+.blog-prose td {
+  padding: 8px clamp(7px, 2vw, 12px);
+  border-block-end: 1px solid var(--dot);
+  text-align: left;
+  vertical-align: top;
+}
+
+.blog-prose thead th {
+  background: var(--paper-2);
+}
