@@ -10,12 +10,25 @@
   var REQ = "../../contact/?topic=qpcr&about=instrument";
 
   // ---------------------------------------------------------------- state
-  function fresh() {
-    return { files: [], nextId: 1, samples: {}, targets: {}, excluded: {}, control: "", calSample: "", err: "sem", scale: "log", sdMax: "0.3", cqMax: "35", pvals: true, onlyFlagged: false, example: false };
+  var CTH = { effLo: "90", effHi: "110", r2: "0.98", resid: "0.5", lod: "95" };
+  function fresh(mode) {
+    return {
+      files: [], nextId: 1, samples: {}, targets: {}, excluded: {}, control: "", calSample: "", err: "sem", scale: "log", sdMax: "0.3", cqMax: "35", pvals: true, onlyFlagged: false, example: false,
+      mode: mode === "curve" ? "curve" : "rel", ser: {}, curGene: "", cth: JSON.parse(JSON.stringify(CTH)), tplVol: "2", preDil: "1"
+    };
+  }
+  function withDefaults(st) {
+    var d = fresh(st.mode);
+    Object.keys(d).forEach(function (k) { if (st[k] == null) st[k] = d[k]; });
+    Object.keys(CTH).forEach(function (k) { if (st.cth[k] == null) st.cth[k] = CTH[k]; });
+    if (st.example === true) st.example = "rel";
+    return st;
   }
   var state = LM.load(KEY);
   if (!state || !Array.isArray(state.files)) state = fresh();
-  var res = null, selRow = null, lastErr = "";
+  withDefaults(state);
+  if (/^#standard-curve/.test(location.hash) || /[?&]mode=curve/.test(location.search)) state.mode = "curve";
+  var res = null, selRow = null, lastErr = "", SM = {}, curves = {};
 
   function save() {
     // grids can be large; keep them only while they fit
@@ -24,15 +37,71 @@
   }
 
   // ---------------------------------------------------------------- loading
-  function allWells() {
+  function rawWells() {
     var out = [];
     state.files.forEach(function (f) {
       (f.wells || []).forEach(function (w) {
-        out.push({ uid: f.id + ":" + w.row, file: f.id, fileName: f.name, well: w.well, sample: w.sample, target: w.target, cq: w.cq, und: w.und, cqRaw: w.cqRaw, task: w.task, qty: w.qty, omit: w.omit, group: w.group });
+        out.push({ uid: f.id + ":" + w.row, file: f.id, fileName: f.name, well: w.well, sample: w.sample, target: w.target, cq: w.cq, und: w.und, cqRaw: w.cqRaw, task: w.task, task0: w.task, qty: w.qty, omit: w.omit, group: w.group });
       });
     });
     return out;
   }
+  // ---- dilution series: which wells are standards, and their quantities (file values, names like 1e6, or typed)
+  function serKey(w) { return w.task0 === "standard" ? "@" + (w.qty > 0 ? (+w.qty).toPrecision(6) : "?" + (w.sample || "")) : w.sample; }
+  function qtyInput(v) { return !(v > 0) ? "" : v >= 1e4 || v < 1e-3 ? v.toExponential().replace("e+", "e").replace(/\.?0+e/, "e") : String(+v.toPrecision(6)); }
+  function serCfg(t) { return (state.ser[t] = state.ser[t] || { rows: {}, unit: "", len: "", kind: "ds", hi: "", lo: "" }); }
+  function seriesMap(raw) {
+    var M = {};
+    raw.forEach(function (w) {
+      if (!w.target) return;
+      if (w.task0 !== "standard" && !(w.task0 === "unknown" && w.sample)) return;
+      var g = M[w.target] = M[w.target] || { rows: {}, order: [], hasFileStd: false };
+      var k = serKey(w), r = g.rows[k];
+      if (!r) {
+        r = g.rows[k] = { key: k, wells: [], fileStd: w.task0 === "standard", fileQty: w.task0 === "standard" ? w.qty : NaN, sample: w.sample || "", guess: w.task0 === "unknown" ? Q.qtyFromName(w.sample) : null };
+        g.order.push(k);
+      }
+      r.wells.push(w);
+      if (r.fileStd) g.hasFileStd = true;
+    });
+    Object.keys(M).forEach(function (t) {
+      var g = M[t], cfg = (state.ser[t] || {}).rows || {};
+      // names count as a dilution series only when they clearly are one: 3 or more, one dilution factor, 100-fold or more
+      var qs = [];
+      g.order.forEach(function (k) { var r = g.rows[k]; if (r.guess && qs.indexOf(r.guess.qty) < 0) qs.push(r.guess.qty); });
+      qs.sort(function (a, b) { return b - a; });
+      var ok = !g.hasFileStd && qs.length >= 3 && qs[0] / qs[qs.length - 1] >= 100;
+      for (var i = 1; ok && i < qs.length; i++) if (Math.abs(qs[i - 1] / qs[i] / (qs[0] / qs[1]) - 1) > 0.02 || qs[0] / qs[1] < 1.5) ok = false;
+      g.guessed = ok;
+      var units = {};
+      g.order.forEach(function (k) {
+        var r = g.rows[k], c = cfg[k];
+        var def = r.fileStd || (ok && !!r.guess);
+        r.use = c && c.use != null ? c.use : def;
+        r.auto = !(c && c.use != null) && def && !r.fileStd;
+        r.qtyStr = c && c.qty != null ? c.qty : r.fileStd ? qtyInput(r.fileQty) : r.guess && ok ? qtyInput(r.guess.qty) : "";
+        r.qty = Q.parseQty(r.qtyStr);
+        if (ok && r.guess && r.guess.unit) units[r.guess.unit] = 1;
+        var cqs = r.wells.filter(function (w) { return w.cq != null && !w.omit && !state.excluded[w.uid]; }).map(function (w) { return w.cq; });
+        r.meanCq = cqs.length ? Q.mean(cqs) : null;
+      });
+      var u = Object.keys(units);
+      g.unitGuess = u.length === 1 ? u[0] : "";
+    });
+    return M;
+  }
+  function allWells() {
+    var raw = rawWells();
+    SM = seriesMap(raw);
+    raw.forEach(function (w) {
+      var g = SM[w.target], r = g && g.rows[serKey(w)];
+      if (!r) return;
+      if (r.use) { w.task = "standard"; w.qty = r.qty > 0 ? r.qty : NaN; }
+      else if (r.fileStd) w.task = "other";
+    });
+    return raw;
+  }
+  function unitOf(t) { var c = state.ser[t]; return (c && c.unit) || (SM[t] && SM[t].unitGuess) || "copies"; }
   function fileStem(n) { return String(n || "").replace(/\.[^.]+$/, "").replace(/[_\s-]+(results?|export|cq|ct|cp)$/i, ""); }
 
   function addParsed(name, p) {
@@ -86,6 +155,10 @@
       state.control = groups.filter(function (g) { return Q.CTRL_NAMES.test(g.trim()); })[0] || groups[0] || "";
     }
     if (state.calSample && !state.samples[state.calSample]) state.calSample = "";
+    var genes = Object.keys(SM).sort();
+    if (genes.indexOf(state.curGene) < 0) {
+      state.curGene = genes.filter(function (t) { return SM[t].order.some(function (k) { return SM[t].rows[k].use; }); })[0] || genes[0] || "";
+    }
   }
   function groupList() {
     var out = [];
@@ -100,7 +173,7 @@
       chain = chain.then(function () {
         return file.arrayBuffer().then(function (buf) { return Q.readAny(file.name, buf); }).then(function (p) {
           if (p.record) { openRecord(p.record, file.name); msgs.push(file.name + ": record opened"); return; }
-          if (state.example) { state = fresh(); }
+          if (state.example) { state = fresh(state.mode); }
           var f = addParsed(file.name, p);
           msgs.push(file.name + ": " + f.instrument + ", " + f.wells.length + " wells");
         }).catch(function (e) { msgs.push("✗ " + file.name + ": " + e.message); });
@@ -119,21 +192,42 @@
     try {
       var grid = Q.textGrid(t), det = Q.detect(grid);
       if (!det) throw new Error("No column of Cq / Ct values was found. Include the header row.");
-      if (state.example) state = fresh();
+      if (state.example) state = fresh(state.mode);
       var f = addParsed("Pasted table", { grid: grid, det: det, instrument: Q.instrument(grid, det), format: "paste" });
       loadMsg(["Pasted table: " + f.instrument + ", " + f.wells.length + " wells"]);
       $("pasteText").value = "";
     } catch (e) { loadMsg(["✗ Pasted table: " + e.message]); }
     render();
   }
-  function loadExample() {
-    return fetch("example-quantstudio.txt").then(function (r) { if (!r.ok) throw new Error("not found"); return r.text(); }).then(function (t) {
-      state = fresh();
+  var EXAMPLES = {
+    rel: { file: "example-quantstudio.txt", note: "Showing an example run (QuantStudio export, LPS-stimulated macrophages, IL6 and MYC against GAPDH and ACTB). Open your own file to replace it." },
+    curve: { file: "example-cfx-standard-curve.csv", note: "Showing an example run (Bio-Rad CFX export): a plasmid standard for the bacterial 16S rRNA gene, 10⁸ to 10 copies in triplicate, and eight stool DNA samples. Open your own file to replace it." }
+  };
+  function loadExample(which) {
+    which = which === "curve" ? "curve" : "rel";
+    var ex = EXAMPLES[which];
+    return fetch(ex.file).then(function (r) { if (!r.ok) throw new Error("not found"); return r.text(); }).then(function (t) {
+      state = fresh(state.mode);
       var grid = Q.textGrid(t), det = Q.detect(grid);
-      addParsed("example-quantstudio.txt", { grid: grid, det: det, instrument: Q.instrument(grid, det), format: "text" });
-      state.example = true;
+      addParsed(ex.file, { grid: grid, det: det, instrument: Q.instrument(grid, det), format: "text" });
+      state.example = which;
+      if (which === "curve") state.preDil = "10";
+      $("loadMsg").innerHTML = "";
       render();
     }).catch(function () { loadMsg(["✗ The example file could not be loaded."]); });
+  }
+  function useSeries() {
+    var t = $("seriesText").value, gene = $("seriesGene").value.trim() || "Assay";
+    if (!t.trim()) return;
+    var p = Q.parseSeries(t, gene);
+    if (!p.wells.some(function (w) { return w.task === "standard"; })) { loadMsg(["✗ Pasted series: no row starting with a quantity and followed by Cq values was found."]); return; }
+    if (state.example) state = fresh(state.mode);
+    var f = addParsed("Pasted series (" + gene + ")", { wells: p.wells, instrument: "Pasted dilution series", format: "paste" });
+    state.curGene = gene;
+    var nStd = f.wells.filter(function (w) { return w.task === "standard"; }).length;
+    loadMsg(["Pasted series: " + nStd + " standard wells, " + (f.wells.length - nStd) + " sample wells for " + gene + (p.bad ? " · " + p.bad + " row" + (p.bad > 1 ? "s" : "") + " skipped (text where a Cq should be)" : "")]);
+    $("seriesText").value = "";
+    render();
   }
 
   // ---------------------------------------------------------------- analysis
@@ -147,8 +241,28 @@
     Object.keys(state.samples).forEach(function (s) { samples[s] = { group: (state.samples[s].group || "").trim(), use: state.samples[s].use !== false }; });
     return {
       wells: allWells(), samples: samples, targets: targets, excluded: state.excluded,
-      control: state.control, calSample: state.calSample, sdMax: LM.parse(state.sdMax) || 0.3, cqMax: LM.parse(state.cqMax) || 35, conf: 0.95
+      control: state.control, calSample: state.calSample, sdMax: LM.parse(state.sdMax) || 0.3, cqMax: LM.parse(state.cqMax) || 35, conf: 0.95,
+      curves: curveOverrides()
     };
+  }
+  function thr(k) { var v = LM.parse(state.cth[k]); return isFinite(v) ? v : LM.parse(CTH[k]); }
+  function curveOpts(t) {
+    var c = serCfg(t), hi = Q.parseQty(c.hi), lo = Q.parseQty(c.lo);
+    return { r2Min: thr("r2"), resid: thr("resid"), lodRate: thr("lod") / 100, sdMax: LM.parse(state.sdMax) || 0.3, effLo: thr("effLo"), effHi: thr("effHi"), conf: 0.95, range: hi > 0 && lo > 0 ? { hi: hi, lo: lo } : null };
+  }
+  function computeCurves(W) {
+    curves = {};
+    Object.keys(SM).forEach(function (t) {
+      var pts = W.filter(function (w) { return w.target === t && w.task === "standard"; }).map(function (w) {
+        return { uid: w.uid, qty: w.qty, cq: w.cq, well: w.well, excluded: !!(w.omit || state.excluded[w.uid]), omit: !!w.omit };
+      });
+      if (pts.length) curves[t] = Q.stdCurve(pts, curveOpts(t));
+    });
+  }
+  function curveOverrides() {
+    var o = {};
+    Object.keys(curves).forEach(function (t) { var c = Q.curveForEff(curves[t]); if (c) o[t] = c; });
+    return o;
   }
 
   // ---------------------------------------------------------------- formatting
@@ -163,16 +277,33 @@
   function render() {
     var has = state.files.length > 0;
     document.body.classList.toggle("qp-empty", !has);
+    setModeUi();
     renderFiles();
     if (has) {
-      try { res = Q.analyze(coreInput()); lastErr = ""; }
+      try { computeCurves(allWells()); res = Q.analyze(coreInput()); lastErr = ""; }
       catch (e) { res = null; lastErr = e.message; }
-    } else res = null;
+    } else { res = null; SM = {}; curves = {}; }
     renderDesign();
     renderQC();
     renderResults();
+    renderCurve();
     $("exampleNote").hidden = !state.example;
+    if (state.example) $("exampleNote").textContent = EXAMPLES[state.example === "curve" ? "curve" : "rel"].note;
     save();
+  }
+  function setModeUi() {
+    var cur = state.mode === "curve";
+    document.body.classList.toggle("qp-mode-curve", cur);
+    $("tabRel").setAttribute("aria-selected", cur ? "false" : "true");
+    $("tabCur").setAttribute("aria-selected", cur ? "true" : "false");
+    $("seriesPaste").hidden = !cur;
+  }
+  function setMode(m, gene) {
+    state.mode = m === "curve" ? "curve" : "rel";
+    if (gene && SM[gene]) state.curGene = gene;
+    try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])mode=curve&?/, "$1").replace(/[?&]$/, "") + (state.mode === "curve" ? "#standard-curve" : "")); } catch (e) { /* file:// */ }
+    if (window.gtag) gtag("event", "qpcr_mode", { mode: state.mode });
+    render();
   }
 
   function renderFiles() {
@@ -225,7 +356,7 @@
         [["goi", "Target gene"], ["ref", "Reference gene"], ["skip", "Leave out"]].map(function (x) { return '<option value="' + x[0] + '"' + (o.role === x[0] ? " selected" : "") + ">" + x[1] + "</option>"; }).join("") + "</select></td>" +
         '<td><select data-te="' + esc(t) + '" aria-label="Efficiency of ' + esc(t) + '">' +
         '<option value="auto"' + (o.eff === "auto" ? " selected" : "") + ">100% (E = 2)</option>" +
-        '<option value="curve"' + (o.eff === "curve" ? " selected" : "") + (hasStd ? "" : " disabled") + ">From standard wells</option>" +
+        '<option value="curve"' + (o.eff === "curve" ? " selected" : "") + (hasStd ? "" : " disabled") + ">From standard curve</option>" +
         '<option value="typed"' + (o.eff === "typed" ? " selected" : "") + ">Enter value</option></select>" +
         (o.eff === "typed" ? ' <input type="text" class="pp-in qp-eff" data-tt="' + esc(t) + '" value="' + esc(o.typed || "") + '" placeholder="95 or 1.95" inputmode="decimal" aria-label="Efficiency value for ' + esc(t) + '">' : "") +
         "</td>" +
@@ -303,9 +434,9 @@
     $("effBox").innerHTML = effT.length ? effT.map(function (t) {
       var c = res.eff[t].curve, fit = c.fit;
       return '<div class="qp-curve"><div class="qp-curve-h"><b>' + esc(t) + "</b> " + (isFinite(c.E) ? "slope " + fit.slope.toFixed(3) + " · E = " + c.E.toFixed(3) + " · <b>" + c.pct.toFixed(1) + "%</b> · R² " + fit.r2.toFixed(4) + " · " + c.levels + " levels" : "no usable slope") +
-        (state.targets[t] && state.targets[t].eff !== "curve" ? ' <span class="pp-flag is-info">NOT USED</span>' : "") + "</div>" + curveSvg(c, t) +
+        (state.targets[t] && state.targets[t].eff !== "curve" ? ' <span class="pp-flag is-info">NOT USED</span>' : "") + ' <button type="button" class="lm-link qp-oc" data-opencurve="' + esc(t) + '">OPEN CURVE</button></div>' + curveSvg(c, t) +
         (res.eff[t].flags.length ? '<div class="qp-curve-f">' + res.eff[t].flags.map(flagHtml).join(" ") + "</div>" : "") + "</div>";
-    }).join("") : '<p class="cs-hint">No standard-curve wells in the file. Efficiencies are 100% unless you enter measured values in step 2.</p>';
+    }).join("") : '<p class="cs-hint">No standard-curve wells in the file. Efficiencies are 100% unless you enter measured values in step 2, or measure them in the <button type="button" class="lm-link" data-mode="curve">STANDARD CURVE</button> tab.</p>';
 
     // reference stability
     var rb = "";
@@ -525,6 +656,262 @@
   function stamp() { var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; }; return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
   function flash(t) { $("copied").textContent = t; setTimeout(function () { $("copied").textContent = ""; }, 2400); }
   function n6(x) { return x == null || !isFinite(x) ? "" : Math.abs(x) < 1e-12 ? "0" : LM.fmtPlain(x, 6); }
+  // ---------------------------------------------------------------- standard curve tab
+  var UNITS = { copies: "copies", ng: "ng", pg: "pg", fg: "fg", rel: "rel. units" };
+  function lev(q) { return Q.fmtQty(q); }
+  function hasMass(t) { var u = unitOf(t); return u === "ng" || u === "pg" || u === "fg"; }
+  function copiesPer(t, q) { // quantity per reaction in the series' unit → copies, when that can be known
+    var u = unitOf(t), c = serCfg(t);
+    if (u === "copies") return q;
+    if (hasMass(t)) { var L = LM.parse(c.len); return L > 0 ? Q.copiesFromMass(q * Q.MASS_UNITS[u], L, c.kind) : NaN; }
+    return NaN;
+  }
+  function unknownsOf(t, W) {
+    var by = {}, order = [];
+    W.forEach(function (w) {
+      if (w.target !== t || w.task !== "unknown" || !w.sample) return;
+      if (!by[w.sample]) { by[w.sample] = []; order.push(w.sample); }
+      by[w.sample].push(w);
+    });
+    return order.map(function (s) { return { sample: s, wells: by[s] }; });
+  }
+  function absRows(t, W) {
+    var sc = curves[t], tv = LM.parse(state.tplVol), pd = LM.parse(state.preDil);
+    if (!(pd > 0)) pd = 1;
+    return unknownsOf(t, W).map(function (u) {
+      var q = Q.quantify(sc && sc.fit ? sc : null, u.wells.map(function (w) { return { uid: w.uid, cq: w.cq, excluded: !!(w.omit || state.excluded[w.uid]) }; }), LM.parse(state.sdMax) || 0.3);
+      q.sample = u.sample; q.wells = u.wells;
+      if (q.qty != null && isFinite(q.qty)) {
+        q.copies = copiesPer(t, q.qty);
+        var base = isFinite(q.copies) ? q.copies : q.qty;
+        q.perUl = tv > 0 ? base / tv * pd : NaN;
+      }
+      return q;
+    });
+  }
+  function seriesRows(t) {
+    var g = SM[t];
+    if (!g) return [];
+    return g.order.map(function (k) { return g.rows[k]; }).sort(function (a, b) {
+      if (a.use !== b.use) return a.use ? -1 : 1;
+      if (a.use && a.qty > 0 && b.qty > 0 && a.qty !== b.qty) return b.qty - a.qty;
+      var x = a.meanCq == null ? 99 : a.meanCq, y = b.meanCq == null ? 99 : b.meanCq;
+      return x - y;
+    });
+  }
+  function rowLabel(r) {
+    if (r.fileStd) return (r.sample || "Standard") + (r.fileQty > 0 ? " · " + lev(r.fileQty) : "");
+    return r.sample;
+  }
+  function chip(w, suggest) {
+    var ex = w.omit || state.excluded[w.uid];
+    return '<button type="button" class="qp-chip' + (ex ? " is-ex" : "") + (suggest === w.uid ? " is-flag" : "") + (w.cq == null ? " is-und" : "") + '" data-uid="' + esc(w.uid) + '"' +
+      (w.omit ? " disabled" : "") + ' title="' + esc((w.well ? w.well + " · " : "") + (ex ? (w.omit ? "omitted in the instrument software" : "excluded — click to use again") : "click to exclude this well")) + '">' +
+      (w.cq == null ? "und." : w.cq.toFixed(2)) + "</button>";
+  }
+
+  function renderCurve() {
+    var t = state.curGene, g = SM[t], W = state.files.length ? allWells() : [];
+    var genes = Object.keys(SM).sort();
+    $("curGenes").innerHTML = genes.map(function (x) {
+      var n = SM[x].order.filter(function (k) { return SM[x].rows[k].use; }).length;
+      return '<button type="button" data-v="' + esc(x) + '" aria-pressed="' + (x === t ? "true" : "false") + '"><i class="qp-dot" style="background:' + tcolor(x) + '"></i>' + esc(x) + (n ? " <small>" + n + " std</small>" : "") + "</button>";
+    }).join("");
+    if (!g) { ["serRows", "curStats", "curChart", "levRows", "absRows", "absHead", "useEff", "curFlags"].forEach(function (id) { $(id).innerHTML = ""; }); $("curMethods").textContent = ""; setCurExport(false); return; }
+    var c = serCfg(t), unit = unitOf(t), sc = curves[t];
+    // series table
+    var rows = seriesRows(t);
+    $("serRows").innerHTML = rows.map(function (r) {
+      var det = r.wells.filter(function (w) { return w.cq != null; }).length;
+      return "<tr" + (r.use ? ' class="is-std"' : "") + '><td class="u"><input type="checkbox" data-sk="' + esc(r.key) + '"' + (r.use ? " checked" : "") + ' aria-label="Use ' + esc(rowLabel(r)) + ' as a standard"></td>' +
+        '<td class="nm">' + esc(rowLabel(r)) + (r.auto ? ' <span class="pp-flag is-info" title="Read from the sample name">FROM NAME</span>' : "") + "</td>" +
+        '<td class="n">' + det + (det < r.wells.length ? "/" + r.wells.length : "") + '</td><td class="n">' + f2(r.meanCq) + "</td>" +
+        '<td><input type="text" class="pp-in qp-qty' + (r.use && !(r.qty > 0) ? " is-bad" : "") + '" data-sq="' + esc(r.key) + '" value="' + esc(r.qtyStr) + '" inputmode="decimal" placeholder="' + (r.use ? "needed" : "") + '"' + (r.use ? "" : " disabled") + ' aria-label="Quantity of ' + esc(rowLabel(r)) + '"> <small>' + esc(UNITS[unit]) + "</small></td></tr>";
+    }).join("");
+    var nStd = rows.filter(function (r) { return r.use; }).length;
+    $("serCount").textContent = nStd + " of " + rows.length + " ticked";
+    $("curUnit").value = unit; $("curLen").value = c.len || ""; $("curKind").value = c.kind || "ds";
+    Array.prototype.forEach.call(document.querySelectorAll(".qp-mass"), function (el) { el.hidden = !hasMass(t); });
+
+    // flags
+    var flags = [];
+    var missing = rows.filter(function (r) { return r.use && !(r.qty > 0); });
+    if (missing.length) flags.push(["warn", "QUANTITY MISSING", missing.length + " ticked standard" + (missing.length > 1 ? "s have" : " has") + " no quantity: type it, or use FILL THE SERIES."]);
+    if (!nStd) flags.push(["warn", "NO STANDARDS", "No well of " + t + " is marked as a standard. Tick the dilution series in step 2, or paste a series under 1 · LOAD."]);
+    if (sc && sc.error) flags.push(["warn", "NO CURVE", sc.error]);
+    if (sc && sc.fit) flags = flags.concat(sc.flags);
+    $("curFlags").innerHTML = flags.map(function (f) { return '<li class="' + (f[0] === "info" ? "info" : "") + '"><b>' + esc(f[1]) + "</b> " + esc(f[2]) + "</li>"; }).join("");
+
+    var ok = !!(sc && sc.fit);
+    $("curSum").textContent = ok ? t + " · " + sc.nLevels + " levels · E = " + sc.pct.toFixed(1) + "%" : "EFFICIENCY = 10 ^ (−1 ÷ SLOPE) − 1";
+    // stat tiles
+    $("curStats").innerHTML = ok ? [
+      ["EFFICIENCY", sc.pct.toFixed(1) + "%", sc.pctCI ? "95% CI " + sc.pctCI[0].toFixed(1) + "–" + (isFinite(sc.pctCI[1]) ? sc.pctCI[1].toFixed(1) : "?") + "% · E = " + sc.E.toFixed(3) : "E = " + sc.E.toFixed(3), sc.pct < sc.opts.effLo || sc.pct > sc.opts.effHi],
+      ["SLOPE", mn(sc.fit.slope.toFixed(3)), "−3.32 is 100%", false],
+      ["R²", sc.fit.r2.toFixed(4), sc.fit.n + " wells · Sy.x " + (isFinite(sc.fit.syx) ? sc.fit.syx.toFixed(3) : "—"), sc.fit.r2 < sc.opts.r2Min],
+      ["Y-INTERCEPT", sc.fit.intercept.toFixed(2), "Cq of 1 " + (unit === "rel" ? "unit" : unit === "copies" ? "copy" : unit), false],
+      ["LINEAR RANGE", lev(sc.range.lo) + " – " + lev(sc.range.hi), sc.nLevels + " levels · " + sc.range.logs.toFixed(1) + " log₁₀" + (sc.auto ? " · auto" : " · set by you"), sc.nLevels < 5],
+      ["LOD", sc.lod ? (sc.lodAtBottom ? "≤ " : "") + lev(sc.lod) : "—", "lowest level with ≥ " + Math.round(sc.opts.lodRate * 100) + "% of wells amplified", false]
+    ].map(function (x) { return '<div class="qp-stat' + (x[3] ? " is-warn" : "") + '"><span>' + x[0] + "</span><b>" + esc(x[1]) + (x[0] === "LINEAR RANGE" || x[0] === "LOD" ? ' <small>' + esc(UNITS[unit]) + "</small>" : "") + "</b><em>" + esc(x[2]) + "</em></div>"; }).join("") : "";
+    var ab = absRows(t, W);
+    $("curChart").innerHTML = sc && sc.levels.length ? curveChart(t, sc, ab) : "";
+
+    // range selects
+    var lv = sc ? sc.levels.filter(function (L) { return L.nDet; }) : [];
+    var opt = function (sel, which) {
+      var auto = sc && sc.autoRange ? sc.autoRange[which] : null;
+      return '<option value="">auto' + (auto ? " (" + esc(lev(auto)) + ")" : "") + "</option>" + lv.map(function (L) { var v = qtyInput(L.qty); return '<option value="' + v + '"' + (sel && Q.parseQty(sel) === Q.parseQty(v) ? " selected" : "") + ">" + esc(lev(L.qty)) + "</option>"; }).join("");
+    };
+    $("rangeHi").innerHTML = opt(c.hi, "hi"); $("rangeLo").innerHTML = opt(c.lo, "lo");
+    $("rangeNote").textContent = sc && !sc.auto ? "set by hand" : (c.hi || c.lo) ? "pick both ends, or the range stays automatic" : "chosen for you: the widest run of levels on a straight line";
+
+    // level table
+    var prev = null;
+    $("levRows").innerHTML = sc ? sc.levels.map(function (L) {
+      var d = prev && prev.mean != null && L.mean != null ? L.mean - prev.mean : null; prev = L;
+      var off = L.resid == null ? "—" : (L.resid >= 0 ? "+" : "−") + Math.abs(L.resid).toFixed(2);
+      return "<tr class=\"" + (L.inRange ? "" : "is-out") + (L.inRange && L.sd > sc.opts.sdMax ? " is-warn" : "") + '"><td class="nm" data-l="LEVEL"><b>' + esc(lev(L.qty)) + "</b></td>" +
+        '<td class="qp-chips" data-l="WELLS">' + L.wells.map(function (w) { return chip({ uid: w.uid, cq: w.cq, omit: w.omit, well: w.well }, L.suggest); }).join("") + (L.suggest ? ' <span class="qp-sug">drop the red one?</span>' : "") + "</td>" +
+        '<td class="n" data-l="AMPLIFIED">' + L.nDet + "/" + L.n + '</td><td class="n" data-l="MEAN Cq">' + f2(L.mean) + '</td><td class="n" data-l="SD">' + (isFinite(L.sd) ? L.sd.toFixed(3) : "—") + "</td>" +
+        '<td class="n" data-l="ΔCq">' + (d == null ? "" : d.toFixed(2)) + '</td><td class="n" data-l="OFF LINE">' + (sc.fit ? off : "—") + "</td>" +
+        '<td data-l="USED">' + (L.inRange ? '<span class="dt-ok">✓</span>' : '<span class="qp-why">' + esc(L.why || "—") + "</span>") + "</td></tr>";
+    }).join("") : "";
+
+    // feed to relative quantification
+    var tg = state.targets[t], ue = "";
+    if (ok && tg) {
+      ue = tg.eff === "curve"
+        ? '<span class="dt-ok">✓</span> Relative quantification uses this curve for <b>' + esc(t) + "</b>: E = " + sc.E.toFixed(3) + " (" + sc.pct.toFixed(1) + "%), Pfaffl method. <button type=\"button\" class=\"lm-link\" data-mode=\"rel\">OPEN RELATIVE QUANTIFICATION</button>"
+        : '<button type="button" class="btn" id="useEffBtn">USE ' + sc.pct.toFixed(1) + "% FOR " + esc(t) + ' IN RELATIVE QUANTIFICATION</button> <span class="cs-hint">' + esc(t) + " is now at " + (tg.eff === "typed" && tg.typed ? esc(tg.typed) + " (entered)" : "100% (E = 2)") + ".</span>";
+    }
+    $("useEff").innerHTML = ue;
+    var th = Object.keys(CTH).filter(function (k) { return String(LM.parse(state.cth[k])) !== String(LM.parse(CTH[k])); });
+    $("thNote").textContent = th.length ? th.length + " changed" : "defaults";
+    ["effLo", "effHi", "r2", "resid", "lod"].forEach(function (k) { $("th" + k.charAt(0).toUpperCase() + k.slice(1)).value = state.cth[k]; });
+
+    // samples
+    var mass = hasMass(t) && LM.parse(c.len) > 0, copiesKnown = unit === "copies" || mass;
+    var perName = (copiesKnown ? "copies" : UNITS[unit]) + " / µL SAMPLE";
+    $("tplVol").value = state.tplVol; $("preDil").value = state.preDil;
+    $("absHead").innerHTML = "<tr><th>SAMPLE</th><th>WELLS (Cq)</th><th class=\"n\">MEAN Cq</th><th class=\"n\">SD</th><th class=\"n\">" + esc(UNITS[unit]).toUpperCase() + " / REACTION</th>" +
+      (mass ? '<th class="n">COPIES / REACTION</th>' : "") + '<th class="n">' + esc(perName.toUpperCase()) + '</th><th class="n">CV %</th><th>CHECK</th></tr>';
+    $("absRows").innerHTML = ab.length ? ab.map(function (q) {
+      return '<tr class="' + (q.flags.some(function (f) { return f[0] === "warn"; }) ? "is-warn" : "") + '"><td class="nm" data-l="SAMPLE">' + esc(q.sample) + '</td><td class="qp-chips" data-l="WELLS">' + q.wells.map(function (w) { return chip(w); }).join("") + "</td>" +
+        '<td class="n" data-l="MEAN Cq">' + f2(q.mean) + '</td><td class="n" data-l="SD">' + (isFinite(q.sd) ? q.sd.toFixed(3) : "—") + "</td>" +
+        '<td class="n" data-l="PER REACTION"><b>' + Q.fmtQty(q.qty) + "</b></td>" + (mass ? '<td class="n" data-l="COPIES">' + Q.fmtQty(q.copies) + "</td>" : "") +
+        '<td class="n" data-l="PER µL">' + Q.fmtQty(q.perUl) + '</td><td class="n" data-l="CV %">' + (isFinite(q.cv) ? q.cv.toFixed(0) : "—") + "</td>" +
+        '<td class="ck" data-l="CHECK">' + (q.flags.length ? q.flags.map(function (f) { return flagHtml([f[1], f[2]]); }).join(" ") : ok ? '<span class="dt-ok">✓</span>' : "") + "</td></tr>";
+    }).join("") : '<tr><td colspan="9" class="qp-none">No sample wells for ' + esc(t) + " — only the curve is calculated.</td></tr>";
+    setCurExport(ok);
+    $("curMethods").textContent = ok ? curveMethods(t, sc, ab) : "";
+  }
+  function mn(x) { return String(x).replace(/^-/, "−"); }
+  function setCurExport(on) { ["curCopy", "curCsv", "curPng", "curSvg", "curMethodsCopy", "curJson", "curPrint"].forEach(function (id) { $(id).disabled = !on; }); }
+
+  function curveChart(t, sc, ab, forExport) {
+    var Wd = 680, H = 396, ml = 54, mr = 16, mt = 40, mb = 72, unit = unitOf(t);
+    var pts = [];
+    sc.levels.forEach(function (L) { L.wells.forEach(function (w) { if (w.cq != null) pts.push({ x: L.lg, y: w.cq, L: L, w: w }); }); });
+    var un = (ab || []).filter(function (q) { return q.qty > 0 && isFinite(q.qty); }).map(function (q) { return { x: Math.log10(q.qty), y: q.mean, s: q.sample, out: q.flags.length > 0 }; });
+    var xs = pts.map(function (p) { return p.x; }).concat(un.map(function (u) { return u.x; })), ys = pts.map(function (p) { return p.y; }).concat(un.map(function (u) { return u.y; }));
+    if (!xs.length) return "";
+    var x0 = Math.floor(Math.min.apply(null, xs) - 0.3), x1 = Math.ceil(Math.max.apply(null, xs) + 0.3);
+    var y0 = Math.floor(Math.min.apply(null, ys) - 1), y1 = Math.ceil(Math.max.apply(null, ys) + 1);
+    var X = function (v) { return ml + (v - x0) / (x1 - x0) * (Wd - ml - mr); }, Y = function (v) { return mt + (y1 - v) / (y1 - y0) * (H - mt - mb); };
+    var s = "", k;
+    var xstep = x1 - x0 > 10 ? 2 : 1;
+    for (k = x0; k <= x1; k += xstep) s += '<line x1="' + X(k) + '" x2="' + X(k) + '" y1="' + mt + '" y2="' + (H - mb) + '" class="g"/><text x="' + X(k) + '" y="' + (H - mb + 16) + '" text-anchor="middle" class="tk">10' + supNum(k) + "</text>";
+    var ystep = y1 - y0 > 16 ? 4 : 2;
+    for (k = Math.ceil(y0 / ystep) * ystep; k <= y1; k += ystep) s += '<line x1="' + ml + '" x2="' + (Wd - mr) + '" y1="' + Y(k) + '" y2="' + Y(k) + '" class="g"/><text x="' + (ml - 6) + '" y="' + (Y(k) + 4) + '" text-anchor="end" class="tk">' + k + "</text>";
+    s += '<line x1="' + ml + '" x2="' + ml + '" y1="' + mt + '" y2="' + (H - mb) + '" class="ax"/><line x1="' + ml + '" x2="' + (Wd - mr) + '" y1="' + (H - mb) + '" y2="' + (H - mb) + '" class="ax"/>';
+    s += '<text x="' + ((Wd + ml) / 2) + '" y="' + (H - mb + 36) + '" text-anchor="middle" class="al">' + esc(UNITS[unit]) + " per reaction (log scale)</text>" +
+      '<text transform="translate(16 ' + ((H - mb + mt) / 2) + ') rotate(-90)" text-anchor="middle" class="al">Cq</text>';
+    if (sc.fit) {
+      var f = sc.fit, lo = sc.levels[sc.loIdx].lg, hi = sc.levels[sc.hiIdx].lg;
+      var clipY = function (x) { return Math.max(y0, Math.min(y1, f.intercept + f.slope * x)); };
+      var xa = Math.max(x0, (y1 - f.intercept) / f.slope), xb = Math.min(x1, (y0 - f.intercept) / f.slope);
+      if (!(f.slope < 0)) { xa = x0; xb = x1; }
+      s += '<line x1="' + X(xa) + '" y1="' + Y(clipY(xa)) + '" x2="' + X(xb) + '" y2="' + Y(clipY(xb)) + '" class="fx"/>';
+      s += '<line x1="' + X(hi) + '" y1="' + Y(f.intercept + f.slope * hi) + '" x2="' + X(lo) + '" y2="' + Y(f.intercept + f.slope * lo) + '" class="fit"/>';
+      s += '<text x="' + (ml + 8) + '" y="' + (mt - 14) + '" class="eq">' + esc(t) + ": Cq = " + mn(f.slope.toFixed(3)) + " × log₁₀ q + " + f.intercept.toFixed(2) + " · E = " + sc.pct.toFixed(1) + "% · R² = " + f.r2.toFixed(4) + "</text>";
+    }
+    pts.forEach(function (p) {
+      var ex = p.w.excluded, cls = ex ? "px" : p.L.inRange ? "pt" : "po";
+      var tip = lev(p.L.qty) + " · Cq " + p.y.toFixed(2) + (p.w.well ? " · " + p.w.well : "") + (ex ? " · excluded" : p.L.inRange ? "" : " · outside the linear range");
+      if (ex) s += '<path d="M' + (X(p.x) - 4) + " " + (Y(p.y) - 4) + "l8 8m0 -8l-8 8\" class=\"px\"><title>" + esc(tip) + "</title></path>";
+      else s += '<circle cx="' + X(p.x) + '" cy="' + Y(p.y) + '" r="4" class="' + cls + '"><title>' + esc(tip) + "</title></circle>";
+    });
+    un.forEach(function (u) {
+      var cx = X(u.x), cy = Y(u.y);
+      s += '<path d="M' + cx + " " + (cy - 6) + "l6 6l-6 6l-6 -6z\" class=\"" + (u.out ? "uo" : "un") + '"><title>' + esc(u.s + " · Cq " + u.y.toFixed(2) + " → " + Q.fmtQty(Math.pow(10, u.x))) + "</title></path>";
+    });
+    var ly = H - 10;
+    s += '<circle cx="' + ml + '" cy="' + (ly - 4) + '" r="4" class="pt"/><text x="' + (ml + 8) + '" y="' + ly + '" class="lg">standard, in the linear range</text>' +
+      '<circle cx="' + (ml + 200) + '" cy="' + (ly - 4) + '" r="4" class="po"/><text x="' + (ml + 208) + '" y="' + ly + '" class="lg">left out</text>' +
+      '<path d="M' + (ml + 280) + " " + (ly - 10) + 'l6 6l-6 6l-6 -6z" class="un"/><text x="' + (ml + 290) + '" y="' + ly + '" class="lg">sample (mean Cq)</text>' +
+      '<path d="M' + (ml + 410) + " " + (ly - 10) + 'l6 6l-6 6l-6 -6z" class="uo"/><text x="' + (ml + 420) + '" y="' + ly + '" class="lg">sample with a flag</text>';
+    var css = "text{font-family:'IBM Plex Sans',Helvetica,Arial,sans-serif;fill:#1B2224}.tk{font-size:11px;fill:#4A5655}.al{font-size:12px;fill:#4A5655}.eq{font-size:13px;font-family:'IBM Plex Mono',monospace}.lg{font-size:11px;fill:#4A5655}" +
+      ".g{stroke:#E2DED2;stroke-width:1}.ax{stroke:#1B2224;stroke-width:1.2}.fit{stroke:#17403D;stroke-width:2}.fx{stroke:#8A918C;stroke-width:1.2;stroke-dasharray:4 4}" +
+      ".pt{fill:#2E9E5B;stroke:#1B2224;stroke-width:1}.po{fill:#fff;stroke:#8A918C;stroke-width:1.5}.px{stroke:#A3341F;stroke-width:1.6;fill:none}.un{fill:#B7791F;stroke:#1B2224;stroke-width:1}.uo{fill:#fff;stroke:#B7791F;stroke-width:1.8}";
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + Wd + " " + H + '"' + (forExport ? ' width="' + Wd + '" height="' + H + '"' : "") + ' role="img" aria-label="Standard curve for ' + esc(t) + '"><style>' + css + "</style>" + (forExport ? '<rect width="100%" height="100%" fill="#ffffff"/>' : "") + s + "</svg>";
+  }
+
+  function curveMethods(t, sc, ab) {
+    var unit = unitOf(t), c = serCfg(t), inst = state.files.map(function (f) { return f.instrument; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(", ");
+    var inR = sc.levels.filter(function (L) { return L.inRange; });
+    var reps = inR.map(function (L) { return L.n; }), rmin = Math.min.apply(null, reps), rmax = Math.max.apply(null, reps);
+    var fac = sc.levels.length > 1 ? sc.levels[0].qty / sc.levels[1].qty : NaN;
+    var even = sc.levels.every(function (L, i) { return !i || Math.abs(sc.levels[i - 1].qty / L.qty / fac - 1) < 0.02; });
+    var nEx = sc.levels.reduce(function (a, L) { return a + L.wells.filter(function (w) { return w.excluded && !w.omit; }).length; }, 0);
+    var un = UNITS[unit] === "rel. units" ? "relative units" : UNITS[unit];
+    var txt = "A standard curve for " + t + " was built from " + sc.levels.length + " dilution levels (" + (even && isFinite(fac) ? Math.round(fac * 100) / 100 + "-fold, " : "") + lev(sc.levels[0].qty) + " to " + lev(sc.levels[sc.levels.length - 1].qty) + " " + un + " per reaction" +
+      (hasMass(t) && LM.parse(c.len) > 0 ? ", " + c.len + " bp " + { ds: "dsDNA", ss: "ssDNA", rna: "RNA" }[c.kind || "ds"] : "") + ") run in " + (rmin === rmax ? rmin : rmin + "–" + rmax) + " replicate wells" + (inst ? " (" + inst + ")" : "") + ". " +
+      "Cq was regressed on log₁₀ quantity by least squares over the linear range of " + lev(sc.range.lo) + " to " + lev(sc.range.hi) + " " + un + " (" + sc.nLevels + " levels, " + sc.range.logs.toFixed(1) + " log₁₀ units; " +
+      (sc.auto ? "chosen as the widest run of levels amplified in ≥ " + Math.round(sc.opts.lodRate * 100) + "% of wells with R² ≥ " + sc.opts.r2Min + " and every level mean within " + sc.opts.resid + " cycles of the line" : "set by hand") + "). " +
+      "Slope " + mn(sc.fit.slope.toFixed(3)) + ", y-intercept " + sc.fit.intercept.toFixed(2) + ", R² = " + sc.fit.r2.toFixed(4) + "; amplification efficiency (10^(−1/slope) − 1) " + sc.pct.toFixed(1) + "%" +
+      (sc.pctCI && isFinite(sc.pctCI[1]) ? " (95% CI " + sc.pctCI[0].toFixed(1) + "–" + sc.pctCI[1].toFixed(1) + "%)" : "") + ". " +
+      (sc.lod ? "The limit of detection, taken as the lowest level at which ≥ " + Math.round(sc.opts.lodRate * 100) + "% of replicate wells amplified, was " + (sc.lodAtBottom ? "at or below " : "") + lev(sc.lod) + " " + un + " per reaction (" + sc.lodLevel.n + " wells at that level). " : "") +
+      (nEx ? nEx + " standard well" + (nEx > 1 ? "s were" : " was") + " excluded after inspection. " : "");
+    var q = ab.filter(function (x) { return isFinite(x.qty); });
+    if (q.length) {
+      txt += "Sample quantities were interpolated from the mean Cq of their replicate wells" +
+        (hasMass(t) && LM.parse(c.len) > 0 ? " and converted to copies with a molecular weight of " + ({ ds: "617.96 g/mol per bp + 36.04", ss: "303.7 g/mol per nt + 79", rna: "320.5 g/mol per nt + 159" }[c.kind || "ds"]) + " g/mol" : "") +
+        (LM.parse(state.tplVol) > 0 ? "; values per µL of sample assume " + state.tplVol + " µL of template per reaction" + (LM.parse(state.preDil) > 1 ? " and a 1:" + state.preDil + " dilution before qPCR" : "") : "") + ". ";
+      var outR = q.filter(function (x) { return x.flags.some(function (f) { return /ABOVE|BELOW/.test(f[1]); }); });
+      if (outR.length) txt += outR.length + " sample" + (outR.length > 1 ? "s fell" : " fell") + " outside the linear range (" + outR.map(function (x) { return x.sample; }).join(", ") + "). ";
+    }
+    return txt + "Calculated with the labmate.tools qPCR tool, standard curve (algorithm " + Q.ALGO_CURVE + ").";
+  }
+
+  // exports for the curve tab
+  function curTable() {
+    var t = state.curGene, ab = absRows(t, allWells()), unit = UNITS[unitOf(t)], mass = hasMass(t) && LM.parse(serCfg(t).len) > 0;
+    var head = ["sample", "gene", "n_wells", "n_amplified", "mean_cq", "sd_cq", unit + "_per_reaction"].concat(mass ? ["copies_per_reaction"] : []).concat(["per_ul_sample", "cv_percent", "flags"]);
+    return [head].concat(ab.map(function (q) {
+      return [q.sample, t, q.n, q.nDet, n6(q.mean), n6(q.sd), n6(q.qty)].concat(mass ? [n6(q.copies)] : []).concat([n6(q.perUl), isFinite(q.cv) ? q.cv.toFixed(1) : "", q.flags.map(function (f) { return f[1]; }).join("; ")]);
+    }));
+  }
+  function curFlash(x) { $("curCopied").textContent = x; setTimeout(function () { $("curCopied").textContent = ""; }, 2400); }
+  $("curCopy").addEventListener("click", function () { LM.copy(curTable().map(function (r) { return r.join("\t"); }).join("\n"), function (ok) { curFlash(ok ? "COPIED ✓" : "Copy failed"); }); });
+  $("curCsv").addEventListener("click", function () {
+    var t = state.curGene, sc = curves[t], L = ["# qPCR standard curve — labmate.tools, algorithm " + Q.ALGO_CURVE + ", " + stamp()];
+    L.push("# CURVE", "gene,unit,slope,intercept,r2,syx,efficiency_percent,eff_ci95_low,eff_ci95_high,E,range_low,range_high,levels_in_range,lod,range_choice");
+    L.push([t, UNITS[unitOf(t)], n6(sc.fit.slope), n6(sc.fit.intercept), n6(sc.fit.r2), n6(sc.fit.syx), n6(sc.pct), sc.pctCI ? n6(sc.pctCI[0]) : "", sc.pctCI ? n6(sc.pctCI[1]) : "", n6(sc.E), n6(sc.range.lo), n6(sc.range.hi), sc.nLevels, sc.lod == null ? "" : n6(sc.lod), sc.auto ? "auto" : "manual"].map(csvCell).join(","));
+    L.push("", "# LEVELS", "quantity,log10_quantity,wells,amplified,mean_cq,sd_cq,residual,in_range,reason");
+    sc.levels.forEach(function (x) { L.push([n6(x.qty), n6(x.lg), x.n, x.nDet, n6(x.mean), n6(x.sd), n6(x.resid), x.inRange ? "yes" : "no", x.why || ""].map(csvCell).join(",")); });
+    L.push("", "# STANDARD WELLS", "well,quantity,cq,used");
+    sc.levels.forEach(function (x) { x.wells.forEach(function (w) { L.push([w.well, n6(x.qty), w.cq == null ? "" : w.cq, w.excluded ? "excluded" : x.inRange && w.cq != null ? "yes" : "no"].map(csvCell).join(",")); }); });
+    L.push("", "# SAMPLES");
+    curTable().forEach(function (r) { L.push(r.map(csvCell).join(",")); });
+    download("qpcr-standard-curve-" + t.replace(/[^\w.-]+/g, "_") + "-" + stamp() + ".csv", L.join("\n"), "text/csv");
+  });
+  function curSvgOut() { var t = state.curGene; return curveChart(t, curves[t], absRows(t, allWells()), true); }
+  $("curSvg").addEventListener("click", function () { download("qpcr-standard-curve-" + stamp() + ".svg", curSvgOut(), "image/svg+xml"); });
+  $("curPng").addEventListener("click", function () { svgToPng(curSvgOut(), "qpcr-standard-curve-" + stamp() + ".png"); });
+  $("curMethodsCopy").addEventListener("click", function () { LM.copy($("curMethods").textContent, function (ok) { curFlash(ok ? "METHODS COPIED ✓" : "Copy failed"); }); });
+  $("curPrint").addEventListener("click", function () { window.print(); });
+  $("curJson").addEventListener("click", function () { saveRecord(); });
+
   function groupTable() {
     var head = ["gene", "group", "n", "fold_change", "low_" + state.err, "high_" + state.err, "mean_log2", "sd_log2", "sem_log2", "ci95_half_log2", "p_welch", "p_holm"];
     var rows = res.groups.filter(function (g) { return g.n; }).map(function (g) {
@@ -554,31 +941,35 @@
     download("qpcr-" + stamp() + ".csv", L.join("\n"), "text/csv");
   });
   $("svg").addEventListener("click", function () { download("qpcr-fold-change-" + stamp() + ".svg", chartSvg(true), "image/svg+xml"); });
-  $("png").addEventListener("click", function () {
-    var svg = chartSvg(true), m = /viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/.exec(svg), W = +m[1], H = +m[2], sc = 3;
+  function svgToPng(svg, name) {
+    var m = /viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/.exec(svg), W = +m[1], H = +m[2], sc = 3;
     var img = new Image();
     img.onload = function () {
       var c = document.createElement("canvas"); c.width = W * sc; c.height = H * sc;
       var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
-      c.toBlob(function (b) { download("qpcr-fold-change-" + stamp() + ".png", b); }, "image/png");
+      c.toBlob(function (b) { download(name, b); }, "image/png");
     };
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-  });
+  }
+  $("png").addEventListener("click", function () { svgToPng(chartSvg(true), "qpcr-fold-change-" + stamp() + ".png"); });
   $("copyMethods").addEventListener("click", function () { LM.copy(methodsText(), function (ok) { flash(ok ? "METHODS COPIED ✓" : "Copy failed"); }); });
   $("print").addEventListener("click", function () { window.print(); });
   function summary() {
     return res.groups.filter(function (g) { return g.n; }).map(function (g) { return { gene: g.target, group: g.group, n: g.n, mean_log2: g.mean, sd_log2: isFinite(g.sd) ? g.sd : null, p_holm: g.pAdj == null ? null : g.pAdj }; });
   }
-  $("json").addEventListener("click", function () {
+  $("json").addEventListener("click", function () { saveRecord(); });
+  function saveRecord() {
     var rec = {
       tool: "labmate.tools qPCR Relative Quantification", algorithm: Q.ALGO, saved: new Date().toISOString(),
       files: state.files.map(function (f) { return { id: f.id, name: f.name, instrument: f.instrument, wells: f.wells }; }),
       samples: state.samples, targets: state.targets, excluded: state.excluded,
-      settings: { control: state.control, calSample: state.calSample, err: state.err, scale: state.scale, sdMax: state.sdMax, cqMax: state.cqMax, pvals: state.pvals },
-      results: summary()
+      settings: { control: state.control, calSample: state.calSample, err: state.err, scale: state.scale, sdMax: state.sdMax, cqMax: state.cqMax, pvals: state.pvals,
+        mode: state.mode, curGene: state.curGene, ser: state.ser, cth: state.cth, tplVol: state.tplVol, preDil: state.preDil },
+      results: res ? summary() : [],
+      curves: Object.keys(curves).filter(function (t) { return curves[t].fit; }).map(function (t) { var c = curves[t]; return { gene: t, algorithm: Q.ALGO_CURVE, slope: c.fit.slope, intercept: c.fit.intercept, r2: c.fit.r2, efficiency_percent: c.pct, range: c.range, lod: c.lod }; })
     };
     download("qpcr-" + stamp() + ".qpcr.json", JSON.stringify(rec, null, 1), "application/json");
-  });
+  }
   function openRecord(rec, name) {
     if (!rec || !Array.isArray(rec.files)) throw new Error("Not a labmate qPCR record.");
     var st = fresh();
@@ -590,11 +981,13 @@
       if (idMap[p[0]] != null) st.excluded[idMap[p[0]] + ":" + p.slice(1).join(":")] = rec.excluded[k];
     });
     var s = rec.settings || {};
-    ["control", "calSample", "err", "scale", "sdMax", "cqMax", "pvals"].forEach(function (k) { if (s[k] != null) st[k] = s[k]; });
-    state = st;
+    ["control", "calSample", "err", "scale", "sdMax", "cqMax", "pvals", "mode", "curGene", "ser", "cth", "tplVol", "preDil"].forEach(function (k) { if (s[k] != null) st[k] = s[k]; });
+    state = withDefaults(st);
     adopt();
+    computeCurves(allWells());
     res = Q.analyze(coreInput());
     var now = summary(), old = rec.results || [], diff = 0;
+    (rec.curves || []).forEach(function (o) { var c = curves[o.gene]; if (!c || !c.fit || Math.abs(c.fit.slope - o.slope) > 1e-9) diff++; });
     old.forEach(function (o) {
       var m = now.filter(function (x) { return x.gene === o.gene && x.group === o.group; })[0];
       if (!m || m.n !== o.n || Math.abs(m.mean_log2 - o.mean_log2) > 1e-9) diff++;
@@ -613,8 +1006,9 @@
   drop.addEventListener("drop", function (e) { if (e.dataTransfer && e.dataTransfer.files.length) readFiles(e.dataTransfer.files); });
   $("fileIn").addEventListener("change", function () { if (this.files.length) readFiles(this.files).then(function () { $("fileIn").value = ""; }); });
   $("pasteUse").addEventListener("click", usePaste);
-  $("example").addEventListener("click", loadExample);
-  $("clear").addEventListener("click", function () { state = fresh(); selRow = null; $("loadMsg").innerHTML = ""; render(); });
+  $("example").addEventListener("click", function () { loadExample(state.mode); });
+  $("seriesUse").addEventListener("click", useSeries);
+  $("clear").addEventListener("click", function () { state = fresh(state.mode); selRow = null; $("loadMsg").innerHTML = ""; render(); });
 
   $("files").addEventListener("click", function (e) {
     var b = e.target.closest("[data-rm]");
@@ -622,7 +1016,7 @@
     var id = +b.dataset.rm;
     state.files = state.files.filter(function (f) { return f.id !== id; });
     Object.keys(state.excluded).forEach(function (k) { if (k.split(":")[0] === String(id)) delete state.excluded[k]; });
-    if (!state.files.length) state = fresh(); else adopt();
+    if (!state.files.length) state = fresh(state.mode); else adopt();
     render();
   });
   $("files").addEventListener("change", function (e) {
@@ -684,11 +1078,57 @@
   });
   Array.prototype.forEach.call(document.querySelectorAll("a.qp-req"), function (a) { a.href = REQ; });
 
+  // ---- standard curve tab
+  Array.prototype.forEach.call(document.querySelectorAll(".qp-tabs [data-mode]"), function (b) { b.addEventListener("click", function () { setMode(b.dataset.mode); }); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-mode]:not([role=tab])"); if (b) { setMode(b.dataset.mode); window.scrollTo({ top: $(b.dataset.mode === "curve" ? "curPanel" : "relPanel").getBoundingClientRect().top + window.scrollY - 120 }); }
+    var oc = e.target.closest("[data-opencurve]"); if (oc) { setMode("curve", oc.dataset.opencurve); }
+  });
+  $("curGenes").addEventListener("click", function (e) { var b = e.target.closest("button[data-v]"); if (b) { state.curGene = b.dataset.v; render(); } });
+  $("serRows").addEventListener("change", function (e) {
+    var t = e.target, g = serCfg(state.curGene);
+    if (t.dataset.sk != null) { var r = (g.rows[t.dataset.sk] = g.rows[t.dataset.sk] || {}); r.use = t.checked; }
+    if (t.dataset.sq != null) { var q = (g.rows[t.dataset.sq] = g.rows[t.dataset.sq] || {}); q.qty = t.value.trim(); }
+    adopt(); render();
+  });
+  $("curUnit").addEventListener("change", function () { serCfg(state.curGene).unit = this.value; render(); });
+  $("curLen").addEventListener("change", function () { var v = LM.parse(this.value); serCfg(state.curGene).len = v > 0 ? String(Math.round(v)) : ""; render(); });
+  $("curKind").addEventListener("change", function () { serCfg(state.curGene).kind = this.value; render(); });
+  $("fillGo").addEventListener("click", function () {
+    var top = Q.parseQty($("fillTop").value), fac = LM.parse($("fillFactor").value);
+    if (!(top > 0) || !(fac > 1)) { $("fillTop").classList.toggle("is-bad", !(top > 0)); $("fillFactor").classList.toggle("is-bad", !(fac > 1)); return; }
+    $("fillTop").classList.remove("is-bad"); $("fillFactor").classList.remove("is-bad");
+    var t = state.curGene, g = serCfg(t);
+    var rows = seriesRows(t).filter(function (r) { return r.use; }).sort(function (a, b) { var x = a.meanCq == null ? 99 : a.meanCq, y = b.meanCq == null ? 99 : b.meanCq; return x - y; });
+    rows.forEach(function (r, i) { (g.rows[r.key] = g.rows[r.key] || {}).qty = qtyInput(top / Math.pow(fac, i)); });
+    g.hi = ""; g.lo = "";
+    render();
+  });
+  function c2m() {
+    var ng = LM.parse($("c2mConc").value), L = LM.parse($("c2mLen").value), k = $("c2mKind").value;
+    var c = Q.copiesFromMass(ng, L, k);
+    $("c2mOut").innerHTML = isFinite(c) ? "= <b>" + esc(Q.fmtQty(c)) + "</b> copies/µL · 1 ng = " + esc(Q.fmtQty(Q.copiesFromMass(1, L, k))) + " copies" : "";
+  }
+  ["c2mConc", "c2mLen", "c2mKind"].forEach(function (id) { $(id).addEventListener("input", c2m); $(id).addEventListener("change", c2m); });
+  function setRange() { var g = serCfg(state.curGene); g.hi = $("rangeHi").value; g.lo = $("rangeLo").value; render(); }
+  $("rangeHi").addEventListener("change", setRange); $("rangeLo").addEventListener("change", setRange);
+  ["effLo", "effHi", "r2", "resid", "lod"].forEach(function (k) {
+    $("th" + k.charAt(0).toUpperCase() + k.slice(1)).addEventListener("change", function () { var v = LM.parse(this.value); state.cth[k] = isFinite(v) && v >= 0 ? String(v) : CTH[k]; render(); });
+  });
+  $("thReset").addEventListener("click", function () { state.cth = JSON.parse(JSON.stringify(CTH)); render(); });
+  $("tplVol").addEventListener("change", function () { var v = LM.parse(this.value); state.tplVol = v > 0 ? String(v) : "2"; render(); });
+  $("preDil").addEventListener("change", function () { var v = LM.parse(this.value); state.preDil = v >= 1 ? String(v) : "1"; render(); });
+  $("useEff").addEventListener("click", function (e) {
+    if (!e.target.closest("#useEffBtn")) return;
+    var tg = state.targets[state.curGene]; if (tg) { tg.eff = "curve"; render(); }
+  });
+  ["levRows", "absRows"].forEach(function (id) { $(id).addEventListener("click", function (e) { var b = e.target.closest("[data-uid]"); if (b && !b.disabled) toggle([b.dataset.uid]); }); });
+
   var rt = null;
   window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (res && res.groups.some(function (g) { return g.n; })) $("chart").innerHTML = chartSvg(); }, 200); });
 
   // first visit: show the example
-  if (!state.files.length && !LM.load(KEY + ".seen")) { LM.save(KEY + ".seen", 1); loadExample(); }
+  if (!state.files.length && !LM.load(KEY + ".seen")) { LM.save(KEY + ".seen", 1); loadExample(state.mode); }
   else render();
-  window.LMQ.debug = { state: function () { return state; }, res: function () { return res; }, render: render, readFiles: readFiles, chartSvg: chartSvg };
+  window.LMQ.debug = { state: function () { return state; }, res: function () { return res; }, curves: function () { return curves; }, series: function () { return SM; }, render: render, readFiles: readFiles, chartSvg: chartSvg, setMode: setMode, loadExample: loadExample, absRows: function (t) { return absRows(t || state.curGene, allWells()); } };
 })();
