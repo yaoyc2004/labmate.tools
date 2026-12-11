@@ -1,7 +1,7 @@
 // labmate.tools — 2.7 Buffer Recipe
 (function () {
   "use strict";
-  var LM = window.LM, R = window.LMR;
+  var LM = window.LM, R = window.LMR, PH = window.LMPH;
   var KEY = "lm-buffer-v1";
   var $ = function (id) { return document.getElementById(id); };
   var UNITS = [["M", "M"], ["mM", "mM"], ["µM", "µM"], ["w/v", "% w/v"], ["v/v", "% v/v"]];
@@ -28,6 +28,24 @@
     var r = st.recipes[k]; if (!r || k === "custom") return false;
     return JSON.stringify(r.comps) !== JSON.stringify(fresh(k).comps);
   }
+
+  // ---------- pH: which recipe rows the buffering species is ----------
+  // rows = component indices of the buffering species in the built-in recipe (mix: acid form row first)
+  var LINKS = {
+    tbs: { buf: "tris", rows: [0], pH: 7.6, method: "titrate", form: "base" },
+    tbst: { buf: "tris", rows: [0], pH: 7.6, method: "titrate", form: "base" },
+    pbs: { buf: "phosphate", rows: [3, 2], pH: 7.4, method: "mix", acid: "kh2", base: "na2h" },
+    pbst: { buf: "phosphate", rows: [3, 2], pH: 7.4, method: "mix", acid: "kh2", base: "na2h" },
+    tris88: { buf: "tris", rows: [0], pH: 8.8, method: "titrate", form: "base" },
+    tris68: { buf: "tris", rows: [0], pH: 6.8, method: "titrate", form: "base" }
+  };
+  function phDefaults(k) {
+    var L = LINKS[k];
+    return { on: !!L && L.method !== "mix", buf: L ? L.buf : "hepes", c: "20", pH: L ? String(L.pH) : "7.4", tu: "25", tp: "25",
+      method: L ? L.method : "titrate", form: L && L.form || "", tit: "auto", acid: L && L.acid || "", base: L && L.base || "", salt: "",
+      cus: { pk: "7.5", dT: "-0.015", z: "0", mwA: "", mwB: "" } };
+  }
+  function phs() { var r = cur(); if (!r.phs) r.phs = phDefaults(st.cur); return r.phs; }
 
   // ---------- presets ----------
   function renderPresets() {
@@ -82,6 +100,203 @@
   // a row's shape changed (unit or form) → re-render it so the MW / stock box follows
   function shapeKey(c) { var molar = R.isMolar(c.u); return (c.form === "powder" && molar) + "|" + (c.form === "stock" || (c.form === "liquid" && molar)); }
 
+  // ---------- pH designer ----------
+  function phBuffer(p) {
+    if (p.buf !== "custom") return PH.buffer(p.buf);
+    var c = p.cus, pk = LM.parse(c.pk), dT = LM.parse(c.dT);
+    if (pk == null || isNaN(pk) || dT == null || isNaN(dT)) return null;
+    var mA = LM.parse(c.mwA), mB = LM.parse(c.mwB);
+    return PH.customBuffer({ pk: pk, dT: dT, z: parseInt(c.z, 10) || 0, mwA: mA > 0 ? mA : 0, mwB: mB > 0 ? mB : 0 });
+  }
+  // the link between the pH designer and this recipe's rows, if the species matches and the rows are molar
+  function phLink(p) {
+    var L = LINKS[st.cur], comps = cur().comps;
+    if (!L || p.buf !== L.buf) return null;
+    var C = 0;
+    for (var i = 0; i < L.rows.length; i++) {
+      var c = comps[L.rows[i]]; if (!c || !R.isMolar(c.u)) return null;
+      var v = LM.parse(c.c); if (v == null || isNaN(v) || v < 0) return null;
+      C += R.toM(v, c.u);
+    }
+    return { rows: L.rows, C: C };
+  }
+  function autoSalt(link) {
+    var I = 0;
+    cur().comps.forEach(function (c, i) {
+      if (link && link.rows.indexOf(i) >= 0) return;
+      if (!R.isMolar(c.u) || c.atUse && c.form === "liquid") return;
+      var v = LM.parse(c.c); if (v == null || isNaN(v)) return;
+      I += PH.saltI(c.name, R.toM(v, c.u));
+    });
+    return I;
+  }
+  function formOpts(b, val, filter) {
+    return b.forms.filter(filter || function () { return true; }).map(function (f) { return '<option value="' + f.k + '"' + (f.k === val ? " selected" : "") + ">" + LM.esc(f.name) + "</option>"; }).join("");
+  }
+  function phRender() {
+    var p = phs();
+    $("phBuf").innerHTML = PH.BUFFERS.map(function (b) {
+      return '<option value="' + b.k + '"' + (b.k === p.buf ? " selected" : "") + ">" + LM.esc(b.name) + " · pKa " + b.pk.map(function (x) { return x.toFixed(2); }).filter(function (x) { return Math.abs(x - 7.5) < 4.5; }).join(" / ") + "</option>";
+    }).join("") + '<option value="custom"' + (p.buf === "custom" ? " selected" : "") + ">Your own conjugate pair…</option>";
+    ["c", "pH", "tu", "tp", "salt"].forEach(function (k) { $({ c: "phC", pH: "phPH", tu: "phTu", tp: "phTp", salt: "phSalt" }[k]).value = p[k]; });
+    $("cuPk").value = p.cus.pk; $("cuDt").value = p.cus.dT; $("cuZ").value = p.cus.z; $("cuMa").value = p.cus.mwA; $("cuMb").value = p.cus.mwB;
+    phForms();
+  }
+  // form / titrant selects follow the buffer and the method
+  function phForms() {
+    var p = phs(), b = phBuffer(p) || PH.customBuffer({ pk: 7, dT: 0, z: 0 });
+    var two = b.forms.length >= 2;
+    if (!two && p.method === "mix") p.method = "titrate";
+    $("phMethod").querySelector('[value="mix"]').disabled = !two;
+    $("phMethod").value = p.method;
+    if (!P_form(b, p.form)) p.form = b.forms[0].k;
+    var hs = b.forms.map(function (f) { return f.h; }), hi = Math.max.apply(null, hs), lo = Math.min.apply(null, hs);
+    if (!P_form(b, p.acid) || P_form(b, p.acid).h === lo) p.acid = b.forms.filter(function (f) { return f.h === hi; })[0].k;
+    if (!P_form(b, p.base) || P_form(b, p.base).h >= P_form(b, p.acid).h) p.base = b.forms.filter(function (f) { return f.h < P_form(b, p.acid).h; }).sort(function (x, y) { return y.h - x.h; })[0].k;
+    $("phForm").innerHTML = formOpts(b, p.form);
+    $("phTit").innerHTML = '<option value="auto"' + (p.tit === "auto" ? " selected" : "") + ">Acid or base: picked for you</option>" + PH.TITRANTS.map(function (t) { return '<option value="' + t.k + '"' + (t.k === p.tit ? " selected" : "") + ">" + LM.esc(t.name) + "</option>"; }).join("");
+    $("phAcid").innerHTML = formOpts(b, p.acid, function (f) { return f.h > lo; });
+    $("phBase").innerHTML = formOpts(b, p.base, function (f) { return f.h < P_form(b, p.acid).h; });
+    var mix = p.method === "mix";
+    ["phForm", "phTit"].forEach(function (id) { $(id).hidden = mix; });
+    ["phAcid", "phBase"].forEach(function (id) { $(id).hidden = !mix; });
+    $("phFormsName").textContent = mix ? "ACID FORM + BASE FORM" : "FORM · ACID OR BASE";
+    $("phCustom").hidden = p.buf !== "custom";
+  }
+  function P_form(b, k) { return k ? PH.form(b, k) : null; }
+  function phRead() {
+    var p = phs();
+    p.buf = $("phBuf").value; p.c = $("phC").value; p.pH = $("phPH").value; p.tu = $("phTu").value; p.tp = $("phTp").value; p.salt = $("phSalt").value;
+    p.method = $("phMethod").value; p.form = $("phForm").value; p.tit = $("phTit").value; p.acid = $("phAcid").value; p.base = $("phBase").value;
+    p.cus = { pk: $("cuPk").value, dT: $("cuDt").value, z: $("cuZ").value, mwA: $("cuMa").value, mwB: $("cuMb").value };
+  }
+  function num(id, lo, hi, what) {
+    var v = LM.parse($(id).value);
+    if (v == null) { setMsg(id, "Required"); return NaN; }
+    if (isNaN(v)) { setMsg(id, "Not a number"); return NaN; }
+    if (v < lo || v > hi) { setMsg(id, what); return NaN; }
+    return v;
+  }
+  // → { off } | { bad, msg } | { plan, b, link, p }
+  function phCompute(x, V) {
+    var p = phs();
+    Array.prototype.forEach.call(document.querySelectorAll("#phOnSeg button"), function (bt) { bt.setAttribute("aria-pressed", String((bt.getAttribute("data-on") === "1") === !!p.on)); });
+    $("phBody").hidden = !p.on;
+    ["phC", "phPH", "phTu", "phTp", "phSalt", "phBuf", "phForms"].forEach(function (k) { setMsg(k, ""); });
+    var L = LINKS[st.cur], link = phLink(p);
+    $("phC").disabled = !!link;
+    if (link) $("phC").value = LM.fmtPlain(link.C * 1000, 4);
+    $("phLink").innerHTML = !p.on ? (R.preset(st.cur).ph ? "The recipe says: " + LM.esc(R.preset(st.cur).ph) + " Choose <b>WORK OUT THE pH</b> for what to add and what the meter should read at your temperature." : "Choose <b>WORK OUT THE pH</b> to add a buffer at a set pH and temperature.")
+      : link ? "Uses the " + LM.esc(L.rows.map(function (i) { return cur().comps[i].name; }).join(" and ")) + " row" + (L.rows.length > 1 ? "s" : "") + " of this recipe (" + LM.fmt(link.C * 1000, 4) + " mM at 1×); the recipe below weighs what this works out."
+      : L && p.buf !== L.buf ? "This recipe's own buffer rows are left as they are; remove them if you swap to " + LM.esc((phBuffer(p) || { name: "another buffer" }).name) + ". The weighed forms below are added to the recipe."
+      : "The weighed forms and the acid or base below are added to the recipe.";
+    if (!p.on && L && L.method === "mix" && p.buf === L.buf) {
+      var aw = asWritten(L, PH.buffer(L.buf), autoSalt(link), 25);
+      if (aw) $("phLink").innerHTML += " As written, this recipe is pH " + phV(aw.pH) + " at 25 °C at 1×.";
+    }
+    if (!p.on) return { off: true };
+    var b = phBuffer(p);
+    if (!b) { if (p.buf === "custom") { $("phRes").className = "ph-res is-error"; } return { bad: true, msg: "Type the pKa at 25 °C and dpKa/dT of your pair." }; }
+    var C = link ? link.C : num("phC", 1e-9, 5000, "Between 0 and 5000 mM") / 1000;
+    if (link && !(C > 0)) { return { bad: true, msg: "The buffer row has no concentration." }; }
+    var pH = num("phPH", 0, 14, "Between 0 and 14"), tu = num("phTu", -5, 95, "Between −5 and 95 °C"), tp = num("phTp", -5, 95, "Between −5 and 95 °C");
+    var auto = autoSalt(link);
+    $("phSalt").placeholder = "auto " + LM.fmtPlain(auto * 1000, 3);
+    var salt = $("phSalt").value.trim() === "" ? auto : num("phSalt", 0, 5000, "Between 0 and 5000 mM") / 1000;
+    if ([C, pH, tu, tp, salt].some(isNaN)) return { bad: true, msg: "Check the highlighted value." };
+    if (isNaN(x) || isNaN(V)) return { bad: true, msg: "Set the strength and volume above." };
+    var plan = PH.plan({ b: b, C: C, pH: pH, tUse: tu, tPrep: tp, other: salt, N: x, V: V, method: p.method, form: p.form, titrant: p.tit === "auto" ? null : p.tit, acid: p.acid, base: p.base });
+    if (!plan.ok) {
+      if (plan.error === "out-of-pair") { setMsg("phForms", "Can't reach this pH"); return { bad: true, msg: "These two forms only reach pH " + LM.fmt(Math.min.apply(null, plan.reach), 3) + "–" + LM.fmt(Math.max.apply(null, plan.reach), 3) + " at " + LM.fmt(tu, 3) + " °C. Pick another pair, or weigh one form and titrate." }; }
+      return { bad: true, msg: "Check the pH settings." };
+    }
+    // a linked row's own MW wins (hydrates)
+    if (link && plan.kind === "mix") plan.parts.forEach(function (pt, j) { var c = cur().comps[link.rows[j]]; var mw = c && LM.parse(c.mw); if (pt.g != null && c && c.form === "powder" && mw > 0) { pt.g = pt.mol * mw; pt.mw = mw; } });
+    if (link && plan.kind === "titrate") { var c0 = cur().comps[link.rows[0]], mw0 = LM.parse(c0.mw); if (plan.parts[0].g != null && c0.form === "powder" && mw0 > 0 && plan.parts[0].form.k === (L.form || "")) { plan.parts[0].g = plan.parts[0].mol * mw0; plan.parts[0].mw = mw0; } }
+    plan.parts.forEach(function (pt) { if (!(pt.mw > 0 || pt.form.mw > 0) && !pt.form.liquid) pt.noMW = true; });
+    if (link && plan.kind === "mix" && L.acid === p.acid && L.base === p.base) plan.asWritten = asWritten(L, b, salt, tu);
+    plan.at = [4, 25, 37].concat([tu]).filter(function (t, i, a) { return a.indexOf(t) === i; }).sort(function (a, c) { return a - c; }).map(function (t) { return { t: t, pH: PH.solvePH(b, C, plan.cat, plan.an, t, salt).pH }; });
+    return { plan: plan, b: b, link: link, p: p, C: C, salt: salt };
+  }
+  // pH of a two-form recipe as written (rows[0] = acid form, rows[1] = base form)
+  function asWritten(L, b, salt, t) {
+    var A = cur().comps[L.rows[0]], B = cur().comps[L.rows[1]];
+    if (!A || !B || !R.isMolar(A.u) || !R.isMolar(B.u)) return null;
+    var ca = R.toM(LM.parse(A.c), A.u), cb = R.toM(LM.parse(B.c), B.u);
+    if (!(ca >= 0) || !(cb >= 0) || !(ca + cb > 0)) return null;
+    var ions = ca * PH.form(b, L.acid).ion + cb * PH.form(b, L.base).ion;
+    return { ca: ca, cb: cb, pH: PH.solvePH(b, ca + cb, Math.max(0, ions), Math.max(0, -ions), t, salt).pH };
+  }
+  function partText(pt) {
+    if (pt.noMW) return pt.mol > 0 ? "MW?" : "—";
+    if (pt.mL != null) return volText(pt.mL);
+    return pt.g >= 1 ? LM.fmt(pt.g, 4) + " g" : LM.show(pt.g, LM.MASS, 3);
+  }
+  function phT(t) { return LM.fmt(t, 3) + " °C"; }
+  function phV(v) { return v.toFixed(2); }
+  // lines the recipe card shows for the pH designer: [{name, v, sub}]
+  function phLines(r) {
+    var pl = r.plan, out = pl.parts.filter(function (pt) { return pt.mol > 0 || pl.kind === "titrate"; }).map(function (pt) {
+      return { name: pt.form.name, v: partText(pt), sub: LM.fmt(pt.c * 1000, 4) + " mM at 1×" + (pt.form.liquid ? " · neat ≈ " + pt.form.liquid + " M" : pt.form.mw ? " · MW " + LM.fmt(pt.mw || pt.form.mw, 6) : "") };
+    });
+    return out;
+  }
+  function titLine(pl) {
+    if (pl.kind !== "titrate" || pl.tiny) return null;
+    return { name: pl.titrant.name, v: "≈ " + volText(pl.mL), sub: "add about 90%, then finish to pH " + phV(pl.meter) + " on the meter" };
+  }
+  function phStepText(pl) {
+    if (pl.kind === "titrate") return pl.tiny ? "No acid or base needed: check the meter reads pH " + phV(pl.meter) + " at " + phT(pl.tPrep) + "." : "Adjust to pH " + phV(pl.meter) + " on the meter at " + phT(pl.tPrep) + " (" + (pl.need === "acid" ? "add acid" : "add base") + ").";
+    return "No titration: the meter should read pH " + phV(pl.meter) + " at " + phT(pl.tPrep) + ". Small differences are normal; trim with a drop of the acid or base form.";
+  }
+  function showPH(r) {
+    var el = $("phRes");
+    if (!r || r.off) { el.innerHTML = ""; el.className = "ph-res"; return; }
+    if (r.bad) { el.className = "ph-res is-error"; el.innerHTML = '<div class="ph-big">' + LM.esc(r.msg) + "</div>"; return; }
+    el.className = "ph-res";
+    var pl = r.plan, N = pl.N, b = r.b;
+    var what = N === 1 ? "the 1× buffer" : "the " + strength(N) + " stock";
+    var h = '<div class="ph-big">Set ' + LM.esc(what) + " to <b>pH " + phV(pl.meter) + "</b> at " + LM.esc(phT(pl.tPrep)) + "</div>";
+    var say = "So that the 1× is pH " + phV(pl.pH) + " at " + phT(pl.tUse) + ".";
+    if (N !== 1 && Math.abs(pl.meter1x - pl.meter) > 0.005) say += " Diluting to 1× lowers the ionic strength, so the stock and the 1× read differently.";
+    if (pl.tPrep !== pl.tUse) say += " The 1× reads pH " + phV(pl.meter1x) + " at " + phT(pl.tPrep) + " and pH " + phV(pl.pH) + " once at " + phT(pl.tUse) + ".";
+    if (pl.kind === "titrate" && !pl.tiny) say += " " + LM.esc(pl.parts[0].form.name) + " alone starts at about pH " + phV(pl.startPH) + "; you need ≈ " + volText(pl.mL) + " " + pl.titrant.name + " (" + LM.fmt(pl.mol * 1000, 3) + " mmol).";
+    if (pl.kind === "mix") say += " " + Math.round((1 - pl.x) * 1000) / 10 + "% " + pl.parts[0].form.name + " and " + Math.round(pl.x * 1000) / 10 + "% " + pl.parts[1].form.name + ": " + pl.parts.map(function (pt) { return partText(pt); }).join(" + ") + ".";
+    if (pl.asWritten) say += " The recipe as written (" + LM.fmt(pl.asWritten.ca * 1000, 4) + " mM " + pl.parts[0].form.name + ", " + LM.fmt(pl.asWritten.cb * 1000, 4) + " mM " + pl.parts[1].form.name + ") would be pH " + phV(pl.asWritten.pH) + " at " + phT(pl.tUse) + ".";
+    h += '<p class="ph-say">' + LM.esc(say) + "</p>";
+    h += '<p class="rc-k">THE SAME 1× BUFFER AT</p><div class="ph-temps">' + pl.at.map(function (a) { return '<span class="' + (a.t === pl.tUse ? "is-target" : "") + '">' + LM.esc(phT(a.t)) + " · pH " + phV(a.pH) + "</span>"; }).join("") + "</div>";
+    h += '<dl class="ph-facts">' +
+      "<div><dt>pKa′ AT " + LM.esc(phT(pl.tUse)).toUpperCase() + ", 1×</dt><dd>" + pl.pKa.toFixed(2) + "</dd></div>" +
+      "<div><dt>pKa AT I = 0, " + LM.esc(phT(pl.tUse)).toUpperCase() + "</dt><dd>" + pl.pKaUse0.toFixed(2) + (pl.tUse !== 25 ? " (" + b.pk[pl.pKaIdx].toFixed(2) + " at 25 °C)" : "") + "</dd></div>" +
+      "<div><dt>dpKa/dT</dt><dd>" + (pl.dpKadT >= 0 ? "+" : "−") + Math.abs(pl.dpKadT).toFixed(4) + " /°C</dd></div>" +
+      "<div><dt>IONIC STRENGTH, 1×</dt><dd>" + LM.fmt(pl.I * 1000, 3) + " mM</dd></div>" +
+      "<div><dt>BUFFER CAPACITY β, 1×</dt><dd>" + LM.fmt(pl.beta * 1000, 3) + " mM/pH</dd></div>" +
+      "</dl>";
+    var notes = [];
+    if (pl.warn.indexOf("range") >= 0) notes.push('<li class="note">pH ' + phV(pl.pH) + " is more than 1 unit from the pKa′ (" + pl.pKa.toFixed(2) + "): " + LM.esc(b.name) + " barely buffers here. Pick another buffer under WHICH BUFFER?</li>");
+    else if (pl.warn.indexOf("edge") >= 0) notes.push('<li class="note">pH ' + phV(pl.pH) + " is near the edge of " + LM.esc(b.name) + "'s range (pKa′ " + pl.pKa.toFixed(2) + "); buffering is weak on this side.</li>");
+    if (pl.warn.indexOf("ionic") >= 0) notes.push('<li class="note">Ionic strength above 0.5 M (' + LM.fmt(Math.max(pl.I, pl.Iprep), 3) + " M in what you make): the activity correction is approximate here. Check the pH of the 1× after dilution.</li>");
+    if (pl.warn.indexOf("temp") >= 0) notes.push('<li class="note">The pKa data are good from about 0 to 60 °C.</li>');
+    if (Math.abs(pl.tUse - pl.tPrep) >= 5 && Math.abs(pl.dpKadT) >= 0.015) notes.push('<li class="note info">' + LM.esc(b.name) + " moves " + Math.abs(pl.dpKadT).toFixed(3) + " pH per °C. Set the pH at " + LM.esc(phT(pl.tPrep)) + " to the number above, not to " + phV(pl.pH) + ".</li>");
+    if (pl.kind === "titrate" && !pl.tiny && pl.mL > 0.1 * pl.V) notes.push('<li class="note">That much ' + LM.esc(pl.titrant.name) + " is over 10% of the volume. Use a stronger acid or base.</li>");
+    if (b.custom) notes.push('<li class="note info">Custom pair: pKa(T) from your dpKa/dT; charges taken as the acid form ' + (b.z > 0 ? "+" : "") + b.z + ", base form " + (b.z - 1 > 0 ? "+" : "") + (b.z - 1) + ".</li>");
+    else if (b.note) notes.push('<li class="note info">' + LM.esc(b.name) + ": " + LM.esc(b.note) + "</li>");
+    notes.push('<li class="note info">Calibrate the meter at ' + LM.esc(phT(pl.tPrep)) + ". Temperature compensation (ATC) corrects the electrode, not the buffer's own change with temperature.</li>");
+    h += '<ul class="notes">' + notes.join("") + "</ul>";
+    el.innerHTML = h;
+  }
+  function recRender() {
+    var p = phs(), pH = LM.parse(p.pH), t = LM.parse(p.tu);
+    if (pH == null || isNaN(pH) || t == null || isNaN(t)) { $("recList").innerHTML = '<li><span class="r-empty">Type a target pH and temperature.</span></li>'; return; }
+    var list = PH.recommend({ pH: pH, t: t, metal: $("rfMetal").checked, uv: $("rfUv").checked, cold: $("rfCold").checked, redox: $("rfRedox").checked, I: 0.1 }).slice(0, 6);
+    $("recSum").textContent = list.length ? "Best fit at pH " + phV(pH) + ", " + phT(t) + ": " + list.slice(0, 3).map(function (r) { return r.name; }).join(", ") : "Nothing within 1 unit of pH " + phV(pH);
+    $("recList").innerHTML = list.length ? list.map(function (r) {
+      return '<li><span class="r-n">' + LM.esc(r.name) + "<small>pKa′ " + r.pKa.toFixed(2) + " at " + LM.esc(phT(t)) + " · |dpKa/dT| " + r.dT.toFixed(3) + "</small></span>" +
+        '<span class="r-d">' + r.why.map(function (w) { return '<span class="ok">' + LM.esc(w) + "</span>"; }).concat(r.bad.map(function (w) { return '<span class="bad">' + LM.esc(w) + "</span>"; })).join(" · ") + (r.why.length || r.bad.length ? " · " : "") + LM.esc(r.note) + "</span>" +
+        '<button type="button" class="r-use" data-use="' + r.k + '" aria-pressed="' + (r.k === p.buf) + '">' + (r.k === p.buf ? "IN USE" : "USE") + "</button></li>";
+    }).join("") : '<li><span class="r-empty">No buffer here has a pKa within 1 unit of pH ' + LM.esc(phV(pH)) + " at " + LM.esc(phT(t)) + ".</span></li>";
+  }
+
   // ---------- compute ----------
   function setMsg(id, text) {
     $(id + "m").textContent = text || "";
@@ -123,7 +338,7 @@
   }
 
   function update() {
-    readComps();
+    readComps(); phRead();
     st.mode = st.mode === "dilute" ? "dilute" : "make";
     st.x = $("x").value; st.to = $("to").value; st.v = $("v").value; st.vu = $("vu").value;
     LM.save(KEY, st);
@@ -139,6 +354,9 @@
 
     var pc = parsedComps(true);
     var x = pos("x"), V = pos("v"), to = dil ? pos("to") : 1;
+    var phr = phCompute(x, isNaN(V) ? NaN : V * parseFloat(st.vu));
+    showPH(phr); recRender();
+    phr = phr && phr.plan ? phr : null;
     Array.prototype.forEach.call(document.querySelectorAll("#comps .c-out"), function (td) { td.textContent = "—"; td.classList.remove("is-bad"); });
     if (pc.bad || isNaN(x) || isNaN(V) || isNaN(to)) return empty("Check the highlighted value.", true);
     if (!pc.list.length) return empty("Add a component", false, "Type a name and its concentration at 1×.");
@@ -147,7 +365,7 @@
       if (to > x) { setMsg("to", "Above the stock strength"); return empty("Check the highlighted value.", true); }
       var d = R.diluteStock({ from: x, to: to, V: V, components: pc.list });
       if (!d.ok) return empty(d.errors[0].error === "no-room" ? "The additions don't fit" : "Check the at-use rows.", true);
-      last = { mode: "dilute", d: d, x: x, to: to, V: V, list: pc.list };
+      last = { mode: "dilute", d: d, x: x, to: to, V: V, list: pc.list, ph: phr };
       showDilute(d, x, to, V, pc.list);
     } else {
       var m = R.makeFromComponents({ components: pc.list, x: x, V: V, includeAtUse: x === 1 });
@@ -161,8 +379,8 @@
         return empty(e0.error === "no-room" ? "The liquids add up to more than the volume" : e0.error === "over-stock" ? "A stock is weaker than the strength you want" : "Fill in the MW or stock for each row", true,
           e0.error === "no-room" ? "Make a weaker stock or use more concentrated stock solutions." : e0.error === "over-stock" ? "Use a stronger stock solution, weigh it as a powder, or make a lower strength." : "");
       }
-      last = { mode: "make", m: m, x: x, V: V, list: pc.list };
-      showMake(m, x, V);
+      last = { mode: "make", m: m, x: x, V: V, list: pc.list, ph: phr };
+      showMake(m, x, V, phr);
     }
   }
 
@@ -185,31 +403,53 @@
   }
   function done() { ["copy", "print"].forEach(function (id) { $(id).disabled = false; }); $("ans").classList.remove("is-empty", "is-error"); }
 
-  function showMake(m, x, V) {
-    done(); $("toDilute").disabled = x <= 1;
-    var rows = document.querySelectorAll("#comps tr"), idx = 0, notes = [];
+  // the weigh lines of a made recipe, with the pH designer's forms and acid/base in place of linked rows
+  function makeLines(m, ph) {
     var real = cur().comps.map(function (c, i) { return i; }).filter(function (i) { var c = cur().comps[i]; return !(LM.parse(c.c) == null && !c.name); });
+    var linked = ph && ph.link ? ph.link.rows : [], put = false, lines = [];
+    var phL = ph ? phLines(ph) : [], tl = ph ? titLine(ph.plan) : null;
+    m.rows.forEach(function (r, j) {
+      if (r.skipped) return;
+      if (linked.indexOf(real[j]) >= 0) { if (!put) { lines = lines.concat(phL); put = true; } return; }
+      lines.push({ name: r.cmp.name, v: amountText(r.amount), sub: subFor(r.cmp) });
+    });
+    if (ph && !put) lines = lines.concat(phL);
+    return { lines: lines, tit: tl };
+  }
+  function showMake(m, x, V, ph) {
+    done(); $("toDilute").disabled = x <= 1;
+    var rows = document.querySelectorAll("#comps tr"), notes = [];
+    var real = cur().comps.map(function (c, i) { return i; }).filter(function (i) { var c = cur().comps[i]; return !(LM.parse(c.c) == null && !c.name); });
+    var linked = ph && ph.link ? ph.link.rows : [];
     m.rows.forEach(function (r, j) {
       var td = rows[real[j]] && rows[real[j]].querySelector(".c-out");
-      if (td) td.textContent = r.skipped ? "at use" : amountText(r.amount);
+      if (!td) return;
+      var li_ = linked.indexOf(real[j]);
+      if (li_ >= 0) { var pts = ph.plan.parts; td.textContent = ph.plan.kind === "mix" ? (pts[li_] ? partText(pts[li_]) : "—") : li_ === 0 ? partText(pts[0]) : "—"; return; }
+      td.textContent = r.skipped ? "at use" : amountText(r.amount);
     });
     var title = strength(x) + " " + name();
     $("ansBig").textContent = volText(V) + " of " + title;
-    var weigh = m.rows.filter(function (r) { return !r.skipped; });
+    var ml = makeLines(m, ph);
     var skipped = m.rows.filter(function (r) { return r.skipped; });
-    $("ansSay").innerHTML = weigh.map(function (r) { return "<b>" + LM.esc(amountText(r.amount)) + "</b> " + LM.esc(r.cmp.name); }).join(", ") + ", made up to " + LM.esc(volText(V)) + "." +
+    $("ansSay").innerHTML = ml.lines.map(function (l) { return "<b>" + LM.esc(l.v) + "</b> " + LM.esc(l.name); }).join(", ") +
+      (ml.tit ? ", " + LM.esc(ph.plan.kind === "titrate" ? (ph.plan.need === "acid" ? "acid" : "base") : "") + " to pH " + phV(ph.plan.meter) + " at " + LM.esc(phT(ph.plan.tPrep)) + " (≈ " + LM.esc(volText(ph.plan.mL)) + " " + LM.esc(ph.plan.titrant.name) + ")" : "") +
+      ", made up to " + LM.esc(volText(V)) + "." +
       (skipped.length ? " " + LM.esc(skipped.map(function (r) { return r.cmp.name; }).join(" and ")) + " go in when you dilute it." : "");
     var h = '<section class="rc-card"><div class="rc-card-h"><b>' + LM.esc(title) + "</b><span>" + LM.esc(volText(V)) + "</span></div><ol class=\"rc-steps\">";
     h += '<li class="sep">DISSOLVE IN ABOUT ' + LM.esc(volText(V * 0.8)).toUpperCase() + " WATER</li>";
-    weigh.forEach(function (r) { h += li(r.cmp.name, amountText(r.amount), subFor(r.cmp)); });
-    var ph = phStep();
-    if (ph) h += '<li class="sep">' + LM.esc(ph.toUpperCase()) + "</li>";
+    ml.lines.forEach(function (l) { h += li(l.name, l.v, l.sub); });
+    var phTxt = ph ? phStepText(ph.plan) : phStep();
+    if (phTxt) h += '<li class="sep">' + LM.esc(phTxt.toUpperCase()) + "</li>";
+    if (ml.tit) h += li(ml.tit.name, ml.tit.v, ml.tit.sub);
     h += '<li class="total"><span></span><span class="n">MAKE UP TO</span><span class="v">' + LM.esc(volText(V)) + "</span></li></ol>";
+    if (ph) h += '<p class="rc-card-foot">pH ' + phV(ph.plan.pH) + " at " + LM.esc(phT(ph.plan.tUse)) + " once diluted to 1×" + (x !== 1 ? "" : "") + ". " + LM.esc(ph.b.name) + " " + LM.fmt(ph.C * 1000, 4) + " mM at 1×.</p>";
     if (skipped.length) h += '<p class="rc-card-foot">At use, per 1× litre: ' + skipped.map(function (r) { var a = R.componentAmount(r.cmp, 1, 1000); return LM.esc(r.cmp.name) + " " + (a.error ? "?" : LM.esc(amountText(a))); }).join(", ") + ". <b>NOW DILUTE IT →</b> works it out for your volume.</p>";
     h += "</section>";
     $("out").innerHTML = h;
     var pre = R.preset(st.cur);
     if (pre && pre.usual > 1 && x > pre.usual) notes.push('<li class="note">Stronger than the usual ' + pre.usual + "× stock for " + LM.esc(pre.short) + ". Check that it dissolves and stays in solution.</li>");
+    var weigh = m.rows.filter(function (r) { return !r.skipped; });
     weigh.forEach(function (r) {
       if (r.amount.kind === "mass" && r.amount.g > 0 && r.amount.g < 0.01) notes.push('<li class="note">' + LM.esc(r.cmp.name) + ": " + LM.esc(amountText(r.amount)) + " is hard to weigh well. Make more, or add it from a stock solution.</li>");
       if (r.amount.kind === "volume" && r.amount.mL > 0 && r.amount.mL < 0.002) notes.push('<li class="note">' + LM.esc(r.cmp.name) + ": " + LM.esc(amountText(r.amount)) + " is hard to pipette accurately.</li>");
@@ -246,10 +486,13 @@
     if (!last) return "";
     var L = [];
     if (last.mode === "make") {
-      var m = last.m;
+      var m = last.m, ml = makeLines(m, last.ph);
       L.push(volText(last.V) + " of " + strength(last.x) + " " + R.preset(st.cur).name);
-      m.rows.forEach(function (r) { if (!r.skipped) L.push("  " + r.cmp.name + "\t" + amountText(r.amount)); });
-      if (phStep()) L.push("  " + phStep());
+      ml.lines.forEach(function (l) { L.push("  " + l.name + "\t" + l.v); });
+      var pt = last.ph ? phStepText(last.ph.plan) : phStep();
+      if (pt) L.push("  " + pt);
+      if (ml.tit) L.push("  " + ml.tit.name + "\t" + ml.tit.v);
+      if (last.ph) L.push("  → pH " + phV(last.ph.plan.pH) + " at " + phT(last.ph.plan.tUse) + " at 1×");
       L.push("  Make up to " + volText(last.V) + " with water.");
       var sk = m.rows.filter(function (r) { return r.skipped; });
       if (sk.length) L.push("  At use: " + sk.map(function (r) { return r.cmp.name; }).join(", ") + ".");
@@ -268,7 +511,7 @@
   function choose(k) {
     readComps(); st.cur = k;
     var p = R.preset(k); st.x = String(st.mode === "dilute" ? p.usual : p.usual); $("x").value = st.x;
-    renderPresets(); renderComps(); update();
+    renderPresets(); renderComps(); phRender(); update();
   }
   $("x").value = st.x; $("to").value = st.to; $("v").value = st.v; $("vu").value = st.vu;
   renderPresets(); renderComps();
@@ -289,7 +532,7 @@
     readComps(); cur().comps.push({ name: "", c: "", u: "mM", form: "powder", mw: "", stock: "", atUse: false, note: "" });
     renderComps(); update(); var n = document.querySelectorAll("#comps .cn"); n[n.length - 1].focus();
   });
-  $("restore").addEventListener("click", function () { st.recipes[st.cur] = fresh(st.cur); renderPresets(); renderComps(); update(); });
+  $("restore").addEventListener("click", function () { var keep = cur().phs; st.recipes[st.cur] = fresh(st.cur); if (keep) st.recipes[st.cur].phs = keep; renderPresets(); renderComps(); update(); });
   ["x", "to", "v", "vu"].forEach(function (id) { $(id).addEventListener("input", update); $(id).addEventListener("change", update); });
   $("modeSeg").addEventListener("click", function (e) {
     var b = e.target.closest("[data-mode]"); if (!b) return;
@@ -300,11 +543,27 @@
     $("modeSeg").scrollIntoView({ behavior: "smooth", block: "center" });
   });
   $("out").addEventListener("change", function (e) { if (e.target.type === "checkbox") e.target.closest("li").classList.toggle("is-done", e.target.checked); });
-  $("clear").addEventListener("click", function () { st = defaults("tgs"); $("x").value = st.x; $("to").value = st.to; $("v").value = st.v; $("vu").value = st.vu; renderPresets(); renderComps(); update(); });
+  $("clear").addEventListener("click", function () { st = defaults("tgs"); $("x").value = st.x; $("to").value = st.to; $("v").value = st.v; $("vu").value = st.vu; renderPresets(); renderComps(); phRender(); update(); });
   $("copy").addEventListener("click", function () {
     LM.copy(recipeText(), function (ok) { $("copied").textContent = ok ? "Copied" : "Copy failed"; setTimeout(function () { $("copied").textContent = ""; }, 2000); });
   });
   $("print").addEventListener("click", function () { window.print(); });
+  // pH designer
+  $("phOnSeg").addEventListener("click", function (e) { var b = e.target.closest("[data-on]"); if (!b) return; phs().on = b.getAttribute("data-on") === "1"; update(); });
+  ["phC", "phPH", "phTu", "phTp", "phSalt", "cuPk", "cuDt", "cuMa", "cuMb"].forEach(function (id) { $(id).addEventListener("input", update); });
+  ["phBuf", "phMethod", "phAcid", "cuZ"].forEach(function (id) { $(id).addEventListener("change", function () { phRead(); phForms(); update(); }); });
+  ["phForm", "phTit", "phBase"].forEach(function (id) { $(id).addEventListener("change", update); });
+  Array.prototype.forEach.call(document.querySelectorAll(".ph-chips"), function (g) {
+    g.addEventListener("click", function (e) { var b = e.target.closest("[data-t]"); if (!b) return; $(g.getAttribute("data-for")).value = b.getAttribute("data-t"); update(); });
+  });
+  ["rfMetal", "rfUv", "rfCold", "rfRedox"].forEach(function (id) { $(id).addEventListener("change", recRender); });
+  $("recList").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-use]"); if (!b) return;
+    phRead(); var p = phs(); p.buf = b.getAttribute("data-use"); p.form = ""; p.acid = ""; p.base = "";
+    var L = LINKS[st.cur]; if (!(L && L.buf === p.buf) && !(LM.parse(p.c) > 0)) p.c = "20";
+    phRender(); update(); $("phBuf").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  phRender();
   update();
-  window.LMT_BUF = { state: function () { return st; }, last: function () { return last; }, text: recipeText };
+  window.LMT_BUF = { state: function () { return st; }, last: function () { return last; }, text: recipeText, ph: function () { return last && last.ph ? last.ph.plan : null; } };
 })();
