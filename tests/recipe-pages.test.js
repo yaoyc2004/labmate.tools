@@ -159,6 +159,95 @@ const server = http.createServer((req, res) => {
     assert(txt.startsWith('1 L of 1× 1.5 M Tris-HCl pH 8.8') && txt.includes('Tris base\t181.7 g'), txt);
   });
 
+  // ---------------- buffer: pH ----------------
+  const phPlan = () => page.evaluate(() => window.LMT_BUF.ph());
+  await t('pH: TBS works out the HCl and the meter reading; Tris row keeps its grams', async () => {
+    await page.goto(BASE + 'buffer-recipes/?preset=tbs');
+    await page.click('[data-mode="make"]'); await type('#x', '10'); await type('#v', '1'); await page.selectOption('#vu', '1000');
+    assert.strictEqual(await page.getAttribute('#phOnSeg [data-on="1"]', 'aria-pressed'), 'true');
+    assert.strictEqual(await page.inputValue('#phC'), '20');
+    assert.strictEqual((await outs())[0], '24.23 g');
+    let p = await phPlan();
+    assert(p && p.kind === 'titrate' && p.need === 'acid' && Math.abs(p.pH - 7.6) < 1e-9);
+    assert(p.meter > 7.6 && p.meter < 7.8, 'stock reads a little higher: ' + p.meter);
+    const txt = await page.textContent('.rc-card');
+    assert(txt.includes('ADJUST TO PH ' + p.meter.toFixed(2)) && /HCl/.test(txt), txt);
+    // used at 4 °C: set it about 0.6 lower at room temperature, and Tris barely buffers at 7.6 there
+    await type('#phTu', '4');
+    p = await phPlan();
+    assert(p.meter < 7.1 && p.meter > 6.8, String(p.meter));
+    assert((await page.textContent('#phRes')).includes('more than 1 unit from the pKa'));
+    await page.click('.ph-chips[data-for="phTu"] [data-t="25"]');
+    assert.strictEqual(await page.inputValue('#phTu'), '25');
+  });
+  await t('pH: PBS starts as written, says its pH, and can be mixed to exactly 7.4', async () => {
+    await page.click('[data-preset="pbs"]');
+    assert.strictEqual(await page.getAttribute('#phOnSeg [data-on="0"]', 'aria-pressed'), 'true');
+    assert((await page.textContent('#phLink')).match(/As written, this recipe is pH 7\.[4-6]\d at 25 °C/));
+    assert.deepStrictEqual(await outs(), ['80.06 g', '2.013 g', '14.2 g', '2.45 g']);
+    await page.click('#phOnSeg [data-on="1"]');
+    const p = await phPlan();
+    assert(p.kind === 'mix' && p.x > 0.7 && p.x < 0.85);
+    const o = await outs();
+    assert.strictEqual(o[2], (0.11800 * p.x * 141.96).toFixed(2).replace(/0$/, '') + ' g');
+    assert(o[3] !== '2.45 g');
+    // a hydrate MW on the row is used
+    await page.fill('#cm2', '268.07');
+    assert.strictEqual((await outs())[2], (0.118 * p.x * 268.07).toFixed(2).replace(/0$/, '') + ' g');
+    await page.click('#restore');
+    await page.click('#phOnSeg [data-on="0"]');
+  });
+  await t('pH: custom recipe with MOPS + NaOH, then a two-form mix; kept after reload', async () => {
+    await page.click('[data-preset="custom"]');
+    await page.fill('#cn0', 'NaCl'); await page.fill('#cc0', '100'); await page.selectOption('#cu0', 'mM'); await page.fill('#cm0', '58.44');
+    await type('#x', '1'); await type('#v', '500'); await page.selectOption('#vu', '1');
+    await page.click('#phOnSeg [data-on="1"]');
+    await page.selectOption('#phBuf', 'mops'); await type('#phC', '50'); await type('#phPH', '7.2'); await type('#phTp', '25'); await type('#phTu', '25');
+    await page.selectOption('#phMethod', 'titrate'); await page.selectOption('#phForm', 'acid');
+    let p = await phPlan();
+    assert(p.need === 'base' && p.parts[0].form.k === 'acid');
+    assert(Math.abs(p.parts[0].g - 0.05 * 0.5 * 209.26) < 1e-9);
+    assert(Math.abs(p.I - (0.1 + 0.5 * (p.cat + p.an) + 0.5 * 0.05 * (p.cat / 0.05))) < 0.01, 'I counts NaCl');
+    let card = await page.textContent('.rc-card');
+    assert(card.includes('MOPS (free acid)') && card.includes('NaOH'), card);
+    assert((await page.evaluate(() => window.LMT_BUF.text())).includes('→ pH 7.20 at 25 °C at 1×'));
+    await page.selectOption('#phMethod', 'mix');
+    p = await phPlan();
+    assert(p.kind === 'mix' && p.parts.length === 2 && p.parts[1].form.k === 'na');
+    await page.goto(BASE + 'buffer-recipes/');
+    assert.strictEqual(await page.getAttribute('[data-preset="custom"]', 'aria-pressed'), 'true');
+    assert.strictEqual(await page.inputValue('#phBuf'), 'mops');
+    assert.strictEqual(await page.inputValue('#phMethod'), 'mix');
+    assert.strictEqual(await page.inputValue('#phPH'), '7.2');
+  });
+  await t('pH: an unreachable pair and a bad pH are reported', async () => {
+    await type('#phPH', '11.5');
+    assert((await page.textContent('#phRes')).includes('only reach pH'));
+    await type('#phPH', '15');
+    assert(await page.$eval('[data-term="phPH"]', (e) => e.classList.contains('is-bad')));
+    await type('#phPH', '7.2');
+  });
+  await t('pH: WHICH BUFFER? ranks by pKa and flags; USE switches the species', async () => {
+    await page.click('#recBox summary');
+    await type('#phTu', '4'); await page.check('#rfMetal'); await page.check('#rfCold');
+    const names = await page.$$eval('#recList .r-n', (els) => els.map((e) => e.firstChild.textContent));
+    assert(!names.slice(0, 3).includes('Tris') && !names.slice(0, 3).includes('Phosphate'), names.join());
+    await page.click('#recList [data-use="hepes"]');
+    assert.strictEqual(await page.inputValue('#phBuf'), 'hepes');
+    assert.strictEqual(await page.getAttribute('#recList [data-use="hepes"]', 'aria-pressed'), 'true');
+  });
+  await t('pH: your own conjugate pair', async () => {
+    await page.selectOption('#phBuf', 'custom');
+    assert(await page.isVisible('#phCustom'));
+    await type('#cuPk', '7.0'); await type('#cuDt', '-0.02'); await page.selectOption('#cuZ', '1'); await type('#cuMa', '150'); await type('#cuMb', '113.5');
+    await type('#phTu', '25'); await page.selectOption('#phMethod', 'mix');
+    const p = await phPlan();
+    assert(p.ok && p.kind === 'mix' && p.parts[0].g > 0 && p.parts[1].g > 0);
+    await type('#cuMa', '');
+    assert((await outs()).length >= 1);
+    assert((await page.textContent('.rc-card')).includes('MW?'));
+  });
+
   // ---------------- layout ----------------
   await t('both pages: no horizontal scroll at 1440 / 834 / 390 px, print hides inputs', async () => {
     for (const slug of ['sds-page-gel', 'buffer-recipes']) {

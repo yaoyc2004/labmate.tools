@@ -16,6 +16,18 @@ Newest first. One entry per working day; each line says what changed for someone
 - Example: a Bio-Rad CFX run with a 16S rRNA gene plasmid standard (10⁸ to 10 copies in triplicate, an inhibited top level, an outlier well, a stochastic bottom level) and eight stool DNA samples. **SHOW ME HOW** has six new steps for the tab.
 - Tested: 14 Node tests (curve, CI and interpolation against SciPy, automatic range, LOD, flags, names read as quantities, ng → copies, pasted series, efficiency passed to the relative calculation) and 17 headless-browser tests (both examples, tabs and the link, excluding a well, manual range, thresholds, units and copies, FILL, pasted tables and series, exports, record round-trip, no horizontal scroll at 1440 / 834 / 390 px, no JS errors), plus the guided-tour tests. The relative-quantification example gives the same fold changes as before.
 
+### Buffer Recipes (2.7): pH at the temperature you use it
+- New **pH** step on the Buffer Recipe page. Choose **WORK OUT THE pH**, give the target pH of the 1×, the temperature you use it at and the temperature you set the pH at. The page says what the meter should read when you adjust, e.g. 50 mM Tris for pH 7.5 at 25 °C reads 8.14 when set at 4 °C.
+- Two ways to get there: weigh one form and add HCl or NaOH (mmol and mL, with the strength of acid or base picked to keep the volume small), or weigh two forms with no titration (e.g. NaH₂PO₄ + Na₂HPO₄).
+- pKa is corrected for temperature and for ionic strength (the buffer, its counter-ions, the acid or base you add and the other salts in the recipe). For a 10× stock the page gives the stock's own reading, so the 1× comes out right: 10× PBS reads about 0.3 lower than 1×, 10× Tris about 0.1 higher.
+- TBS, TBST and the 1.5 M / 0.5 M Tris gel stocks work this out on their own Tris row. PBS and PBST keep the Fisher recipe until you switch it on, and show the pH the recipe gives as written. On any other recipe, including Custom, the buffer is added to it.
+- 24 buffers (MES, Bis-Tris, PIPES, MOPS, HEPES, Tris, Tricine, Bicine, CHES, CAPS, phosphate, citrate, acetate, glycine and more) or your own conjugate pair (pKa, dpKa/dT, charge, MWs).
+- **WHICH BUFFER?** lists the buffers whose pKa at your temperature is within 1 of your pH, ranked by what you tick: metal ions, UV readings, cold, redox. **USE** swaps one in.
+- The temperature row shows the same 1× at 4, 25 and 37 °C. Warnings when the pH is far from the pKa, the ionic strength is above 0.5 M, or the acid or base would be over 10% of the volume.
+- pKa, ΔH and ΔCp come from the NIST review (Goldberg et al. 2002); metal-binding notes from Ferreira et al. 2015. Checked against Sigma's 0.1 M phosphate table (within 1.2 points of Na₂HPO₄ from pH 5.8 to 8.0) and Trizma pH tables at 5, 25 and 37 °C (within 0.04 pH).
+- New FAQs (Tris at 4 °C, how much HCl, why a 10× stock reads differently, which Good's buffer) and a pKa table. The **SHOW ME HOW** tour now ends with TBS for the cold room.
+- Tested: 13 Node tests of the pH core against the published tables, 6 new headless-browser tests (TBS, PBS, Custom with MOPS, unreachable pH, WHICH BUFFER?, your own pair) on top of the 16 existing ones for 2.7 and 5.6, the guided-tour tests for both pages, no horizontal scroll at 1440 / 834 / 390 px, no JS errors.
+
 ## 2026-12-09
 
 ### New: Scratch Assay Analyzer (8.3)
