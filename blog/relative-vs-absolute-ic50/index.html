@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relative vs. Absolute IC50 in Dose-Response Curves | labmate.tools</title>
+  <meta name="description" content="Learn why relative and absolute IC50 can differ, how to read both values on the same dose-response curve, and what to report when 50% response is not reached.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#F2EDDF">
+  <link rel="canonical" href="https://labmate.tools/blog/relative-vs-absolute-ic50/">
+  <meta property="og:site_name" content="labmate.tools">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Relative vs. Absolute IC50 in Dose-Response Curves">
+  <meta property="og:description" content="Learn why relative and absolute IC50 can differ, how to read both values on the same dose-response curve, and what to report when 50% response is not reached.">
+  <meta property="og:url" content="https://labmate.tools/blog/relative-vs-absolute-ic50/">
+  <meta property="og:image" content="https://labmate.tools/blog/relative-vs-absolute-ic50/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An illustrative dose-response curve with a relative IC50 of 3 micromolar and an absolute IC50 of 15 micromolar.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Relative vs. Absolute IC50 in Dose-Response Curves">
+  <meta name="twitter:description" content="Learn why relative and absolute IC50 can differ, how to read both values on the same dose-response curve, and what to report when 50% response is not reached.">
+  <meta name="twitter:image" content="https://labmate.tools/blog/relative-vs-absolute-ic50/share.jpg">
+  <meta name="twitter:image:alt" content="An illustrative dose-response curve with a relative IC50 of 3 micromolar and an absolute IC50 of 15 micromolar.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css?v=2">
+  <link rel="stylesheet" href="/blog/blog.css?v=3">
+  <meta property="article:published_time" content="2026-12-12">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://labmate.tools/blog/relative-vs-absolute-ic50/#article","url":"https://labmate.tools/blog/relative-vs-absolute-ic50/","mainEntityOfPage":"https://labmate.tools/blog/relative-vs-absolute-ic50/","headline":"Relative vs. Absolute IC50 in Dose-Response Curves","description":"Learn why relative and absolute IC50 can differ, how to read both values on the same dose-response curve, and what to report when 50% response is not reached.","inLanguage":"en","datePublished":"2026-12-12","author":{"@id":"https://labmate.tools/#org"},"publisher":{"@id":"https://labmate.tools/#org"},"image":["https://labmate.tools/blog/relative-vs-absolute-ic50/share.jpg",{"@id":"https://labmate.tools/blog/relative-vs-absolute-ic50/ic50-two-midpoints.png#image"}],"articleSection":"Dose–response analysis","citation":["https://doi.org/10.1002/pst.426","https://www.ncbi.nlm.nih.gov/sites/books/NBK91994/?report=reader"]},{"@type":"ImageObject","@id":"https://labmate.tools/blog/relative-vs-absolute-ic50/ic50-two-midpoints.png#image","contentUrl":"https://labmate.tools/blog/relative-vs-absolute-ic50/ic50-two-midpoints.png","width":900,"height":492,"caption":"An illustrative dose-response curve with a relative IC50 of 3 micromolar and an absolute IC50 of 15 micromolar.","creator":{"@id":"https://labmate.tools/#org"}},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://labmate.tools/blog/"},{"@type":"ListItem","position":3,"name":"Relative vs. Absolute IC50 in Dose-Response Curves","item":"https://labmate.tools/blog/relative-vs-absolute-ic50/"}]}]}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="labmate.tools home">
+      <img src="/assets/logo.svg" alt="" width="38" height="38">
+      <span class="wordmark"><b>labmate</b><span class="dot">.</span><span class="tld">tools</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/">ALL TOOLS</a>
+      <a href="/blog/">BLOG</a>
+    </nav>
+  </header>
+  <main id="main" class="blog-main" tabindex="-1">
+    <article>
+      <header class="blog-intro">
+        <h1>Relative vs. Absolute IC50 in Dose-Response Curves</h1>
+        <p class="blog-lede">Relative IC50 is the concentration halfway between a compound’s fitted top and bottom responses. Absolute IC50 is the concentration at a response of 50% on a scale normalized to the assay controls. If the curve levels off above zero, those two points can be far apart.</p>
+        <p class="blog-date">By <a rel="author" href="/about/">labmate.tools</a> · <time datetime="2026-12-12">December 12, 2026</time></p>
+      </header>
+      <div class="blog-prose">
+        <h2>Which 50% are you measuring?</h2>
+        <p>Suppose your fitted response starts at 100% of the vehicle control and levels off at 40%. The relative midpoint is <strong>(100% + 40%) ÷ 2 = 70%</strong>. The absolute endpoint is <strong>50% of the control-normalized response</strong>. On a descending curve, getting from 70% to 50% requires a higher concentration. When the fitted curve spans 100% to 0%, both definitions point to the same concentration. <a href="https://doi.org/10.1002/pst.426">Sebaugh’s guide to IC50 estimation</a></p>
+
+        <h2>Read both values on the same curve</h2>
+        <p>Take an illustrative four-parameter logistic curve with a top of 100%, a bottom of 40%, a Hill-slope magnitude of 1 and a midpoint of 3 µM. At <strong>3 µM</strong>, the response is 70%, so that is the relative IC50. At <strong>15 µM</strong>, it reaches 50%, so that is the absolute IC50. These values come from the same curve and answer different questions.</p>
+        <figure>
+          <img src="ic50-two-midpoints.png" width="900" height="492" decoding="async" alt="Illustrative concentration-response curve with a 40% lower plateau. The curve crosses 70% response at 3 micromolar and 50% response at 15 micromolar.">
+          <figcaption>Illustrative model, with concentration on a logarithmic axis. The 70% response is halfway between the fitted plateaus. The 50% response is halfway between the assay’s normalized 0% and 100% controls.</figcaption>
+        </figure>
+
+        <h2>What if the response never reaches 50%?</h2>
+        <p>If your measured responses stay above 50%, say <strong>“50% response was not reached within the tested range.”</strong> A model may still predict a crossing beyond that range, so label any such estimate as extrapolated. If the fitted bottom itself stays at or above 50%, the model has no finite absolute IC50. It can still have a relative midpoint. Check whether the measurements support both plateaus before reporting it. <a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK91994/?report=reader">Assay Guidance Manual on concentration–response fitting</a></p>
+        <p>When reporting a result, label the IC50 as <em>relative</em> or <em>absolute</em>, and include the confidence interval and any fit flags that affect interpretation. In Labmate, compare the two estimates with the measured points, especially when a plateau is missing or the confidence interval is wide. <a href="/tools/ic50/">Open the Dose-Response &amp; IC50 Analyzer</a></p>
+      </div>
+    </article>
+  </main>
+  <footer class="colophon blog-footer">
+    <span>LABMATE.TOOLS</span>
+    <span><a href="/about/">ABOUT</a> · <a href="/contact/">CONTACT</a> · <a href="/privacy/">PRIVACY</a></span>
+  </footer>
+</div>
+</body>
+</html>
