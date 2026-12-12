@@ -132,3 +132,21 @@
 .blog-prose thead th {
   background: var(--paper-2);
 }
+
+.blog-prose .comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.blog-prose .panel-label {
+  display: block;
+  margin-block-end: 5px;
+  font-weight: 600;
+}
+
+@media (max-width: 540px) {
+  .blog-prose .comparison {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

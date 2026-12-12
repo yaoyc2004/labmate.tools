@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Measure Scratch Assay Wound Closure | labmate.tools</title>
+  <meta name="description" content="Calculate scratch assay wound closure from baseline and follow-up gap areas. Use an overlay to check what the software counted before you report the percentage.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#F2EDDF">
+  <link rel="canonical" href="https://labmate.tools/blog/scratch-assay-wound-closure/">
+  <meta property="og:site_name" content="labmate.tools">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Measure Scratch Assay Wound Closure">
+  <meta property="og:description" content="Calculate scratch assay wound closure from baseline and follow-up gap areas. Use an overlay to check what the software counted before you report the percentage.">
+  <meta property="og:url" content="https://labmate.tools/blog/scratch-assay-wound-closure/">
+  <meta property="og:image" content="https://labmate.tools/blog/scratch-assay-wound-closure/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The same simulated scratch assay image before and after displaying the blue gap mask.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Measure Scratch Assay Wound Closure">
+  <meta name="twitter:description" content="Calculate scratch assay wound closure from baseline and follow-up gap areas. Use an overlay to check what the software counted before you report the percentage.">
+  <meta name="twitter:image" content="https://labmate.tools/blog/scratch-assay-wound-closure/share.jpg">
+  <meta name="twitter:image:alt" content="The same simulated scratch assay image before and after displaying the blue gap mask.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css?v=2">
+  <link rel="stylesheet" href="/blog/blog.css?v=3">
+  <meta property="article:published_time" content="2026-12-11">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://labmate.tools/blog/scratch-assay-wound-closure/#article","url":"https://labmate.tools/blog/scratch-assay-wound-closure/","mainEntityOfPage":"https://labmate.tools/blog/scratch-assay-wound-closure/","headline":"How to Measure Scratch Assay Wound Closure","description":"Calculate scratch assay wound closure from baseline and follow-up gap areas. Use an overlay to check what the software counted before you report the percentage.","inLanguage":"en","datePublished":"2026-12-11","author":{"@id":"https://labmate.tools/#org"},"publisher":{"@id":"https://labmate.tools/#org"},"image":["https://labmate.tools/blog/scratch-assay-wound-closure/share.jpg",{"@id":"https://labmate.tools/blog/scratch-assay-wound-closure/scratch-gap-overlay-on.jpg#image"}],"articleSection":"Microscopy","citation":["https://pmc.ncbi.nlm.nih.gov/articles/PMC10514857/","https://doi.org/10.1371/journal.pone.0232565"]},{"@type":"ImageObject","@id":"https://labmate.tools/blog/scratch-assay-wound-closure/scratch-gap-overlay-on.jpg#image","contentUrl":"https://labmate.tools/blog/scratch-assay-wound-closure/scratch-gap-overlay-on.jpg","width":624,"height":325,"caption":"Simulated scratch assay image with Labmate’s blue gap mask.","creator":{"@id":"https://labmate.tools/#org"}},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://labmate.tools/blog/"},{"@type":"ListItem","position":3,"name":"How to Measure Scratch Assay Wound Closure","item":"https://labmate.tools/blog/scratch-assay-wound-closure/"}]}]}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="labmate.tools home">
+      <img src="/assets/logo.svg" alt="" width="38" height="38">
+      <span class="wordmark"><b>labmate</b><span class="dot">.</span><span class="tld">tools</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/">ALL TOOLS</a>
+      <a href="/blog/">BLOG</a>
+    </nav>
+  </header>
+  <main id="main" class="blog-main" tabindex="-1">
+    <article>
+      <header class="blog-intro">
+        <h1>How to Measure Scratch Assay Wound Closure</h1>
+        <p class="blog-lede">Subtract the follow-up gap area from the starting gap area, divide by the starting area, and multiply by 100. Before reporting that percentage, check what the software counted as open gap in both images.</p>
+        <p class="blog-date">By <a rel="author" href="/about/">labmate.tools</a> · <time datetime="2026-12-11">December 11, 2026</time></p>
+      </header>
+      <div class="blog-prose">
+        <h2>Calculate closure from the gap area</h2>
+        <p><strong>Wound closure (%) = (A<sub>0</sub> − A<sub>t</sub>) ÷ A<sub>0</sub> × 100</strong>, where A<sub>0</sub> is the open area at baseline and A<sub>t</sub> is the open area at the follow-up time. Measure the same part of the scratch with the same field of view at both times. With the same image scale, pixel counts work because the area conversion cancels in the ratio. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10514857/">Image-analysis method for measuring scratch area</a></p>
+        <p>For example, if the gap goes from 20,000 px² to 8,000 px², closure is <strong>60%</strong>. If the follow-up mask mistakenly includes 2,000 px² of the cell layer, it reports 10,000 px² of open area and the apparent closure drops to <strong>50%</strong>. That 10-percentage-point difference comes from the mask.</p>
+
+        <h2>Check the mask against the original image</h2>
+        <p>A mask records which pixels the software counted as gap. Switch the overlay off and on for the same image and follow the cell-layer edges. Look for sections of open gap the mask missed and patches of the cell layer it counted as open. If the field shifted or an edge sits outside the image, check the original pair before interpreting the number. <a href="https://doi.org/10.1371/journal.pone.0232565">Suarez-Arnedo et al. on scratch image segmentation</a></p>
+        <figure>
+          <div class="comparison">
+            <div>
+              <span class="panel-label">Overlay off</span>
+              <img src="scratch-gap-overlay-off.jpg" width="624" height="325" decoding="async" alt="Simulated phase-contrast view of a central gap with a cell layer on either side.">
+            </div>
+            <div>
+              <span class="panel-label">Overlay on</span>
+              <img src="scratch-gap-overlay-on.jpg" width="624" height="325" decoding="async" alt="The same simulated field with a blue mask and yellow boundary showing what the tool counted as gap.">
+            </div>
+          </div>
+          <figcaption>The same crop of Control-1 at 24 hours from Labmate’s simulated example, with the overlay off and on. The blue region shows what the software counted as open gap.</figcaption>
+        </figure>
+
+        <h2>Review each well before reading the group curve</h2>
+        <ol>
+          <li>In Labmate’s Scratch Assay Analyzer, choose <strong>Try the Example</strong>, then open <strong>Control-1 at 24 h</strong> under <strong>Review</strong>. Toggle <strong>Show Gap</strong> to compare the two views above.</li>
+          <li>For your own images, inspect the baseline and follow-up masks together. If you correct a boundary, record what changed and why.</li>
+          <li>Under <strong>Results</strong>, choose <strong>Every Well</strong> to see individual curves. If a well behaves differently from its group, go back to that well’s source images before deciding how to report it.</li>
+        </ol>
+        <p>Report the change in open area and the review you actually performed. If your research question is specifically about migration, consider whether cell proliferation could also explain some of the closure. <a href="/tools/scratch-assay/">Open the Scratch Assay Analyzer</a></p>
+      </div>
+    </article>
+  </main>
+  <footer class="colophon blog-footer">
+    <span>LABMATE.TOOLS</span>
+    <span><a href="/about/">ABOUT</a> · <a href="/contact/">CONTACT</a> · <a href="/privacy/">PRIVACY</a></span>
+  </footer>
+</div>
+</body>
+</html>
