@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://labmate.tools/</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><image:image><image:loc>https://labmate.tools/assets/og/home.png</image:loc></image:image></url>
-  <url><loc>https://labmate.tools/blog/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://labmate.tools/blog/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://labmate.tools/blog/relative-vs-absolute-ic50/</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://labmate.tools/blog/relative-vs-absolute-ic50/ic50-two-midpoints.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/blog/scratch-assay-wound-closure/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://labmate.tools/blog/scratch-assay-wound-closure/scratch-gap-overlay-off.jpg</image:loc></image:image><image:image><image:loc>https://labmate.tools/blog/scratch-assay-wound-closure/scratch-gap-overlay-on.jpg</image:loc></image:image></url>
   <url><loc>https://labmate.tools/blog/flow-cytometry-fluorophore-brightness/</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://labmate.tools/blog/flow-cytometry-fluorophore-brightness/spillover-spreading.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/blog/microscopy-scale-bar/</loc><lastmod>2026-12-09</lastmod><image:image><image:loc>https://labmate.tools/blog/microscopy-scale-bar/scale-bar-comparison.png</image:loc></image:image></url>
