@@ -1,5 +1,5 @@
 /* Page behaviour of the Sanger Sequence Verifier (tools/sanger-verify): example verdicts, detail and trace viewer,
-   stepping through differences, thresholds, language switch, exports, uploading files, regrouping, removing a read,
+   stepping through differences, thresholds, English only, exports, uploading files, regrouping, removing a read,
    clearing, restore after reload, and page widths.
    Run from the repo root:  NODE_PATH=$(npm root -g) node tests/sanger-page.test.js
    Needs Playwright with Chromium. Serves the repo on a local port (the example is fetched). */
@@ -94,13 +94,15 @@ const server = http.createServer((req, res) => {
     v = await V();
     assert.strictEqual(v.C2.verdict, 'fail');
   });
-  await t('switching to 中文 relabels the page and the verdicts', async () => {
-    await page.click('#langSeg button[data-v="zh"]');
-    assert((await page.textContent('#summary')).includes('通过'));
-    assert((await page.textContent('#resRows')).includes('失败'));
-    assert((await page.title()).includes('测序'));
-    await page.click('#langSeg button[data-v="en"]');
-    assert((await page.textContent('#resRows')).includes('FAIL'));
+  await t('English only: no English only, no Chinese text, ?lang=zh opens English', async () => {
+    assert.strictEqual(await page.$('#langSeg'), null);
+    assert.strictEqual(await page.getAttribute('html', 'lang'), 'en');
+    assert(!/[\u3000-\u303F\u4E00-\u9FFF\uFF00-\uFFEF]/.test(await page.textContent('body')), 'no Chinese text on the page');
+    const p3 = await ctx.newPage();
+    await p3.goto(URL + '?lang=zh');
+    assert.strictEqual(await p3.getAttribute('html', 'lang'), 'en');
+    assert(!/[\u3000-\u303F\u4E00-\u9FFF\uFF00-\uFFEF]/.test(await p3.textContent('body')));
+    await p3.close();
   });
   await t('exports: clone CSV, differences CSV, FASTA consensus, SVG and PNG figure, copy', async () => {
     await page.click('#resRows tr[data-c="C2"]');

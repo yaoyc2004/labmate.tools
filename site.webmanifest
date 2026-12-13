@@ -1,6 +1,7 @@
 {
   "name": "labmate.tools \u2014 The Lab Toolbox",
   "short_name": "labmate",
+  "lang": "en-US",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

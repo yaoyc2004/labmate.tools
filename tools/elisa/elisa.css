@@ -2,11 +2,6 @@
 body.el-empty .el-needs { display: none !important; }
 
 /* language */
-html[data-lang="zh"] .i18n-en, html:not([data-lang="zh"]) .i18n-zh { display: none !important; }
-html[data-lang="zh"] body { font-family: var(--sans), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
-html[data-lang="zh"] .lm-lede { font-style: normal; }
-.el-lang { margin-right: 4px; }
-.el-lang button { min-height: 32px; padding: 0 9px; font-family: var(--mono); font-size: 12px; }
 
 /* 1 · readings */
 .el-blocks { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 18px; margin-top: 12px; }
@@ -183,7 +178,6 @@ tr.is-bad .pp-in { border-bottom-color: var(--err); color: var(--err); }
   .el-opts .lm-seg button { padding: 0 8px; font-size: 11px; }
   .el-dl { grid-template-columns: 86px minmax(0, 1fr); }
   .el-sum-r { margin-left: 0; width: 100%; }
-  .el-lang button { padding: 0 5px; min-height: 30px; font-size: 11px; }
   .lm-top .lm-link { font-size: 11px; }
   .lm-top .lm-crumb { display: none; }
   /* results table → cards */
@@ -196,7 +190,6 @@ tr.is-bad .pp-in { border-bottom-color: var(--err); color: var(--err); }
   .el-smpres tr[data-id] td:nth-child(3)::before { content: "OD "; color: var(--muted); }
   .el-smpres tr[data-id] td:nth-child(4)::before { content: "CV "; color: var(--muted); }
   .el-smpres tr[data-id] td:nth-child(5)::before { content: "well "; color: var(--muted); }
-  html[data-lang="zh"] .el-smpres tr[data-id] td:nth-child(5)::before { content: "孔内 "; }
   .el-smpres tbody tr.is-warn { background: #FDF8EC; }
   .el-smpres tbody tr.is-warn td { background: transparent; }
   .el-smpres tr[data-id] td:nth-child(6)::before { content: "1:"; color: var(--muted); }
@@ -209,7 +202,7 @@ tr.is-bad .pp-in { border-bottom-color: var(--err); color: var(--err); }
 @media print {
   @page { margin: 12mm; }
   body { background: #fff; font-size: 11pt; }
-  .el-noprint, .lm-top, .lm-about, .lm-ref, .lm-more, .lm-foot, .el-meta, #warnings:empty, .el-wait, .dt-work, .pp-hint, .el-lang, .lm-head .lm-fig, .lm-lede, #copyRerun { display: none !important; }
+  .el-noprint, .lm-top, .lm-about, .lm-ref, .lm-more, .lm-foot, .el-meta, #warnings:empty, .el-wait, .dt-work, .pp-hint, .lm-head .lm-fig, .lm-lede, #copyRerun { display: none !important; }
   .lm-head { padding: 0 0 6px; }
   .lm-head h1 { font-size: 20pt; }
   .el-printhead { display: block; margin-bottom: 10px; }

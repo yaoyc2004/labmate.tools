@@ -2,6 +2,11 @@
 
 Newest first. One entry per working day; each line says what changed for someone using the site.
 
+## 2026-12-13
+
+### English only
+- The ELISA (5.5), IC50 (5.7), Scratch Assay (8.3), Sanger Verifier (11.1) and Growth Curve (12.1) pages are now English only: the language switch is gone, and old `?lang=zh` links open the English page. Results, methods paragraphs and exports are unchanged.
+
 ## 2026-12-11
 
 ### qPCR (2.5): new STANDARD CURVE tab
@@ -62,7 +67,7 @@ New tool: **Microbial Growth Curve Analyzer (12.1)** in a new SECTION 12 — MIC
 
 ### Site (microbiology)
 - Homepage SECTION 12 entry and index; structured data lists 30 tools, every tool page says ALL 30 TOOLS; 404 index, `llms.txt`, sitemap, social card (`assets/og/growth-curve.png`), About page sources, contact topic "12.1 Growth Curve Analyzer"; related links from Doubling Time, IC50 and Plate Layout.
-- Tested: 14 Node tests (the reader on ten export layouts, window fits, lag, AUC and model fits against NumPy/SciPy, path length, flags and verdicts) and 28 headless-browser tests (example verdicts, excluding a well, the window typed, dragged and moved with the keyboard, layout painting, settings, thresholds, 中文, every export, record round-trip, every fixture file including .xlsx and 384 wells, error messages, no horizontal scroll at 1440 / 834 / 390 px, no JS errors), plus the guided-tour tests on all eleven toured tools.
+- Tested: 14 Node tests (the reader on ten export layouts, window fits, lag, AUC and model fits against NumPy/SciPy, path length, flags and verdicts) and 28 headless-browser tests (example verdicts, excluding a well, the window typed, dragged and moved with the keyboard, layout painting, settings, thresholds, every export, record round-trip, every fixture file including .xlsx and 384 wells, error messages, no horizontal scroll at 1440 / 834 / 390 px, no JS errors), plus the guided-tour tests on all eleven toured tools.
 
 ### Guided tours on six more tools
 - **SHOW ME HOW** now sits under the title of the ELISA Standard Curve Analyzer (5.5), qPCR Relative Quantification (2.5), Flow Antibody Titration (7.2), DNA & RNA Normalization (2.8), Microscopy Nyquist Calculator (8.2) and Protocol Timeline Planner (10.1). Each walks through the page on its example, one box at a time: what to do, why it matters, and **DO IT FOR ME** where a step loads or opens something (open sample S5 in ELISA, the LPS_1 working in qPCR, a 1.5× camera adapter in Nyquist, the overnight primary in the timeline).
@@ -85,7 +90,7 @@ New tool: **Sanger Sequence Verifier (11.1)** in a new SECTION 11 — SEQUENCES.
 
 ### Site (sequences)
 - Homepage SECTION 11 entry and index; structured data lists 29 tools, every tool page says ALL 29 TOOLS; 404 index, `llms.txt`, sitemap, social card (`assets/og/sanger-verify.png`), About page sources, contact topic "11.1 Sanger Verifier".
-- Tested: 25 Node tests (the .ab1 reader against Biopython on three instrument files, alignment scores against Biopython's PairwiseAligner in 42 cases, trimming, orientation, origin-crossing reads, amino-acid effects and verdicts) and 18 headless-browser tests (example verdicts, detail and viewer, stepping through differences, thresholds and reset, 中文, every export, uploading files, regrouping and removing reads, a broken file, reload, print, no horizontal scroll at 1440 / 834 / 390 px, no JS errors), plus the guided-tour tests for all four piloted tools.
+- Tested: 25 Node tests (the .ab1 reader against Biopython on three instrument files, alignment scores against Biopython's PairwiseAligner in 42 cases, trimming, orientation, origin-crossing reads, amino-acid effects and verdicts) and 18 headless-browser tests (example verdicts, detail and viewer, stepping through differences, thresholds and reset, every export, uploading files, regrouping and removing reads, a broken file, reload, print, no horizontal scroll at 1440 / 834 / 390 px, no JS errors), plus the guided-tour tests for all four piloted tools.
 
 ## 2026-12-04
 
@@ -125,7 +130,6 @@ New tool: **Mouse Breeding & Cohort Planner (9.2)** in SECTION 09 — ANIMALS.
 - Tap a result for its curve and every well; tap a point to exclude it. TRY buttons refit with Bottom = 0, Top = 100 / Bottom = 0 or all free.
 - Suggests the dose range for the next run (IC50 in the middle, at most 10× shift per round, a 2-fold series when few doses fall on the slope) and copies it.
 - Overlay chart of up to 8 compounds; COPY TABLE, results CSV, normalised-data CSV, SVG and PNG of the curves, a print report, a saved record that recalculates when opened, and a methods paragraph for the paper. A table of values already normalised in Excel or Prism can be pasted instead of a plate.
-- English and 中文.
 
 ### Flow Staining Cocktail (7.3)
 - An antibody added from MY ANTIBODIES now remembers the staining volume its titer was saved at. If you change the staining volume afterwards, its amount per test is rescaled to the same concentration (before, it kept the amount from the moment it was added). Each row says what its amount is based on: the titer and its volume, "scaled to … from titer … (same concentration; not titrated at this volume)", a datasheet amount whose staining volume is not recorded, or "as entered". Typing over the amount makes it your own and stops the rescaling.
@@ -263,7 +267,6 @@ New tools: **ELISA Standard Curve Analyzer (5.5)** and **SDS-PAGE Gel Recipe Cal
 - Standards read back off the curve with recovery; the quantification range (LLOQ–ULOQ) is the widest run recovering 80–120% with CV ≤ 20%, one more level at either end at 75–125% / 25% (FDA 2018, ICH M10), or simply all standards. LOD from the zero standard or blanks (mean ± 3 SD).
 - Results: in-well concentration, × dilution, the value to report (> ULOQ × dilution or < LLOQ × dilution when out of range, the extrapolated number only in grey), flags for > ULOQ, < LLOQ, above / below the curve, saturated, high replicate CV (15% by default), single well, < LOD and control recovery outside 80–120%. Each flagged sample gets the next step, e.g. "Dilute 10× more — re-run at 1:20", "Re-run less diluted, at 1:2", or "Replicates disagree", collected in a copyable re-run list. Tap a row for the working with its numbers.
 - Curve chart (log axis, zero standard on a broken axis, range shaded, samples on the curve) as SVG or PNG; COPY TABLE; CSV; COPY METHODS paragraph; PRINT REPORT (or save as PDF) with analyte, lot, operator, date, plate map, fit, standards, results and re-run list; SAVE RECORD (`.elisa.json`, algorithm `labmate-elisa-1`; reopening recalculates and says whether every result matches).
-- English and 中文: a switch in the top bar changes the whole page, results, methods paragraph and report; it follows `?lang=zh`, then your last choice, then the browser language.
 - Example on first visit: a simulated human IL-6 sandwich ELISA in Gen5 format; the file can be downloaded.
 - Tested: 4PL and 5PL parameters, standard errors, residual sums of squares and F-test p-values match SciPy's MINPACK Levenberg–Marquardt on four simulated curves × three weightings (largest relative parameter difference 5 × 10⁻⁶), and 5PL is refused on a curve with too few points; 11 rule tests (range, flags, advice, blank handling, competitive, exclusions); the same plate written in eight export layouts gives identical values; 15 page tests (layout painting, exclusion, settings, language switch, CSV, record round-trip and tamper check, paste, print), no JS errors, no horizontal scroll at 1440 / 834 / 390 px in both languages. The export layouts were written from the vendors' documented formats, not from files exported in a lab.
 

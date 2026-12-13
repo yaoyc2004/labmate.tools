@@ -2,26 +2,13 @@
 (function () {
   "use strict";
   var LM = window.LM, E = window.LME, I = window.LMI;
-  var KEY = "labmate.ic50.v1", LKEY = "labmate.lang";
+  var KEY = "labmate.ic50.v1";
   var $ = function (id) { return document.getElementById(id); };
   var esc = LM.esc;
   // categorical colours (validated: dataviz palette, light surface) + a marker shape per slot
   var COL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
   var SHAPE = ["circle", "square", "triUp", "diamond", "triDown", "hex", "triLeft", "pent"];
 
-  // ---------------------------------------------------------------- language
-  var lang = document.documentElement.getAttribute("data-lang") === "zh" ? "zh" : "en";
-  function L(en, zh) { return lang === "zh" ? zh : en; }
-  function applyLang() {
-    document.documentElement.setAttribute("data-lang", lang);
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    Array.prototype.forEach.call(document.querySelectorAll("[data-zh]"), function (el) {
-      if (el.getAttribute("data-en") == null) el.setAttribute("data-en", el.innerHTML);
-      el.innerHTML = lang === "zh" ? el.getAttribute("data-zh") : el.getAttribute("data-en");
-    });
-    Array.prototype.forEach.call(document.querySelectorAll("#langSeg button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === lang)); });
-    document.title = lang === "zh" ? "IC50 计算与剂量反应曲线分析（MTT、CCK-8、CellTiter-Glo）| labmate.tools" : "IC50 Calculator — Dose-Response Curves from Plate Reader Data (MTT, CCK-8, CellTiter-Glo) | labmate.tools";
-  }
 
   // ---------------------------------------------------------------- state
   function newPlate() { return { src: null, reads: [], sig: 0, ref: -1, wells: {}, ex: {} }; }
@@ -65,7 +52,7 @@
   }
   function newCpd(id, name) {
     id = id || nextCid();
-    state.compounds[id] = { name: name || L("Compound ", "化合物 ") + id.replace(/^C/, ""), top: "", fold: "3", list: "", fit: "" };
+    state.compounds[id] = { name: name || "Compound " + id.replace(/^C/, ""), top: "", fold: "3", list: "", fit: "" };
     return id;
   }
   function syncCompounds() {
@@ -112,10 +99,9 @@
     var n = blocksToPlates(p.plates, at, name, p.instrument);
     state.example = false; recordCheck = null; sel = null;
     var vals = state.plates.slice(at, at + n).reduce(function (a, pl) { var o = plateOd(pl); return a + (o ? o.od.reduce(function (s, r) { return s + r.filter(function (v) { return v != null; }).length; }, 0) : 0); }, 0);
-    lastMsgs = [{ ok: true, en: name + ": " + (p.instrument || "plate data") + " — " + n + (n === 1 ? " plate, " : " plates, ") + vals + " wells with values",
-      zh: name + "：" + (p.instrument || "板数据") + " — " + n + " 块板，" + vals + " 个孔有数值" }];
+    lastMsgs = [{ ok: true, en: name + ": " + (p.instrument || "plate data") + " — " + n + (n === 1 ? " plate, " : " plates, ") + vals + " wells with values" }];
     if (!cpdIds().some(function (id) { return LM.parse(state.compounds[id].top) > 0 || state.compounds[id].list; }))
-      lastMsgs.push({ ok: false, en: "Now type each compound's top concentration in step 2.", zh: "接下来在第 2 步填入每个化合物的最高浓度。" });
+      lastMsgs.push({ ok: false, en: "Now type each compound's top concentration in step 2." });
   }
   function defaultLayout(pl) {
     var L0 = I.preset(state.preset || "rows3");
@@ -126,16 +112,16 @@
   function errMsg(e, name) {
     var m = String(e && e.message || e);
     var map = {
-      noplate: ["No 8×12 plate or well list was found.", "没有找到 8×12 板数据或孔号列表。"],
-      xls: ["Old Excel .xls format — open it in Excel and save as .xlsx or .csv.", "旧版 Excel .xls 格式——请在 Excel 里另存为 .xlsx 或 .csv。"],
-      zipother: ["Zip file not recognised. Open the exported plate (.csv, .txt or .xlsx).", "无法识别这个压缩文件。请打开导出的板数据（.csv、.txt 或 .xlsx）。"],
-      zip: ["This browser can't open .xlsx files — save the export as CSV or text.", "这个浏览器无法打开 .xlsx，请把导出另存为 CSV 或文本。"],
-      badzip: ["Not a readable .xlsx file.", "无法读取这个 .xlsx 文件。"],
-      nosheet: ["No worksheet found in this .xlsx file.", "这个 .xlsx 文件里没有工作表。"],
-      short: ["The table needs a header row and at least two rows of numbers.", "表格至少需要一行表头和两行数字。"],
-      nodata: ["No concentration + value pairs were found in the table.", "表格里没有找到“浓度 + 数值”。"]
+      noplate: ["No 8×12 plate or well list was found.", ""],
+      xls: ["Old Excel .xls format — open it in Excel and save as .xlsx or .csv.", ""],
+      zipother: ["Zip file not recognised. Open the exported plate (.csv, .txt or .xlsx).", ""],
+      zip: ["This browser can't open .xlsx files — save the export as CSV or text.", ""],
+      badzip: ["Not a readable .xlsx file.", ""],
+      nosheet: ["No worksheet found in this .xlsx file.", ""],
+      short: ["The table needs a header row and at least two rows of numbers.", ""],
+      nodata: ["No concentration + value pairs were found in the table.", ""]
     }[m] || [m, m];
-    return { ok: false, en: (name ? name + ": " : "") + map[0], zh: (name ? name + "：" : "") + map[1] };
+    return { ok: false, en: (name ? name + ": " : "") + map[0] };
   }
   function readFile(file) {
     return file.arrayBuffer().then(function (buf) { return E.readAny(file.name, buf); }).then(function (p) {
@@ -146,22 +132,22 @@
     var t = $("pasteText").value;
     if (!t.trim()) return;
     try {
-      takeParsed(E.readText(t), L("Pasted readings", "粘贴的读数"));
+      takeParsed(E.readText(t), "Pasted readings");
       $("pasteText").value = ""; $("pasteBox").open = false;
-    } catch (e) { lastMsgs = [errMsg(e, L("Pasted readings", "粘贴的读数"))]; }
+    } catch (e) { lastMsgs = [errMsg(e, "Pasted readings")]; }
     render();
   }
   function useTable() {
     var t = $("tableText").value;
     if (!t.trim()) return;
     var r = I.parseTable(t);
-    if (r.error) { lastMsgs = [errMsg(new Error(r.error), L("Pasted table", "粘贴的表格"))]; render(); return; }
+    if (r.error) { lastMsgs = [errMsg(new Error(r.error), "Pasted table")]; render(); return; }
     if (state.example) { var u = state.set.unit; state = fresh(); state.set.unit = u; }
     var k = state.tables.length + 1;
-    state.tables.push({ name: L("Table ", "表格 ") + k, cpds: r.cpds });
+    state.tables.push({ name: "Table " + k, cpds: r.cpds });
     r.cpds.forEach(function (c) { state.compounds["T" + k + ":" + c.name] = { name: c.name, table: k, top: "", fold: "", list: "", fit: "" }; });
     state.example = false; sel = null;
-    lastMsgs = [{ ok: true, en: "Table " + k + ": " + r.cpds.length + " compound(s), " + r.cpds.reduce(function (a, c) { return a + c.pts.length; }, 0) + " values", zh: "表格 " + k + "：" + r.cpds.length + " 个化合物，" + r.cpds.reduce(function (a, c) { return a + c.pts.length; }, 0) + " 个数值" }];
+    lastMsgs = [{ ok: true, en: "Table " + k + ": " + r.cpds.length + " compound(s), " + r.cpds.reduce(function (a, c) { return a + c.pts.length; }, 0) + " values" }];
     $("tableText").value = ""; $("tableBox").open = false;
     render();
   }
@@ -177,7 +163,7 @@
       state.meta = { cells: "A549 (simulated)", seed: "5000", time: "72 h", veh: "0.1% DMSO", op: "", date: "", notes: "" };
       state.example = true; lastMsgs = null; recordCheck = null; sel = "C2";
       render();
-    }).catch(function () { lastMsgs = [{ ok: false, en: "The example file could not be loaded.", zh: "示例文件加载失败。" }]; render(); });
+    }).catch(function () { lastMsgs = [{ ok: false, en: "The example file could not be loaded." }]; render(); });
   }
 
   // ---------------------------------------------------------------- painting
@@ -213,7 +199,7 @@
     Object.keys(state.compounds).forEach(function (id) {
       var c = state.compounds[id];
       if (c.table) return;
-      if (!wellsOfCpd(id).n && !c.top && !c.list && /^(Compound|化合物) /.test(c.name)) delete state.compounds[id];
+      if (!wellsOfCpd(id).n && !c.top && !c.list && /^Compound /.test(c.name)) delete state.compounds[id];
     });
   }
 
@@ -231,7 +217,7 @@
   }
   function thParsed() { var t = {}; Object.keys(I.TH).forEach(function (k) { var v = LM.parse(state.set.th[k]); t[k] = isFinite(v) ? v : null; }); return t; }
   function thChanged() { var t = I.th({ th: thParsed() }); return Object.keys(I.TH).filter(function (k) { return t[k] !== I.TH[k]; }).concat(LM.parse(state.set.sdMax) !== 15 ? ["sdMax"] : []); }
-  function plateName(k) { return L("Plate ", "板 ") + (k + 1); }
+  function plateName(k) { return "Plate " + (k + 1); }
 
   // ---------------------------------------------------------------- formatting
   function fc(x, sig) { return x == null || !isFinite(x) ? "—" : LM.fmt(x, sig || 3); }
@@ -241,10 +227,10 @@
   function normd() { return state.set.norm !== "raw"; }
   function ciTxt(ci) { return ci ? fc(ci[0]) + "–" + fc(ci[1]) : "—"; }
   var VERDICT = {
-    good: ["RELIABLE", "可信", "ic-v-good"], caution: ["USE WITH CAUTION", "谨慎使用", "ic-v-warn"], poor: ["NOT RELIABLE", "不可信", "ic-v-bad"],
-    inactive: ["INACTIVE", "无活性", "ic-v-off"], nofit: ["NO FIT", "无法拟合", "ic-v-bad"]
+    good: ["RELIABLE", "", "ic-v-good"], caution: ["USE WITH CAUTION", "", "ic-v-warn"], poor: ["NOT RELIABLE", "", "ic-v-bad"],
+    inactive: ["INACTIVE", "", "ic-v-off"], nofit: ["NO FIT", "", "ic-v-bad"]
   };
-  function verdictHtml(v) { var q = VERDICT[v] || VERDICT.nofit; return '<span class="ic-v ' + q[2] + '">' + L(q[0], q[1]) + "</span>"; }
+  function verdictHtml(v) { var q = VERDICT[v] || VERDICT.nofit; return '<span class="ic-v ' + q[2] + '">' + q[0] + "</span>"; }
   // reportable relative IC50 text
   function relTxt(o) {
     var u = unit();
@@ -257,65 +243,62 @@
   function absTxt(o) {
     if (!o.abs || o.verdict === "nofit") return "—";
     if (o.verdict === "inactive") return "> " + fc(o.xmax);
-    if (o.abs.x == null) return o.absSide === "notreached" ? L("not reached", "未达到") : "—";
+    if (o.abs.x == null) return o.absSide === "notreached" ? "not reached" : "—";
     if (o.abs.x > o.xmax * (1 + 1e-9)) return "> " + fc(o.xmax);
     if (o.abs.x < o.xmin * (1 - 1e-9)) return "< " + fc(o.xmin);
     return fc(o.abs.x);
   }
   function flagOf(o, code) { return o.flags.filter(function (q) { return q.code === code; })[0]; }
-  // flag texts: [short en, short zh, long en, long zh, what to do en, zh]
+  // flag texts: [short, (unused), long, (unused), what to do, (unused)]
   function flagText(q, o) {
     var u = unit(), xs = function (a) { return a.map(function (x) { return fc(x); }).join(", ") + " " + u; };
     switch (q.code) {
       case "extrap": return q.side === "high"
-        ? ["IC50 EXTRAPOLATED", "IC50 外推", "The fitted IC50 (" + fc(o.ic50) + " " + u + ") is above the highest dose tested (" + fc(o.xmax) + " " + u + ").", "拟合出的 IC50（" + fc(o.ic50) + " " + u + "）高于测试的最高浓度（" + fc(o.xmax) + " " + u + "）。", "Report IC50 > " + fc(o.xmax) + " " + u + " and extend the doses upward.", "报告 IC50 > " + fc(o.xmax) + " " + u + "，并提高浓度范围。"]
-        : ["IC50 EXTRAPOLATED", "IC50 外推", "The fitted IC50 (" + fc(o.ic50) + " " + u + ") is below the lowest dose tested (" + fc(o.xmin) + " " + u + ").", "拟合出的 IC50（" + fc(o.ic50) + " " + u + "）低于测试的最低浓度（" + fc(o.xmin) + " " + u + "）。", "Report IC50 < " + fc(o.xmin) + " " + u + " and add lower doses.", "报告 IC50 < " + fc(o.xmin) + " " + u + "，并增加更低的浓度。"];
-      case "ciwide": return ["CI TOO WIDE", "置信区间太宽", q.fold ? "The 95% CI spans " + fc(q.fold, 2) + "-fold (" + ciTxt(o.ci) + " " + u + ")." : "The 95% CI can't be computed.", q.fold ? "95% 置信区间跨度 " + fc(q.fold, 2) + " 倍（" + ciTxt(o.ci) + " " + u + "）。" : "无法计算 95% 置信区间。", "Put more doses on the slope (finer fold), add replicates, or constrain Top/Bottom if justified.", "在斜坡上多放浓度（更小倍比）、增加复孔，或在有依据时约束顶部/底部。"];
-      case "noconv": return ["DID NOT CONVERGE", "未收敛", "The fit did not converge.", "拟合没有收敛。", "Check the layout and concentrations; try constraining Bottom or Top.", "检查布局和浓度；试着约束底部或顶部。"];
-      case "bound": return ["PARAMETER AT LIMIT", "参数卡在边界", "A parameter sits on its limit (" + q.what + ").", "有参数卡在边界上（" + q.what + "）。", "The data don't define the curve; constrain it or extend the doses.", "数据不足以确定曲线；加约束或扩展浓度范围。"];
-      case "singular": return ["UNDETERMINED", "参数无法确定", "The parameters can't all be estimated from these data.", "这些数据无法估计全部参数。", "Constrain Top and/or Bottom, or add doses.", "约束顶部和/或底部，或增加浓度。"];
-      case "toofew": return ["TOO FEW DOSES", "浓度太少", "Too few doses with values to fit this model.", "有读数的浓度太少，无法拟合。", "Check the concentrations in step 2 — every dose needs one.", "检查第 2 步的浓度——每个浓度都需要数值。"];
-      case "nofit": return ["NO FIT", "无法拟合", "The curve could not be fitted.", "曲线无法拟合。", "Check the layout and concentrations.", "检查布局和浓度。"];
-      case "nobottom": return ["NO BOTTOM PLATEAU", "没到底", "At the top dose the curve has covered only " + Math.round(q.pct) + "% of the way from Top to Bottom, so Bottom" + (o.fit && o.fit.free[1] ? " (" + f1(o.fit.p.bot) + ")" : "") + " is extrapolated and the relative IC50 depends on it.", "最高浓度处曲线只走完了从顶部到底部的 " + Math.round(q.pct) + "%，底部" + (o.fit && o.fit.free[1] ? "（" + f1(o.fit.p.bot) + "）" : "") + "是外推出来的，相对 IC50 依赖于它。", "Extend the top dose; if the drug kills every cell at high doses, constrain Bottom = 0." + absNote(o, true), "提高最高浓度；如果高浓度药物能杀死全部细胞，可约束底部 = 0。" + absNote(o, false)];
-      case "notop": return ["NO TOP PLATEAU", "没到顶", "By the lowest dose " + Math.round(q.pct) + "% of the drop has already happened.", "在最低浓度时已经下降了 " + Math.round(q.pct) + "%。", "Add lower doses, or constrain Top = 100.", "增加更低的浓度，或约束顶部 = 100。"];
-      case "trans": return ["FEW DOSES ON SLOPE", "斜坡上浓度少", "Only " + q.n + " dose" + (q.n === 1 ? "" : "s") + " between 20% and 80% of the drop.", "落在下降 20%–80% 之间的浓度只有 " + q.n + " 个。", "Use a 2-fold series centred on the IC50.", "以 IC50 为中心改用 2 倍梯度。"];
-      case "shallow": return ["SHALLOW HILL", "Hill 斜率过缓", "Hill slope " + fc(q.h, 2) + " (|h| < " + res.th.hLo + ").", "Hill 斜率 " + fc(q.h, 2) + "（|h| < " + res.th.hLo + "）。", "Possible mixed populations, drug instability or a poor fit — look at the points.", "可能是细胞群体不均一、药物不稳定或拟合不好——看一下数据点。"];
-      case "steep": return ["STEEP HILL", "Hill 斜率过陡", "Hill slope " + fc(q.h, 2) + " (|h| > " + res.th.hHi + ").", "Hill 斜率 " + fc(q.h, 2) + "（|h| > " + res.th.hHi + "）。", "Few doses on the slope, precipitation or non-specific toxicity; use a finer series.", "斜坡上浓度太少、药物析出或非特异性毒性；改用更细的梯度。"];
-      case "r2": return ["POOR FIT", "拟合度低", "R² = " + q.r2.toFixed(3) + ".", "R² = " + q.r2.toFixed(3) + "。", "Look for outlier wells or a layout mistake.", "检查异常孔或布局错误。"];
-      case "sd": return ["REPLICATES DISAGREE", "复孔不一致", "Replicate SD above " + res.sdMax + (normd() ? "% of vehicle" : "% of the top signal") + " at " + xs(q.xs) + " (up to " + f1(q.max) + ").", "在 " + xs(q.xs) + " 处复孔 SD 超过" + (normd() ? "溶剂对照的 " : "最高信号的 ") + res.sdMax + "%（最大 " + f1(q.max) + "）。", "Look at those wells below; exclude a clear pipetting error, otherwise repeat.", "看下面这些孔；明显的加样错误可以排除，否则重做。"];
-      case "sat": return ["SATURATED WELLS", "饱和孔", q.n + " saturated well(s) left out.", "有 " + q.n + " 个饱和孔未参与拟合。", "Lower the gain or read time.", "降低增益或读数时间。"];
-      case "few": return ["FEW DOSES", "浓度偏少", "Only " + q.n + " doses.", "只有 " + q.n + " 个浓度。", "8–10 doses give a much better-defined curve.", "8–10 个浓度能得到更可靠的曲线。"];
-      case "starts": return ["UNSTABLE FIT", "拟合不稳定", "Different starting values end in different fits.", "不同初值得到不同结果。", "Constrain Top/Bottom or add doses.", "约束顶部/底部或增加浓度。"];
-      case "top": return ["TOP OFF 100%", "顶部偏离 100%", "Fitted Top = " + f1(q.v) + "% of vehicle.", "拟合出的顶部 = 溶剂对照的 " + f1(q.v) + "%。", "Check the vehicle wells (edge effects, DMSO); or constrain Top = 100.", "检查溶剂对照孔（边缘效应、DMSO）；或约束顶部 = 100。"];
-      case "botneg": return ["BOTTOM BELOW 0", "底部低于 0", "Fitted Bottom = " + f1(q.v) + "%.", "拟合出的底部 = " + f1(q.v) + "%。", "The blank may be too high; check it, or constrain Bottom = 0.", "空白可能偏高；检查空白，或约束底部 = 0。"];
-      case "partial": return ["PARTIAL EFFECT", "部分抑制", "Maximum inhibition " + f1(q.emax) + "%: relative and absolute IC50 differ.", "最大抑制 " + f1(q.emax) + "%：相对和绝对 IC50 不同。", "Report which IC50 you use; for viability the absolute IC50 is usually what readers expect.", "注明报告的是哪一种 IC50；细胞活力实验通常报告绝对 IC50。"];
-      case "absextrap": return ["ABS. IC50 EXTRAPOLATED", "绝对 IC50 外推", "The curve crosses 50% only above the highest dose.", "曲线要在最高浓度之上才降到 50%。", "Report absolute IC50 > the top dose.", "报告绝对 IC50 > 最高浓度。"];
-      case "platespread": return ["PLATES DISAGREE", "各板不一致", "Per-plate IC50s differ " + fc(q.fold, 2) + "-fold.", "各板单独拟合的 IC50 相差 " + fc(q.fold, 2) + " 倍。", "Check cell density, passage and drug stock between runs.", "检查各次实验的细胞密度、代次和药物储液。"];
-      case "single": return ["1 WELL PER DOSE", "单孔", "No replicates: the CI rests on the scatter around the curve only.", "没有复孔：置信区间只来自数据点围绕曲线的离散。", "Use duplicates or triplicates.", "用双复孔或三复孔。"];
-      case "up": return ["RISING CURVE", "上升曲线", "The response rises with dose (EC50, not IC50).", "响应随剂量上升（应为 EC50 而非 IC50）。", "", ""];
+        ? ["IC50 EXTRAPOLATED", "", "The fitted IC50 (" + fc(o.ic50) + " " + u + ") is above the highest dose tested (" + fc(o.xmax) + " " + u + ").", "", "Report IC50 > " + fc(o.xmax) + " " + u + " and extend the doses upward.", ""]
+        : ["IC50 EXTRAPOLATED", "", "The fitted IC50 (" + fc(o.ic50) + " " + u + ") is below the lowest dose tested (" + fc(o.xmin) + " " + u + ").", "", "Report IC50 < " + fc(o.xmin) + " " + u + " and add lower doses.", ""];
+      case "ciwide": return ["CI TOO WIDE", "", q.fold ? "The 95% CI spans " + fc(q.fold, 2) + "-fold (" + ciTxt(o.ci) + " " + u + ")." : "The 95% CI can't be computed.", "", "Put more doses on the slope (finer fold), add replicates, or constrain Top/Bottom if justified.", ""];
+      case "noconv": return ["DID NOT CONVERGE", "", "The fit did not converge.", "", "Check the layout and concentrations; try constraining Bottom or Top.", ""];
+      case "bound": return ["PARAMETER AT LIMIT", "", "A parameter sits on its limit (" + q.what + ").", "", "The data don't define the curve; constrain it or extend the doses.", ""];
+      case "singular": return ["UNDETERMINED", "", "The parameters can't all be estimated from these data.", "", "Constrain Top and/or Bottom, or add doses.", ""];
+      case "toofew": return ["TOO FEW DOSES", "", "Too few doses with values to fit this model.", "", "Check the concentrations in step 2 — every dose needs one.", ""];
+      case "nofit": return ["NO FIT", "", "The curve could not be fitted.", "", "Check the layout and concentrations.", ""];
+      case "nobottom": return ["NO BOTTOM PLATEAU", "", "At the top dose the curve has covered only " + Math.round(q.pct) + "% of the way from Top to Bottom, so Bottom" + (o.fit && o.fit.free[1] ? " (" + f1(o.fit.p.bot) + ")" : "") + " is extrapolated and the relative IC50 depends on it.", "", "Extend the top dose; if the drug kills every cell at high doses, constrain Bottom = 0." + absNote(o), ""];
+      case "notop": return ["NO TOP PLATEAU", "", "By the lowest dose " + Math.round(q.pct) + "% of the drop has already happened.", "", "Add lower doses, or constrain Top = 100.", ""];
+      case "trans": return ["FEW DOSES ON SLOPE", "", "Only " + q.n + " dose" + (q.n === 1 ? "" : "s") + " between 20% and 80% of the drop.", "", "Use a 2-fold series centred on the IC50.", ""];
+      case "shallow": return ["SHALLOW HILL", "", "Hill slope " + fc(q.h, 2) + " (|h| < " + res.th.hLo + ").", "", "Possible mixed populations, drug instability or a poor fit — look at the points.", ""];
+      case "steep": return ["STEEP HILL", "", "Hill slope " + fc(q.h, 2) + " (|h| > " + res.th.hHi + ").", "", "Few doses on the slope, precipitation or non-specific toxicity; use a finer series.", ""];
+      case "r2": return ["POOR FIT", "", "R² = " + q.r2.toFixed(3) + ".", "", "Look for outlier wells or a layout mistake.", ""];
+      case "sd": return ["REPLICATES DISAGREE", "", "Replicate SD above " + res.sdMax + (normd() ? "% of vehicle" : "% of the top signal") + " at " + xs(q.xs) + " (up to " + f1(q.max) + ").", "", "Look at those wells below; exclude a clear pipetting error, otherwise repeat.", ""];
+      case "sat": return ["SATURATED WELLS", "", q.n + " saturated well(s) left out.", "", "Lower the gain or read time.", ""];
+      case "few": return ["FEW DOSES", "", "Only " + q.n + " doses.", "", "8–10 doses give a much better-defined curve.", ""];
+      case "starts": return ["UNSTABLE FIT", "", "Different starting values end in different fits.", "", "Constrain Top/Bottom or add doses.", ""];
+      case "top": return ["TOP OFF 100%", "", "Fitted Top = " + f1(q.v) + "% of vehicle.", "", "Check the vehicle wells (edge effects, DMSO); or constrain Top = 100.", ""];
+      case "botneg": return ["BOTTOM BELOW 0", "", "Fitted Bottom = " + f1(q.v) + "%.", "", "The blank may be too high; check it, or constrain Bottom = 0.", ""];
+      case "partial": return ["PARTIAL EFFECT", "", "Maximum inhibition " + f1(q.emax) + "%: relative and absolute IC50 differ.", "", "Report which IC50 you use; for viability the absolute IC50 is usually what readers expect.", ""];
+      case "absextrap": return ["ABS. IC50 EXTRAPOLATED", "", "The curve crosses 50% only above the highest dose.", "", "Report absolute IC50 > the top dose.", ""];
+      case "platespread": return ["PLATES DISAGREE", "", "Per-plate IC50s differ " + fc(q.fold, 2) + "-fold.", "", "Check cell density, passage and drug stock between runs.", ""];
+      case "single": return ["1 WELL PER DOSE", "", "No replicates: the CI rests on the scatter around the curve only.", "", "Use duplicates or triplicates.", ""];
+      case "up": return ["RISING CURVE", "", "The response rises with dose (EC50, not IC50).", "", "", ""];
       default: return [q.code, q.code, "", "", "", ""];
     }
   }
   // when the relative IC50 is shaky but the 50% crossing is inside the doses and tight, say so
-  function absNote(o, en) {
+  function absNote(o) {
     var a = o.abs;
     if (!a || a.x == null || !a.ci || a.x > o.xmax || a.x < o.xmin || a.ci[1] / a.ci[0] > 3) return "";
-    return en ? " The absolute IC50 (" + fc(a.x) + " " + unit() + ", 95% CI " + ciTxt(a.ci) + ") is inside the doses and well determined — if 50% viability is what you report, use it."
-      : " 绝对 IC50（" + fc(a.x) + " " + unit() + "，95% CI " + ciTxt(a.ci) + "）在测试浓度之内且估计稳定——如果你报告的是存活率 50% 的浓度，可以用它。";
+    return " The absolute IC50 (" + fc(a.x) + " " + unit() + ", 95% CI " + ciTxt(a.ci) + ") is inside the doses and well determined — if 50% viability is what you report, use it.";
   }
-  function flagChip(q, o) { var t = flagText(q, o); return '<span class="ic-f ic-f-' + q.sev + '">' + L(t[0], t[1]) + "</span>"; }
+  function flagChip(q, o) { var t = flagText(q, o); return '<span class="ic-f ic-f-' + q.sev + '">' + t[0] + "</span>"; }
   function nextText(o) {
     var n = o.next, u = unit();
     if (!n) return "";
     var list = function () { return I.series(n.top, n.fold, n.n).map(function (x) { return LM.fmtPlain(x, 3); }).join(", "); };
-    if (n.kind === "ok") return L("Range is fine: the IC50 sits in the middle of the doses.", "浓度范围合适：IC50 位于测试浓度的中段。");
-    if (n.kind === "check") return L("Fix the fit first (layout, concentrations).", "先解决拟合问题（布局、浓度）。");
-    if (n.kind === "higher") return L("Go higher if solubility and the DMSO limit allow: top " + fc(n.top) + " " + u + ", " + fc(n.fold, 3) + "-fold, " + n.n + " doses (" + list() + " " + u + "). Otherwise report IC50 > " + fc(o.xmax) + " " + u + ".",
-      "溶解度和 DMSO 上限允许的话提高浓度：最高 " + fc(n.top) + " " + u + "，" + fc(n.fold, 3) + " 倍，" + n.n + " 个浓度（" + list() + " " + u + "）。否则报告 IC50 > " + fc(o.xmax) + " " + u + "。");
-    var why = n.kind === "finer" ? L("a 2-fold series puts more doses on the slope", "2 倍梯度能让斜坡上有更多浓度点") : n.kind === "shiftup" ? L("moves the range up so the curve reaches its bottom", "把范围上移，让曲线到底") : L("moves the range down so the top plateau is covered", "把范围下移，覆盖顶部平台");
-    var sol = n.top > o.xmax * 3 ? L(" (check solubility and the DMSO limit)", "（注意溶解度和 DMSO 上限）") : "";
-    return L("Top " + fc(n.top) + " " + u + ", " + fc(n.fold, 3) + "-fold, " + n.n + " doses (" + list() + " " + u + ")" + sol + " — " + why + ".",
-      "最高 " + fc(n.top) + " " + u + "，" + fc(n.fold, 3) + " 倍，" + n.n + " 个浓度（" + list() + " " + u + "）" + sol + "——" + why + "。");
+    if (n.kind === "ok") return "Range is fine: the IC50 sits in the middle of the doses.";
+    if (n.kind === "check") return "Fix the fit first (layout, concentrations).";
+    if (n.kind === "higher") return "Go higher if solubility and the DMSO limit allow: top " + fc(n.top) + " " + u + ", " + fc(n.fold, 3) + "-fold, " + n.n + " doses (" + list() + " " + u + "). Otherwise report IC50 > " + fc(o.xmax) + " " + u + ".";
+    var why = n.kind === "finer" ? "a 2-fold series puts more doses on the slope" : n.kind === "shiftup" ? "moves the range up so the curve reaches its bottom" : "moves the range down so the top plateau is covered";
+    var sol = n.top > o.xmax * 3 ? " (check solubility and the DMSO limit)" : "";
+    return "Top " + fc(n.top) + " " + u + ", " + fc(n.fold, 3) + "-fold, " + n.n + " doses (" + list() + " " + u + ")" + sol + " — " + why + ".";
   }
 
   // ---------------------------------------------------------------- render
@@ -342,17 +325,17 @@
   function renderMsgs() {
     var box = $("loadMsg");
     if (!lastMsgs && !recordCheck) { box.innerHTML = ""; return; }
-    var h = (lastMsgs || []).map(function (m) { return "<span" + (m.ok ? "" : ' class="bad"') + ">" + (m.ok ? "" : "✗ ") + esc(L(m.en, m.zh)) + "</span>"; }).join("");
-    if (recordCheck) h += "<span" + (recordCheck.ok ? "" : ' class="bad"') + ">" + esc(L(recordCheck.en, recordCheck.zh)) + "</span>";
+    var h = (lastMsgs || []).map(function (m) { return "<span" + (m.ok ? "" : ' class="bad"') + ">" + (m.ok ? "" : "✗ ") + esc(m.en) + "</span>"; }).join("");
+    if (recordCheck) h += "<span" + (recordCheck.ok ? "" : ' class="bad"') + ">" + esc(recordCheck.en) + "</span>";
     box.innerHTML = h;
   }
   function renderTabs() {
     var h = state.plates.map(function (pl, k) {
       var on = k === state.cur, dot = pl.reads && pl.reads.length;
-      return '<button type="button" role="tab" class="ic-tab" data-tab="' + k + '" aria-selected="' + on + '">' + esc(plateName(k).toUpperCase()) + (dot ? "" : ' <small>' + L("empty", "空") + "</small>") + "</button>";
+      return '<button type="button" role="tab" class="ic-tab" data-tab="' + k + '" aria-selected="' + on + '">' + esc(plateName(k).toUpperCase()) + (dot ? "" : ' <small>' + "empty" + "</small>") + "</button>";
     }).join("");
-    h += '<button type="button" class="ic-tab ic-tab-add" id="addPlate">' + L("+ ADD PLATE", "+ 添加板") + "</button>";
-    if (state.plates.length > 1) h += '<button type="button" class="lm-link ic-tab-del" id="delPlate">' + L("REMOVE THIS PLATE", "删除这块板") + "</button>";
+    h += '<button type="button" class="ic-tab ic-tab-add" id="addPlate">' + "+ ADD PLATE" + "</button>";
+    if (state.plates.length > 1) h += '<button type="button" class="lm-link ic-tab-del" id="delPlate">' + "REMOVE THIS PLATE" + "</button>";
     if (state.tables.length) h += state.tables.map(function (t, i) { return '<span class="ic-tab ic-tab-t">' + esc(t.name) + ' <button type="button" class="ic-x" data-deltable="' + i + '" aria-label="remove">×</button></span>'; }).join("");
     $("plateTabs").innerHTML = h;
   }
@@ -360,10 +343,10 @@
     var pl = P(), reads = pl.reads || [];
     var opts = reads.map(function (b, i) {
       var wl = E.wavelength(b.label);
-      return '<option value="' + i + '">' + esc((i + 1) + ". " + (b.label || (wl ? wl + " nm" : L("Read", "读数") + " " + (i + 1))).slice(0, 70)) + "</option>";
+      return '<option value="' + i + '">' + esc((i + 1) + ". " + (b.label || (wl ? wl + " nm" : "Read" + " " + (i + 1))).slice(0, 70)) + "</option>";
     }).join("");
     $("sigSel").innerHTML = opts; $("sigSel").value = String(pl.sig);
-    $("refSel").innerHTML = '<option value="-1">' + L("none", "不减") + "</option>" + opts; $("refSel").value = String(pl.ref);
+    $("refSel").innerHTML = '<option value="-1">' + "none" + "</option>" + opts; $("refSel").value = String(pl.ref);
     $("sigSel").parentNode.hidden = reads.length < 2;
     $("refSel").parentNode.hidden = reads.length < 2;
     var ld = state.load;
@@ -371,7 +354,7 @@
     var cur = state.split === "auto" ? (ld && ld.n > 1 ? "plates" : "reads") : state.split;
     segSet("splitSeg", cur);
     var s = pl.src || {};
-    $("srcInfo").innerHTML = s.name ? "<b>" + esc(s.name) + "</b>" + (s.instrument ? " · " + esc(s.instrument) : "") + (s.label ? " · " + esc(s.label.slice(0, 80)) : "") : (reads.length ? "" : esc(L(plateName(state.cur) + " has no readings yet — open or paste them above.", plateName(state.cur) + " 还没有读数——在上面打开或粘贴。")));
+    $("srcInfo").innerHTML = s.name ? "<b>" + esc(s.name) + "</b>" + (s.instrument ? " · " + esc(s.instrument) : "") + (s.label ? " · " + esc(s.label.slice(0, 80)) : "") : (reads.length ? "" : esc(plateName(state.cur) + " has no readings yet — open or paste them above."));
   }
   function segSet(id, v) {
     Array.prototype.forEach.call($(id).querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === String(v))); });
@@ -381,17 +364,17 @@
     segSet("normSeg", state.set.norm); segSet("topSeg", state.set.top); segSet("botSeg", state.set.bot); segSet("hillSeg", state.set.hill);
     var ids = cpdIds().filter(function (id) { return !state.compounds[id].table; });
     var nxt = nextCid();
-    $("cidSel").innerHTML = ids.map(function (id) { return '<option value="' + esc(id) + '">' + esc(id + " · " + state.compounds[id].name) + "</option>"; }).join("") + '<option value="">' + esc(L("+ new compound (" + nxt + ")", "+ 新化合物（" + nxt + "）")) + "</option>";
+    $("cidSel").innerHTML = ids.map(function (id) { return '<option value="' + esc(id) + '">' + esc(id + " · " + state.compounds[id].name) + "</option>"; }).join("") + '<option value="">' + esc("+ new compound (" + nxt + ")") + "</option>";
     $("cidSel").value = state.cid && state.compounds[state.cid] ? state.cid : "";
     if (document.activeElement !== $("nptsIn")) $("nptsIn").value = state.npts;
     $("seriesTools").classList.toggle("is-off", state.brush !== "cmp");
     var hint = {
-      cmp: L("Tap the well with the HIGHEST dose; the series runs in the arrow's direction, replicates beside it.", "点最高浓度所在的孔；梯度沿箭头方向排列，复孔排在旁边。"),
-      veh: L("Tap a well, or a row letter / column number for the whole line. Vehicle = cells + the same solvent as the drug wells.", "点一个孔，或点行字母 / 列号设置整行整列。溶剂对照 = 细胞 + 与药物孔相同的溶剂。"),
-      blk: L("Tap a well, or a row letter / column number. Blank = medium and reagent, no cells.", "点一个孔，或点行字母 / 列号。空白 = 培养基和显色试剂，无细胞。"),
-      kill: L("Tap a well, or a row letter / column number. Kill control = cells killed completely (e.g. 10% DMSO, staurosporine, Triton).", "点一个孔，或点行字母 / 列号。全杀对照 = 细胞被完全杀死（如 10% DMSO、星孢菌素、Triton）。"),
-      off: L("Tap a well to leave it out of every calculation; tap again to use it.", "点一个孔把它排除在计算之外；再点一次恢复。"),
-      clr: L("Tap a well, or a row letter / column number, to clear it.", "点一个孔，或点行字母 / 列号来清除。")
+      cmp: "Tap the well with the HIGHEST dose; the series runs in the arrow's direction, replicates beside it.",
+      veh: "Tap a well, or a row letter / column number for the whole line. Vehicle = cells + the same solvent as the drug wells.",
+      blk: "Tap a well, or a row letter / column number. Blank = medium and reagent, no cells.",
+      kill: "Tap a well, or a row letter / column number. Kill control = cells killed completely (e.g. 10% DMSO, staurosporine, Triton).",
+      off: "Tap a well to leave it out of every calculation; tap again to use it.",
+      clr: "Tap a well, or a row letter / column number, to clear it."
     }[state.brush];
     $("brushHint").textContent = hint;
     $("normSeg").parentNode.classList.toggle("ic-off", false);
@@ -405,20 +388,20 @@
     });
     $("sdMax").classList.toggle("is-changed", LM.parse(state.set.sdMax) !== 15);
     var nCh = thChanged().length;
-    $("thSum").textContent = nCh ? L(nCh + " changed from the defaults — results below use your thresholds", "有 " + nCh + " 项与默认值不同——下面的结果按你的阈值判定") : L("when a compound is called inactive, not reliable or use with caution — change them to suit your assay", "什么情况下标为无活性、不可信或需谨慎——可按你的实验调整");
+    $("thSum").textContent = nCh ? nCh + " changed from the defaults — results below use your thresholds" : "when a compound is called inactive, not reliable or use with caution — change them to suit your assay";
     $("topVal").disabled = state.set.top !== "fix"; $("botVal").disabled = state.set.bot !== "fix"; $("hillVal").disabled = state.set.hill !== "fix";
     $("unitSel").value = state.set.unit;
     $("assaySel").value = state.set.assay;
     $("presetSel").value = state.preset || "rows3";
     $("copyLayout").hidden = state.plates.length < 2;
     Array.prototype.forEach.call(document.querySelectorAll(".ic-unit"), function (el) { el.textContent = unit(); });
-    Array.prototype.forEach.call(document.querySelectorAll(".ic-sdunit"), function (el) { el.textContent = normd() ? L("% of vehicle", "% 溶剂对照") : L("% of top signal", "% 最高信号"); });
-    $("refCpd").innerHTML = '<option value="">' + L("none", "无") + "</option>" + cpdIds().map(function (id) { return '<option value="' + esc(id) + '">' + esc(state.compounds[id].name) + "</option>"; }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll(".ic-sdunit"), function (el) { el.textContent = normd() ? "% of vehicle" : "% of top signal"; });
+    $("refCpd").innerHTML = '<option value="">' + "none" + "</option>" + cpdIds().map(function (id) { return '<option value="' + esc(id) + '">' + esc(state.compounds[id].name) + "</option>"; }).join("");
     $("refCpd").value = state.set.ref && state.compounds[state.set.ref] ? state.set.ref : "";
-    $("layoutFor").textContent = L("TAP WELLS ON " + plateName(state.cur).toUpperCase() + " · SERIES · VEHICLE · BLANK", "在" + plateName(state.cur) + "上点选 · 梯度 · 溶剂对照 · 空白");
+    $("layoutFor").textContent = "TAP WELLS ON " + plateName(state.cur).toUpperCase() + " · SERIES · VEHICLE · BLANK";
   }
 
-  var TYPE_NAME = { veh: ["Vehicle", "溶剂对照"], blk: ["Blank", "空白"], kill: ["Kill control", "全杀对照"] };
+  var TYPE_NAME = { veh: ["Vehicle", ""], blk: ["Blank", ""], kill: ["Kill control", ""] };
   function hexA(hex, a) { var n = parseInt(hex.slice(1), 16); return "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")"; }
   function renderPlate() {
     var pl = P(), cp = coreCompounds();
@@ -428,9 +411,9 @@
       o.pts.forEach(function (q) { if (q.plate === state.cur && f.xs.some(function (x) { return Math.abs(x - q.x) <= 1e-9 * x; })) sdBad[q.well] = 1; });
     });
     var h = '<span class="el-corner"></span>';
-    E.COLS.forEach(function (c, j) { h += '<button type="button" class="el-ch ic-hd" data-col="' + j + '" title="' + esc(L("Column ", "第 ") + c + L("", " 列")) + '">' + c + "</button>"; });
+    E.COLS.forEach(function (c, j) { h += '<button type="button" class="el-ch ic-hd" data-col="' + j + '" title="' + esc("Column " + c + "") + '">' + c + "</button>"; });
     E.ROWS.forEach(function (R, i) {
-      h += '<button type="button" class="el-rh ic-hd" data-row="' + i + '" title="' + esc(L("Row ", "第 ") + R + L("", " 行")) + '">' + R + "</button>";
+      h += '<button type="button" class="el-rh ic-hd" data-row="' + i + '" title="' + esc("Row " + R + "") + '">' + R + "</button>";
       E.COLS.forEach(function (C) {
         var w = R + C, o = pl.wells[w], v = wellRaw(pl, w), sat = wellSat(pl, w), style = "", lab = "", title = w;
         var cls = "el-w" + (o ? " t-" + o.t : "") + (pl.ex[w] ? " is-ex" : "") + (sat ? " is-sat" : "") + (sdBad[w] && !pl.ex[w] ? " is-cv" : "");
@@ -439,10 +422,10 @@
           style = ' style="background:' + hexA(col, 0.12 + 0.5 * (1 - o.i / nmax)) + ";border-color:" + col + '"';
           lab = o.c;
           var x = I.concOf(cp[o.c], o.i);
-          title += " · " + (state.compounds[o.c] ? state.compounds[o.c].name : o.c) + " · " + (x != null ? fc(x) + " " + unit() : L("dose ", "第 ") + (o.i + 1) + L("", " 个浓度"));
-        } else if (o) { lab = o.t === "veh" ? "VEH" : o.t === "blk" ? "BLK" : "0%"; title += " · " + L(TYPE_NAME[o.t][0], TYPE_NAME[o.t][1]); }
-        if (v != null || sat) title += " · " + (sat ? L("saturated", "饱和") : rawFmt(v)) + (np && np.v[w] != null && normd() ? " · " + f1(np.v[w]) + "%" : "");
-        if (pl.ex[w]) title += " · " + L("excluded", "已排除");
+          title += " · " + (state.compounds[o.c] ? state.compounds[o.c].name : o.c) + " · " + (x != null ? fc(x) + " " + unit() : "dose " + (o.i + 1) + "");
+        } else if (o) { lab = o.t === "veh" ? "VEH" : o.t === "blk" ? "BLK" : "0%"; title += " · " + TYPE_NAME[o.t][0]; }
+        if (v != null || sat) title += " · " + (sat ? "saturated" : rawFmt(v)) + (np && np.v[w] != null && normd() ? " · " + f1(np.v[w]) + "%" : "");
+        if (pl.ex[w]) title += " · " + "excluded";
         h += '<button type="button" class="' + cls + '"' + style + ' data-w="' + w + '" title="' + esc(title) + '" aria-label="' + esc(title) + '"><i>' + esc(lab) + "</i><b>" + (sat ? "OVR" : rawFmt(v)) + "</b></button>";
       });
     });
@@ -450,19 +433,19 @@
     var used = {};
     Object.keys(pl.wells).forEach(function (w) { if (pl.wells[w].t === "cmp") used[pl.wells[w].c] = 1; });
     $("legend").innerHTML = Object.keys(used).sort(E.idOrder).map(function (id) { return '<span class="ic-lg"><i style="background:' + colorOf(id) + '"></i>' + esc(id + " " + (state.compounds[id] ? state.compounds[id].name : "")) + "</span>"; }).join("") +
-      '<span class="el-lg t-veh">' + L("vehicle 100%", "溶剂对照 100%") + '</span><span class="el-lg t-blk">' + L("blank", "空白") + '</span><span class="el-lg t-kill">' + L("kill 0%", "全杀 0%") + "</span>" +
-      '<span class="qp-lg-ex">' + L("excluded", "已排除") + '</span><span class="el-lg-cv">' + L("replicates disagree", "复孔不一致") + '</span><span class="el-lg-sat">' + L("saturated (OVR)", "饱和 (OVR)") + "</span>";
+      '<span class="el-lg t-veh">' + "vehicle 100%" + '</span><span class="el-lg t-blk">' + "blank" + '</span><span class="el-lg t-kill">' + "kill 0%" + "</span>" +
+      '<span class="qp-lg-ex">' + "excluded" + '</span><span class="el-lg-cv">' + "replicates disagree" + '</span><span class="el-lg-sat">' + "saturated (OVR)" + "</span>";
   }
 
   function renderCompounds() {
     var ids = cpdIds();
     $("cpdCount").textContent = ids.length ? String(ids.length) : "";
-    var opts = [["", L("as set in step 3", "按第 3 步设置")], ["free", L("all 4 free", "4 个参数都拟合")], ["b0", "Bottom = 0"], ["t100", "Top = 100"], ["t100b0", "Top = 100, Bottom = 0"], ["h1", "Hill = −1"]];
+    var opts = [["", "as set in step 3"], ["free", "all 4 free"], ["b0", "Bottom = 0"], ["t100", "Top = 100"], ["t100b0", "Top = 100, Bottom = 0"], ["h1", "Hill = −1"]];
     $("cpdRows").innerHTML = ids.length ? ids.map(function (id) {
       var c = state.compounds[id], w = wellsOfCpd(id), col = colorOf(id);
       var fit = '<select class="ic-fitsel" data-g="' + esc(id) + '" data-k="fit" aria-label="' + esc(id) + ' fit">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (c.fit === o[0] ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select>";
       var idCell = '<td class="nm"><span class="ic-sw" style="background:' + col + '"></span>' + esc(c.table ? "T" + c.table : id) + "</td>";
-      if (c.table) return "<tr>" + idCell + '<td><input type="text" class="pp-in pp-name" data-g="' + esc(id) + '" data-k="name" value="' + esc(c.name) + '"></td><td colspan="3" class="ic-dim">' + esc(L("from pasted table " + c.table, "来自粘贴的表格 " + c.table)) + "</td><td>" + fit + '</td><td><button type="button" class="ic-x" data-delcpd="' + esc(id) + '" aria-label="remove">×</button></td></tr>';
+      if (c.table) return "<tr>" + idCell + '<td><input type="text" class="pp-in pp-name" data-g="' + esc(id) + '" data-k="name" value="' + esc(c.name) + '"></td><td colspan="3" class="ic-dim">' + esc("from pasted table " + c.table) + "</td><td>" + fit + '</td><td><button type="button" class="ic-x" data-delcpd="' + esc(id) + '" aria-label="remove">×</button></td></tr>';
       var n = I.dosesOf(state.plates, id), cp = coreCompounds()[id];
       var ser = [];
       for (var i = 0; i < n; i++) ser.push(I.concOf(cp, i));
@@ -472,25 +455,25 @@
         '<td><input type="text" class="pp-in pp-name" data-g="' + esc(id) + '" data-k="name" value="' + esc(c.name) + '" aria-label="' + esc(id) + ' name"></td>' +
         '<td class="n"><input type="text" class="pp-in" data-g="' + esc(id) + '" data-k="top" inputmode="decimal" value="' + esc(c.top) + '" placeholder="' + (c.list ? "—" : "") + '" aria-label="' + esc(id) + ' top"' + (c.list ? " disabled" : "") + "></td>" +
         '<td class="n"><input type="text" class="pp-in ic-fold" data-g="' + esc(id) + '" data-k="fold" inputmode="decimal" value="' + esc(c.fold) + '" aria-label="' + esc(id) + ' fold"' + (c.list ? " disabled" : "") + "></td>" +
-        '<td class="ic-doses"><input type="text" class="pp-in" data-g="' + esc(id) + '" data-k="list" value="' + esc(c.list) + '" placeholder="' + esc(preview || L(n + " doses — type the top concentration", n + " 个浓度——请填最高浓度")) + '" aria-label="' + esc(id) + ' doses"><small>' + esc(L(w.n + " wells · " + w.plates + (w.plates === 1 ? " plate" : " plates"), w.n + " 孔 · " + w.plates + " 块板")) + "</small></td>" +
-        "<td>" + fit + '</td><td><button type="button" class="ic-x" data-delcpd="' + esc(id) + '" title="' + esc(L("Remove this compound and its wells", "删除这个化合物及其孔")) + '" aria-label="remove">×</button></td></tr>';
-    }).join("") : '<tr><td colspan="7" class="qp-none">' + L("No compounds yet — choose COMPOUND SERIES and tap a well, or apply a common layout.", "还没有化合物——选“化合物梯度”再点孔位，或套用常用布局。") + "</td></tr>";
+        '<td class="ic-doses"><input type="text" class="pp-in" data-g="' + esc(id) + '" data-k="list" value="' + esc(c.list) + '" placeholder="' + esc(preview || n + " doses — type the top concentration") + '" aria-label="' + esc(id) + ' doses"><small>' + esc(w.n + " wells · " + w.plates + (w.plates === 1 ? " plate" : " plates")) + "</small></td>" +
+        "<td>" + fit + '</td><td><button type="button" class="ic-x" data-delcpd="' + esc(id) + '" title="' + esc("Remove this compound and its wells") + '" aria-label="remove">×</button></td></tr>';
+    }).join("") : '<tr><td colspan="7" class="qp-none">' + "No compounds yet — choose COMPOUND SERIES and tap a well, or apply a common layout." + "</td></tr>";
   }
 
   function renderQC() {
     var rows = res.plates.map(function (np, k) {
-      if (!np.has) return '<tr class="is-dim"><td class="nm">' + esc(plateName(k)) + '</td><td colspan="6" class="ic-dim">' + L("no readings", "无读数") + "</td></tr>";
+      if (!np.has) return '<tr class="is-dim"><td class="nm">' + esc(plateName(k)) + '</td><td colspan="6" class="ic-dim">' + "no readings" + "</td></tr>";
       var fl = [];
-      if (!np.ok) fl.push('<span class="ic-f ic-f-bad">' + (np.why === "noveh" ? L("NO VEHICLE WELLS — can't normalise", "没有溶剂对照孔——无法归一化") : L("VEHICLE = 0% REF.", "溶剂对照 = 0% 参照")) + "</span>");
+      if (!np.ok) fl.push('<span class="ic-f ic-f-bad">' + (np.why === "noveh" ? "NO VEHICLE WELLS — can't normalise" : "VEHICLE = 0% REF.") + "</span>");
       np.flags.forEach(function (q) {
-        var t = { zbad: ["Z′ < 0: CONTROLS OVERLAP", "Z′ < 0：对照重叠", "bad"], zlow: ["Z′ < " + res.th.z, "Z′ < " + res.th.z, "warn"], vehcv: ["VEHICLE CV > " + res.th.vehCv + "%", "溶剂 CV > " + res.th.vehCv + "%", "warn"], sb: ["S/B < " + res.th.sb, "S/B < " + res.th.sb, "warn"], nozero: ["NO 0% WELLS", "没有 0% 参照孔", "warn"], noconc: [q.n + " WELLS WITHOUT CONC.", q.n + " 个孔缺浓度", "warn"] }[q.code];
-        if (t) fl.push('<span class="ic-f ic-f-' + t[2] + '">' + L(t[0], t[1]) + "</span>");
+        var t = { zbad: ["Z′ < 0: CONTROLS OVERLAP", "", "bad"], zlow: ["Z′ < " + res.th.z, "Z′ < " + res.th.z, "warn"], vehcv: ["VEHICLE CV > " + res.th.vehCv + "%", "", "warn"], sb: ["S/B < " + res.th.sb, "S/B < " + res.th.sb, "warn"], nozero: ["NO 0% WELLS", "", "warn"], noconc: [q.n + " WELLS WITHOUT CONC.", "", "warn"] }[q.code];
+        if (t) fl.push('<span class="ic-f ic-f-' + t[2] + '">' + t[0] + "</span>");
       });
       if (!fl.length) fl.push('<span class="el-ok">OK</span>');
-      var zl = np.zero.what === "kill" ? L("kill", "全杀") : np.zero.what === "blk" ? L("blank", "空白") : L("none", "无");
+      var zl = np.zero.what === "kill" ? "kill" : np.zero.what === "blk" ? "blank" : "none";
       return '<tr><td class="nm">' + esc(plateName(k)) + '</td><td class="n">' + rawFmt(np.veh.mean) + ' <small>n=' + np.veh.wells.length + '</small></td><td class="n">' + f1(np.veh.cv) + '</td><td class="n">' + (np.zero.what === "none" ? "—" : rawFmt(np.zero.value)) + " <small>" + esc(zl) + '</small></td><td class="n">' + (np.sb != null ? fc(np.sb, 3) : "—") + '</td><td class="n">' + (np.zprime != null ? np.zprime.toFixed(2) : "—") + "</td><td>" + fl.join(" ") + "</td></tr>";
     });
-    if (state.tables.length) rows.push('<tr class="is-dim"><td class="nm">' + L("Tables", "表格") + '</td><td colspan="6" class="ic-dim">' + L("pasted values are used as given (no plate controls)", "粘贴的数值按原样使用（没有板对照）") + "</td></tr>");
+    if (state.tables.length) rows.push('<tr class="is-dim"><td class="nm">' + "Tables" + '</td><td colspan="6" class="ic-dim">' + "pasted values are used as given (no plate controls)" + "</td></tr>");
     $("qcRows").innerHTML = rows.join("");
   }
 
@@ -526,7 +509,7 @@
     else { var a = Math.min.apply(null, ys), b = Math.max.apply(null, ys), pd = (b - a) * 0.08 || 1; y0 = Math.min(0, a - pd); y1 = b + pd; }
     var X = function (x) { return m.l + (Math.log10(x) - lx0) / (lx1 - lx0) * (W - m.l - m.r); };
     var Y = function (y) { return m.t + (1 - (Math.max(y0, Math.min(y1, y)) - y0) / (y1 - y0)) * (H - m.t - m.b); };
-    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(L("Dose-response curves", "剂量反应曲线")) + '">' + (opts.forExport ? CSS_EXPORT + '<rect width="' + W + '" height="' + H + '" fill="#fff"/>' : "");
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc("Dose-response curves") + '">' + (opts.forExport ? CSS_EXPORT + '<rect width="' + W + '" height="' + H + '" fill="#fff"/>' : "");
     for (var e = Math.ceil(lx0); e <= Math.floor(lx1); e++) {
       for (var k = 1; k <= 9; k++) {
         var lv = e + Math.log10(k); if (lv < lx0 || lv > lx1) continue;
@@ -556,7 +539,7 @@
         o.pts.forEach(function (p) {
           if (p.y == null || !isFinite(p.y)) return;
           var pshape = SHAPE[Math.max(0, p.plate) % 8], x = X(p.x), y = Y(p.y);
-          var tip = (p.plate >= 0 ? plateName(p.plate) + " " + p.well : L("table", "表格")) + " · " + fc(p.x) + " " + unit() + " · " + (nm ? f1(p.y) + "%" : rawFmt(p.y)) + (p.ex ? " · " + L("excluded — tap to use", "已排除——点击恢复") : " · " + L("tap to exclude", "点击排除"));
+          var tip = (p.plate >= 0 ? plateName(p.plate) + " " + p.well : "table") + " · " + fc(p.x) + " " + unit() + " · " + (nm ? f1(p.y) + "%" : rawFmt(p.y)) + (p.ex ? " · " + "excluded — tap to use" : " · " + "tap to exclude");
           s += '<path class="ic-pt' + (p.ex ? " is-ex" : "") + '" d="' + markerPath(pshape, x, y, 4.5) + '" fill="' + (p.ex ? "#fff" : col) + '" stroke="' + (p.ex ? "#A9ADA3" : "#fff") + '" stroke-width="' + (p.ex ? 1.4 : 1.5) + '"' + (p.ex ? ' stroke-dasharray="2 1.5"' : "") + (p.plate >= 0 ? ' data-pl="' + p.plate + '" data-w="' + p.well + '"' : "") + "><title>" + esc(tip) + "</title></path>";
           if (p.plate >= 0) s += '<rect class="ic-hit" x="' + (x - 9).toFixed(1) + '" y="' + (y - 9).toFixed(1) + '" width="18" height="18" fill="transparent" data-pl="' + p.plate + '" data-w="' + p.well + '"><title>' + esc(tip) + "</title></rect>";
         });
@@ -571,8 +554,8 @@
         });
       }
     });
-    s += '<text x="' + ((W + m.l) / 2) + '" y="' + (H - m.b + 34) + '" text-anchor="middle">' + esc(L("concentration", "浓度") + " (" + unit() + ", log)") + "</text>";
-    s += '<text transform="translate(14 ' + ((H - m.b + m.t) / 2) + ') rotate(-90)" text-anchor="middle">' + esc(nm ? L("% of vehicle", "存活率（% 溶剂对照）") : L("signal", "信号")) + "</text>";
+    s += '<text x="' + ((W + m.l) / 2) + '" y="' + (H - m.b + 34) + '" text-anchor="middle">' + esc("concentration" + " (" + unit() + ", log)") + "</text>";
+    s += '<text transform="translate(14 ' + ((H - m.b + m.t) / 2) + ') rotate(-90)" text-anchor="middle">' + esc(nm ? "% of vehicle" : "signal") + "</text>";
     if (!detail) {
       list.forEach(function (o, i) {
         var lx = m.l + (i % 3) * ((W - m.l) / 3), ly = H - legendRows * 20 + Math.floor(i / 3) * 20 + 4;
@@ -588,18 +571,18 @@
     if (!res) { ["warnings", "summary", "chart", "resRows", "detail", "nextBox", "methods", "algo"].forEach(function (id) { $(id).innerHTML = ""; }); return; }
     var ws = [];
     res.plates.forEach(function (np, k) {
-      if (np.has && !np.ok) ws.push(np.why === "noveh" ? [plateName(k) + ": no vehicle wells, so it can't be normalised — mark the VEHICLE wells, or switch RESPONSE to RAW SIGNAL.", plateName(k) + "：没有溶剂对照孔，无法归一化——请标出“溶剂对照”孔，或把响应值改成“原始信号”。"] : [plateName(k) + ": vehicle and 0% reference read the same.", plateName(k) + "：溶剂对照与 0% 参照读数相同。"]);
-      if (np.flags.some(function (q) { return q.code === "zbad"; })) ws.push([plateName(k) + ": Z′ is below 0 — vehicle and 0% wells overlap; results from this plate can't be trusted.", plateName(k) + "：Z′ 低于 0——溶剂对照和 0% 参照重叠，这块板的结果不可信。"]);
+      if (np.has && !np.ok) ws.push(np.why === "noveh" ? [plateName(k) + ": no vehicle wells, so it can't be normalised — mark the VEHICLE wells, or switch RESPONSE to RAW SIGNAL.", ""] : [plateName(k) + ": vehicle and 0% reference read the same.", ""]);
+      if (np.flags.some(function (q) { return q.code === "zbad"; })) ws.push([plateName(k) + ": Z′ is below 0 — vehicle and 0% wells overlap; results from this plate can't be trusted.", ""]);
     });
     var noTop = cpdIds().filter(function (id) { var c = state.compounds[id]; return !c.table && wellsOfCpd(id).n && !c.list && !(LM.parse(c.top) > 0); });
-    if (noTop.length) ws.push(["Type the top concentration for " + noTop.join(", ") + " in step 2.", "请在第 2 步填入 " + noTop.join("、") + " 的最高浓度。"]);
-    if (state.set.norm === "raw" && (state.set.top === "fix" || state.set.bot === "fix")) ws.push(["Top/Bottom are fixed, but the response is raw signal — the fixed values are in signal units.", "顶部/底部被固定了，但响应值是原始信号——固定值按信号单位计算。"]);
-    $("warnings").innerHTML = ws.map(function (w) { return "<li><b>" + L("CHECK", "检查") + "</b>" + esc(L(w[0], w[1])) + "</li>"; }).join("");
+    if (noTop.length) ws.push(["Type the top concentration for " + noTop.join(", ") + " in step 2.", ""]);
+    if (state.set.norm === "raw" && (state.set.top === "fix" || state.set.bot === "fix")) ws.push(["Top/Bottom are fixed, but the response is raw signal — the fixed values are in signal units.", ""]);
+    $("warnings").innerHTML = ws.map(function (w) { return "<li><b>" + "CHECK" + "</b>" + esc(w[0]) + "</li>"; }).join("");
     var cs = res.compounds, n = { good: 0, caution: 0, poor: 0, inactive: 0 };
     cs.forEach(function (o) { if (o.verdict === "nofit") n.poor++; else n[o.verdict]++; });
-    $("summary").innerHTML = '<span><b>' + n.good + "</b> " + L("reliable", "可信") + '</span><span class="' + (n.caution ? "is-w" : "") + '"><b>' + n.caution + "</b> " + L("use with caution", "谨慎使用") + '</span><span class="' + (n.poor ? "is-w" : "") + '"><b>' + n.poor + "</b> " + L("not reliable", "不可信") + "</span><span><b>" + n.inactive + "</b> " + L("inactive", "无活性") + '</span><span class="el-sum-r">' + esc(L(cs.length + " compounds · " + res.plates.filter(function (p) { return p.has; }).length + " plates", cs.length + " 个化合物 · " + res.plates.filter(function (p) { return p.has; }).length + " 块板")) + "</span>";
+    $("summary").innerHTML = '<span><b>' + n.good + "</b> " + "reliable" + '</span><span class="' + (n.caution ? "is-w" : "") + '"><b>' + n.caution + "</b> " + "use with caution" + '</span><span class="' + (n.poor ? "is-w" : "") + '"><b>' + n.poor + "</b> " + "not reliable" + "</span><span><b>" + n.inactive + "</b> " + "inactive" + '</span><span class="el-sum-r">' + esc(cs.length + " compounds · " + res.plates.filter(function (p) { return p.has; }).length + " plates") + "</span>";
     var shown = cs.filter(function (o) { return o.levels.length; }).slice(0, 8);
-    $("chart").innerHTML = shown.length ? chartSvg(shown, {}) + (cs.length > 8 ? '<figcaption>' + esc(L("Showing the first 8 compounds — tap a row for the others.", "只显示前 8 个化合物——点表格中的行查看其他。")) + "</figcaption>" : "") : "";
+    $("chart").innerHTML = shown.length ? chartSvg(shown, {}) + (cs.length > 8 ? '<figcaption>' + esc("Showing the first 8 compounds — tap a row for the others.") + "</figcaption>" : "") : "";
     $("vsRefHead").hidden = !res.ref;
     $("resRows").innerHTML = cs.length ? cs.map(function (o) {
       var good = o.verdict === "good" || o.verdict === "caution", u = unit();
@@ -608,50 +591,50 @@
       var hill = o.fit && o.fit.ok && o.verdict !== "inactive" ? fc(o.hill, 3) + (o.fit.free[3] ? "" : "<small>*</small>") : "—";
       var tb = o.fit && o.fit.ok && o.verdict !== "inactive" ? f1(o.fit.p.top) + (o.fit.free[0] ? "" : "<small>*</small>") + " / " + f1(o.fit.p.bot) + (o.fit.free[1] ? "" : "<small>*</small>") : "—";
       var vs = !res.ref ? "" : '<td class="n">' + (o.id === res.ref ? '<span class="ic-dim">REF</span>' : o.vsRef ? "×" + fc(o.vsRef.ratio, 3) + "<br><small>" + fc(o.vsRef.ci[0], 2) + "–" + fc(o.vsRef.ci[1], 2) + (o.vsRef.p < 0.001 ? ", p < 0.001" : ", p = " + o.vsRef.p.toFixed(3)) + "</small>" : "—") + "</td>";
-      return '<tr data-id="' + esc(o.id) + '" class="' + (sel === o.id ? "is-sel" : "") + '"><td class="ic-name"><span class="ic-sw" style="background:' + colorOf(o.id) + '"></span>' + esc(o.name) + (o.geo ? '<br><small class="ic-dim">' + esc(L(o.geo.n + " plates: geo. mean " + fc(o.geo.mean), o.geo.n + " 块板：几何均值 " + fc(o.geo.mean))) + "</small>" : "") + '</td><td class="n">' + rel + '</td><td class="n">' + (good && o.ci ? esc(ciTxt(o.ci)) : "—") + '</td><td class="n">' + esc(absTxt(o)) + (o.abs && o.abs.ci && o.verdict !== "inactive" && o.abs.x != null && o.abs.x <= o.xmax && o.abs.x >= o.xmin ? "<br><small>" + esc(ciTxt(o.abs.ci)) + "</small>" : "") + '</td><td class="n">' + (good && o.pIC50 != null ? o.pIC50.toFixed(2) : "—") + '</td><td class="n">' + hill + '</td><td class="n">' + tb + '</td><td class="n">' + (o.fit && o.fit.ok && isFinite(o.fit.r2) ? o.fit.r2.toFixed(3) : "—") + "</td>" + vs + "<td>" + verdictHtml(o.verdict) + (flags ? '<div class="ic-flags">' + flags + "</div>" : "") + "</td></tr>";
-    }).join("") : '<tr><td colspan="10" class="qp-none">' + L("No compound has readings yet.", "还没有化合物有读数。") + "</td></tr>";
+      return '<tr data-id="' + esc(o.id) + '" class="' + (sel === o.id ? "is-sel" : "") + '"><td class="ic-name"><span class="ic-sw" style="background:' + colorOf(o.id) + '"></span>' + esc(o.name) + (o.geo ? '<br><small class="ic-dim">' + esc(o.geo.n + " plates: geo. mean " + fc(o.geo.mean)) + "</small>" : "") + '</td><td class="n">' + rel + '</td><td class="n">' + (good && o.ci ? esc(ciTxt(o.ci)) : "—") + '</td><td class="n">' + esc(absTxt(o)) + (o.abs && o.abs.ci && o.verdict !== "inactive" && o.abs.x != null && o.abs.x <= o.xmax && o.abs.x >= o.xmin ? "<br><small>" + esc(ciTxt(o.abs.ci)) + "</small>" : "") + '</td><td class="n">' + (good && o.pIC50 != null ? o.pIC50.toFixed(2) : "—") + '</td><td class="n">' + hill + '</td><td class="n">' + tb + '</td><td class="n">' + (o.fit && o.fit.ok && isFinite(o.fit.r2) ? o.fit.r2.toFixed(3) : "—") + "</td>" + vs + "<td>" + verdictHtml(o.verdict) + (flags ? '<div class="ic-flags">' + flags + "</div>" : "") + "</td></tr>";
+    }).join("") : '<tr><td colspan="10" class="qp-none">' + "No compound has readings yet." + "</td></tr>";
     if (sel && !cs.some(function (o) { return o.id === sel; })) sel = null;
     renderDetail();
     var nx = cs.filter(function (o) { return o.next && o.next.kind !== "ok"; });
-    $("nextBox").innerHTML = nx.length ? '<div class="presets-k">' + L("NEXT RUN", "下一轮实验") + ' <span class="dt-count">' + nx.length + '</span> <button type="button" class="lm-link" id="copyNext">' + L("COPY", "复制") + "</button></div><ol>" + nx.map(function (o) { return "<li><b>" + esc(o.name) + "</b> — " + esc(nextText(o)) + "</li>"; }).join("") + "</ol>" : "";
+    $("nextBox").innerHTML = nx.length ? '<div class="presets-k">' + "NEXT RUN" + ' <span class="dt-count">' + nx.length + '</span> <button type="button" class="lm-link" id="copyNext">' + "COPY" + "</button></div><ol>" + nx.map(function (o) { return "<li><b>" + esc(o.name) + "</b> — " + esc(nextText(o)) + "</li>"; }).join("") + "</ol>" : "";
     $("methods").textContent = methods();
-    $("algo").textContent = L("Calculated with labmate.tools 5.7 Dose-Response & IC50 Analyzer, algorithm " + I.ALGO + ", " + new Date().toISOString().slice(0, 10) + ". * = fixed, not fitted.", "由 labmate.tools 5.7 剂量反应与 IC50 分析器计算，算法 " + I.ALGO + "，" + new Date().toISOString().slice(0, 10) + "。* = 固定值，未拟合。");
+    $("algo").textContent = "Calculated with labmate.tools 5.7 Dose-Response & IC50 Analyzer, algorithm " + I.ALGO + ", " + new Date().toISOString().slice(0, 10) + ". * = fixed, not fitted.";
   }
   function renderDetail() {
     var o = sel && res ? res.compounds.filter(function (x) { return x.id === sel; })[0] : null;
     if (!o) { $("detail").innerHTML = ""; return; }
     var u = unit(), f = o.fit, nm = normd();
-    var h = '<div class="dt-work-h"><span>' + L("COMPOUND", "化合物") + '</span><b><span class="ic-sw" style="background:' + colorOf(o.id) + '"></span>' + esc(o.name) + "</b> " + verdictHtml(o.verdict) + '<button type="button" class="lm-link ic-close" id="closeDetail">' + L("CLOSE", "关闭") + "</button></div>";
-    h += '<div class="ic-dgrid"><figure class="el-chart ic-dchart" id="dchart">' + chartSvg([o], { detail: true }) + '<figcaption>' + esc(L("Each well; marker shape = plate. Tap a point to exclude or restore that well.", "每个点是一个孔，形状代表板。点一个点可以排除或恢复那个孔。")) + "</figcaption></figure><div>";
+    var h = '<div class="dt-work-h"><span>' + "COMPOUND" + '</span><b><span class="ic-sw" style="background:' + colorOf(o.id) + '"></span>' + esc(o.name) + "</b> " + verdictHtml(o.verdict) + '<button type="button" class="lm-link ic-close" id="closeDetail">' + "CLOSE" + "</button></div>";
+    h += '<div class="ic-dgrid"><figure class="el-chart ic-dchart" id="dchart">' + chartSvg([o], { detail: true }) + '<figcaption>' + esc("Each well; marker shape = plate. Tap a point to exclude or restore that well.") + "</figcaption></figure><div>";
     // parameters
     if (f && f.ok && o.verdict !== "inactive") {
       var ci = f.ci || {}, row = function (k, v, c) { return "<tr><td>" + k + '</td><td class="n">' + v + '</td><td class="n el-se">' + (c || "") + "</td></tr>"; };
-      h += '<table class="el-ptab"><thead><tr><th></th><th class="n">' + L("VALUE", "数值") + '</th><th class="n">95% CI</th></tr></thead><tbody>' +
-        row("IC50 <small>" + L("relative", "相对") + " · " + esc(u) + "</small>", fc(o.ic50, 4), ci.ic50 ? ciTxt(ci.ic50) : "") +
-        (o.abs ? row("IC50 <small>" + L("absolute", "绝对") + " · " + esc(u) + "</small>", esc(absTxt(o)), o.abs.ci && o.abs.x <= o.xmax ? ciTxt(o.abs.ci) : "") : "") +
+      h += '<table class="el-ptab"><thead><tr><th></th><th class="n">' + "VALUE" + '</th><th class="n">95% CI</th></tr></thead><tbody>' +
+        row("IC50 <small>" + "relative" + " · " + esc(u) + "</small>", fc(o.ic50, 4), ci.ic50 ? ciTxt(ci.ic50) : "") +
+        (o.abs ? row("IC50 <small>" + "absolute" + " · " + esc(u) + "</small>", esc(absTxt(o)), o.abs.ci && o.abs.x <= o.xmax ? ciTxt(o.abs.ci) : "") : "") +
         (o.pIC50 != null ? row("pIC50", o.pIC50.toFixed(2), o.pCi ? o.pCi[0].toFixed(2) + "–" + o.pCi[1].toFixed(2) : "") : "") +
-        row(L("Hill slope", "Hill 斜率"), fc(o.hill, 3) + (f.free[3] ? "" : " *"), ci.h ? (o.dir === "down" ? fc(-ci.h[1], 3) + " – " + fc(-ci.h[0], 3) : fc(ci.h[0], 3) + " – " + fc(ci.h[1], 3)) : "") +
+        row("Hill slope", fc(o.hill, 3) + (f.free[3] ? "" : " *"), ci.h ? (o.dir === "down" ? fc(-ci.h[1], 3) + " – " + fc(-ci.h[0], 3) : fc(ci.h[0], 3) + " – " + fc(ci.h[1], 3)) : "") +
         row("Top", (nm ? f1(f.p.top) : rawFmt(f.p.top)) + (f.free[0] ? "" : " *"), ci.top ? (nm ? f1(ci.top[0]) + "–" + f1(ci.top[1]) : rawFmt(ci.top[0]) + "–" + rawFmt(ci.top[1])) : "") +
         row("Bottom", (nm ? f1(f.p.bot) : rawFmt(f.p.bot)) + (f.free[1] ? "" : " *"), ci.bot ? (nm ? f1(ci.bot[0]) + "–" + f1(ci.bot[1]) : rawFmt(ci.bot[0]) + "–" + rawFmt(ci.bot[1])) : "") +
         "</tbody></table>";
-      h += '<dl class="el-dl"><dt>R² / S<sub>y.x</sub></dt><dd>' + (isFinite(f.r2) ? f.r2.toFixed(4) : "—") + " / " + fc(f.syx, 3) + "</dd><dt>" + L("Fit", "拟合") + "</dt><dd>" + esc(L(f.n + " wells, " + f.nLevels + " doses, " + f.k + " parameters fitted · " + (f.converged ? "converged" : "NOT converged") + " · " + f.sameMin + "/" + f.starts + " starts agree", f.n + " 个孔，" + f.nLevels + " 个浓度，拟合 " + f.k + " 个参数 · " + (f.converged ? "已收敛" : "未收敛") + " · " + f.starts + " 组初值中 " + f.sameMin + " 组一致")) + "</dd>" +
-        (o.geo ? "<dt>" + L("Per plate", "各板") + "</dt><dd>" + o.perPlate.map(function (q) { return esc(plateName(q.plate)) + " " + (q.ok ? fc(q.ic50) : "<span class=\"ic-dim\">" + (q.ic50 ? "(" + fc(q.ic50) + ")" : "—") + "</span>"); }).join(" · ") + "<br><b>" + L("geo. mean ", "几何均值 ") + fc(o.geo.mean) + "</b> " + esc(u) + " <small>" + esc(L("95% CI " + ciTxt(o.geo.ci) + ", n = " + o.geo.n + " plates", "95% CI " + ciTxt(o.geo.ci) + "，n = " + o.geo.n + " 块板")) + "</small></dd>" : (o.perPlate ? "<dt>" + L("Per plate", "各板") + "</dt><dd>" + o.perPlate.map(function (q) { return esc(plateName(q.plate)) + " " + (q.ok ? fc(q.ic50) : "—"); }).join(" · ") + "</dd>" : "")) +
+      h += '<dl class="el-dl"><dt>R² / S<sub>y.x</sub></dt><dd>' + (isFinite(f.r2) ? f.r2.toFixed(4) : "—") + " / " + fc(f.syx, 3) + "</dd><dt>" + "Fit" + "</dt><dd>" + esc(f.n + " wells, " + f.nLevels + " doses, " + f.k + " parameters fitted · " + (f.converged ? "converged" : "NOT converged") + " · " + f.sameMin + "/" + f.starts + " starts agree") + "</dd>" +
+        (o.geo ? "<dt>" + "Per plate" + "</dt><dd>" + o.perPlate.map(function (q) { return esc(plateName(q.plate)) + " " + (q.ok ? fc(q.ic50) : "<span class=\"ic-dim\">" + (q.ic50 ? "(" + fc(q.ic50) + ")" : "—") + "</span>"); }).join(" · ") + "<br><b>" + "geo. mean " + fc(o.geo.mean) + "</b> " + esc(u) + " <small>" + esc("95% CI " + ciTxt(o.geo.ci) + ", n = " + o.geo.n + " plates") + "</small></dd>" : (o.perPlate ? "<dt>" + "Per plate" + "</dt><dd>" + o.perPlate.map(function (q) { return esc(plateName(q.plate)) + " " + (q.ok ? fc(q.ic50) : "—"); }).join(" · ") + "</dd>" : "")) +
         "</dl>";
     } else if (o.verdict === "inactive") {
-      h += '<p class="ic-big">' + esc(L("Never below " + f1(o.minMean) + "% of vehicle: report IC50 > " + fc(o.xmax) + " " + u + ".", "存活率始终高于溶剂对照的 " + f1(o.minMean) + "%：报告 IC50 > " + fc(o.xmax) + " " + u + "。")) + "</p>";
+      h += '<p class="ic-big">' + esc("Never below " + f1(o.minMean) + "% of vehicle: report IC50 > " + fc(o.xmax) + " " + u + ".") + "</p>";
     }
     // flags with what to do
     var fl = o.flags.filter(function (q) { return q.code !== "up" || true; });
-    if (fl.length) h += '<ul class="ic-fl">' + fl.map(function (q) { var t = flagText(q, o); return "<li>" + flagChip(q, o) + " " + esc(L(t[2], t[3])) + (t[4] ? ' <span class="ic-do">→ ' + esc(L(t[4], t[5])) + "</span>" : "") + "</li>"; }).join("") + "</ul>";
+    if (fl.length) h += '<ul class="ic-fl">' + fl.map(function (q) { var t = flagText(q, o); return "<li>" + flagChip(q, o) + " " + esc(t[2]) + (t[4] ? ' <span class="ic-do">→ ' + esc(t[4]) + "</span>" : "") + "</li>"; }).join("") + "</ul>";
     // quick constraint buttons
     var cur = state.compounds[o.id] ? state.compounds[o.id].fit || "" : "";
     if (nm && (flagOf(o, "nobottom") || flagOf(o, "notop") || flagOf(o, "bound") || flagOf(o, "singular") || cur)) {
-      h += '<div class="ic-try"><span class="presets-k">' + L("TRY", "试试") + "</span>" + [["", L("as step 3", "按第 3 步")], ["b0", "Bottom = 0"], ["t100b0", "Top = 100, Bottom = 0"], ["free", L("all free", "全部拟合")]].map(function (q) { return '<button type="button" class="lm-link" data-fit="' + q[0] + '" aria-pressed="' + (cur === q[0]) + '">' + esc(q[1]) + "</button>"; }).join("") + "</div>";
+      h += '<div class="ic-try"><span class="presets-k">' + "TRY" + "</span>" + [["", "as step 3"], ["b0", "Bottom = 0"], ["t100b0", "Top = 100, Bottom = 0"], ["free", "all free"]].map(function (q) { return '<button type="button" class="lm-link" data-fit="' + q[0] + '" aria-pressed="' + (cur === q[0]) + '">' + esc(q[1]) + "</button>"; }).join("") + "</div>";
     }
-    if (o.next) h += '<p class="ic-nexttxt"><b>' + L("Next run", "下一轮") + "</b> " + esc(nextText(o)) + "</p>";
+    if (o.next) h += '<p class="ic-nexttxt"><b>' + "Next run" + "</b> " + esc(nextText(o)) + "</p>";
     h += "</div></div>";
     // doses
-    h += '<div class="mm-wrap"><table class="pp-table el-res ic-dose"><thead><tr><th class="n">' + L("DOSE", "浓度") + " (" + esc(u) + ")</th><th>" + L("WELLS", "孔") + " (" + (nm ? "%" : L("signal", "信号")) + ')</th><th class="n">' + L("MEAN", "均值") + '</th><th class="n">SD</th><th class="n">' + L("RAW CV %", "原始 CV %") + '</th><th class="n">' + L("FIT", "拟合值") + "</th></tr></thead><tbody>";
+    h += '<div class="mm-wrap"><table class="pp-table el-res ic-dose"><thead><tr><th class="n">' + "DOSE" + " (" + esc(u) + ")</th><th>" + "WELLS" + " (" + (nm ? "%" : "signal") + ')</th><th class="n">' + "MEAN" + '</th><th class="n">SD</th><th class="n">' + "RAW CV %" + '</th><th class="n">' + "FIT" + "</th></tr></thead><tbody>";
     var byX = {};
     o.pts.forEach(function (p) { var k = p.x.toPrecision(10); (byX[k] = byX[k] || { x: p.x, ps: [] }).ps.push(p); });
     Object.keys(byX).map(function (k) { return byX[k]; }).sort(function (a, b) { return b.x - a.x; }).forEach(function (g) {
@@ -659,7 +642,7 @@
       var sdF = flagOf(o, "sd") && l && flagOf(o, "sd").xs.some(function (x) { return Math.abs(x - g.x) <= 1e-9 * x; });
       h += '<tr><td class="n">' + fc(g.x, 4) + '</td><td class="qp-chips">' + g.ps.map(function (p) {
         var lab = (p.plate >= 0 && state.plates.length > 1 ? "P" + (p.plate + 1) + " " : "") + (p.well || "") + " " + (p.sat ? "OVR" : p.y == null ? "—" : nm ? f1(p.y) : rawFmt(p.y));
-        return p.plate >= 0 ? '<button type="button" class="qp-chip' + (p.ex ? " is-ex" : "") + (p.sat ? " is-flag" : "") + '" data-pl="' + p.plate + '" data-w="' + p.well + '" title="' + esc(L("tap to exclude / use again", "点击排除或恢复")) + '">' + esc(lab) + "</button>" : '<span class="qp-chip">' + esc(lab) + "</span>";
+        return p.plate >= 0 ? '<button type="button" class="qp-chip' + (p.ex ? " is-ex" : "") + (p.sat ? " is-flag" : "") + '" data-pl="' + p.plate + '" data-w="' + p.well + '" title="' + esc("tap to exclude / use again") + '">' + esc(lab) + "</button>" : '<span class="qp-chip">' + esc(lab) + "</span>";
       }).join("") + '</td><td class="n">' + (l ? (nm ? f1(l.mean) : rawFmt(l.mean)) : "—") + '</td><td class="n' + (sdF ? " el-bad" : "") + '">' + (l && l.n > 1 ? (nm ? f1(l.sd) : rawFmt(l.sd)) : "—") + '</td><td class="n">' + (l ? f1(l.rawCv) : "—") + '</td><td class="n">' + (f && f.ok ? (nm ? f1(I.f(f.p, g.x)) : rawFmt(I.f(f.p, g.x))) : "—") + "</td></tr>";
     });
     h += "</tbody></table></div>";
@@ -668,37 +651,31 @@
 
   function methods() {
     if (!res || !res.compounds.length) return "";
-    var s = state.set, m = state.meta, zh = lang === "zh", u = unit(), t = res.th;
-    var assay = { cck8: ["CCK-8 (WST-8) assay, absorbance at 450 nm", "CCK-8（WST-8）法，450 nm 吸光度"], mtt: ["MTT assay, absorbance at 570 nm", "MTT 法，570 nm 吸光度"], mts: ["MTS/XTT assay, absorbance at 490 nm", "MTS/XTT 法，490 nm 吸光度"], ctg: ["CellTiter-Glo luminescent assay", "CellTiter-Glo 发光法"], resazurin: ["resazurin (alamarBlue) fluorescence", "刃天青（alamarBlue）荧光法"], srb: ["sulforhodamine B (SRB) assay", "磺酰罗丹明 B（SRB）法"], other: ["a cell viability assay", "细胞活力检测"] }[s.assay] || ["a cell viability assay", "细胞活力检测"];
+    var s = state.set, m = state.meta, u = unit(), t = res.th;
+    var assay = { cck8: ["CCK-8 (WST-8) assay, absorbance at 450 nm", ""], mtt: ["MTT assay, absorbance at 570 nm", ""], mts: ["MTS/XTT assay, absorbance at 490 nm", ""], ctg: ["CellTiter-Glo luminescent assay", ""], resazurin: ["resazurin (alamarBlue) fluorescence", ""], srb: ["sulforhodamine B (SRB) assay", ""], other: ["a cell viability assay", ""] }[s.assay] || ["a cell viability assay", ""];
     var refs = []; state.plates.forEach(function (pl) { if (pl.ref >= 0 && pl.reads[pl.ref]) refs.push(E.wavelength(pl.reads[pl.ref].label)); });
     var refWl = refs.filter(Boolean)[0];
     var nPl = res.plates.filter(function (p) { return p.has; }).length;
     var zeroWhat = res.plates.filter(function (p) { return p.has; }).map(function (p) { return p.zero.what; })[0] || "none";
-    var fixTxt = function (en) {
+    var fixTxt = function () {
       var bits = [];
-      if (s.top === "fix") bits.push((en ? "Top fixed at " : "顶部固定为 ") + s.topVal + (normd() ? "%" : ""));
-      if (s.bot === "fix") bits.push((en ? "Bottom fixed at " : "底部固定为 ") + s.botVal + (normd() ? "%" : ""));
-      if (s.hill === "fix") bits.push((en ? "Hill slope fixed at −" : "Hill 斜率固定为 −") + Math.abs(LM.parse(s.hillVal)));
-      return bits.join(en ? ", " : "，");
+      if (s.top === "fix") bits.push("Top fixed at " + s.topVal + (normd() ? "%" : ""));
+      if (s.bot === "fix") bits.push("Bottom fixed at " + s.botVal + (normd() ? "%" : ""));
+      if (s.hill === "fix") bits.push("Hill slope fixed at −" + Math.abs(LM.parse(s.hillVal)));
+      return bits.join(", ");
     };
-    var cons = res.compounds.filter(function (o) { return state.compounds[o.id] && state.compounds[o.id].fit; }).map(function (o) { return o.name + " (" + ({ free: zh ? "4 参数" : "all free", b0: "Bottom = 0", t100: "Top = 100", t100b0: "Top = 100, Bottom = 0", h1: "Hill = −1" }[state.compounds[o.id].fit]) + ")"; });
+    var cons = res.compounds.filter(function (o) { return state.compounds[o.id] && state.compounds[o.id].fit; }).map(function (o) { return o.name + " (" + ({ free: ("all free"), b0: "Bottom = 0", t100: "Top = 100", t100b0: "Top = 100, Bottom = 0", h1: "Hill = −1" }[state.compounds[o.id].fit]) + ")"; });
     var nEx = state.plates.reduce(function (a, pl) { return a + Object.keys(pl.ex).filter(function (w) { return pl.wells[w]; }).length; }, 0);
     var doses = res.compounds.map(function (o) { return o.levels.length; });
     var rl = res.compounds.filter(function (o) { return o.levels.length; }).map(function (o) { return Math.round(o.pts.length / o.levels.length / Math.max(1, o.plates.length)); });
     var reps = rl.length ? Math.min.apply(null, rl) : 0, repsHi = rl.length ? Math.max.apply(null, rl) : 0;
     var repWord = function (k) { return k === 2 ? "duplicate" : k === 3 ? "triplicate" : k === 4 ? "quadruplicate" : k + " replicates"; };
     var lo = Math.min.apply(null, res.compounds.map(function (o) { return o.xmin; }).filter(isFinite)), hi = Math.max.apply(null, res.compounds.map(function (o) { return o.xmax; }).filter(isFinite));
-    if (zh) {
-      return (m.cells ? m.cells + " 细胞" + (m.seed ? "按每孔 " + m.seed + " 个" : "") + "接种于 96 孔板，" : "") + (m.time ? "用药物处理 " + m.time + (m.veh ? "（溶剂对照为 " + m.veh + "）" : "") + "后，" : "") + "用" + assay[1] + (refWl ? "（减去 " + refWl + " nm 参比）" : "") + "检测细胞活力。" +
-        (nPl && normd() ? "每块板的读数先减去" + (zeroWhat === "kill" ? "全杀对照孔" : zeroWhat === "blk" ? "空白孔（仅培养基）" : "0") + "的均值，再以溶剂对照孔均值为 100% 归一化为存活率。" : "") +
-        "每个化合物 " + Math.min.apply(null, doses) + (Math.min.apply(null, doses) !== Math.max.apply(null, doses) ? "–" + Math.max.apply(null, doses) : "") + " 个浓度（" + fc(lo) + "–" + fc(hi) + " " + u + "）" + (repsHi > 1 ? "，每个浓度 " + (reps === repsHi ? reps : reps + "–" + repsHi) + " 复孔" : "") + (nPl > 1 ? "，共 " + nPl + " 块板" : "") + "。" +
-        "用最小二乘法（Levenberg–Marquardt）将四参数 logistic 模型 y = Bottom + (Top − Bottom)/(1 + (x/IC50)^h) 拟合到全部复孔" + (fixTxt(false) ? "（" + fixTxt(false) + "）" : "") + (cons.length ? "；单独约束的化合物：" + cons.join("，") : "") + "。相对 IC50 为曲线拐点，绝对 IC50 为存活率等于 50% 时的浓度；95% 置信区间由渐近标准误和 t 分布在对数尺度上计算。" +
-        (nPl > 1 ? "各板单独拟合的 IC50 以几何均值汇总。" : "") + (nEx ? "共排除 " + nEx + " 个孔。" : "") + (normd() ? "最大抑制低于 " + t.inact + "% 的化合物判为无活性；" : "") + "IC50 超出测试浓度范围或 95% 置信区间宽于 " + t.ciFold + " 倍时判为不可信。计算使用 labmate.tools 剂量反应与 IC50 分析器（算法 " + I.ALGO + "）。";
-    }
+    
     return (m.cells ? m.cells + " cells were seeded in 96-well plates" + (m.seed ? " at " + m.seed + " cells per well" : "") + (m.time ? " and treated for " + m.time : "") + (m.veh ? " (vehicle: " + m.veh + ")" : "") + ". " : "") + "Viability was measured by " + assay[0] + (refWl ? " with the " + refWl + " nm reference subtracted" : "") + ". " +
       (nPl && normd() ? "On each plate, the mean of the " + (zeroWhat === "kill" ? "kill-control wells" : zeroWhat === "blk" ? "medium-only blank wells" : "zero reference") + " was subtracted and values were expressed as a percentage of the mean vehicle control. " : "") +
       "Each compound was tested at " + Math.min.apply(null, doses) + (Math.min.apply(null, doses) !== Math.max.apply(null, doses) ? "–" + Math.max.apply(null, doses) : "") + " concentrations (" + fc(lo) + "–" + fc(hi) + " " + u + ")" + (repsHi > 1 ? " in " + (reps === repsHi ? repWord(reps) : repWord(reps) + " to " + repWord(repsHi)) : "") + (nPl > 1 ? " on " + nPl + " plates" : "") + ". " +
-      "A four-parameter logistic model, y = Bottom + (Top − Bottom)/(1 + (x/IC50)^h), was fitted to all replicate wells by least squares (Levenberg–Marquardt)" + (fixTxt(true) ? " with " + fixTxt(true) : "") + (cons.length ? "; compounds constrained individually: " + cons.join(", ") : "") + ". The relative IC50 is the inflection point and the absolute IC50 the concentration giving 50% viability; 95% confidence intervals were computed on the log scale from asymptotic standard errors and the t distribution. " +
+      "A four-parameter logistic model, y = Bottom + (Top − Bottom)/(1 + (x/IC50)^h), was fitted to all replicate wells by least squares (Levenberg–Marquardt)" + (fixTxt() ? " with " + fixTxt() : "") + (cons.length ? "; compounds constrained individually: " + cons.join(", ") : "") + ". The relative IC50 is the inflection point and the absolute IC50 the concentration giving 50% viability; 95% confidence intervals were computed on the log scale from asymptotic standard errors and the t distribution. " +
       (nPl > 1 ? "Per-plate IC50s were summarised as geometric means. " : "") + (nEx ? nEx + " wells were excluded. " : "") + (normd() ? "Compounds with less than " + t.inact + "% maximal inhibition were considered inactive; " : "") + "IC50s outside the tested range or with a 95% CI wider than " + t.ciFold + "-fold were considered not reliable. Calculated with the labmate.tools Dose-Response & IC50 Analyzer (algorithm " + I.ALGO + ").";
   }
   function renderMeta() {
@@ -711,29 +688,29 @@
   function pl4(x) { return x == null || !isFinite(x) ? "" : LM.fmtPlain(x, 4); }
   function tableRows() {
     var u = unit();
-    var out = [[L("Compound", "化合物"), L("IC50 relative (" + u + ")", "相对 IC50 (" + u + ")"), "95% CI low", "95% CI high", L("Reportable IC50", "可报告 IC50"), L("IC50 absolute (" + u + ")", "绝对 IC50 (" + u + ")"), "abs 95% CI low", "abs 95% CI high", "pIC50", L("Hill slope", "Hill 斜率"), "Top", "Bottom", L("Fixed", "固定参数"), "R²", L("Wells", "孔数"), L("Doses", "浓度数"), L("Plates", "板数"), L("Per-plate IC50", "各板 IC50"), L("Geometric mean IC50", "IC50 几何均值"), L("Fold vs reference", "与参照之比"), "ratio CI low", "ratio CI high", "p", L("Verdict", "可信度"), L("Flags", "提示"), L("Next run", "下一轮")]];
+    var out = [["Compound", "IC50 relative (" + u + ")", "95% CI low", "95% CI high", "Reportable IC50", "IC50 absolute (" + u + ")", "abs 95% CI low", "abs 95% CI high", "pIC50", "Hill slope", "Top", "Bottom", "Fixed", "R²", "Wells", "Doses", "Plates", "Per-plate IC50", "Geometric mean IC50", "Fold vs reference", "ratio CI low", "ratio CI high", "p", "Verdict", "Flags", "Next run"]];
     res.compounds.forEach(function (o) {
       var f = o.fit, ok = f && f.ok && o.verdict !== "inactive";
       var fixed = ok ? ["Top", "Bottom", "", "Hill"].filter(function (n, i) { return n && !f.free[i]; }).join("; ") : "";
       out.push([o.name, ok ? pl4(o.ic50) : "", ok && o.ci ? pl4(o.ci[0]) : "", ok && o.ci ? pl4(o.ci[1]) : "", relTxt(o).replace(" " + u, ""), o.abs && o.abs.x != null ? pl4(o.abs.x) : absTxt(o), o.abs && o.abs.ci ? pl4(o.abs.ci[0]) : "", o.abs && o.abs.ci ? pl4(o.abs.ci[1]) : "", ok && o.pIC50 != null ? o.pIC50.toFixed(2) : "", ok ? pl4(o.hill) : "", ok ? pl4(f.p.top) : "", ok ? pl4(f.p.bot) : "", fixed, ok ? f.r2.toFixed(4) : "", o.n, o.levels.length, o.plates.length,
         o.perPlate ? o.perPlate.map(function (q) { return plateName(q.plate) + ": " + (q.ic50 ? pl4(q.ic50) : "—") + (q.ok ? "" : "?"); }).join("; ") : "", o.geo ? pl4(o.geo.mean) : "",
         o.vsRef ? pl4(o.vsRef.ratio) : o.id === res.ref ? "REF" : "", o.vsRef ? pl4(o.vsRef.ci[0]) : "", o.vsRef ? pl4(o.vsRef.ci[1]) : "", o.vsRef ? (o.vsRef.p < 1e-4 ? o.vsRef.p.toExponential(1) : o.vsRef.p.toFixed(4)) : "",
-        L(VERDICT[o.verdict][0], VERDICT[o.verdict][1]), o.flags.map(function (q) { var t = flagText(q, o); return L(t[0], t[1]); }).join("; "), nextText(o)]);
+        VERDICT[o.verdict][0], o.flags.map(function (q) { var t = flagText(q, o); return t[0]; }).join("; "), nextText(o)]);
     });
     return out;
   }
   function dataRows() {
-    var out = [[L("Plate", "板"), L("Well", "孔"), L("Compound", "化合物"), L("Concentration (" + unit() + ")", "浓度 (" + unit() + ")"), L("Raw signal", "原始信号"), normd() ? L("% of vehicle", "% 溶剂对照") : L("Signal − 0% ref.", "信号 − 0% 参照"), L("Excluded", "排除")]];
+    var out = [["Plate", "Well", "Compound", "Concentration (" + unit() + ")", "Raw signal", normd() ? "% of vehicle" : "Signal − 0% ref.", "Excluded"]];
     res.plates.forEach(function (np, k) {
       if (!np.has) return;
       var pl = state.plates[k];
       Object.keys(pl.wells).sort(E.wellOrder).forEach(function (w) {
         var o = pl.wells[w], x = o.t === "cmp" ? I.concOf(coreCompounds()[o.c], o.i) : null;
-        var nmc = o.t === "cmp" ? (state.compounds[o.c] || {}).name : L(TYPE_NAME[o.t][0], TYPE_NAME[o.t][1]);
+        var nmc = o.t === "cmp" ? (state.compounds[o.c] || {}).name : TYPE_NAME[o.t][0];
         out.push([plateName(k), w, nmc, x != null ? LM.fmtPlain(x, 6) : "", np.raw[w] != null ? LM.fmtPlain(np.raw[w], 6) : (np.sat[w] ? "OVR" : ""), np.v[w] != null ? LM.fmtPlain(np.v[w], 5) : "", pl.ex[w] ? "x" : ""]);
       });
     });
-    res.compounds.forEach(function (o) { o.pts.forEach(function (p) { if (p.plate < 0) out.push([L("table", "表格"), "", o.name, LM.fmtPlain(p.x, 6), "", LM.fmtPlain(p.y, 5), ""]); }); });
+    res.compounds.forEach(function (o) { o.pts.forEach(function (p) { if (p.plate < 0) out.push(["table", "", o.name, LM.fmtPlain(p.x, 6), "", LM.fmtPlain(p.y, 5), ""]); }); });
     return out;
   }
   function download(name, blob) {
@@ -752,14 +729,14 @@
     };
   }
   function openRecord(r, name) {
-    if (!r || !Array.isArray(r.plates) || !r.compounds) throw new Error(L("This .json file is not a record from this tool.", "这个 .json 不是本工具保存的记录。"));
+    if (!r || !Array.isArray(r.plates) || !r.compounds) throw new Error("This .json file is not a record from this tool.");
     var s = fresh();
     s.plates = r.plates; s.compounds = r.compounds; s.tables = r.tables || [];
     Object.keys(r.settings || {}).forEach(function (k) { s.set[k] = r.settings[k]; });
     Object.keys(r.meta || {}).forEach(function (k) { s.meta[k] = r.meta[k]; });
     state = s; sel = null;
     res = analyse();
-    lastMsgs = [{ ok: true, en: name + ": record opened (" + (r.saved || "").slice(0, 10) + ", " + (r.algorithm || "?") + ")", zh: name + "：已打开记录（" + (r.saved || "").slice(0, 10) + "，" + (r.algorithm || "?") + "）" }];
+    lastMsgs = [{ ok: true, en: name + ": record opened (" + (r.saved || "").slice(0, 10) + ", " + (r.algorithm || "?") + ")" }];
     if (r.results) {
       var diff = [];
       r.results.forEach(function (q) {
@@ -767,15 +744,14 @@
         var same = function (a, b) { return (a == null && b == null) || (a != null && b != null && Math.abs(a - b) <= 1e-6 * Math.max(Math.abs(a), Math.abs(b), 1e-12)); };
         if (!o || !same(q.ic50, o.ic50 == null ? null : o.ic50) || q.verdict !== o.verdict) diff.push(q.name || q.id);
       });
-      recordCheck = diff.length ? { ok: false, en: "Recalculated: " + diff.length + " result(s) differ from the record (" + diff.slice(0, 6).join(", ") + ")" + (r.algorithm !== I.ALGO ? " — made with " + r.algorithm : "") + ".", zh: "重新计算：" + diff.length + " 个结果与记录不同（" + diff.slice(0, 6).join("、") + "）" + (r.algorithm !== I.ALGO ? "——该记录由 " + r.algorithm + " 生成" : "") + "。" }
-        : { ok: true, en: "Recalculated: every result matches the record.", zh: "重新计算：所有结果与记录一致。" };
+      recordCheck = diff.length ? { ok: false, en: "Recalculated: " + diff.length + " result(s) differ from the record (" + diff.slice(0, 6).join(", ") + ")" + (r.algorithm !== I.ALGO ? " — made with " + r.algorithm : "") + "." }
+        : { ok: true, en: "Recalculated: every result matches the record." };
     }
   }
 
   // ---------------------------------------------------------------- events
   function on(id, ev, fn) { $(id).addEventListener(ev, fn); }
   function segHandler(id, fn) { on(id, "click", function (e) { var b = e.target.closest("button[data-v]"); if (!b) return; fn(b.getAttribute("data-v")); render(); }); }
-  segHandler("langSeg", function (v) { lang = v; try { localStorage.setItem(LKEY, v); } catch (e) {} applyLang(); });
   segHandler("brushSeg", function (v) { state.brush = v; });
   segHandler("repSeg", function (v) { state.rep = +v; });
   segHandler("dirSeg", function (v) { state.dir = v; });
@@ -835,7 +811,7 @@
   on("copyLayout", "click", function () {
     var w = JSON.stringify(P().wells);
     state.plates.forEach(function (pl, k) { if (k !== state.cur) { pl.wells = JSON.parse(w); pl.ex = {}; } });
-    state.example = false; flash(L("Layout copied to every plate", "布局已复制到所有板")); render();
+    state.example = false; flash("Layout copied to every plate"); render();
   });
   on("fileIn", "change", function () { if (this.files && this.files[0]) readFile(this.files[0]); this.value = ""; });
   var drop = $("drop");
@@ -901,9 +877,9 @@
   });
   on("nextBox", "click", function (e) {
     if (!e.target.closest("#copyNext")) return;
-    LM.copy(res.compounds.filter(function (o) { return o.next && o.next.kind !== "ok"; }).map(function (o) { return o.name + "\t" + nextText(o); }).join("\n"), function (ok) { flash(ok ? L("Copied", "已复制") : L("Copy failed", "复制失败")); });
+    LM.copy(res.compounds.filter(function (o) { return o.next && o.next.kind !== "ok"; }).map(function (o) { return o.name + "\t" + nextText(o); }).join("\n"), function (ok) { flash(ok ? "Copied" : "Copy failed"); });
   });
-  on("copy", "click", function () { if (res) LM.copy(tableRows().map(function (r) { return r.join("\t"); }).join("\n"), function (ok) { flash(ok ? L("Copied — paste into Excel", "已复制，可粘贴到 Excel") : L("Copy failed", "复制失败")); }); });
+  on("copy", "click", function () { if (res) LM.copy(tableRows().map(function (r) { return r.join("\t"); }).join("\n"), function (ok) { flash(ok ? "Copied — paste into Excel" : "Copy failed"); }); });
   on("csv", "click", function () { if (res) download(stem() + "_ic50.csv", new Blob(["﻿" + tableRows().map(function (r) { return r.map(csvCell).join(","); }).join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" })); });
   on("csvData", "click", function () { if (res) download(stem() + "_normalised.csv", new Blob(["﻿" + dataRows().map(function (r) { return r.map(csvCell).join(","); }).join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" })); });
   on("svg", "click", function () { if (res) download(stem() + (sel ? "_" + sel : "") + "_curves.svg", new Blob([chartSvg(exportList(), { detail: !!sel, forExport: true })], { type: "image/svg+xml" })); });
@@ -919,7 +895,7 @@
     };
     img.src = url;
   });
-  on("copyMethods", "click", function () { LM.copy(methods(), function (ok) { flash(ok ? L("Copied", "已复制") : L("Copy failed", "复制失败")); }); });
+  on("copyMethods", "click", function () { LM.copy(methods(), function (ok) { flash(ok ? "Copied" : "Copy failed"); }); });
   on("json", "click", function () { if (res) download(stem() + ".ic50.json", new Blob([JSON.stringify(record(), null, 1)], { type: "application/json" })); });
   on("print", "click", function () { window.print(); });
   [["mCells", "cells"], ["mSeed", "seed"], ["mTime", "time"], ["mVeh", "veh"], ["mOp", "op"], ["mDate", "date"], ["mNotes", "notes"]].forEach(function (q) {
@@ -935,8 +911,8 @@
     var old = $("printHead"); if (old) old.remove();
     var m = state.meta;
     var d = document.createElement("div"); d.id = "printHead"; d.className = "el-printhead";
-    d.innerHTML = "<h2>" + esc(L("Dose-response report", "剂量反应分析报告")) + (m.cells ? " — " + esc(m.cells) : "") + "</h2><dl>" +
-      [[L("Data", "数据"), state.plates.map(function (pl, k) { return pl.src ? plateName(k) + ": " + pl.src.name : ""; }).filter(Boolean).join("; ")], [L("Treatment", "处理"), [m.time, m.veh].filter(Boolean).join(", ")], [L("Operator", "操作人"), m.op], [L("Run date", "实验日期"), m.date], [L("Notes", "备注"), m.notes], [L("Printed", "打印时间"), new Date().toLocaleString()]]
+    d.innerHTML = "<h2>" + esc("Dose-response report") + (m.cells ? " — " + esc(m.cells) : "") + "</h2><dl>" +
+      [["Data", state.plates.map(function (pl, k) { return pl.src ? plateName(k) + ": " + pl.src.name : ""; }).filter(Boolean).join("; ")], ["Treatment", [m.time, m.veh].filter(Boolean).join(", ")], ["Operator", m.op], ["Run date", m.date], ["Notes", m.notes], ["Printed", new Date().toLocaleString()]]
         .filter(function (q) { return q[1]; }).map(function (q) { return "<dt>" + esc(q[0]) + "</dt><dd>" + esc(q[1]) + "</dd>"; }).join("") + "</dl>";
     document.querySelector(".lm-page").insertBefore(d, document.querySelector(".lm-page").children[1]);
   });
@@ -945,6 +921,5 @@
   // test hook
   if (window.LMT_IC_TEST) window.LMT_IC_TEST.api = { state: function () { return state; }, res: function () { return res; }, render: render, setState: function (s) { state = s; render(); }, loadExample: loadExample, methods: methods, tableRows: tableRows, dataRows: dataRows, record: record, openRecord: function (r) { openRecord(r, "test.json"); render(); }, select: function (id) { sel = id; renderResults(); } };
 
-  applyLang();
   if (!hasData() && !LM.load(KEY)) loadExample(); else render();
 })();
