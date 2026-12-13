@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tumor Growth Tracker — Caliper Volume, Randomization, TGI &amp; Endpoints | labmate.tools</title>
+<meta name="description" content="Free subcutaneous tumor growth tracker for xenograft and syngeneic mouse studies. Type caliper length, width and body weight by ear tag on your phone in the animal room, even offline; get tumor volume (L × W² / 2), groups randomized and balanced on volume, growth curves, TGI and T/C, endpoint alerts at 1,500 mm³ or 20% weight loss, and the day each tumor is predicted to reach the endpoint.">
+<link rel="canonical" href="https://labmate.tools/tools/tumor-growth/">
+<!-- seo:start -->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="labmate.tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tumor Growth Study Tracker — free, in your browser | labmate.tools">
+<meta property="og:description" content="Caliper readings on your phone, offline: tumor volume, randomization balanced on volume, growth curves, TGI and T/C, endpoint alerts and the predicted endpoint day for every mouse.">
+<meta property="og:url" content="https://labmate.tools/tools/tumor-growth/">
+<meta property="og:image" content="https://labmate.tools/assets/og/tumor-growth.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tumor Growth Study Tracker — labmate.tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tumor Growth Study Tracker — free, in your browser | labmate.tools">
+<meta name="twitter:description" content="Caliper readings on your phone, offline: tumor volume, randomization balanced on volume, growth curves, TGI and T/C, endpoint alerts and the predicted endpoint day for every mouse.">
+<meta name="twitter:image" content="https://labmate.tools/assets/og/tumor-growth.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://labmate.tools/tools/tumor-growth/#app","name":"Tumor Growth Study Tracker","url":"https://labmate.tools/tools/tumor-growth/","description":"Free subcutaneous tumor growth tracker for xenograft and syngeneic mouse studies. Type caliper length, width and body weight by ear tag on your phone in the animal room, even offline; get tumor volume (L × W² / 2), groups randomized and balanced on volume, growth curves, TGI and T/C, endpoint alerts at 1,500 mm³ or 20% weight loss, and the day each tumor is predicted to reach the endpoint.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Laboratory calculator","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Phone-first entry of caliper length, width (and height) and body weight by ear tag, with large inputs and the numeric keypad","Works offline in the animal facility; every entry saved on the device as you type","Tumor volume by L × W² / 2, π/6 × L × W² or π/6 × L × W × H","Endpoint alerts for tumor volume, longest diameter, body weight loss and ulceration, with adjustable limits","Predicted day each tumor reaches the volume endpoint from a log-linear growth fit, and tumor doubling time","Randomization into groups balanced on tumor volume (and body weight) with a reproducible seed","Group growth curves (mean ± SEM or SD, relative tumor volume, body weight change) and spider plots per animal","TGI %, T/C % and T/C on relative tumor volume with Welch t-tests and Holm correction","Time to endpoint by Kaplan–Meier with log-rank tests","Phone ⇄ computer transfer by QR code (no internet) or .json / CSV file, merged with the newest edit winning","CSV, SVG and PNG exports and a methods paragraph"],"audience":{"@type":"Audience","audienceType":"Researchers and technicians running subcutaneous xenograft and syngeneic tumor studies in mice"},"image":"https://labmate.tools/assets/og/tumor-growth.png","inLanguage":"en","publisher":{"@id":"https://labmate.tools/#org"},"isPartOf":{"@id":"https://labmate.tools/#website"},"dateModified":"2026-12-13"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Animals","item":"https://labmate.tools/#animals"},{"@type":"ListItem","position":3,"name":"Tumor Growth Study Tracker","item":"https://labmate.tools/tools/tumor-growth/"}]},{"@type":"FAQPage","@id":"https://labmate.tools/tools/tumor-growth/#faq","mainEntity":[{"@type":"Question","name":"How do I calculate tumor volume from caliper measurements?","acceptedAnswer":{"@type":"Answer","text":"Measure the longest diameter (L) and the diameter at right angles to it (W) in millimetres, then V = L × W² / 2 in mm³. A tumor of 12.4 × 9.1 mm is 12.4 × 9.1² / 2 = 513 mm³. The page also offers π/6 × L × W² and, if you measure height, π/6 × L × W × H. Whichever diameter you type first, the longer one is used as L."}},{"@type":"Question","name":"How is tumor growth inhibition (TGI) calculated?","acceptedAnswer":{"@type":"Answer","text":"TGI (%) = (1 − ΔT / ΔC) × 100, where ΔT and ΔC are the change in mean tumor volume of the treated and control groups from Day 0 to the day you compare. If control tumors grew from 147 to 1,695 mm³ and treated ones from 147 to 348 mm³, TGI = (1 − 201 / 1,548) × 100 = 87%. The page also gives T/C % (treated mean ÷ control mean), T/C on relative tumor volume, and a Welch t-test against control with Holm correction."}},{"@type":"Question","name":"Does it work in the animal facility without internet?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open the page once with signal and it keeps a copy of itself on the phone; after that it opens and saves with no connection. Every entry is stored in the phone's browser as you type. Adding the page to the home screen makes it open like an app."}},{"@type":"Question","name":"How do I get the data from my phone to my computer?","acceptedAnswer":{"@type":"Answer","text":"Two ways, neither needs an account or a server. Show a QR code on one device and scan it with the other's camera under SYNC: larger studies are split into a few codes that cycle by themselves, and it works with no internet. Or save the study as a .json file and send it by AirDrop, email or a messaging app, then open it on the other device. Either way the two copies are merged: for each animal and each measurement (ear tag + date) the most recent edit wins."}},{"@type":"Question","name":"How does the randomization balance the groups?","acceptedAnswer":{"@type":"Answer","text":"Eligible animals (within the volume range you set) are sorted by tumor volume, cut into blocks of as many animals as there are groups, and shuffled within each block. The page tries 2,000 such allocations and keeps the one whose group means and SDs are closest to each other (and body weights too, if ticked). If there are more eligible animals than places, the ones furthest from the median are left out. The seed is shown so the allocation can be reproduced."}},{"@type":"Question","name":"How is the date a tumor reaches the endpoint predicted?","acceptedAnswer":{"@type":"Answer","text":"From the last four volumes of that animal, ln V is fitted against day (exponential growth). Days left = ln(endpoint ÷ last volume) ÷ slope. An animal predicted to reach the endpoint within 7 days turns amber on the RECORD screen and in the watch list. Both numbers are adjustable. Treat it as a planning aid: growth often slows as tumors get large."}},{"@type":"Question","name":"What happens to the curves when control mice reach the endpoint?","acceptedAnswer":{"@type":"Answer","text":"The group mean drops when the biggest tumors leave the study, so a curve that keeps going would understate control growth. Each group curve stops once fewer than 50% of its animals are measured, and the TGI day defaults to the last day the control group still has at least half its animals. Time to endpoint (Kaplan–Meier) uses every animal throughout."}}]},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://labmate.tools/contact/","availableLanguage":"en"},"sameAs":["https://www.linkedin.com/company/labmate-tools/"],"description":"Independent, vendor-neutral maker of free browser-based calculators and bench tools for life science labs."},{"@type":"WebSite","@id":"https://labmate.tools/#website","name":"labmate.tools","alternateName":["The Lab Toolbox","labmatetools.com"],"url":"https://labmate.tools/","description":"Free in-browser calculators and bench tools for life science labs.","publisher":{"@id":"https://labmate.tools/#org"},"inLanguage":"en"}]}
+</script>
+<!-- seo:end -->
+<meta name="theme-color" content="#F2EDDF">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/calc.css?v=3">
+<link rel="stylesheet" href="../../assets/more.css?v=3">
+<link rel="stylesheet" href="tumor.css?v=1">
+<link rel="stylesheet" href="../../assets/tour.css?v=1">
+</head>
+<body>
+
+<header class="lm-top">
+  <a class="lm-brand" href="../../" aria-label="labmate.tools home">
+    <svg width="24" height="28" viewBox="0 0 26 30" aria-hidden="true"><rect x="5" y="1.5" width="10" height="3" fill="#17403D"/><path d="M6.5 4.5 V22 a3.5 3.5 0 0 0 7 0 V4.5" fill="none" stroke="#17403D" stroke-width="1.8"/><path d="M7.4 14 H12.6 V22 a2.6 2.6 0 0 1 -5.2 0 Z" fill="#2E9E5B"/><circle cx="20" cy="22" r="5.5" fill="#2E9E5B"/><path d="M17.4 22.1 l1.8 1.8 l3.4 -3.6" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></svg>
+    <span class="lm-word">labmate<i></i>tools</span>
+  </a>
+  <span class="lm-crumb">/ 9.3 TUMOR GROWTH</span>
+  <span class="lm-spacer"></span>
+  <span class="tg-off" id="offline" role="status"></span>
+  <a class="lm-link" href="../../#animals">ALL TOOLS</a>
+</header>
+
+<main class="lm-page">
+  <div class="lm-head">
+    <figure class="lm-fig" aria-hidden="true">
+      <figcaption>FIG. 9.3</figcaption>
+      <svg width="140" height="64" viewBox="0 0 140 64">
+        <path d="M8 56 H132 M8 56 V6" stroke="#1B2224" stroke-width="1.2" fill="none"/>
+        <path d="M8 6 H132" stroke="#A3341F" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <path d="M12 52 C40 48 60 40 80 26 S110 8 122 4" fill="none" stroke="#257de0" stroke-width="2"/>
+        <path d="M12 52 C40 50 70 46 96 42 S120 38 128 37" fill="none" stroke="#f47230" stroke-width="2"/>
+        <g fill="#FAF7EE" stroke="#1B2224" stroke-width="1.1"><circle cx="40" cy="47" r="2.6"/><circle cx="80" cy="26" r="2.6"/><circle cx="40" cy="50" r="2.6"/><circle cx="96" cy="42" r="2.6"/></g>
+        <text x="92" y="18" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1F7A45">TGI</text>
+      </svg>
+    </figure>
+    <div>
+      <h1>Tumor Growth Study Tracker</h1>
+      <p class="lm-lede">Type caliper length, width and body weight by ear tag on your phone, at the cage, even with no signal. Get tumor volume, groups balanced on volume, growth curves, TGI, endpoint alerts and the day each tumor should reach the endpoint. Data stays on your device; move it between phone and computer with a file or a QR code.</p>
+    </div>
+  </div>
+
+  <div class="tg-studybar" id="studyBar">
+    <label class="tg-study"><span class="presets-k">STUDY</span><select id="study" class="ds-sel"></select></label>
+    <button type="button" class="lm-link" id="newStudy">+ NEW STUDY</button>
+    <button type="button" class="lm-link" id="example">LOAD EXAMPLE</button>
+    <button type="button" class="lm-link" id="delStudy">DELETE STUDY</button>
+  </div>
+  <div class="pp-example" id="exampleNote" hidden>This is the example study: 40 mice, four groups, Day 21 of treatment. Press <b>+ NEW STUDY</b> to start your own. The example stays in the STUDY list until you delete it.</div>
+
+  <nav class="tg-tabs" id="tabs" data-shot-static aria-label="Sections">
+    <button type="button" data-tab="record" aria-pressed="true">RECORD</button>
+    <button type="button" data-tab="animals" aria-pressed="false">ANIMALS</button>
+    <button type="button" data-tab="randomize" aria-pressed="false">RANDOMIZE</button>
+    <button type="button" data-tab="results" aria-pressed="false">RESULTS</button>
+    <button type="button" data-tab="sync" aria-pressed="false">SYNC</button>
+  </nav>
+
+  <!-- ============================================================ RECORD -->
+  <section class="tg-pane" data-pane="record" id="paneRecord">
+    <h2 class="lm-bar"><span>RECORD</span> <small id="recSum"></small></h2>
+    <div class="lm-sheet tg-rec">
+      <div class="tg-recdate">
+        <label><span class="presets-k">DATE</span><input type="date" class="pp-in" id="recDate"></label>
+        <span class="tg-day" id="recDay"></span>
+      </div>
+      <div class="tg-pick">
+        <button type="button" class="tg-arrow" id="prev" aria-label="Previous animal">◀</button>
+        <select id="recTag" class="tg-tagsel" aria-label="Animal"></select>
+        <button type="button" class="tg-arrow" id="next" aria-label="Next animal">▶</button>
+      </div>
+      <p class="tg-info" id="recInfo"></p>
+      <div class="tg-inputs" id="recInputs">
+        <label><span class="presets-k">LENGTH</span><span class="tg-num"><input type="text" id="inL" inputmode="decimal" enterkeyhint="next" autocomplete="off"><i>mm</i></span></label>
+        <label><span class="presets-k">WIDTH</span><span class="tg-num"><input type="text" id="inW" inputmode="decimal" enterkeyhint="next" autocomplete="off"><i>mm</i></span></label>
+        <label id="hWrap" hidden><span class="presets-k">HEIGHT</span><span class="tg-num"><input type="text" id="inH" inputmode="decimal" enterkeyhint="next" autocomplete="off"><i>mm</i></span></label>
+        <label><span class="presets-k">BODY WEIGHT</span><span class="tg-num"><input type="text" id="inBW" inputmode="decimal" enterkeyhint="next" autocomplete="off"><i>g</i></span></label>
+      </div>
+      <div class="tg-checks">
+        <label class="tg-check"><input type="checkbox" id="inZero"> No palpable tumor</label>
+        <label class="tg-check"><input type="checkbox" id="inUlcer"> Ulcerated</label>
+      </div>
+      <label class="tg-note"><span class="presets-k">NOTE</span><input type="text" class="pp-in" id="inNote" autocomplete="off" enterkeyhint="done"></label>
+      <div class="tg-out" id="recOut" aria-live="polite"></div>
+      <div class="tg-endrow" id="endRow"></div>
+      <div class="tg-savebar" data-shot-static>
+        <button type="button" class="btn tg-big" id="saveNext">NEXT ANIMAL ▶</button>
+        <span class="tg-saved" id="saved" role="status"></span>
+      </div>
+    </div>
+
+    <h2 class="lm-bar"><span>THIS DAY</span> <small>TAP A ROW TO EDIT IT</small></h2>
+    <div class="lm-sheet">
+      <div class="mm-wrap"><table class="pp-table tg-day-table" id="dayTable"></table></div>
+      <div class="tg-quickadd">
+        <label><span class="presets-k">ADD AN ANIMAL</span><input type="text" class="pp-in" id="quickTag" placeholder="ear tag" autocomplete="off"></label>
+        <button type="button" class="lm-link" id="quickAdd">+ ADD</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ ANIMALS -->
+  <section class="tg-pane" data-pane="animals" id="paneAnimals" hidden>
+    <h2 class="lm-bar"><span>STUDY</span> <small>NAME · MODEL · DAY 0 · FORMULA</small></h2>
+    <div class="lm-sheet">
+      <div class="tg-form">
+        <label><span class="presets-k">STUDY NAME</span><input type="text" class="pp-in" id="stName"></label>
+        <label class="tg-wide"><span class="presets-k">MODEL (CELL LINE, CELLS, SITE, STRAIN)</span><input type="text" class="pp-in" id="stModel"></label>
+        <label><span class="presets-k">IMPLANTED ON</span><input type="date" class="pp-in" id="stImplant"></label>
+        <label><span class="presets-k">DAY 0 (FIRST TREATMENT)</span><input type="date" class="pp-in" id="stD0"></label>
+      </div>
+      <div class="dt-opt tg-formula"><span class="presets-k" id="formulaLabel">TUMOR VOLUME</span>
+        <div class="lm-seg" role="group" aria-labelledby="formulaLabel" id="formulaSeg"></div></div>
+      <p class="cs-hint pp-hint">Days are counted from Day 0. Leave it empty until you randomize; RANDOMIZE can set it for you.</p>
+    </div>
+
+    <h2 class="lm-bar"><span>GROUPS</span> <small id="groupSum"></small></h2>
+    <div class="lm-sheet">
+      <div class="mm-wrap"><table class="pp-table" id="groupTable"></table></div>
+      <div class="tg-foot"><button type="button" class="lm-link" id="groupAdd">+ GROUP</button><span class="cs-hint">The control group is the reference for TGI, T/C and the tests.</span></div>
+    </div>
+
+    <h2 class="lm-bar"><span>ANIMALS</span> <small id="animalSum"></small></h2>
+    <div class="lm-sheet">
+      <div class="tg-addrange">
+        <label><span class="presets-k">PREFIX</span><input type="text" class="pp-in" id="rgPrefix" value="M"></label>
+        <label><span class="presets-k">FROM</span><input type="text" class="pp-in" id="rgFrom" inputmode="numeric" value="1"></label>
+        <label><span class="presets-k">TO</span><input type="text" class="pp-in" id="rgTo" inputmode="numeric" value="40"></label>
+        <label><span class="presets-k">PER CAGE</span><input type="text" class="pp-in" id="rgCage" inputmode="numeric" value="5"></label>
+        <button type="button" class="btn" id="rgAdd">ADD ANIMALS</button>
+      </div>
+      <details class="tg-paste"><summary>Paste a list instead</summary>
+        <p class="cs-hint">One animal per line: <b>tag, cage, sex, group</b> (only the tag is needed). Columns from Excel work.</p>
+        <textarea id="pasteList" rows="5" spellcheck="false" placeholder="M01	C1	F&#10;M02	C1	F"></textarea>
+        <button type="button" class="lm-link" id="pasteAdd">ADD THESE</button>
+      </details>
+      <div class="mm-wrap"><table class="pp-table tg-animal-table" id="animalTable"></table></div>
+    </div>
+
+    <h2 class="lm-bar"><span>ENDPOINTS</span> <small>FROM YOUR APPROVED PROTOCOL</small></h2>
+    <div class="lm-sheet">
+      <div class="tg-form tg-th" id="thForm">
+        <label><span class="presets-k">TUMOR VOLUME ENDPOINT</span><span class="ds-unit-in"><input type="text" class="pp-in" id="th_volMax" inputmode="decimal"> mm³</span></label>
+        <label><span class="presets-k">AMBER FROM</span><span class="ds-unit-in"><input type="text" class="pp-in" id="th_volWarn" inputmode="decimal"> % of it</span></label>
+        <label><span class="presets-k">LONGEST DIAMETER</span><span class="ds-unit-in"><input type="text" class="pp-in" id="th_diamMax" inputmode="decimal"> mm (0 = off)</span></label>
+        <label><span class="presets-k">WEIGHT LOSS ENDPOINT</span><span class="ds-unit-in"><input type="text" class="pp-in" id="th_wtLoss" inputmode="decimal"> %</span></label>
+        <label><span class="presets-k">AMBER FROM</span><span class="ds-unit-in"><input type="text" class="pp-in" id="th_wtWarn" inputmode="decimal"> % loss</span></label>
+        <div class="dt-opt"><span class="presets-k" id="wtRefLabel">WEIGHT LOSS FROM</span><div class="lm-seg" role="group" aria-labelledby="wtRefLabel" id="wtRefSeg"></div></div>
+        <label><span class="presets-k">PREDICT FROM THE LAST</span><span class="ds-unit-in"><input type="text" class="pp-in" id="th_predN" inputmode="numeric"> measurements</span></label>
+        <label><span class="presets-k">WARN WHEN PREDICTED WITHIN</span><span class="ds-unit-in"><input type="text" class="pp-in" id="th_predDays" inputmode="numeric"> days</span></label>
+        <label><span class="presets-k">GROUP CURVE STOPS BELOW</span><span class="ds-unit-in"><input type="text" class="pp-in" id="th_minFrac" inputmode="numeric"> % of animals</span></label>
+      </div>
+      <p class="cs-hint pp-hint">Defaults: 1,500 mm³, 20 mm, 20% weight loss. Limits differ between institutions and studies: set the ones in your approved protocol. Ulceration is flagged amber; your protocol says what to do.</p>
+      <div class="bp-reset"><span id="thChanged"></span><button type="button" class="lm-link" id="thReset">RESET TO DEFAULTS</button></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ RANDOMIZE -->
+  <section class="tg-pane" data-pane="randomize" id="paneRandomize" hidden>
+    <h2 class="lm-bar"><span>RANDOMIZE</span> <small>BALANCED ON TUMOR VOLUME</small></h2>
+    <div class="lm-sheet">
+      <div class="tg-form">
+        <label><span class="presets-k">MEASUREMENTS FROM</span><select id="rzDate" class="ds-sel"></select></label>
+        <label><span class="presets-k">ELIGIBLE VOLUME</span><span class="ds-unit-in"><input type="text" class="pp-in" id="rzMin" inputmode="decimal" aria-label="Smallest eligible volume"> – <input type="text" class="pp-in" id="rzMax" inputmode="decimal" aria-label="Largest eligible volume"> mm³</span></label>
+        <label><span class="presets-k">SEED</span><span class="ds-unit-in"><input type="text" class="pp-in" id="rzSeed" inputmode="numeric"> <button type="button" class="lm-link" id="rzNewSeed">NEW</button></span></label>
+      </div>
+      <div class="tg-strip" id="rzStrip"></div>
+      <div class="mm-wrap"><table class="pp-table" id="rzGroups"></table></div>
+      <div class="tg-foot" id="rzQuick"></div>
+      <label class="tg-check"><input type="checkbox" id="rzBw" checked> Balance body weight too</label>
+      <div class="ans-actions"><button type="button" class="btn" id="rzGo">RANDOMIZE</button><span class="cs-hint" id="rzMsg"></span></div>
+      <div id="rzOut"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ RESULTS -->
+  <section class="tg-pane" data-pane="results" id="paneResults" hidden>
+    <h2 class="lm-bar"><span>GROWTH CURVES</span> <small id="curveSum"></small></h2>
+    <div class="lm-sheet">
+      <div class="tg-controls">
+        <div class="dt-opt"><span class="presets-k" id="metricLabel">SHOW</span><div class="lm-seg" role="group" aria-labelledby="metricLabel" id="metricSeg"></div></div>
+        <div class="dt-opt"><span class="presets-k" id="viewLabel">AS</span><div class="lm-seg" role="group" aria-labelledby="viewLabel" id="viewSeg"></div></div>
+        <div class="dt-opt"><span class="presets-k" id="errLabel">ERROR BARS</span><div class="lm-seg" role="group" aria-labelledby="errLabel" id="errSeg"></div></div>
+        <label class="tg-check"><input type="checkbox" id="logY"> Log scale</label>
+      </div>
+      <div class="tg-legend" id="legend"></div>
+      <div class="tg-chart" id="chart"></div>
+      <p class="cs-hint pp-hint" id="chartNote"></p>
+      <div class="ans-actions">
+        <button type="button" class="lm-link" id="svgOut">CHART SVG</button>
+        <button type="button" class="lm-link" id="pngOut">CHART PNG</button>
+        <button type="button" class="lm-link" id="csvLong">CSV (ONE ROW PER MEASUREMENT)</button>
+        <button type="button" class="lm-link" id="csvWide">CSV (ONE ROW PER ANIMAL)</button>
+      </div>
+    </div>
+
+    <h2 class="lm-bar"><span>TGI &amp; T/C</span> <small id="tgiSum"></small></h2>
+    <div class="lm-sheet">
+      <label class="dt-opt tg-tgiday"><span class="presets-k">ON STUDY DAY</span><select id="tgiDay" class="ds-sel"></select></label>
+      <div class="mm-wrap"><table class="pp-table" id="tgiTable"></table></div>
+      <p class="cs-hint pp-hint" id="tgiNote"></p>
+    </div>
+
+    <h2 class="lm-bar"><span>WATCH LIST</span> <small>ENDPOINTS NOW AND COMING UP</small></h2>
+    <div class="lm-sheet">
+      <div class="mm-wrap"><table class="pp-table" id="watchTable"></table></div>
+    </div>
+
+    <h2 class="lm-bar"><span>TIME TO ENDPOINT</span> <small>KAPLAN–MEIER</small></h2>
+    <div class="lm-sheet">
+      <div class="tg-chart" id="kmChart"></div>
+      <div class="mm-wrap"><table class="pp-table" id="kmTable"></table></div>
+      <p class="cs-hint pp-hint">An event is a measurement at or over the volume or diameter endpoint, or an animal ended at an endpoint or found dead. Animals still on study, or excluded, are censored at their last measurement. Log-rank test against the control group.</p>
+    </div>
+
+    <h2 class="lm-bar"><span>METHODS</span> <small>FOR YOUR NOTEBOOK OR PAPER</small></h2>
+    <div class="lm-sheet">
+      <p class="tg-methods" id="methods"></p>
+      <div class="ans-actions"><button type="button" class="btn" id="copyMethods">COPY</button><span class="btn-copied" id="copied" role="status"></span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ SYNC -->
+  <section class="tg-pane" data-pane="sync" id="paneSync" hidden>
+    <h2 class="lm-bar"><span>QR CODE</span> <small>PHONE ⇄ COMPUTER, NO INTERNET NEEDED</small></h2>
+    <div class="lm-sheet">
+      <div class="tg-qr2">
+        <div>
+          <h3 class="tg-h3">Send from this device</h3>
+          <div class="dt-opt"><span class="presets-k" id="scopeLabel">WHAT TO SEND</span><div class="lm-seg" role="group" aria-labelledby="scopeLabel" id="scopeSeg"></div></div>
+          <div class="ans-actions"><button type="button" class="btn" id="qrShow">SHOW QR CODE</button></div>
+          <div class="tg-qrbox" id="qrBox" hidden>
+            <div id="qrImg" class="tg-qrimg"></div>
+            <div class="tg-qrbar"><span id="qrPart"></span><button type="button" class="lm-link" id="qrPause">PAUSE</button><button type="button" class="lm-link" id="qrStop">CLOSE</button></div>
+          </div>
+        </div>
+        <div>
+          <h3 class="tg-h3">Receive on this device</h3>
+          <p class="cs-hint">Open this page on the other device, choose SHOW QR CODE there, and point this camera at it. Several codes cycle by themselves; keep the camera on them until every part is in.</p>
+          <div class="ans-actions"><button type="button" class="btn" id="qrScan">SCAN WITH CAMERA</button><label class="lm-link ds-open"><input type="file" id="qrPhoto" accept="image/*"> READ A PHOTO</label></div>
+          <div class="tg-scan" id="scanBox" hidden>
+            <video id="qrVideo" playsinline muted></video>
+            <div class="tg-qrbar"><span id="scanProg"></span><button type="button" class="lm-link" id="scanStop">STOP</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="lm-bar"><span>FILE</span> <small>JSON · CSV · AIRDROP, EMAIL, MESSAGING</small></h2>
+    <div class="lm-sheet">
+      <div class="ans-actions">
+        <button type="button" class="btn" id="saveJson">SAVE STUDY (.json)</button>
+        <button type="button" class="lm-link" id="saveCsv">CSV</button>
+        <label class="lm-link ds-open"><input type="file" id="fileIn" accept=".json,.csv,.tsv,.txt,application/json,text/csv"> OPEN FILE (.json OR .csv)</label>
+      </div>
+      <p class="cs-hint pp-hint">The .json file is the whole study. Opening one, or a CSV with tag, date, length, width and weight columns, merges it into this device's copy: for each animal and each measurement (ear tag + date) the most recent edit is kept. CSV rows without a modified time count as edited now.</p>
+    </div>
+
+    <div id="mergeBox" class="tg-merge" hidden></div>
+  </section>
+
+  <section class="lm-about">
+    <div class="lm-sec">ABOUT THIS TOOL</div>
+    <div class="lm-cols">
+      <div>
+        <h2>How to use</h2>
+        <ol class="lm-num">
+          <li><b>ANIMALS</b>: name the study, add the animals (M1–M40, or paste a list) and the groups, and set the endpoints from your protocol.</li>
+          <li><b>RECORD</b> on your phone at the cage: pick the ear tag, type length, width and weight; the volume, change since last time and any endpoint alert appear at once. <kbd>NEXT ANIMAL</kbd> moves on. Every keystroke is saved on the phone; no signal needed.</li>
+          <li>When tumors are ready, <b>RANDOMIZE</b> on that day's volumes. Groups come out with matched mean and spread; <kbd>APPLY</kbd> assigns them and sets Day 0.</li>
+          <li>Back at your desk, send the data over by <b>SYNC</b>: a QR code from the phone to the computer's camera, or a .json file by AirDrop, email or a messaging app.</li>
+          <li><b>RESULTS</b>: growth curves by group or by animal, TGI and T/C with tests, the watch list with predicted endpoint dates, and time to endpoint. Export CSV, the chart and a methods paragraph.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>The formulas</h2>
+        <div class="formula">
+          <span class="eq">V = L × W² / 2</span>
+          <span class="eq">TGI (%) = (1 − ΔT / ΔC) × 100</span>
+          <span class="eq">T/C (%) = T<sub>d</sub> / C<sub>d</sub> × 100</span>
+          <table>
+            <tr><td>L, W</td><td>longest and shortest diameter (mm); whichever you type first, the longer counts as L</td></tr>
+            <tr><td>ΔT, ΔC</td><td>mean volume on day d minus the mean on Day 0, treated and control</td></tr>
+            <tr><td>T<sub>d</sub>, C<sub>d</sub></td><td>mean volume of treated and control on day d</td></tr>
+          </table>
+          <p>Predicted endpoint: ln V is fitted against day over the last 4 measurements; days left = ln(V<sub>max</sub> / V<sub>last</sub>) / slope. Doubling time = ln 2 / slope.</p>
+        </div>
+        <p class="example"><b>Example.</b> L = 12.4 mm, W = 9.1 mm: V = 12.4 × 9.1² / 2 = 513 mm³. Control grew from 147 to 1,695 mm³ by day 21 and the treated group from 147 to 348 mm³: TGI = (1 − 201 / 1,548) × 100 = 87%, T/C = 348 / 1,695 = 21%.</p>
+        <h2>Good to know</h2>
+        <ol class="lm-num">
+          <li>Free. Nothing is uploaded: the study lives in this browser on this device. Save the .json now and then as a backup.</li>
+          <li>Works offline after one visit with signal: the page keeps a copy of itself on your phone. Add it to your home screen to open it like an app.</li>
+          <li>A planning and record aid, not a protocol: the endpoints that apply are the ones in your approved protocol.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+<!-- ref:start -->
+<section class="lm-ref" id="reference" aria-label="Reference">
+  <div class="lm-more-k">REFERENCE · TUMOR MEASUREMENT</div>
+  <h2>Volume formulas</h2>
+  <div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Formula</th><th scope="col">When it is used</th><th scope="col">513 mm³ example (L 12.4, W 9.1)</th></tr></thead><tbody>
+    <tr><th scope="row">L × W² / 2</th><td>The most common caliper formula for subcutaneous tumors (modified ellipsoid; Euhus et al. 1986, Tomayko &amp; Reynolds 1989).</td><td>513 mm³</td></tr>
+    <tr><th scope="row">π/6 × L × W²</th><td>Ellipsoid with height taken equal to width. About 5% larger than L × W² / 2.</td><td>538 mm³</td></tr>
+    <tr><th scope="row">π/6 × L × W × H</th><td>When height (depth) is measured too, e.g. with calipers on a lifted tumor or by ultrasound.</td><td>needs H</td></tr>
+  </tbody></table></div>
+  <p>Caliper volumes overestimate small tumors and vary between people: the same person should measure a study when possible, and reading to 0.1 mm matters more for small tumors. Tomayko MM, Reynolds CP. Cancer Chemother Pharmacol 1989;24:148–154. Euhus DM et al. J Surg Oncol 1986;31:229–234.</p>
+  <h2>Endpoints</h2>
+  <p>Limits are set by your institution and protocol. Many US IACUC tumor policies end a mouse at 20 mm in any dimension (or a volume near 2,000 mm³), at 20% body weight loss, or at ulceration that does not heal. UK guidelines (Workman et al., Br J Cancer 2010;102:1555–1577) recommend smaller tumors for most therapeutic studies. Body weight includes the tumor: a 1.5 g tumor hides 1.5 g of weight loss.</p>
+  <h2>Efficacy measures</h2>
+  <div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Measure</th><th scope="col">How</th><th scope="col">Reading it</th></tr></thead><tbody>
+    <tr><th scope="row">TGI %</th><td>(1 − ΔT/ΔC) × 100 on group mean volumes</td><td>100% = no growth; over 100% = regression</td></tr>
+    <tr><th scope="row">T/C %</th><td>mean treated ÷ mean control × 100 on one day</td><td>NCI convention: T/C ≤ 42% counts as activity</td></tr>
+    <tr><th scope="row">RTV</th><td>each animal's volume ÷ its Day 0 volume</td><td>T/C on mean RTV corrects for start size</td></tr>
+    <tr><th scope="row">Time to endpoint</th><td>Kaplan–Meier, log-rank</td><td>uses every animal, also after some are euthanized</td></tr>
+  </tbody></table></div>
+  <p>Group means drop when the largest tumors leave at their endpoint, which flattens the control curve. The page stops a group curve once fewer than half of its animals are measured (adjustable under ENDPOINTS), and picks the TGI day the same way.</p>
+  <p class="lm-upd">LAST UPDATED <time datetime="2026-12-13">13 DECEMBER 2026</time> · <a href="../../about/#sources">HOW VALUES ARE CHECKED</a> · <a href="../../about/">ABOUT LABMATE.TOOLS</a></p>
+</section>
+<!-- ref:end -->
+<!-- more:start -->
+<section class="lm-more" aria-label="Questions and related tools">
+  <div class="lm-more-grid">
+    <div class="lm-faq" id="faq">
+      <div class="lm-more-k">QUESTIONS · TUMOR GROWTH</div>
+      <h2>Frequently asked</h2>
+      <details open><summary>How do I calculate tumor volume from caliper measurements?</summary><p>Measure the longest diameter (L) and the diameter at right angles to it (W) in millimetres, then V = L × W² / 2 in mm³. A tumor of 12.4 × 9.1 mm is 12.4 × 9.1² / 2 = 513 mm³. The page also offers π/6 × L × W² and, if you measure height, π/6 × L × W × H. Whichever diameter you type first, the longer one is used as L.</p></details>
+      <details><summary>How is tumor growth inhibition (TGI) calculated?</summary><p>TGI (%) = (1 − ΔT / ΔC) × 100, where ΔT and ΔC are the change in mean tumor volume of the treated and control groups from Day 0 to the day you compare. If control tumors grew from 147 to 1,695 mm³ and treated ones from 147 to 348 mm³, TGI = (1 − 201 / 1,548) × 100 = 87%. The page also gives T/C % (treated mean ÷ control mean), T/C on relative tumor volume, and a Welch t-test against control with Holm correction.</p></details>
+      <details><summary>Does it work in the animal facility without internet?</summary><p>Yes. Open the page once with signal and it keeps a copy of itself on the phone; after that it opens and saves with no connection. Every entry is stored in the phone's browser as you type. Adding the page to the home screen makes it open like an app.</p></details>
+      <details><summary>How do I get the data from my phone to my computer?</summary><p>Two ways, neither needs an account or a server. Show a QR code on one device and scan it with the other's camera under SYNC: larger studies are split into a few codes that cycle by themselves, and it works with no internet. Or save the study as a .json file and send it by AirDrop, email or a messaging app, then open it on the other device. Either way the two copies are merged: for each animal and each measurement (ear tag + date) the most recent edit wins.</p></details>
+      <details><summary>How does the randomization balance the groups?</summary><p>Eligible animals (within the volume range you set) are sorted by tumor volume, cut into blocks of as many animals as there are groups, and shuffled within each block. The page tries 2,000 such allocations and keeps the one whose group means and SDs are closest to each other (and body weights too, if ticked). If there are more eligible animals than places, the ones furthest from the median are left out. The seed is shown so the allocation can be reproduced.</p></details>
+      <details><summary>How is the date a tumor reaches the endpoint predicted?</summary><p>From the last four volumes of that animal, ln V is fitted against day (exponential growth). Days left = ln(endpoint ÷ last volume) ÷ slope. An animal predicted to reach the endpoint within 7 days turns amber on the RECORD screen and in the watch list. Both numbers are adjustable. Treat it as a planning aid: growth often slows as tumors get large.</p></details>
+      <details><summary>What happens to the curves when control mice reach the endpoint?</summary><p>The group mean drops when the biggest tumors leave the study, so a curve that keeps going would understate control growth. Each group curve stops once fewer than 50% of its animals are measured, and the TGI day defaults to the last day the control group still has at least half its animals. Time to endpoint (Kaplan–Meier) uses every animal throughout.</p></details>
+    </div>
+    <nav class="lm-rel" aria-label="Related tools">
+      <div class="lm-more-k">SEE ALSO</div>
+      <h2>Related tools</h2>
+      <ul>
+        <li><a href="../dosing/"><span class="n">9.1</span><span class="t">Dosing Sheet</span><span class="d">Today's body weights to dose volumes for every mouse, with the recipe and a sheet to print.</span></a></li>
+        <li><a href="../breeding-planner/"><span class="n">9.2</span><span class="t">Breeding &amp; Cohort Planner</span><span class="d">How many breeding cages for the mice your study needs, and when to pair them.</span></a></li>
+        <li><a href="../ic50/"><span class="n">5.7</span><span class="t">Dose-Response &amp; IC50</span><span class="d">In vitro potency before you go in vivo: IC50 with confidence intervals.</span></a></li>
+        <li><a href="../protocol-timeline/"><span class="n">10.1</span><span class="t">Protocol Timeline Planner</span><span class="d">Plan the day: protocols, groups and buffers on one timeline, with alarms.</span></a></li>
+      </ul>
+      <a class="all" href="../../#animals">ALL 32 TOOLS →</a>
+      <a class="all" href="../../contact/?topic=tumor-growth">QUESTION OR PROBLEM? CONTACT US →</a>
+    </nav>
+  </div>
+</section>
+<!-- more:end -->
+</main>
+
+<footer class="lm-foot lm-foot-in">
+  <span>LABMATE.TOOLS · VOL. 1</span>
+  <span><a href="../../">INDEX</a> · <a href="../dosing/">DOSING</a> · <a href="../../contact/?topic=tumor-growth">CONTACT</a> · <a href="../../privacy/">PRIVACY</a> · <a href="https://unjamkit.com">UNJAMKIT</a></span>
+  <span>P. 9.3</span>
+</footer>
+
+<script src="../../assets/calc-core.js?v=1"></script>
+<script src="vendor/qrcode.min.js?v=1"></script>
+<script src="vendor/jsqr.min.js?v=1" defer></script>
+<script src="tumor-core.js?v=1"></script>
+<script src="tumor.js?v=1"></script>
+<script src="../../assets/tour.js?v=3"></script>
+<script src="tutorial.js?v=1"></script>
+</body>
+</html>

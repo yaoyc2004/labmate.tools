@@ -4,6 +4,17 @@ Newest first. One entry per working day; each line says what changed for someone
 
 ## 2026-12-13
 
+### New: Tumor Growth Study Tracker (9.3)
+- **Tumor Growth Study Tracker** in Animals, for subcutaneous xenograft and syngeneic studies. Five tabs: RECORD, ANIMALS, RANDOMIZE, RESULTS and SYNC.
+- **RECORD** is made for a phone at the cage: pick the ear tag, type length, width and body weight in big boxes with the number keypad. Enter moves to the next box, and **NEXT ANIMAL** goes to the next mouse not yet measured that day. Each entry is saved on the phone as you type.
+- Volume appears at once (L × W² / 2; π/6 × L × W² and π/6 × L × W × H can be chosen), with the change since last time and the weight change against baseline. Red when an endpoint is reached (1,500 mm³, 20 mm longest diameter, 20% weight loss by default, all adjustable); amber when close, ulcerated, or predicted to reach the volume endpoint within 7 days. A button marks the mouse as euthanized.
+- **Works offline**: open the page once with signal and it opens and saves with no connection, like the Protocol Timeline Planner.
+- **RANDOMIZE** on one day's volumes: eligible range, group sizes, body weight balance on or off. Block randomization in volume order, best of 2,000 tries, with a seed to reproduce it and an ANOVA check. **APPLY** assigns the groups and sets Day 0.
+- **RESULTS**: group growth curves (mean ± SEM or SD; volume, relative volume or body weight change; log scale) or one line per mouse; TGI %, T/C % and T/C on relative volume with Welch t-tests against control (Holm-corrected); a watch list with each mouse's predicted endpoint date and doubling time; time to endpoint (Kaplan–Meier, log-rank). A group curve stops once fewer than half its mice are measured. Exports: CSV (long or one row per mouse), SVG and PNG chart, and a methods paragraph.
+- **SYNC** between phone and computer without a server: show a QR code on one device and scan it with the other's camera (larger studies cycle through a few codes; no internet needed), or save a .json file and send it by AirDrop, email or a messaging app. CSV files from Excel can be opened too. The copies merge per mouse and measurement (ear tag + date): the newest edit wins.
+- **SHOW ME HOW** tour and a step-by-step PDF guide. Nothing is uploaded.
+- Tested: 18 Node tests (curves, TGI, T/C, Welch and Holm, ANOVA, growth prediction, Kaplan–Meier and log-rank against NumPy/SciPy; randomization, merging, base45 and QR frames, CSV) and 16 headless-browser tests (phone recording, endpoints, randomize and apply, results and exports, file and QR transfer between two devices including a real QR code decoded back, the offline copy, no horizontal scroll at 390 / 834 / 1440 px, no JS errors), plus the guided-tour tests.
+
 ### English only
 - The ELISA (5.5), IC50 (5.7), Scratch Assay (8.3), Sanger Verifier (11.1) and Growth Curve (12.1) pages are now English only: the language switch is gone, and old `?lang=zh` links open the English page. Results, methods paragraphs and exports are unchanged.
 
