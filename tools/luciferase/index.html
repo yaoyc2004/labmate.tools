@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dual-Luciferase Reporter Assay Analyzer — Firefly/Renilla Ratio, Fold Change &amp; Stats | labmate.tools</title>
+<meta name="description" content="Free dual-luciferase reporter assay analysis in your browser: paste or open the Firefly and Renilla plate reads, tap groups, control and mock wells on the plate map, subtract background, get Firefly/Renilla ratios (or a robust regression slope), fold change vs control with technical and biological replicates kept apart, flags for low Renilla, saturation and outlier wells, the right statistical test, a dot plot and a methods paragraph.">
+<link rel="canonical" href="https://labmate.tools/tools/luciferase/">
+<!-- seo:start -->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="labmate.tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dual-Luciferase Reporter Analyzer — free, in your browser | labmate.tools">
+<meta property="og:description" content="Firefly and Renilla plate reads → background-subtracted ratios → fold change vs control per experiment → the right test, a dot plot and flags for low Renilla, saturation and outlier wells.">
+<meta property="og:url" content="https://labmate.tools/tools/luciferase/">
+<meta property="og:image" content="https://labmate.tools/assets/og/luciferase.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dual-Luciferase Reporter Analyzer — labmate.tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dual-Luciferase Reporter Analyzer — free, in your browser | labmate.tools">
+<meta name="twitter:description" content="Firefly and Renilla plate reads → background-subtracted ratios → fold change vs control per experiment → the right test, a dot plot and flags for low Renilla, saturation and outlier wells.">
+<meta name="twitter:image" content="https://labmate.tools/assets/og/luciferase.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://labmate.tools/tools/luciferase/#app","name":"Dual-Luciferase Reporter Analyzer","alternateName":["dual luciferase assay analysis","firefly renilla ratio calculator","luciferase reporter assay calculator","promoter activity fold change"],"url":"https://labmate.tools/tools/luciferase/","description":"Free dual-luciferase reporter assay analysis in your browser: paste or open the Firefly and Renilla plate reads, tap groups, control and mock wells on the plate map, subtract background, get Firefly/Renilla ratios (or a robust regression slope), fold change vs control with technical and biological replicates kept apart, flags for low Renilla, saturation and outlier wells, the right statistical test, a dot plot and a methods paragraph.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Laboratory calculator","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Reads Firefly and Renilla 8×12 blocks from luminometer and plate reader exports (Promega GloMax, BioTek Gen5, SoftMax Pro, Tecan, BMG MARS, Thermo SkanIt, PerkinElmer) or two pasted blocks; several plates at once","Tap-to-paint plate map for groups, the control group and mock-transfected background wells, with common layouts","Per-plate background subtraction from mock wells in both channels","Firefly/Renilla ratio per well; per experiment the mean ratio or a robust errors-in-variables regression slope (Repele & Manu 2019)","Flags for Renilla near background or far below the plate, Firefly near background, saturated or clipped reads, outlier replicate wells and a Renilla signal that changes with treatment","Fold change vs control within each independent experiment; technical wells and biological replicates kept apart","Test chosen for the design: paired or Welch t-test, repeated-measures or Welch ANOVA on log ratios, or Wilcoxon / Mann–Whitney / Friedman / Kruskal–Wallis, with Holm correction","Dot plot of every experiment with geometric mean and 95% CI, SVG and PNG","CSV of results and every well, methods paragraph, re-openable record"],"audience":{"@type":"Audience","audienceType":"Life science researchers running promoter, enhancer, 3′UTR or pathway reporter assays"},"image":"https://labmate.tools/assets/og/luciferase.png","inLanguage":"en","publisher":{"@id":"https://labmate.tools/#org"},"isPartOf":{"@id":"https://labmate.tools/#website"},"dateModified":"2026-12-13"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Cells & Protein","item":"https://labmate.tools/#cells"},{"@type":"ListItem","position":3,"name":"Dual-Luciferase Reporter Analyzer","item":"https://labmate.tools/tools/luciferase/"}]},{"@type":"FAQPage","@id":"https://labmate.tools/tools/luciferase/#faq","mainEntity":[{"@type":"Question","name":"How do I calculate fold change from a dual-luciferase assay?","acceptedAnswer":{"@type":"Answer","text":"Subtract the background (mock-transfected or untransfected wells) from each channel, divide Firefly by Renilla in every well, average the ratio over the technical replicate wells of each condition, then divide by the control condition's ratio from the same experiment. Repeat the experiment on separate days and report the mean of those fold changes (the geometric mean on a log scale) with n = the number of experiments."}},{"@type":"Question","name":"Are triplicate wells n = 3?","acceptedAnswer":{"@type":"Answer","text":"No. Wells transfected from the same mix on the same day are technical replicates: they show pipetting and reading noise, not biological variation. n is the number of independent transfections, usually done on different days. The tool averages the wells within each experiment first and runs the test on the experiments."}},{"@type":"Question","name":"Which statistical test should I use for luciferase data?","acceptedAnswer":{"@type":"Answer","text":"Work on log-transformed ratios, because fold changes are multiplicative. With the control in every experiment, use a paired t-test on log ratios (two groups) or a repeated-measures ANOVA followed by paired comparisons with Holm correction (three or more). Without pairing, use Welch's t-test or Welch's ANOVA. Rank tests (Wilcoxon, Mann–Whitney) cannot reach p < 0.05 with 3 experiments per group, so they are offered but not recommended for small n."}},{"@type":"Question","name":"What if my treatment changes Renilla too?","acceptedAnswer":{"@type":"Answer","text":"Then the Firefly/Renilla ratio overstates or understates the effect, because the normaliser itself moved. Many drugs and transcription factors change expression from Renilla control plasmids. The tool compares each group's background-subtracted Renilla with the control group's and flags a change of more than 2-fold; check the raw Firefly as well, use a weaker or different promoter on the control plasmid, or normalise to protein instead."}},{"@type":"Question","name":"Is my data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Files are read and analysed in your browser. Nothing is sent anywhere and there is no account. The last analysis stays on this device until you press CLEAR."}}]},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://labmate.tools/contact/","availableLanguage":"en"},"sameAs":["https://www.linkedin.com/company/labmate-tools/"],"description":"Independent, vendor-neutral maker of free browser-based calculators and bench tools for life science labs."},{"@type":"WebSite","@id":"https://labmate.tools/#website","name":"labmate.tools","alternateName":["The Lab Toolbox","labmatetools.com"],"url":"https://labmate.tools/","description":"Free in-browser calculators and bench tools for life science labs.","publisher":{"@id":"https://labmate.tools/#org"},"inLanguage":"en"}]}
+</script>
+<!-- seo:end -->
+<meta name="theme-color" content="#F2EDDF">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/calc.css?v=3">
+<link rel="stylesheet" href="../../assets/more.css?v=3">
+<link rel="stylesheet" href="../qpcr/qpcr.css?v=1">
+<link rel="stylesheet" href="../elisa/elisa.css?v=1">
+<link rel="stylesheet" href="../ic50/ic50.css?v=2">
+<link rel="stylesheet" href="luc.css?v=1">
+<link rel="stylesheet" href="../../assets/tour.css?v=1">
+</head>
+<body class="el-empty">
+
+<header class="lm-top">
+  <a class="lm-brand" href="../../" aria-label="labmate.tools home">
+    <svg width="24" height="28" viewBox="0 0 26 30" aria-hidden="true"><rect x="5" y="1.5" width="10" height="3" fill="#17403D"/><path d="M6.5 4.5 V22 a3.5 3.5 0 0 0 7 0 V4.5" fill="none" stroke="#17403D" stroke-width="1.8"/><path d="M7.4 14 H12.6 V22 a2.6 2.6 0 0 1 -5.2 0 Z" fill="#2E9E5B"/><circle cx="20" cy="22" r="5.5" fill="#2E9E5B"/><path d="M17.4 22.1 l1.8 1.8 l3.4 -3.6" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></svg>
+    <span class="lm-word">labmate<i></i>tools</span>
+  </a>
+  <span class="lm-crumb">/ 5.8 LUCIFERASE</span>
+  <span class="lm-spacer"></span>
+  <button type="button" class="lm-link" id="clear">CLEAR</button>
+  <a class="lm-link el-hide-s" href="../../#cells">ALL TOOLS</a>
+</header>
+
+<main class="lm-page">
+  <div class="lm-head">
+    <figure class="lm-fig" aria-hidden="true">
+      <figcaption>FIG. 5.8</figcaption>
+      <svg width="140" height="64" viewBox="0 0 140 64">
+        <g stroke="#1B2224" stroke-width="0.9"><rect x="4" y="8" width="40" height="48" fill="#fff"/><path d="M4 20 H44 M4 32 H44 M4 44 H44 M14 8 V56 M24 8 V56 M34 8 V56"/></g>
+        <g><rect x="4" y="8" width="10" height="12" fill="#F2A600" opacity=".8"/><rect x="14" y="8" width="10" height="12" fill="#F2A600" opacity=".55"/><rect x="24" y="20" width="10" height="12" fill="#257DE0" opacity=".55"/><rect x="34" y="20" width="10" height="12" fill="#257DE0" opacity=".3"/></g>
+        <text x="50" y="28" font-family="IBM Plex Mono, monospace" font-size="11" fill="#1B2224">Fluc</text>
+        <path d="M50 33 H78" stroke="#1B2224" stroke-width="1.2"/>
+        <text x="50" y="45" font-family="IBM Plex Mono, monospace" font-size="11" fill="#1B2224">Rluc</text>
+        <path d="M86 56 H136 M86 56 V6" stroke="#1B2224" stroke-width="1.2" fill="none"/>
+        <path d="M86 40 H136" stroke="#8A918C" stroke-width="0.8" stroke-dasharray="2 2"/>
+        <g fill="#257DE0" stroke="#fff" stroke-width="1"><circle cx="98" cy="40" r="3"/><circle cx="101" cy="41" r="3"/><circle cx="96" cy="39" r="3"/></g>
+        <g fill="#F47230" stroke="#fff" stroke-width="1"><circle cx="117" cy="18" r="3"/><circle cx="120" cy="14" r="3"/><circle cx="114" cy="22" r="3"/></g>
+        <path d="M110 17 H126" stroke="#1B2224" stroke-width="1.6"/>
+      </svg>
+    </figure>
+    <div>
+      <h1>Dual-Luciferase Reporter Analyzer</h1>
+      <p class="lm-lede">Paste or open the Firefly and Renilla reads from your luminometer, tap the groups, the control and the mock wells on the plate, and get background-subtracted Firefly/Renilla ratios, fold change against your control within each experiment, and the test that fits your design. Wells with Renilla near background, saturated reads and replicates that disagree are flagged, and a Renilla signal that moves with treatment is pointed out before it fools you. Nothing leaves your browser; no account.</p>
+    </div>
+  </div>
+
+  <!-- 1 · readings -->
+  <h2 class="lm-bar el-noprint"><span>1 · READINGS</span> <small>SECTION 05 — CELLS &amp; PROTEIN · 5.8</small></h2>
+  <div class="lm-sheet el-noprint">
+    <div class="pp-example" id="exampleNote" hidden>Showing an example: a simulated promoter-reporter experiment on one plate. Five constructs or treatments (rows A–E), three independent transfections (columns 1–3, 4–6 and 7–9, each in triplicate wells) and mock-transfected background wells in row F. Open or paste your own reads to replace it.</div>
+    <div class="ic-tabs" id="plateTabs" role="tablist" aria-label="Plates"></div>
+    <div class="qp-load">
+      <label class="qp-drop" id="drop">
+        <input type="file" id="fileIn" accept=".csv,.tsv,.txt,.xlsx,.json,text/csv,text/plain">
+        <b>OPEN OR DROP THE LUMINOMETER EXPORT</b>
+        <span>.csv · .txt · .xlsx — with both reads (Firefly and Renilla) in one file, or open them one after the other</span>
+        <span class="qp-inst-list">Promega GloMax · BioTek Gen5 · SoftMax Pro · Tecan · BMG MARS · Thermo SkanIt · PerkinElmer EnVision / VICTOR · any 8×12 block or well list</span>
+      </label>
+      <div class="qp-load-side">
+        <button type="button" class="btn" id="example">TRY THE EXAMPLE</button>
+        <a class="lm-link" href="example-dual-luciferase.txt" download>EXAMPLE FILE</a>
+        <p class="cs-hint"><span>File not read right?</span> <a href="../../contact/?topic=luciferase">Tell us</a><span> and we'll fix it.</span></p>
+      </div>
+    </div>
+    <details class="pp-paste qp-paste" id="pasteBox">
+      <summary><span class="presets-k">PASTE THE TWO READS</span> <span>From Excel or the reader software: an 8 × 12 block for each channel, with or without the A–H / 1–12 labels — goes into the current plate tab</span></summary>
+      <div class="qp-paste-body lu-paste2">
+        <label><span class="presets-k lu-k-f">FIREFLY (Fluc)</span>
+          <textarea id="pasteF" rows="8" spellcheck="false" placeholder="	1	2	3	…	12
+A	457339	334605	…
+B	51755	…
+…"></textarea></label>
+        <label><span class="presets-k lu-k-r">RENILLA (Rluc)</span>
+          <textarea id="pasteR" rows="8" spellcheck="false" placeholder="	1	2	3	…	12
+A	339246	245630	…
+B	141612	…
+…"></textarea></label>
+        <div class="lu-paste-go">
+          <p class="cs-hint">A well list works too: a well column (A1 or A01) and a Firefly and a Renilla column, pasted into the Firefly box alone. Overflow marks such as OVRFLW, Over or *** count as saturated wells.</p>
+          <button type="button" class="btn" id="pasteUse">USE THESE READS</button>
+        </div>
+      </div>
+    </details>
+    <div class="qp-msg" id="loadMsg" role="status"></div>
+    <div class="el-blocks el-needs" id="blockBox">
+      <label><span class="presets-k lu-k-f">FIREFLY READ</span><select id="fSel"></select></label>
+      <label><span class="presets-k lu-k-r">RENILLA READ</span><select id="rSel"></select></label>
+      <label class="el-sel el-num"><span class="presets-k">THIS PLATE IS EXPERIMENT</span><span><input type="text" class="pp-in qp-num" id="expIn" inputmode="text" aria-label="Experiment number of this plate"></span></label>
+      <span class="el-src" id="srcInfo"></span>
+    </div>
+  </div>
+
+  <!-- 2 · plate map -->
+  <h2 class="lm-bar el-needs el-noprint"><span>2 · PLATE MAP</span> <small>TAP THE GROUPS · THE CONTROL · MOCK WELLS</small></h2>
+  <div class="lm-sheet el-needs el-noprint" id="layoutSheet">
+    <div class="el-tools">
+      <div class="dt-opt"><span class="presets-k" id="brushLabel">TAP TO SET</span>
+        <div class="lm-seg el-brush lu-brush" role="group" aria-labelledby="brushLabel" id="brushSeg">
+          <button type="button" data-v="grp">GROUP</button><button type="button" data-v="blk">MOCK / BACKGROUND</button><button type="button" data-v="off">EXCLUDE</button><button type="button" data-v="clr">ERASE</button>
+        </div></div>
+    </div>
+    <div class="el-tools ic-series lu-grptools" id="grpTools">
+      <label class="el-sel"><span class="presets-k">GROUP</span><select id="gidSel"></select></label>
+      <label class="el-sel"><span class="presets-k">EXPERIMENT OF THE WELLS YOU TAP</span><select id="bSel"></select></label>
+      <div class="dt-opt"><span class="presets-k" id="viewLabel">SHOW IN WELLS</span>
+        <div class="lm-seg" role="group" aria-labelledby="viewLabel" id="viewSeg"><button type="button" data-v="F">FIREFLY</button><button type="button" data-v="R">RENILLA</button><button type="button" data-v="ratio">RATIO</button></div></div>
+      <p class="cs-hint ic-hint" id="brushHint"></p>
+    </div>
+    <div class="el-plate-wrap">
+      <div class="el-plate ic-plate" id="plate" role="grid" aria-label="96-well plate"></div>
+    </div>
+    <div class="qp-legend el-legend" id="legend"></div>
+    <div class="el-preset">
+      <span class="presets-k">COMMON LAYOUTS</span>
+      <select id="presetSel">
+        <option value="rows3x3">7 groups in rows A–G; experiments 1, 2, 3 in columns 1–3, 4–6, 7–9 (triplicate wells); mock wells H1–H9</option>
+        <option value="rows3">7 groups in rows A–G, triplicate wells in columns 1–3; mock wells H1–H3 (one experiment per plate)</option>
+        <option value="cols6">10 groups in columns 2–11, six wells each down B–G (enough for the robust slope); mock wells B12–G12</option>
+        <option value="rows4">12 groups in quadruplicate: A–D and E–H of columns 1–6; mock wells in column 12</option>
+      </select>
+      <button type="button" class="lm-link" id="presetUse">APPLY TO THIS PLATE</button>
+      <button type="button" class="lm-link" id="copyLayout">COPY THIS MAP TO ALL PLATES</button>
+    </div>
+
+    <div class="presets-k"><span>GROUPS</span> <span class="dt-count" id="grpCount"></span></div>
+    <div class="ic-cpd-opts">
+      <button type="button" class="lm-link" id="addGrp">+ NEW GROUP</button>
+      <button type="button" class="lm-link" id="namesOpen">PASTE NAMES</button>
+    </div>
+    <div class="el-names" id="namesBox" hidden>
+      <textarea id="namesText" rows="4" spellcheck="false" placeholder="Empty vector
+WT promoter
+Mutant promoter
+..."></textarea>
+      <p class="cs-hint">One group name per line, in ID order (G1, G2, …).</p>
+      <button type="button" class="btn" id="namesUse">FILL IN</button>
+    </div>
+    <div class="mm-wrap">
+      <table class="pp-table lu-grp-t">
+        <thead><tr><th>ID</th><th>NAME</th><th>CONTROL</th><th class="n">WELLS</th><th class="n">EXPERIMENTS</th><th></th></tr></thead>
+        <tbody id="grpRows"></tbody>
+      </table>
+    </div>
+    <p class="cs-hint pp-hint">The <b>control</b> is what every fold change is taken against: usually the empty or minimal-promoter vector, the untreated cells, or the non-targeting siRNA.</p>
+  </div>
+
+  <!-- 3 · analysis -->
+  <h2 class="lm-bar el-needs el-noprint"><span>3 · ANALYSIS</span> <small>BACKGROUND · RATIO · REPLICATES · TEST</small></h2>
+  <div class="lm-sheet el-needs el-noprint">
+    <div class="el-opts lu-opts">
+      <div class="dt-opt"><span class="presets-k" id="bgLabel">BACKGROUND</span>
+        <div class="lm-seg" role="group" aria-labelledby="bgLabel" id="bgSeg"><button type="button" data-v="blank">SUBTRACT MOCK WELLS</button><button type="button" data-v="none">NONE</button></div></div>
+      <div class="dt-opt"><span class="presets-k" id="methodLabel">PER EXPERIMENT</span>
+        <div class="lm-seg" role="group" aria-labelledby="methodLabel" id="methodSeg"><button type="button" data-v="ratio">MEAN OF WELL RATIOS</button><button type="button" data-v="reg">ROBUST SLOPE (≥ 6 WELLS)</button></div></div>
+      <div class="dt-opt"><span class="presets-k" id="nLabel">n IS THE NUMBER OF</span>
+        <div class="lm-seg" role="group" aria-labelledby="nLabel" id="nSeg"><button type="button" data-v="exp">EXPERIMENTS</button><button type="button" data-v="wells">WELLS (NOT INDEPENDENT)</button></div></div>
+      <div class="dt-opt"><span class="presets-k" id="testLabel">TEST</span>
+        <div class="lm-seg" role="group" aria-labelledby="testLabel" id="testSeg"><button type="button" data-v="auto">AUTO</button><button type="button" data-v="param">t / ANOVA ON LOG</button><button type="button" data-v="np">RANK-BASED</button></div></div>
+      <div class="dt-opt"><span class="presets-k" id="cmpLabel">COMPARE</span>
+        <div class="lm-seg" role="group" aria-labelledby="cmpLabel" id="cmpSeg"><button type="button" data-v="ctrl">EACH VS CONTROL</button><button type="button" data-v="all">ALL PAIRS</button></div></div>
+      <label class="el-sel el-num"><span class="presets-k">DETECTOR LIMIT (RLU)</span><span><input type="text" class="pp-in qp-num lu-wide" id="limitIn" inputmode="decimal" placeholder="optional"></span></label>
+    </div>
+    <details class="pp-paste qp-paste ic-th" id="thBox">
+      <summary><span class="presets-k">JUDGEMENT THRESHOLDS</span> <span id="thSum"></span></summary>
+      <div class="ic-th-g">
+        <label><span>RENILLA NEAR BACKGROUND: BELOW</span><span><input type="text" class="pp-in qp-num" data-th="renSB" inputmode="decimal"> <small>× mock</small></span></label>
+        <label><span>LOW RENILLA: BELOW</span><span><input type="text" class="pp-in qp-num" data-th="renRel" inputmode="decimal"> <small>% of plate median</small></span></label>
+        <label><span>FIREFLY NEAR BACKGROUND: BELOW</span><span><input type="text" class="pp-in qp-num" data-th="flucSB" inputmode="decimal"> <small>× mock</small></span></label>
+        <label><span>NEAR SATURATION: FROM</span><span><input type="text" class="pp-in qp-num" data-th="satPct" inputmode="decimal"> <small>% of detector limit</small></span></label>
+        <label><span>OUTLIER WELL: RATIO OFF BY MORE THAN</span><span><input type="text" class="pp-in qp-num" data-th="outFold" inputmode="decimal"> <small>-fold from the median</small></span></label>
+        <label><span>REPLICATE WELLS: CV ABOVE</span><span><input type="text" class="pp-in qp-num" data-th="techCv" inputmode="decimal"> <small>%</small></span></label>
+        <label><span>RENILLA SHIFT WITH TREATMENT: ABOVE</span><span><input type="text" class="pp-in qp-num" data-th="renShift" inputmode="decimal"> <small>-fold vs control</small></span></label>
+        <label><span>FEWER THAN</span><span><input type="text" class="pp-in qp-num" data-th="minBio" inputmode="decimal"> <small>independent experiments</small></span></label>
+      </div>
+      <p class="cs-hint"><button type="button" class="lm-link" id="thReset">RESET TO DEFAULTS</button> <span>Defaults: 10 × mock, 10%, 3 × mock, 80%, 1.5-fold, 20%, 2-fold, 3 experiments. Changed thresholds are kept in this browser and written into the record and the methods paragraph.</span></p>
+    </details>
+    <div class="presets-k qp-gap">PLATE QC</div>
+    <div class="mm-wrap">
+      <table class="pp-table el-res lu-qc">
+        <thead><tr><th>PLATE</th><th class="n">MOCK FIREFLY</th><th class="n">MOCK RENILLA</th><th class="n">MEDIAN RENILLA</th><th class="n">RENILLA S/B</th><th>CHECK</th></tr></thead>
+        <tbody id="qcRows"></tbody>
+      </table>
+    </div>
+    <p class="cs-hint pp-hint">Mock wells (cells transfected without the reporters, or untransfected) give the background of each channel; it is subtracted from every well of that plate. RENILLA S/B is the median Renilla of the sample wells over the mock Renilla.</p>
+  </div>
+
+  <!-- 4 · results -->
+  <h2 class="lm-bar"><span>4 · RESULTS</span> <small>FOLD CHANGE · TEST · FLAGS</small></h2>
+  <div class="lm-sheet">
+    <div class="el-wait" id="wait">Open or paste your reads, or try the example first.</div>
+    <ul class="dt-work-flags qp-warn" id="warnings"></ul>
+    <div class="el-summary el-needs" id="summary"></div>
+    <div class="lu-chartbar el-needs el-noprint">
+      <div class="dt-opt"><span class="presets-k" id="scaleLabel">Y AXIS</span>
+        <div class="lm-seg" role="group" aria-labelledby="scaleLabel" id="scaleSeg"><button type="button" data-v="log">LOG₂</button><button type="button" data-v="lin">LINEAR</button></div></div>
+      <div class="dt-opt"><span class="presets-k" id="wellsLabel">WELLS</span>
+        <div class="lm-seg" role="group" aria-labelledby="wellsLabel" id="dotsSeg"><button type="button" data-v="1">SHOW</button><button type="button" data-v="0">HIDE</button></div></div>
+    </div>
+    <figure class="el-chart ic-chart lu-chart el-needs" id="chart"></figure>
+    <div class="mm-wrap el-needs">
+      <table class="pp-table el-res lu-res">
+        <thead><tr><th>GROUP</th><th class="n">n</th><th class="n">FOLD CHANGE</th><th class="n">95% CI</th><th class="n">MEAN ± SD</th><th class="n">RENILLA VS CONTROL</th><th class="n" id="pHead">P (VS CONTROL)</th><th>FLAGS</th></tr></thead>
+        <tbody id="resRows"></tbody>
+      </table>
+    </div>
+    <div class="lu-test el-needs" id="testBox"></div>
+    <div class="mm-wrap el-needs" id="pairWrap">
+      <table class="pp-table el-res lu-pairs">
+        <thead><tr><th>COMPARISON</th><th class="n">RATIO</th><th>TEST</th><th class="n">n</th><th class="n">P</th><th class="n" id="padjHead">P (HOLM)</th></tr></thead>
+        <tbody id="pairRows"></tbody>
+      </table>
+    </div>
+
+    <div class="presets-k qp-gap el-needs">EVERY EXPERIMENT AND WELL</div>
+    <p class="cs-hint pp-hint el-needs el-noprint">Each row is one group in one experiment: its replicate wells with their Firefly/Renilla ratio, the value used for that experiment, the CV between wells and the fold change. Tap a well to exclude it or bring it back; the tool never drops a well by itself.</p>
+    <div class="mm-wrap el-needs">
+      <table class="pp-table el-res lu-units">
+        <thead><tr><th>EXP.</th><th>GROUP</th><th>WELLS (RATIO)</th><th class="n" id="valHead">MEAN RATIO</th><th class="n">CV %</th><th class="n">FOLD CHANGE</th><th>FLAGS</th></tr></thead>
+        <tbody id="unitRows"></tbody>
+      </table>
+    </div>
+
+    <div class="ans-actions dt-actions el-needs el-noprint">
+      <button type="button" class="btn" id="copy">COPY TABLE</button>
+      <button type="button" class="lm-link" id="csv">RESULTS CSV</button>
+      <button type="button" class="lm-link" id="csvWells">EVERY WELL CSV</button>
+      <button type="button" class="lm-link" id="svg">DOT PLOT SVG</button>
+      <button type="button" class="lm-link" id="png">DOT PLOT PNG</button>
+      <button type="button" class="lm-link" id="print">PRINT REPORT / PDF</button>
+      <button type="button" class="lm-link" id="copyMethods">COPY METHODS</button>
+      <button type="button" class="lm-link" id="json" title="Reads, plate map, settings and results in one file you can open here again">SAVE RECORD (.json)</button>
+      <span class="btn-copied" id="copied" role="status"></span>
+    </div>
+
+    <details class="el-meta el-needs" id="metaBox">
+      <summary><span class="presets-k">FOR THE REPORT</span> <span>cells, plasmids, kit, operator — used in the methods paragraph, the report and the record</span></summary>
+      <div class="el-meta-g">
+        <label><span>CELL LINE</span><input type="text" class="pp-in" id="mCells" placeholder="e.g. HEK293T"></label>
+        <label><span>FIREFLY REPORTER</span><input type="text" class="pp-in" id="mFluc" placeholder="e.g. pGL4.10 promoter construct"></label>
+        <label><span>RENILLA CONTROL</span><input type="text" class="pp-in" id="mRluc" placeholder="e.g. pRL-TK, 1:20"></label>
+        <label><span>TRANSFECTION</span><input type="text" class="pp-in" id="mTx" placeholder="e.g. 100 ng/well, lipofection"></label>
+        <label><span>HARVEST</span><input type="text" class="pp-in" id="mTime" placeholder="48 h"></label>
+        <label><span>ASSAY KIT / READER</span><input type="text" class="pp-in" id="mKit" placeholder="Dual-Luciferase kit, luminometer"></label>
+        <label><span>OPERATOR</span><input type="text" class="pp-in" id="mOp"></label>
+        <label class="el-meta-w"><span>NOTES</span><input type="text" class="pp-in" id="mNotes"></label>
+      </div>
+    </details>
+    <div class="qp-methods el-needs">
+      <div class="presets-k">METHODS PARAGRAPH — check it against what you did</div>
+      <p id="methods"></p>
+    </div>
+    <p class="el-algo el-needs" id="algo"></p>
+  </div>
+
+  <section class="lm-about">
+    <div class="lm-sec">ABOUT THIS TOOL</div>
+    <div class="lm-cols">
+      <div>
+        <h2>How to use</h2>
+        <ol class="lm-num">
+          <li>Open the luminometer export, or paste the Firefly and the Renilla 8×12 blocks. If the file has both reads, check that <b>FIREFLY READ</b> and <b>RENILLA READ</b> point at the right ones. Another plate? <b>+ ADD PLATE</b>.</li>
+          <li>Draw the <b>plate map</b>: pick a common layout, or choose GROUP and a group and tap wells (tap a row letter or column number for the whole line). Mark the <b>MOCK / BACKGROUND</b> wells. Name the groups and tick the <b>control</b>.</li>
+          <li>Say which wells belong to which <b>experiment</b> (independent transfection). One plate per experiment: set THIS PLATE IS EXPERIMENT. Several experiments on one plate: pick the experiment before tapping, or use the 3-experiment layout.</li>
+          <li>Check <b>plate QC</b> and the settings: background subtraction, mean ratio or robust slope, and the test (AUTO picks it from the design).</li>
+          <li>Read the <b>results</b>: fold change with 95% CI, the p-values, and every flag with what to do. Tap a well in the bottom table to exclude it. Export the dot plot, the CSVs and the methods paragraph.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>The formula</h2>
+        <div class="formula">
+          <span class="eq">FC = [mean (F − F<sub>mock</sub>) ÷ (R − R<sub>mock</sub>)]<sub>group</sub> ÷ [ … ]<sub>control</sub></span>
+          <table>
+            <tr><td>F, R</td><td>Firefly and Renilla RLU of one well</td></tr>
+            <tr><td>F<sub>mock</sub>, R<sub>mock</sub></td><td>mean of the mock wells on that plate</td></tr>
+            <tr><td>mean</td><td>over the technical wells of one group in one experiment (or the robust slope of F against R)</td></tr>
+            <tr><td>FC</td><td>taken against the control of the same experiment; summarised over experiments as the geometric mean</td></tr>
+            <tr><td>tests</td><td>on log<sub>2</sub> values, with n = experiments</td></tr>
+          </table>
+        </div>
+        <p class="example"><b>Example</b> (the example plate). Mock: F 121, R 272 RLU. Control wells 457 339 / 339 246, 334 605 / 245 630 and 421 785 / 260 434 RLU give ratios (457 339 − 121) ÷ (339 246 − 272) = 1.349, then 1.363 and 1.621, mean <b>1.444</b>. The agonist group's mean ratio in the same experiment is 4.074, so 4.074 ÷ 1.444 = <b>2.82-fold</b>. Its three experiments give 2.82, 4.60 and 2.11-fold: geometric mean (2.82 × 4.60 × 2.11)<sup>1/3</sup> = <b>3.01-fold</b>.</p>
+        <h2>Good to know</h2>
+        <ol class="lm-num">
+          <li>Free, no account, not tied to any kit or reader. Files are read in your browser and never uploaded; the last analysis stays on this device until you press CLEAR.</li>
+          <li>Wells are averaged within an experiment before any test: triplicate wells are not n = 3.</li>
+          <li>The tool never drops a well by itself. Flags say what looks wrong; you decide.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+<!-- ref:start -->
+<section class="lm-ref" id="reference" aria-label="Reference">
+  <div class="lm-more-k">REFERENCE · DUAL-LUCIFERASE REPORTER ASSAYS</div>
+  <h2>Checks the tool runs</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Flag</th><th scope="col">When (default)</th><th scope="col">What to do</th></tr></thead><tbody>
+  <tr><th scope="row">Renilla near background</th><td>Renilla below 10 × the mock wells</td><td>The ratio divides by noise. Exclude the well or repeat; check transfection, cell number, and that the Stop &amp; Glo step worked</td></tr>
+  <tr><th scope="row">Low Renilla</th><td>Background-subtracted Renilla below 10% of the plate median</td><td>Failed transfection, few cells or a toxic treatment. Look at the well; the ratio may still be right but is less precise</td></tr>
+  <tr><th scope="row">Firefly near background</th><td>Firefly below 3 × the mock wells in at least half of a group's wells</td><td>Expected for an empty vector; for a test construct the fold change is uncertain. More DNA, a longer read, or a stronger minimal promoter</td></tr>
+  <tr><th scope="row">Saturated</th><td>An overflow mark, two or more wells at exactly the plate's maximum, or ≥ 80% of the detector limit you enter</td><td>The well is left out of the ratio. Read again with a shorter integration or dilute the lysate</td></tr>
+  <tr><th scope="row">Outlier well</th><td>A well's ratio more than 1.5-fold from the median of its replicate wells (3 or more wells)</td><td>Look for a pipetting or reagent-injection error; exclude it if you can name the cause</td></tr>
+  <tr><th scope="row">Replicate wells disagree</th><td>CV of the ratio across the wells of one group in one experiment above 20%</td><td>Usually one bad well; otherwise mix transfection complexes better and check the injector</td></tr>
+  <tr><th scope="row">Renilla changes with treatment</th><td>A group's Renilla more than 2-fold above or below the control group's</td><td>The normaliser moved, so the ratio is biased. Compare the raw Firefly, change the control plasmid's promoter, or normalise to protein</td></tr>
+  <tr><th scope="row">Fewer than 3 experiments</th><td>A group measured in fewer than 3 independent transfections</td><td>Repeat on other days before testing; wells on one plate are not independent</td></tr>
+  </tbody></table></div>
+  <h2>Which test the tool picks</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Design</th><th scope="col">2 groups</th><th scope="col">3 or more groups</th></tr></thead><tbody>
+  <tr><th scope="row">Control in every experiment (paired)</th><td>Paired t-test on log<sub>2</sub> ratios</td><td>Repeated-measures ANOVA, then paired t-tests, Holm-corrected</td></tr>
+  <tr><th scope="row">Not paired</th><td>Welch's t-test on log<sub>2</sub> values</td><td>Welch's ANOVA, then Welch's t-tests, Holm-corrected</td></tr>
+  <tr><th scope="row">Rank-based (chosen, or AUTO with ≥ 6 per group and a clear outlier)</th><td>Wilcoxon signed-rank (paired) or Mann–Whitney</td><td>Friedman (paired) or Kruskal–Wallis, then the two-group rank test, Holm-corrected</td></tr>
+  </tbody></table></div>
+  <h2>Sources</h2><p>Assay chemistry and background: Promega <i>Dual-Luciferase Reporter Assay System</i> Technical Manual TM040 and <i>Dual-Glo Luciferase Assay System</i> TM058. Robust slope: Repele A &amp; Manu, Robust normalization of luciferase reporter data, <i>Methods Protoc</i> 2:62 (2019), after Zamar, <i>Biometrika</i> 76:149–160 (1989); here a Tukey-biweight orthogonal fit through the origin after scaling each channel by its median. Renilla changing with treatment: Shifera AS &amp; Hardin JA, <i>Anal Biochem</i> 396:167–172 (2010). Tests: Welch (1947, 1951), Holm (1979). Results were checked against NumPy and SciPy on simulated plates.</p>
+  <p class="lm-upd">LAST UPDATED <time datetime="2026-12-13">13 DECEMBER 2026</time> · <a href="../../about/#sources">HOW VALUES ARE CHECKED</a> · <a href="../../about/">ABOUT LABMATE.TOOLS</a></p>
+</section>
+<!-- ref:end -->
+<!-- more:start -->
+<section class="lm-more" aria-label="Questions and related tools">
+  <div class="lm-more-grid">
+    <div class="lm-faq" id="faq">
+      <div class="lm-more-k">QUESTIONS · DUAL-LUCIFERASE REPORTER ANALYZER</div>
+      <h2>Frequently asked</h2>
+      <details open><summary>How do I calculate fold change from a dual-luciferase assay?</summary><p>Subtract the background (mock-transfected or untransfected wells) from each channel, divide Firefly by Renilla in every well, average the ratio over the technical replicate wells of each condition, then divide by the control condition's ratio from the same experiment. Repeat the experiment on separate days and report the mean of those fold changes (the geometric mean on a log scale) with n = the number of experiments.</p></details>
+      <details><summary>Are triplicate wells n = 3?</summary><p>No. Wells transfected from the same mix on the same day are technical replicates: they show pipetting and reading noise, not biological variation. n is the number of independent transfections, usually done on different days. The tool averages the wells within each experiment first and runs the test on the experiments. If you only have one experiment, you can still see the wells as n with WELLS (NOT INDEPENDENT), and the result says so.</p></details>
+      <details><summary>Which statistical test should I use for luciferase data?</summary><p>Work on log-transformed ratios, because fold changes are multiplicative. With the control in every experiment, use a paired t-test on log ratios (two groups) or a repeated-measures ANOVA followed by paired comparisons with Holm correction (three or more). Without pairing, use Welch's t-test or Welch's ANOVA. Rank tests (Wilcoxon, Mann–Whitney) cannot reach p &lt; 0.05 with 3 experiments per group, so they are offered but not recommended for small n.</p></details>
+      <details><summary>Mean of ratios or robust slope?</summary><p>The mean of the well ratios is the standard and works with triplicates. The robust slope fits Firefly = A × Renilla through all replicate wells of a condition and down-weights wells that sit off the line, so a well with a failed transfection or an injection error counts less (Repele &amp; Manu 2019). It needs at least 6 wells per condition per experiment to beat the mean; with fewer, the tool uses the mean ratio and says so.</p></details>
+      <details><summary>What if my treatment changes Renilla too?</summary><p>Then the Firefly/Renilla ratio overstates or understates the effect, because the normaliser itself moved. Many drugs and transcription factors change expression from Renilla control plasmids. The tool compares each group's background-subtracted Renilla with the control group's and flags a change of more than 2-fold; check the raw Firefly as well, use a weaker or different promoter on the control plasmid, or normalise to protein instead.</p></details>
+      <details><summary>Is my data uploaded?</summary><p>No. Files are read and analysed in your browser. Nothing is sent anywhere and there is no account. The last analysis stays on this device until you press CLEAR.</p></details>
+    </div>
+    <nav class="lm-rel" aria-label="Related tools">
+      <div class="lm-more-k">SEE ALSO</div>
+      <h2>Related tools</h2>
+      <ul>
+        <li><a href="../plate-layout/"><span class="n">1.2</span><span class="t">Plate Layout Maker</span><span class="d">Map constructs, controls and mock wells before the transfection.</span></a></li>
+        <li><a href="../master-mix/"><span class="n">2.1</span><span class="t">Master Mix</span><span class="d">Scale the transfection mix for every well, with overage.</span></a></li>
+        <li><a href="../cell-seeding/"><span class="n">5.1</span><span class="t">Cell Count &amp; Seeding</span><span class="d">Cells per well and the volumes to seed the plate the day before.</span></a></li>
+        <li><a href="../ic50/"><span class="n">5.7</span><span class="t">Dose-Response &amp; IC50 Analyzer</span><span class="d">Same plate import, for viability and dose-response curves.</span></a></li>
+        <li><a href="../qpcr/"><span class="n">2.5</span><span class="t">qPCR Relative Quantification</span><span class="d">Check the reporter's effect at the mRNA level with ΔΔCq.</span></a></li>
+      </ul>
+      <a class="all" href="../../#cells">ALL 33 TOOLS →</a>
+      <a class="all" href="../../contact/?topic=luciferase">QUESTION OR PROBLEM? CONTACT US →</a>
+    </nav>
+  </div>
+</section>
+<!-- more:end -->
+</main>
+
+<footer class="lm-foot lm-foot-in">
+  <span>LABMATE.TOOLS · VOL. 1</span>
+  <span><a href="../../">INDEX</a> · <a href="../ic50/">IC50</a> · <a href="../../contact/?topic=luciferase">CONTACT</a> · <a href="../../privacy/">PRIVACY</a> · <a href="https://unjamkit.com">UNJAMKIT</a></span>
+  <span>P. 5.8</span>
+</footer>
+
+<script src="../../assets/calc-core.js?v=1"></script>
+<script src="../../assets/grid-core.js?v=1"></script>
+<script src="../elisa/elisa-core.js?v=3"></script>
+<script src="dlr-core.js?v=1"></script>
+<script src="luc.js?v=1"></script>
+<script src="../../assets/tour.js?v=3"></script>
+<script src="tutorial.js?v=1"></script>
+</body>
+</html>
