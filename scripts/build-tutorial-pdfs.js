@@ -37,7 +37,7 @@ function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 async function shoot(page, tool, port) {
   await page.goto(`http://127.0.0.1:${port}/tools/${tool}/`, { waitUntil: "load" });
   await page.waitForTimeout(800);
-  await page.addStyleTag({ content: ".lm-top{position:static!important} .lmt-strip{display:none!important} [data-lmt-shot]{outline:3px solid #F47230!important;outline-offset:5px!important} *{caret-color:transparent!important}" });
+  await page.addStyleTag({ content: ".lm-top,[data-shot-static]{position:static!important} .lmt-strip{display:none!important} [data-lmt-shot]{outline:3px solid #F47230!important;outline-offset:5px!important} *{caret-color:transparent!important}" });
   const cfg = await page.evaluate(() => {
     const c = LMTour._cfg();
     return {
