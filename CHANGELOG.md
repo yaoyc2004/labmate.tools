@@ -4,6 +4,18 @@ Newest first. One entry per working day; each line says what changed for someone
 
 ## 2026-12-13
 
+### New: Dual-Luciferase Reporter Analyzer (5.8)
+- **Dual-Luciferase Reporter Analyzer** in Cells & Protein, for promoter, enhancer, 3′UTR and pathway reporter assays with a Firefly reporter and a Renilla control.
+- Open the luminometer export (Promega GloMax, BioTek Gen5, SoftMax Pro, Tecan, BMG MARS, Thermo SkanIt, PerkinElmer, any 8 × 12 block or well list) or paste the Firefly and Renilla blocks. Both reads in one file are told apart by their labels; two files can be opened one after the other. Several plates at once, one tab each.
+- **Plate map**: tap groups, the control and the mock (background) wells, or pick a common layout. Each well belongs to an **experiment** (an independent transfection): one plate per experiment, or several experiments on one plate.
+- Background from the mock wells is subtracted per plate in each channel; Firefly ÷ Renilla in every well; per group and experiment the mean of the well ratios, or a robust regression slope when there are 6 or more wells (Repele & Manu 2019).
+- **Fold change against the control within each experiment**, summarised as the geometric mean with 95% CI over experiments. Triplicate wells are averaged first: n is the number of experiments, not wells (a WELLS mode is there for a first look, and says it isn't independent).
+- **The test picked for the design**, with the reasons spelled out: paired t-test or repeated-measures ANOVA on log₂ ratios when every experiment has the control, Welch's t-test or Welch's ANOVA when not, rank-based tests on request (with a note when n is too small for them to ever reach p < 0.05). Each group vs control or all pairs, Holm-corrected.
+- **Flags**: Renilla near background or far below the rest of the plate, Firefly near background, saturated or clipped reads (and an optional detector limit), outlier wells, replicate wells that disagree, fewer than 3 experiments, and **Renilla that changes with treatment** (more than 2-fold vs control), which silently inflates or hides a fold change. All thresholds are adjustable. A well is never dropped for you; tap it to exclude it.
+- Dot plot with every experiment and the wells behind it (log₂ or linear axis), SVG and PNG; results CSV, every-well CSV, a methods paragraph and a record file to reopen the analysis.
+- Example: a simulated promoter experiment (WT and ARE-mutant promoter, vehicle and agonist, empty vector; three transfections) with a failed well, a short-pipetted well and an agonist that also suppresses Renilla. **SHOW ME HOW** tour and a step-by-step PDF guide. Nothing is uploaded.
+- Tested: 21 Node tests (t, Welch, ANOVA, repeated-measures ANOVA, Mann–Whitney, Wilcoxon, Kruskal–Wallis, Friedman and Holm against SciPy and statsmodels; the robust slope against a reference implementation; the example plate end to end against NumPy; flags, saturation, thresholds, layouts) and 11 headless-browser tests (example, excluding a well, settings, thresholds, control switch, exports, record round-trip, pasting, two files, no horizontal scroll at 1440 / 834 / 390 px, no JS errors), plus the guided-tour tests.
+
 ### New: Tumor Growth Study Tracker (9.3)
 - **Tumor Growth Study Tracker** in Animals, for subcutaneous xenograft and syngeneic studies. Five tabs: RECORD, ANIMALS, RANDOMIZE, RESULTS and SYNC.
 - **RECORD** is made for a phone at the cage: pick the ear tag, type length, width and body weight in big boxes with the number keypad. Enter moves to the next box, and **NEXT ANIMAL** goes to the next mouse not yet measured that day. Each entry is saved on the phone as you type.
