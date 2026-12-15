@@ -5,6 +5,7 @@
 ## Blog guides
 
 - [Labmate Blog](https://labmate.tools/blog/): Practical guides for life science labs.
+- [How to Check Image Resolution on a Research Poster](https://labmate.tools/blog/research-poster-image-resolution/): Calculate effective PPI after resizing and check embedded images at the dimensions a research poster will print.
 - [Cell Doubling Time, Doublings per Hour, and Growth Rate μ](https://labmate.tools/blog/cell-doubling-time-vs-growth-rate/): Compare log-base-2 doublings with natural-log growth rate μ and understand what a two-count doubling time describes.
 - [How to Convert RPM to ×g When You Change Centrifuge Rotors](https://labmate.tools/blog/convert-rpm-to-g-when-changing-rotors/): Convert RPM to relative centrifugal force using the original rotor radius, then calculate the speed for a different radius.
 - [Relative vs. Absolute IC50 in Dose-Response Curves](https://labmate.tools/blog/relative-vs-absolute-ic50/): Compare the model midpoint with the response at 50% of assay controls and understand when each estimate can be reported.
