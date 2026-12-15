@@ -1,5 +1,5 @@
 /* Page behaviour of the Microbial Growth Curve Analyzer (tools/growth-curve): example, reader files (text, CSV, xlsx,
-   384-well), layout painting, the µmax window (drag, keyboard, typed), excluding a well, language switch, exports,
+   384-well), layout painting, the µmax window (drag, keyboard, typed), excluding a well, English only, exports,
    record round-trip, phone widths.
    Run from the repo root:  NODE_PATH=$(npm root -g) node tests/growth-page.test.js
    Needs Playwright with Chromium. Serves the repo on a local port (the example is fetched). */
@@ -170,13 +170,15 @@ const readDl = async (dl) => fs.readFileSync(await dl.path(), 'utf8');
     assert.strictEqual(v2, v0);
   });
 
-  await t('中文: the language switch translates the page and the results', async () => {
-    await page.click('#langSeg button[data-v="zh"]');
-    assert.strictEqual(await page.getAttribute('html', 'lang'), 'zh-CN');
-    assert((await page.textContent('#summary')).includes('未生长'));
-    assert((await page.textContent('h1')).match(/[一-鿿]/));
-    await page.click('#langSeg button[data-v="en"]');
+  await t('English only: no English only, no Chinese text, ?lang=zh opens English', async () => {
+    assert.strictEqual(await page.$('#langSeg'), null);
     assert.strictEqual(await page.getAttribute('html', 'lang'), 'en');
+    assert(!/[\u3000-\u303F\u4E00-\u9FFF\uFF00-\uFFEF]/.test(await page.textContent('body')), 'no Chinese text on the page');
+    const p3 = await ctx.newPage();
+    await p3.goto(URL + '?lang=zh');
+    assert.strictEqual(await p3.getAttribute('html', 'lang'), 'en');
+    assert(!/[\u3000-\u303F\u4E00-\u9FFF\uFF00-\uFFEF]/.test(await p3.textContent('body')));
+    await p3.close();
   });
 
   await t('CSV downloads: groups, wells (one row per well) and blanked curves (one row per reading)', async () => {
@@ -274,7 +276,7 @@ const readDl = async (dl) => fs.readFileSync(await dl.path(), 'utf8');
     sameAsTruth(await tableOf(), 'paste');
   });
 
-  await t('no horizontal scroll at 1440, 834 and 390 px in both languages; clean console', async () => {
+  await t('no horizontal scroll at 1440, 834 and 390 px (also ?lang=zh); clean console', async () => {
     for (const w of [1440, 834, 390]) {
       for (const l of ['en', 'zh']) {
         const p2 = await ctx.newPage();

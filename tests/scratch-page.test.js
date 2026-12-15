@@ -125,12 +125,15 @@ function tiff16(g, w, h, umpp) {
     assert.strictEqual(zip.readUInt16LE(eocd + 10), 25, '24 overlays + measurements.csv');
   });
 
-  await t('Chinese interface', async () => {
-    await page.click('#langSeg button[data-v="zh"]');
-    assert((await page.textContent('h1')).includes('划痕'));
-    assert((await page.textContent('#resHead')).includes('闭合率'));
-    assert((await page.textContent('#chart')).includes('闭合率'));
-    await page.click('#langSeg button[data-v="en"]');
+  await t('English only: no English only, no Chinese text, ?lang=zh opens English', async () => {
+    assert.strictEqual(await page.$('#langSeg'), null);
+    assert.strictEqual(await page.getAttribute('html', 'lang'), 'en');
+    assert(!/[\u3000-\u303F\u4E00-\u9FFF\uFF00-\uFFEF]/.test(await page.textContent('body')), 'no Chinese text on the page');
+    const p3 = await ctx.newPage();
+    await p3.goto(URL + '?lang=zh');
+    assert.strictEqual(await p3.getAttribute('html', 'lang'), 'en');
+    assert(!/[\u3000-\u303F\u4E00-\u9FFF\uFF00-\uFFEF]/.test(await p3.textContent('body')));
+    await p3.close();
   });
 
   // files: PNG (made in the page from synthetic images) and 16-bit TIFF with an ImageJ scale

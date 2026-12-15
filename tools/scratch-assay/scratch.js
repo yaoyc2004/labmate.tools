@@ -2,26 +2,13 @@
 (function () {
   "use strict";
   var LM = window.LM, C = window.LMSA, T = window.LMTIFF, E = window.LME;
-  var KEY = "labmate.scratch.v1", LKEY = "labmate.lang", SBKEY = "labmate.scaleBar.v1";
+  var KEY = "labmate.scratch.v1", SBKEY = "labmate.scaleBar.v1";
   var $ = function (id) { return document.getElementById(id); };
   var esc = LM.esc;
   var COL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
   var DASH = ["", "6 3", "2 2", "8 3 2 3"];
   var GAP_RGB = [37, 125, 224];
 
-  // ---------------------------------------------------------------- language
-  var lang = document.documentElement.getAttribute("data-lang") === "zh" ? "zh" : "en";
-  function L(en, zh) { return lang === "zh" ? zh : en; }
-  function applyLang() {
-    document.documentElement.setAttribute("data-lang", lang);
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    Array.prototype.forEach.call(document.querySelectorAll("[data-zh]"), function (el) {
-      if (el.getAttribute("data-en") == null) el.setAttribute("data-en", el.innerHTML);
-      el.innerHTML = lang === "zh" ? el.getAttribute("data-zh") : el.getAttribute("data-en");
-    });
-    Array.prototype.forEach.call(document.querySelectorAll("#langSeg button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === lang)); });
-    document.title = lang === "zh" ? "划痕实验（伤口愈合）分析：闭合率、迁移速度、划痕宽度 | labmate.tools" : "Scratch Assay Analyzer — Wound Healing Closure %, Migration Rate & Gap Width from Images | labmate.tools";
-  }
 
   // ---------------------------------------------------------------- state
   // images and masks live only in memory; settings, group names and report fields are kept in the browser
@@ -122,22 +109,22 @@
 
   function loadFiles(list) {
     var files = Array.prototype.filter.call(list, function (f) { return /\.(tiff?|png|jpe?g|bmp|gif|webp)$/i.test(f.name) || /^image\//.test(f.type); });
-    if (!files.length) { msg("loadMsg", L("No images in what you dropped. Use .tif, .png, .jpg or .bmp.", "拖入的文件里没有图像。请用 .tif、.png、.jpg 或 .bmp。"), "is-err"); return; }
+    if (!files.length) { msg("loadMsg", "No images in what you dropped. Use .tif, .png, .jpg or .bmp.", "is-err"); return; }
     if (example) { imgs = []; example = false; $("exampleNote").hidden = true; state = loadState(); renderSettings(); }
     var maxSide = segOpts().maxSide, done = 0, bad = [];
-    msg("loadMsg", L("Reading ", "正在读取 ") + files.length + L(" images…", " 张图像…"));
+    msg("loadMsg", "Reading " + files.length + " images…");
     var chain = Promise.resolve();
     files.forEach(function (f) {
       chain = chain.then(function () { return decodeFile(f); }).then(function (d) {
         var g = prepGray(d.rgba, d.w, d.h, maxSide);
         addImage({ name: f.name, W: d.w, H: d.h, w: g.w, h: g.h, f: g.f, gray: g.u, cal: d.cal });
-        done++; msg("loadMsg", L("Reading ", "正在读取 ") + done + " / " + files.length + "…");
-      }).catch(function (e) { bad.push(f.name + ": " + (e && e.user ? e.message : L("couldn't be read", "无法读取"))); });
+        done++; msg("loadMsg", "Reading " + done + " / " + files.length + "…");
+      }).catch(function (e) { bad.push(f.name + ": " + (e && e.user ? e.message : "couldn't be read")); });
     });
     chain.then(function () {
       var calN = imgs.filter(function (m) { return m.cal && m.cal.umpp; });
       if (!umpp() && calN.length) { state.umpp = String(+calN[0].cal.umpp.toPrecision(5)); state.umppSrc = calN[0].cal.label; }
-      msg("loadMsg", L("Read ", "已读取 ") + imgs.length + L(" images", " 张图像") + (bad.length ? "; " + L("not read: ", "未读取：") + esc(bad.join("; ")) : "") + ".", bad.length ? "is-warn" : "");
+      msg("loadMsg", "Read " + imgs.length + " images" + (bad.length ? "; " + "not read: " + esc(bad.join("; ")) : "") + ".", bad.length ? "is-warn" : "");
       gtagEvent("scratch_load", imgs.length);
       afterLoad();
     });
@@ -164,17 +151,17 @@
     function next() {
       if (run !== segRun || !example) return;
       if (k >= jobs.length) {
-        msg("loadMsg", L("Example: 24 simulated images, 6 wells × 4 time points.", "示例：24 张模拟图像，6 个孔 × 4 个时间点。"));
+        msg("loadMsg", "Example: 24 simulated images, 6 wells × 4 time points.");
         gtagEvent("scratch_example", 1);
         afterLoad(); return;
       }
       var j = jobs[k], s = C.synth({ w: W, h: H, gap: j.gap, angle: j.ang, shift: j.shift, seed: 1000 + k * 17, rough: 0.05 + j.t * 0.002, cell: 9 });
       var u = new Uint8Array(s.g.length); for (var i = 0; i < u.length; i++) u[i] = s.g[i];
       addImage({ name: j.name, W: W, H: H, w: W, h: H, f: 1, gray: u });
-      k++; msg("loadMsg", L("Making the example images… ", "正在生成示例图像… ") + k + " / " + jobs.length);
+      k++; msg("loadMsg", "Making the example images… " + k + " / " + jobs.length);
       setTimeout(next, 0);
     }
-    msg("loadMsg", L("Making the example images…", "正在生成示例图像…"));
+    msg("loadMsg", "Making the example images…");
     setTimeout(next, 20);
   }
 
@@ -216,7 +203,7 @@
     list.forEach(function (j) { j.m.status = "seg"; });
     renderGrid(); computeAndRender();
     var n = 0, total = list.length, chain = Promise.resolve(), t0 = Date.now();
-    if (total) msg("segMsg", L("Finding the gap… 0 / ", "正在找划痕… 0 / ") + total);
+    if (total) msg("segMsg", "Finding the gap… 0 / " + total);
     list.forEach(function (j) {
       chain = chain.then(function () {
         if (run !== segRun) return;
@@ -225,7 +212,7 @@
           if (run !== segRun) return;
           j.m.auto = d.mask; j.m.thr = d.thr; j.m.status = "ok"; j.m.meas = null;
           if (j.m.edit && j.m.edit.length !== d.mask.length) j.m.edit = null;
-          n++; msg("segMsg", L("Finding the gap… ", "正在找划痕… ") + n + " / " + total);
+          n++; msg("segMsg", "Finding the gap… " + n + " / " + total);
           drawThumb(j.m);
           if (edIdx >= 0 && imgs[edIdx] === j.m) drawEditor();
         });
@@ -233,7 +220,7 @@
     });
     return chain.then(function () {
       if (run !== segRun) return;
-      msg("segMsg", total ? L("Done: ", "完成：") + total + L(" images in ", " 张图像，用时 ") + ((Date.now() - t0) / 1000).toFixed(1) + L(" s. Check each one below.", " 秒。请逐张核对。") : "");
+      msg("segMsg", total ? "Done: " + total + " images in " + ((Date.now() - t0) / 1000).toFixed(1) + " s. Check each one below." : "");
       computeAndRender();
     });
   }
@@ -329,12 +316,12 @@
   function refreshThumbLabels() { imgs.forEach(function (m) { var cell = document.querySelector('.sa-cell[data-id="' + m.id + '"] .sa-c'); if (cell && m.status === "ok") cell.textContent = cellLabel(m); }); }
 
   var FLAG = {
-    noscratch: function () { return L("No scratch found in the first image", "第一张图里没找到划痕"); },
-    widen: function (f) { return L("Gap wider at " + sig(f.t) + " h (" + fmt(f.v, 0) + "%)", sig(f.t) + " 小时划痕变宽（" + fmt(f.v, 0) + "%）"); },
-    uneven: function (f) { return L("Uneven scratch at " + sig(f.t) + " h (width CV " + fmt(f.v, 0) + "%)", sig(f.t) + " 小时宽度不均（CV " + fmt(f.v, 0) + "%）"); },
-    closed: function (f) { return L("Closed by " + sig(f.t) + " h", sig(f.t) + " 小时已闭合"); },
-    t50extrap: function () { return L("t½ extrapolated", "t½ 为外推"); },
-    nodata: function () { return L("No time points", "没有时间点"); }
+    noscratch: function () { return "No scratch found in the first image"; },
+    widen: function (f) { return "Gap wider at " + sig(f.t) + " h (" + fmt(f.v, 0) + "%)"; },
+    uneven: function (f) { return "Uneven scratch at " + sig(f.t) + " h (width CV " + fmt(f.v, 0) + "%)"; },
+    closed: function (f) { return "Closed by " + sig(f.t) + " h"; },
+    t50extrap: function () { return "t½ extrapolated"; },
+    nodata: function () { return "No time points"; }
   };
   function flagText(f) { return FLAG[f.code] ? FLAG[f.code](f) : f.code; }
 
@@ -345,27 +332,27 @@
     var u = res.unit, times = allTimes(), gs = res.gOrder;
     // warnings
     var warn = [];
-    if (!umpp()) warn.push("<li class='info'><b>" + L("NO µm/px", "无标定") + "</b>" + L("Widths and rates are in pixels of the original images. Enter µm per pixel under 1 · IMAGES for µm and µm/h.", "宽度和速率以原图像素为单位。在“1 · 图像”里填 µm/像素即可得到 µm 和 µm/h。") + "</li>");
+    if (!umpp()) warn.push("<li class='info'><b>" + "NO µm/px" + "</b>" + "Widths and rates are in pixels of the original images. Enter µm per pixel under 1 · IMAGES for µm and µm/h." + "</li>");
     var noT = imgs.filter(function (m) { return m.t == null && m.status !== "err"; });
-    if (noT.length) warn.push("<li><b>" + L("NO TIME", "缺时间") + "</b>" + esc(noT.slice(0, 6).map(function (m) { return m.name; }).join(", ")) + (noT.length > 6 ? " …" : "") + L(": no time in the file name; set it under 2 · WELLS & TIMES.", "：文件名里没有时间，请在“2 · 孔位和时间”里填上。") + "</li>");
+    if (noT.length) warn.push("<li><b>" + "NO TIME" + "</b>" + esc(noT.slice(0, 6).map(function (m) { return m.name; }).join(", ")) + (noT.length > 6 ? " …" : "") + ": no time in the file name; set it under 2 · WELLS & TIMES." + "</li>");
     var single = Object.keys(res.wells).filter(function (w) { return res.wells[w].pts.length < 2; });
-    if (single.length) warn.push("<li><b>" + L("ONE IMAGE", "只有一张") + "</b>" + esc(single.slice(0, 6).join(", ")) + L(": only one time point, so no closure can be calculated.", "：只有一个时间点，算不了闭合率。") + "</li>");
-    if (res.pending) warn.push("<li class='info'><b>" + L("WORKING", "处理中") + "</b>" + res.pending + L(" images still being segmented.", " 张图像还在分割。") + "</li>");
+    if (single.length) warn.push("<li><b>" + "ONE IMAGE" + "</b>" + esc(single.slice(0, 6).join(", ")) + ": only one time point, so no closure can be calculated." + "</li>");
+    if (res.pending) warn.push("<li class='info'><b>" + "WORKING" + "</b>" + res.pending + " images still being segmented." + "</li>");
     $("warnings").innerHTML = warn.join("");
     // summary line
     var ref = res.groups[state.ref], last = res.tCmp;
-    var sum = "<span><b>" + Object.keys(res.wells).length + "</b> " + L("wells", "个孔") + " · <b>" + imgs.length + "</b> " + L("images", "张图") + " · <b>" + gs.length + "</b> " + L("groups", "组") + "</span>";
+    var sum = "<span><b>" + Object.keys(res.wells).length + "</b> " + "wells" + " · <b>" + imgs.length + "</b> " + "images" + " · <b>" + gs.length + "</b> " + "groups" + "</span>";
     gs.forEach(function (g) {
       var o = res.groups[g], at = tpAt(o, last);
-      sum += "<span><i class='ic-sw' style='background:" + colorOf(g) + "'></i>" + esc(g) + ": <b>" + (at ? fmt(at.closure, 1) + "%" : "—") + "</b> " + L("at ", "于 ") + sig(last) + " h</span>";
+      sum += "<span><i class='ic-sw' style='background:" + colorOf(g) + "'></i>" + esc(g) + ": <b>" + (at ? fmt(at.closure, 1) + "%" : "—") + "</b> " + "at " + sig(last) + " h</span>";
     });
-    sum += "<span class='el-sum-r'>" + L("edited images: ", "手动修正：") + imgs.filter(function (m) { return m.edit || m.sens != null; }).length + "</span>";
+    sum += "<span class='el-sum-r'>" + "edited images: " + imgs.filter(function (m) { return m.edit || m.sens != null; }).length + "</span>";
     $("summary").innerHTML = sum;
     $("chart").innerHTML = chartSvg(false);
     // group table
-    var head = "<tr><th data-k>" + L("GROUP", "组") + "</th><th class='n'>n</th>";
-    times.forEach(function (t) { head += "<th class='n'>" + sig(t) + " h <small>" + L("closure %", "闭合率 %") + "</small></th>"; });
-    head += "<th class='n'>" + L("GAP CLOSURE RATE", "闭合速率") + " <small>" + u + "/h</small></th><th class='n'>" + L("FRONT SPEED", "前沿速度") + " <small>" + u + "/h</small></th><th class='n'>t½ <small>h</small></th><th>" + L("vs ", "对比 ") + esc(state.ref) + "</th></tr>";
+    var head = "<tr><th data-k>" + "GROUP" + "</th><th class='n'>n</th>";
+    times.forEach(function (t) { head += "<th class='n'>" + sig(t) + " h <small>" + "closure %" + "</small></th>"; });
+    head += "<th class='n'>" + "GAP CLOSURE RATE" + " <small>" + u + "/h</small></th><th class='n'>" + "FRONT SPEED" + " <small>" + u + "/h</small></th><th class='n'>t½ <small>h</small></th><th>" + "vs " + esc(state.ref) + "</th></tr>";
     $("resHead").innerHTML = head;
     var rows = "";
     gs.forEach(function (g) {
@@ -379,9 +366,9 @@
     });
     $("resRows").innerHTML = rows;
     // well table
-    var wh = "<tr><th>" + L("WELL", "孔") + "</th><th>" + L("GROUP", "组") + "</th>";
-    times.forEach(function (t) { wh += "<th class='n'>" + sig(t) + " h <small>" + L("width ", "宽度 ") + u + " · %</small></th>"; });
-    wh += "<th class='n'>" + L("RATE", "速率") + " <small>" + u + "/h</small></th><th class='n'>t½ <small>h</small></th><th>" + L("CHECK", "检查") + "</th></tr>";
+    var wh = "<tr><th>" + "WELL" + "</th><th>" + "GROUP" + "</th>";
+    times.forEach(function (t) { wh += "<th class='n'>" + sig(t) + " h <small>" + "width " + u + " · %</small></th>"; });
+    wh += "<th class='n'>" + "RATE" + " <small>" + u + "/h</small></th><th class='n'>t½ <small>h</small></th><th>" + "CHECK" + "</th></tr>";
     $("wellHead").innerHTML = wh;
     var wr = "";
     Object.keys(res.wells).sort(natCmp).forEach(function (w) {
@@ -392,23 +379,23 @@
         wr += "<td class='n'>" + (q ? sig(q.width) + " <small>· " + (q.closure != null && q.t !== s.t0 ? fmt(q.closure, 1) + "%" : "0 h") + "</small>" : "—") + "</td>";
       });
       var fl = s.flags.filter(function (f) { return f.code !== "closed"; }).map(flagText);
-      if (out) fl.push(L("Replicate off at ", "复孔不一致，") + sig(res.tCmp) + " h");
-      if (s.edited) fl.push(L("edited", "手动修正"));
+      if (out) fl.push("Replicate off at " + sig(res.tCmp) + " h");
+      if (s.edited) fl.push("edited");
       wr += "<td class='n'>" + sig(s.rate) + "</td><td class='n'>" + (s.t50 != null ? (s.t50How === "extrap" ? "<i>" + sig(s.t50) + "</i>" : sig(s.t50)) : "—") + "</td>";
-      wr += "<td>" + (fl.length ? "<span class='ic-v ic-v-warn'>" + L("CHECK", "检查") + "</span> <small>" + esc(fl.join(" · ")) + "</small>" : "<span class='ic-v ic-v-good'>OK</span>") + "</td></tr>";
+      wr += "<td>" + (fl.length ? "<span class='ic-v ic-v-warn'>" + "CHECK" + "</span> <small>" + esc(fl.join(" · ")) + "</small>" : "<span class='ic-v ic-v-good'>OK</span>") + "</td></tr>";
     });
     $("wellRes").innerHTML = wr;
     $("methods").textContent = methodsText();
-    $("algo").textContent = C.ALGO + " · " + L("analysis size ≤ ", "分析尺寸 ≤ ") + segOpts().maxSide + " px · " + L("sensitivity ", "灵敏度 ") + state.sens + " · " + L("images never leave this browser", "图像从未离开这个浏览器");
+    $("algo").textContent = C.ALGO + " · " + "analysis size ≤ " + segOpts().maxSide + " px · " + "sensitivity " + state.sens + " · " + "images never leave this browser";
   }
   function tpAt(o, t) { return o.tp.filter(function (x) { return Math.abs(x.t - t) < 1e-6; })[0] || null; }
   function pFmt(p) { return p == null ? "—" : p < 0.001 ? "p < 0.001" : "p = " + p.toFixed(3); }
   function cmpText(g, o) {
-    if (g === state.ref) return "<small>" + L("reference", "参照") + "</small>";
+    if (g === state.ref) return "<small>" + "reference" + "</small>";
     var a = o.cmpClosure, b = o.cmpRate, out = [];
-    if (a) out.push((a.diff >= 0 ? "+" : "") + fmt(a.diff, 1) + L(" points at ", " 个百分点，") + sig(res.tCmp) + " h, " + pFmt(a.p));
-    if (b) out.push(L("rate ", "速率 ") + (b.diff >= 0 ? "+" : "") + sig(b.diff) + " " + res.unit + "/h, " + pFmt(b.p));
-    return out.length ? esc(out.join("; ")) : "<small>" + L("n ≥ 2 per group needed", "每组至少 2 个孔") + "</small>";
+    if (a) out.push((a.diff >= 0 ? "+" : "") + fmt(a.diff, 1) + " points at " + sig(res.tCmp) + " h, " + pFmt(a.p));
+    if (b) out.push("rate " + (b.diff >= 0 ? "+" : "") + sig(b.diff) + " " + res.unit + "/h, " + pFmt(b.p));
+    return out.length ? esc(out.join("; ")) : "<small>" + "n ≥ 2 per group needed" + "</small>";
   }
 
   // ---------------------------------------------------------------- chart
@@ -434,12 +421,12 @@
     var x0 = times[0], x1 = times[times.length - 1] > x0 ? times[times.length - 1] : x0 + 1;
     var X = function (x) { return m.l + (x - x0) / (x1 - x0) * (W - m.l - m.r); };
     var Y = function (y) { return m.t + (1 - (y - y0) / (y1 - y0 || 1)) * (H - m.t - m.b); };
-    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(L("Wound closure over time", "划痕闭合曲线")) + '">' + (forExport ? CSS_EXPORT + '<rect width="' + W + '" height="' + H + '" fill="#fff"/>' : "");
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc("Wound closure over time") + '">' + (forExport ? CSS_EXPORT + '<rect width="' + W + '" height="' + H + '" fill="#fff"/>' : "");
     niceTicks(x0, x1, 8).forEach(function (t) { var gx = X(t).toFixed(1); s += '<line class="g" x1="' + gx + '" x2="' + gx + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/><text x="' + gx + '" y="' + (H - m.b + 16) + '" text-anchor="middle">' + LM.fmtPlain(t, 4) + "</text>"; });
     niceTicks(y0, y1, 6).forEach(function (t) { var gy = Y(t).toFixed(1); s += '<line class="g" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + gy + '" y2="' + gy + '"/><text x="' + (m.l - 6) + '" y="' + (+gy + 4) + '" text-anchor="end">' + LM.fmtPlain(+t.toPrecision(3), 3) + "</text>"; });
     s += '<line class="ax" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + (H - m.b) + '" y2="' + (H - m.b) + '"/><line class="ax" x1="' + m.l + '" x2="' + m.l + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/>';
-    var ylab = state.y === "width" ? L("Mean gap width (", "平均划痕宽度（") + res.unit + L(")", "）") : state.y === "rel" ? L("Gap area (% of first image)", "划痕面积（第一张的 %）") : L("Wound closure (%)", "闭合率（%）");
-    s += '<text x="' + ((m.l + W - m.r) / 2) + '" y="' + (H - m.b + 34) + '" text-anchor="middle">' + esc(L("Time (h)", "时间（小时）")) + "</text>";
+    var ylab = state.y === "width" ? "Mean gap width (" + res.unit + ")" : state.y === "rel" ? "Gap area (% of first image)" : "Wound closure (%)";
+    s += '<text x="' + ((m.l + W - m.r) / 2) + '" y="' + (H - m.b + 34) + '" text-anchor="middle">' + esc("Time (h)") + "</text>";
     s += '<text transform="translate(16 ' + ((m.t + H - m.b) / 2) + ') rotate(-90)" text-anchor="middle">' + esc(ylab) + "</text>";
     gs.forEach(function (g) {
       var col = colorOf(g), dash = dashOf(g), o = res.groups[g];
@@ -470,22 +457,22 @@
   // ---------------------------------------------------------------- rendering: calibration, pairing, settings, grid
   function renderCal() {
     $("umppIn").value = state.umpp || "";
-    var info = state.umppSrc === "example" ? L("example value", "示例值") : state.umppSrc ? L("read from ", "读取自 ") + state.umppSrc : (umpp() ? "" : L("optional: without it, widths are in pixels", "可选：不填则宽度以像素为单位"));
+    var info = state.umppSrc === "example" ? "example value" : state.umppSrc ? "read from " + state.umppSrc : (umpp() ? "" : "optional: without it, widths are in pixels");
     var calN = imgs.filter(function (m) { return m.cal && m.cal.umpp; });
     var diff = calN.filter(function (m) { return Math.abs(m.cal.umpp - (umpp() || 0)) / m.cal.umpp > 0.01; });
-    if (diff.length) info += (info ? " · " : "") + L(diff.length + " file(s) carry a different scale (" + sig(diff[0].cal.umpp, 4) + " µm/px)", diff.length + " 个文件里的标定不同（" + sig(diff[0].cal.umpp, 4) + " µm/像素）");
+    if (diff.length) info += (info ? " · " : "") + diff.length + " file(s) carry a different scale (" + sig(diff[0].cal.umpp, 4) + " µm/px)";
     var sizes = {}; imgs.forEach(function (m) { sizes[m.W + "×" + m.H] = 1; });
-    if (Object.keys(sizes).length > 1) info += (info ? " · " : "") + L("images differ in size: check they were taken with the same objective", "图像尺寸不一致：请确认是同一个物镜拍的");
+    if (Object.keys(sizes).length > 1) info += (info ? " · " : "") + "images differ in size: check they were taken with the same objective";
     $("calInfo").textContent = info;
     var pre = [];
     try { var sb = JSON.parse(localStorage.getItem(SBKEY) || "null"); if (sb && Array.isArray(sb.presets)) pre = sb.presets.filter(function (p) { return p && p.umpp > 0 && p.name; }); } catch (e) { pre = []; }
     $("presetWrap").hidden = !pre.length;
-    $("presetSel").innerHTML = "<option value=''>" + L("— choose —", "— 选择 —") + "</option>" + pre.map(function (p) { return "<option value='" + esc(String(p.umpp)) + "' data-name='" + esc(p.name) + "'>" + esc(p.name) + " · " + esc(sig(+p.umpp, 4)) + " µm/px</option>"; }).join("");
+    $("presetSel").innerHTML = "<option value=''>" + "— choose —" + "</option>" + pre.map(function (p) { return "<option value='" + esc(String(p.umpp)) + "' data-name='" + esc(p.name) + "'>" + esc(p.name) + " · " + esc(sig(+p.umpp, 4)) + " µm/px</option>"; }).join("");
   }
   function renderPairs() {
     var by = wellsOf(), ws = Object.keys(by).sort(natCmp);
     var paired = imgs.filter(function (m) { return m.t != null; }).length;
-    $("pairHint").textContent = imgs.length ? L(imgs.length + " images → " + ws.length + " wells; " + paired + " with a time read from the name. Replicate wells share a group name.", imgs.length + " 张图 → " + ws.length + " 个孔；" + paired + " 张从文件名读到了时间。复孔填同一个组名。") : "";
+    $("pairHint").textContent = imgs.length ? imgs.length + " images → " + ws.length + " wells; " + paired + " with a time read from the name. Replicate wells share a group name." : "";
     $("wellRows").innerHTML = ws.map(function (w) {
       return "<tr><td class='el-name'>" + esc(w) + "</td><td><input type='text' class='pp-in pp-name' data-well='" + esc(w) + "' value='" + esc(groupOf(w)) + "'></td><td class='sa-tlist'>" +
         by[w].map(function (m) { return m.t == null ? "<span class='sa-not'>?</span>" : sig(m.t); }).join(" · ") + "</td></tr>";
@@ -497,13 +484,13 @@
   function renderSettings() {
     Array.prototype.forEach.call(document.querySelectorAll("#modeSeg button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === state.seg.mode)); });
     $("modeHint").textContent = state.seg.mode === "all"
-      ? L("Every open area in every image counts, including gaps away from the scratch (sparse cultures, scatter assays).", "每张图里所有空白区域都计入，包括划痕以外的空隙（适合稀疏培养或 scatter 实验）。")
-      : L("First image of each well: the scratch itself. Later images: only open space inside that scratch, so holes elsewhere in the monolayer are ignored.", "每个孔的第一张图：只取划痕本身。后续图像：只统计这条划痕范围内的空隙，单层里别处的小洞不计入。");
+      ? "Every open area in every image counts, including gaps away from the scratch (sparse cultures, scatter assays)."
+      : "First image of each well: the scratch itself. Later images: only open space inside that scratch, so holes elsewhere in the monolayer are ignored.";
     $("sensIn").value = state.sens; $("sensOut").textContent = (state.sens > 0 ? "+" : "") + state.sens;
     Array.prototype.forEach.call(document.querySelectorAll("[data-seg]"), function (el) { el.value = state.seg[el.getAttribute("data-seg")]; });
     Array.prototype.forEach.call(document.querySelectorAll("[data-th]"), function (el) { el.value = state.th[el.getAttribute("data-th")]; });
     var changed = Object.keys(C.SEG).filter(function (k) { return k !== "mode" && String(C.SEG[k]) !== String(state.seg[k]); }).length + Object.keys(C.TH).filter(function (k) { return String(C.TH[k]) !== String(state.th[k]); }).length;
-    $("advSum").textContent = changed ? L(changed + " changed", changed + " 项已修改") : L("defaults", "默认值");
+    $("advSum").textContent = changed ? changed + " changed" : "defaults";
     var gs = groupNames();
     $("refSel").innerHTML = gs.map(function (g) { return "<option" + (g === state.ref ? " selected" : "") + ">" + esc(g) + "</option>"; }).join("");
     var ts = allTimes();
@@ -550,9 +537,9 @@
     cv.width = m.w; cv.height = m.h; cv.style.width = Math.round(m.w * edScale) + "px"; cv.style.height = Math.round(m.h * edScale) + "px";
     cv.getContext("2d").drawImage(m.status === "ok" ? overlayCanvas(m, $("edOverlay").checked, true) : m.base, 0, 0);
     var me = m.meas, u = umpp();
-    $("edInfo").textContent = m.status !== "ok" ? L("Segmenting…", "正在分割…") :
-      L("Gap: ", "划痕：") + (me ? (me.frac * 100).toFixed(1) + L("% of the field · mean width ", "% 视野 · 平均宽度 ") + (u ? sig(me.widthUm) + " µm" : sig(me.widthPx) + " px") + " ± " + (u ? sig(me.widthSdUm, 2) : sig(me.widthSdPx, 2)) : "—") +
-      (m.edit ? L(" · edited by hand", " · 已手动修正") : "") + (m.sens != null ? L(" · own sensitivity", " · 单独灵敏度") : "");
+    $("edInfo").textContent = m.status !== "ok" ? "Segmenting…" :
+      "Gap: " + (me ? (me.frac * 100).toFixed(1) + "% of the field · mean width " + (u ? sig(me.widthUm) + " µm" : sig(me.widthPx) + " px") + " ± " + (u ? sig(me.widthSdUm, 2) : sig(me.widthSdPx, 2)) : "—") +
+      (m.edit ? " · edited by hand" : "") + (m.sens != null ? " · own sensitivity" : "");
   }
   function paintAt(ev) {
     var m = imgs[edIdx]; if (!m || m.status !== "ok" || brush === "look") return;
@@ -659,7 +646,7 @@
   }
   function overlaysZip() {
     var list = imgs.filter(function (m) { return m.status === "ok"; }), entries = [], chain = Promise.resolve();
-    flash(L("Making the ZIP…", "正在打包…"));
+    flash("Making the ZIP…");
     list.forEach(function (m) {
       chain = chain.then(function () {
         return new Promise(function (resolve) { overlayCanvas(m).toBlob(resolve, "image/png"); }).then(function (b) { return b.arrayBuffer(); }).then(function (ab) {
@@ -670,7 +657,7 @@
     return chain.then(function () {
       var csv = imageRows().map(function (r) { return r.map(csvCell).join(","); }).join("\r\n") + "\r\n", u8 = new TextEncoder().encode("﻿" + csv);
       entries.push({ name: "measurements.csv", data: u8, crc: crc32(u8), size: u8.length });
-      download(stem() + "_overlays.zip", makeZip(entries)); flash(L("Saved", "已保存"));
+      download(stem() + "_overlays.zip", makeZip(entries)); flash("Saved");
       gtagEvent("scratch_zip", list.length);
     });
   }
@@ -704,7 +691,7 @@
   on("example", "click", loadExample);
   on("umppIn", "input", function () { state.umpp = $("umppIn").value.trim(); state.umppSrc = ""; save(); imgs.forEach(function (m) { m.meas = null; }); computeAndRender(); renderCalInfoOnly(); });
   function renderCalInfoOnly() { var keep = $("umppIn").value; renderCal(); $("umppIn").value = keep; }
-  on("presetSel", "change", function () { var v = $("presetSel").value; if (!v) return; var opt = $("presetSel").selectedOptions[0]; state.umpp = String(+(+v).toPrecision(6)); state.umppSrc = L("Scale Bar Maker preset ", "比例尺预设 ") + (opt ? opt.getAttribute("data-name") : ""); save(); renderCal(); imgs.forEach(function (m) { m.meas = null; }); computeAndRender(); });
+  on("presetSel", "change", function () { var v = $("presetSel").value; if (!v) return; var opt = $("presetSel").selectedOptions[0]; state.umpp = String(+(+v).toPrecision(6)); state.umppSrc = "Scale Bar Maker preset " + (opt ? opt.getAttribute("data-name") : ""); save(); renderCal(); imgs.forEach(function (m) { m.meas = null; }); computeAndRender(); });
   on("wellRows", "change", function (e) {
     var w = e.target.getAttribute("data-well"); if (w == null) return;
     state.groups[w] = e.target.value.trim(); save(); renderSettings(); renderGrid(); computeAndRender();
@@ -729,7 +716,7 @@
   on("tCmpSel", "change", function () { state.tCmp = $("tCmpSel").value; computeAndRender(); });
   on("advBox", "change", function (e) {
     var k = e.target.getAttribute("data-seg"), t = e.target.getAttribute("data-th");
-    if (k) { state.seg[k] = e.target.value.trim(); save(); renderSettings(); if (k === "maxSide") { flash(L("Takes effect for images you open next", "对之后打开的图像生效")); } else segmentAll(); }
+    if (k) { state.seg[k] = e.target.value.trim(); save(); renderSettings(); if (k === "maxSide") { flash("Takes effect for images you open next"); } else segmentAll(); }
     if (t) { state.th[t] = e.target.value.trim(); save(); renderSettings(); computeAndRender(); }
   });
   on("advReset", "click", function () { var mode = state.seg.mode; state.seg = segDefaults(); state.seg.mode = mode; state.th = thDefaults(); save(); renderSettings(); segmentAll(); });
@@ -768,8 +755,8 @@
   }
   on("ySeg", "click", function (e) { var b = e.target.closest("button"); if (!b) return; state.y = b.getAttribute("data-v"); save(); renderSettings(); $("chart").innerHTML = chartSvg(false); });
   on("showSeg", "click", function (e) { var b = e.target.closest("button"); if (!b) return; state.show = b.getAttribute("data-v"); save(); renderSettings(); $("chart").innerHTML = chartSvg(false); });
-  on("copy", "click", function () { if (res && res.ok) LM.copy(tableText(), function () { flash(L("Copied", "已复制")); }); });
-  on("copyMethods", "click", function () { if (res && res.ok) LM.copy(methodsText(), function () { flash(L("Copied", "已复制")); }); });
+  on("copy", "click", function () { if (res && res.ok) LM.copy(tableText(), function () { flash("Copied"); }); });
+  on("copyMethods", "click", function () { if (res && res.ok) LM.copy(methodsText(), function () { flash("Copied"); }); });
   on("csvImages", "click", function () { if (res && res.ok) download(stem() + "_images.csv", csvBlob(imageRows())); });
   on("csvWells", "click", function () { if (res && res.ok) download(stem() + "_wells.csv", csvBlob(wellRows())); });
   on("csvGroups", "click", function () { if (res && res.ok) download(stem() + "_groups.csv", csvBlob(groupRows())); });
@@ -784,16 +771,11 @@
     $("editor").hidden = true; $("exampleNote").hidden = true; msg("loadMsg", ""); msg("segMsg", "");
     document.body.classList.add("el-empty"); renderCal(); renderPairs(); renderSettings(); renderGrid(); renderResults();
   });
-  on("langSeg", "click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    lang = b.getAttribute("data-v"); try { localStorage.setItem(LKEY, lang); } catch (x) { /* ignore */ }
-    applyLang(); renderCal(); renderPairs(); renderSettings(); renderGrid(); renderResults(); drawEditor();
-  });
   window.addEventListener("resize", function () { if (edIdx >= 0) drawEditor(); });
 
   // test hook (Playwright)
   window.LMT_SA_TEST = { state: function () { return state; }, imgs: function () { return imgs; }, res: function () { return res; }, ready: function () { return !busy && imgs.length > 0 && imgs.every(function (m) { return m.status !== "seg"; }) && res && res.ok; }, add: function (name, gray, w, h) { addImage({ name: name, W: w, H: h, w: w, h: h, f: 1, gray: gray }); afterLoad(); } };
 
-  applyLang(); renderCal(); renderSettings(); renderResults();
+  renderCal(); renderSettings(); renderResults();
   if (/[?&]example=1/.test(location.search) || /[?&]tour=1/.test(location.search)) loadExample();
 })();
