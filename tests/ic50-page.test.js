@@ -1,5 +1,5 @@
 /* Page behaviour of the Dose-Response & IC50 Analyzer (tools/ic50): example, detail panel, excluding a point,
-   constraints, language switch, exports, record round-trip, table paste, print, phone width.
+   constraints, English only, exports, record round-trip, table paste, print, phone width.
    Run from the repo root:  NODE_PATH=$(npm root -g) node tests/ic50-page.test.js
    Needs Playwright with Chromium. Serves the repo on a local port (the example is fetched). */
 const { chromium } = require('playwright');
@@ -117,16 +117,15 @@ const server = http.createServer((req, res) => {
     await page.waitForFunction(() => window.LMT_IC_TEST.api.state().example);
     await page.evaluate(() => window.LMT_IC_TEST.api.select('C2'));
   });
-  await t('中文: the language switch translates the page and the results', async () => {
-    await page.click('#langSeg button[data-v="zh"]');
-    assert.strictEqual(await page.getAttribute('html', 'lang'), 'zh-CN');
-    assert((await page.textContent('h1')).includes('剂量反应'));
-    assert((await page.textContent('#resRows')).includes('可信'));
-    assert((await page.textContent('#resRows')).includes('无活性'));
-    assert(await page.isVisible('.lm-faq.i18n-zh')); assert(!(await page.isVisible('.lm-faq.i18n-en')));
-    assert(/[一-鿿]/.test(await page.textContent('#methods')));
-    await page.click('#langSeg button[data-v="en"]');
-    assert((await page.textContent('h1')).includes('Dose-Response & IC50 Analyzer'));
+  await t('English only: no English only, no Chinese text, ?lang=zh opens English', async () => {
+    assert.strictEqual(await page.$('#langSeg'), null);
+    assert.strictEqual(await page.getAttribute('html', 'lang'), 'en');
+    assert(!/[\u3000-\u303F\u4E00-\u9FFF\uFF00-\uFFEF]/.test(await page.textContent('body')), 'no Chinese text on the page');
+    const p3 = await ctx.newPage();
+    await p3.goto(URL + '?lang=zh');
+    assert.strictEqual(await p3.getAttribute('html', 'lang'), 'en');
+    assert(!/[\u3000-\u303F\u4E00-\u9FFF\uFF00-\uFFEF]/.test(await p3.textContent('body')));
+    await p3.close();
   });
   await t('CSV downloads: results (one row per compound) and normalised data (every used well)', async () => {
     let [dl] = await Promise.all([page.waitForEvent('download'), page.click('#csv')]);
@@ -187,7 +186,7 @@ const server = http.createServer((req, res) => {
     await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
   });
   for (const w of [1440, 834, 390]) {
-    await t(`no horizontal scroll at ${w} px (en and 中文)`, async () => {
+    await t(`no horizontal scroll at ${w} px (en and ?lang=zh)`, async () => {
       for (const l of ['en', 'zh']) {
         const p2 = await ctx.newPage();
         await p2.setViewportSize({ width: w, height: 900 });

@@ -2,24 +2,11 @@
 (function () {
   "use strict";
   var LM = window.LM, E = window.LME;
-  var KEY = "labmate.elisa.v1", LKEY = "labmate.lang";
+  var KEY = "labmate.elisa.v1";
   var $ = function (id) { return document.getElementById(id); };
   var esc = LM.esc;
   var PRE = { std: "STD", smp: "S", ctl: "C" };
 
-  // ---------------------------------------------------------------- language
-  var lang = document.documentElement.getAttribute("data-lang") === "zh" ? "zh" : "en";
-  function L(en, zh) { return lang === "zh" ? zh : en; }
-  function applyLang() {
-    document.documentElement.setAttribute("data-lang", lang);
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    Array.prototype.forEach.call(document.querySelectorAll("[data-zh]"), function (el) {
-      if (el.getAttribute("data-en") == null) el.setAttribute("data-en", el.innerHTML);
-      el.innerHTML = lang === "zh" ? el.getAttribute("data-zh") : el.getAttribute("data-en");
-    });
-    Array.prototype.forEach.call(document.querySelectorAll("#langSeg button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === lang)); });
-    document.title = lang === "zh" ? "ELISA 标准曲线与浓度分析（4PL / 5PL）| labmate.tools" : "ELISA Standard Curve Analyzer — 4PL / 5PL fit, concentrations, QC flags | labmate.tools";
-  }
 
   // ---------------------------------------------------------------- state
   function fresh() {
@@ -66,20 +53,19 @@
     state.example = false; recordCheck = null;
     if (!keepLayout) applyPreset(state.preset || "cols12", true);
     var n = state.plates[state.sig].od.reduce(function (a, r) { return a + r.filter(function (v) { return v != null; }).length; }, 0);
-    lastMsgs = [{ ok: true, en: name + ": " + (p.instrument || L("plate", "板")) + " — " + state.plates.length + " " + (state.plates.length === 1 ? "read" : "reads") + ", " + n + " wells with values" + (keepLayout ? " (layout kept)" : ""),
-      zh: name + "：" + (p.instrument || "板数据") + " — " + state.plates.length + " 个读数，" + n + " 个孔有数值" + (keepLayout ? "（保留了原布局）" : "") }];
+    lastMsgs = [{ ok: true, en: name + ": " + (p.instrument || "plate") + " — " + state.plates.length + " " + (state.plates.length === 1 ? "read" : "reads") + ", " + n + " wells with values" + (keepLayout ? " (layout kept)" : "") }];
   }
   function errMsg(e, name) {
     var m = String(e && e.message || e);
     var map = {
-      noplate: ["No 8×12 plate or well list was found in this file.", "这个文件里没有找到 8×12 板数据或孔号列表。"],
-      xls: ["Old Excel .xls format — open it in Excel and save as .xlsx or .csv.", "旧版 Excel .xls 格式——请在 Excel 里另存为 .xlsx 或 .csv。"],
-      zipother: ["Zip file not recognised. Open the exported plate (.csv, .txt or .xlsx).", "无法识别这个压缩文件。请打开导出的板数据（.csv、.txt 或 .xlsx）。"],
-      zip: ["This browser can't open .xlsx files — save the export as CSV or text.", "这个浏览器无法打开 .xlsx，请把导出另存为 CSV 或文本。"],
-      badzip: ["Not a readable .xlsx file.", "无法读取这个 .xlsx 文件。"],
-      nosheet: ["No worksheet found in this .xlsx file.", "这个 .xlsx 文件里没有工作表。"]
+      noplate: ["No 8×12 plate or well list was found in this file.", ""],
+      xls: ["Old Excel .xls format — open it in Excel and save as .xlsx or .csv.", ""],
+      zipother: ["Zip file not recognised. Open the exported plate (.csv, .txt or .xlsx).", ""],
+      zip: ["This browser can't open .xlsx files — save the export as CSV or text.", ""],
+      badzip: ["Not a readable .xlsx file.", ""],
+      nosheet: ["No worksheet found in this .xlsx file.", ""]
     }[m] || [m, m];
-    return { ok: false, en: (name ? name + ": " : "") + map[0], zh: (name ? name + "：" : "") + map[1] };
+    return { ok: false, en: (name ? name + ": " : "") + map[0] };
   }
   // what the page saw in the last file, for a format report (never the readings themselves)
   var lastFile = null;
@@ -111,11 +97,11 @@
     var p = null;
     try {
       p = E.readText(t);
-      takeParsed(p, L("Pasted readings", "粘贴的读数"));
+      takeParsed(p, "Pasted readings");
       seen("(pasted)", t.length, p, null);
       $("pasteText").value = "";
       $("pasteBox").open = false;
-    } catch (e) { lastMsgs = [errMsg(e, L("Pasted readings", "粘贴的读数"))]; seen("(pasted)", t.length, p, e); }
+    } catch (e) { lastMsgs = [errMsg(e, "Pasted readings")]; seen("(pasted)", t.length, p, e); }
     render();
   }
   function loadExample() {
@@ -130,7 +116,7 @@
       state.example = true; lastMsgs = null; recordCheck = null;
       void u;
       render();
-    }).catch(function () { lastMsgs = [{ ok: false, en: "The example file could not be loaded.", zh: "示例文件加载失败。" }]; render(); });
+    }).catch(function () { lastMsgs = [{ ok: false, en: "The example file could not be loaded." }]; render(); });
   }
   // the example: kit layout, IL-6 standards 500 → 7.8 pg/mL + 0, serum 1:2, supernatants 1:10, two kit controls
   var EX_NAMES = ["Serum 01", "Serum 02", "Serum 03", "Serum 04", "Serum 05", "Serum 06", "Serum 07", "Serum 08", "Serum 09", "Serum 10",
@@ -227,26 +213,26 @@
   function fp(x) { return x == null || !isFinite(x) ? "—" : (Math.round(x * 10) / 10).toFixed(1); }
   function unit() { return state.set.unit || ""; }
   var STATUS = {
-    ok: ["IN RANGE", "范围内"], high: ["> ULOQ", "> ULOQ"], low: ["< LLOQ", "< LLOQ"], above: ["ABOVE CURVE", "高于曲线"],
-    below: ["BELOW CURVE", "低于曲线"], norange: ["NO RANGE", "无定量范围"], nodata: ["NO DATA", "无数据"]
+    ok: ["IN RANGE", ""], high: ["> ULOQ", "> ULOQ"], low: ["< LLOQ", "< LLOQ"], above: ["ABOVE CURVE", ""],
+    below: ["BELOW CURVE", ""], norange: ["NO RANGE", ""], nodata: ["NO DATA", ""]
   };
-  var FLAG = { cv: ["HIGH CV", "CV 偏高"], sat: ["SATURATED", "饱和"], single: ["1 WELL", "单孔"], lod: ["< LOD", "< LOD"], rec: ["RECOVERY", "回收率"] };
+  var FLAG = { cv: ["HIGH CV", ""], sat: ["SATURATED", ""], single: ["1 WELL", ""], lod: ["< LOD", "< LOD"], rec: ["RECOVERY", ""] };
   function flagHtml(code, kind) {
     var t = (kind === "s" ? STATUS : FLAG)[code];
     var cls = code === "ok" ? "el-ok" : code === "single" || code === "lod" ? "pp-flag is-info" : "pp-flag";
-    return code === "ok" ? '<span class="el-ok">' + L(t[0], t[1]) + "</span>" : '<span class="' + cls + '">' + L(t[0], t[1]) + "</span>";
+    return code === "ok" ? '<span class="el-ok">' + t[0] + "</span>" : '<span class="' + cls + '">' + t[0] + "</span>";
   }
   function adviceText(o) {
     var a = o.advice;
     if (!a) return "";
     if (a.kind === "dilute") return a.atLeast
-      ? L("Dilute at least " + LM.fmt(a.fold) + "× more — re-run at 1:" + LM.fmt(a.newDil), "至少再稀释 " + LM.fmt(a.fold) + " 倍，按 1:" + LM.fmt(a.newDil) + " 重测")
-      : L("Dilute " + LM.fmt(a.fold) + "× more — re-run at 1:" + LM.fmt(a.newDil), "再稀释 " + LM.fmt(a.fold) + " 倍，按 1:" + LM.fmt(a.newDil) + " 重测");
+      ? "Dilute at least " + LM.fmt(a.fold) + "× more — re-run at 1:" + LM.fmt(a.newDil)
+      : "Dilute " + LM.fmt(a.fold) + "× more — re-run at 1:" + LM.fmt(a.newDil);
     if (a.kind === "less") return a.newDil <= 1
-      ? L("Re-run undiluted", "用原液（不稀释）重测")
-      : L("Re-run less diluted, at 1:" + LM.fmt(a.newDil), "降低稀释，按 1:" + LM.fmt(a.newDil) + " 重测");
-    if (a.kind === "none") return L("Below the range undiluted — report < LLOQ", "原液仍低于定量下限——报告 < LLOQ");
-    if (a.kind === "repeat") return L("Replicates disagree — check the wells or repeat", "复孔不一致——检查各孔或重测");
+      ? "Re-run undiluted"
+      : "Re-run less diluted, at 1:" + LM.fmt(a.newDil);
+    if (a.kind === "none") return "Below the range undiluted — report < LLOQ";
+    if (a.kind === "repeat") return "Replicates disagree — check the wells or repeat";
     return "";
   }
   // value to report
@@ -281,18 +267,18 @@
   function renderMsgs() {
     var box = $("loadMsg");
     if (!lastMsgs && !recordCheck) { box.innerHTML = ""; return; }
-    var h = (lastMsgs || []).map(function (m) { return "<span" + (m.ok ? "" : ' class="bad"') + ">" + (m.ok ? "" : "✗ ") + esc(L(m.en, m.zh)) + "</span>"; }).join("");
-    if (lastMsgs && lastMsgs.some(function (m) { return !m.ok; })) h += ' <span>' + L("Reader not recognised? ", "读不出你的酶标仪？") + '<a href="#report" data-open-report>' + L("Report the format below", "在下方报告格式问题") + "</a>" + L(" — we'll add it.", "，我们会支持它。") + "</span>";
-    if (recordCheck) h += "<span" + (recordCheck.ok ? "" : ' class="bad"') + ">" + esc(L(recordCheck.en, recordCheck.zh)) + "</span>";
+    var h = (lastMsgs || []).map(function (m) { return "<span" + (m.ok ? "" : ' class="bad"') + ">" + (m.ok ? "" : "✗ ") + esc(m.en) + "</span>"; }).join("");
+    if (lastMsgs && lastMsgs.some(function (m) { return !m.ok; })) h += ' <span>' + "Reader not recognised? " + '<a href="#report" data-open-report>' + "Report the format below" + "</a>" + " — we'll add it." + "</span>";
+    if (recordCheck) h += "<span" + (recordCheck.ok ? "" : ' class="bad"') + ">" + esc(recordCheck.en) + "</span>";
     box.innerHTML = h;
   }
   function renderBlocks() {
     var opts = state.plates.map(function (p, i) {
       var wl = E.wavelength(p.label);
-      return '<option value="' + i + '">' + esc((i + 1) + ". " + (p.label || (wl ? wl + " nm" : L("Read", "读数") + " " + (i + 1))).slice(0, 70)) + "</option>";
+      return '<option value="' + i + '">' + esc((i + 1) + ". " + (p.label || (wl ? wl + " nm" : "Read" + " " + (i + 1))).slice(0, 70)) + "</option>";
     }).join("");
     $("sigSel").innerHTML = opts; $("sigSel").value = String(state.sig);
-    $("refSel").innerHTML = '<option value="-1">' + L("none", "不减") + "</option>" + opts; $("refSel").value = String(state.ref);
+    $("refSel").innerHTML = '<option value="-1">' + "none" + "</option>" + opts; $("refSel").value = String(state.ref);
     $("refSel").parentNode.hidden = state.plates.length < 2;
     $("sigSel").parentNode.hidden = state.plates.length < 2;
     var s = state.src || {};
@@ -321,7 +307,7 @@
     ["unitStd", "unitRes"].forEach(function (id) { $(id).textContent = unit(); });
   }
 
-  var TYPE_NAME = { std: ["Standard", "标准品"], smp: ["Sample", "样本"], ctl: ["Control", "质控"], blk: ["Blank", "空白"] };
+  var TYPE_NAME = { std: ["Standard", ""], smp: ["Sample", ""], ctl: ["Control", ""], blk: ["Blank", ""] };
   function renderPlate() {
     var h = '<span class="el-corner"></span>';
     E.COLS.forEach(function (c) { h += '<span class="el-ch">' + c + "</span>"; });
@@ -340,31 +326,31 @@
         var st = statusOf[w];
         if (st && st.status !== "ok" && st.status !== "norange") cls += " is-out";
         var lab = o ? o.id : "";
-        var title = w + (o ? " · " + L(TYPE_NAME[o.t][0], TYPE_NAME[o.t][1]) + " " + o.id + (state.groups[o.id] && state.groups[o.id].name && state.groups[o.id].name !== o.id ? " (" + state.groups[o.id].name + ")" : "") : "") + " · OD " + (sat ? L("saturated", "饱和") : f3(v)) + (state.ex[w] ? " · " + L("excluded", "已排除") : "");
+        var title = w + (o ? " · " + TYPE_NAME[o.t][0] + " " + o.id + (state.groups[o.id] && state.groups[o.id].name && state.groups[o.id].name !== o.id ? " (" + state.groups[o.id].name + ")" : "") : "") + " · OD " + (sat ? "saturated" : f3(v)) + (state.ex[w] ? " · " + "excluded" : "");
         h += '<button type="button" class="' + cls + '" data-w="' + w + '" title="' + esc(title) + '" aria-label="' + esc(title) + '"><i>' + esc(lab) + "</i><b>" + (sat ? "OVR" : v == null ? "" : v.toFixed(v >= 10 ? 1 : 3)) + "</b></button>";
       });
     });
     $("plate").innerHTML = h;
     $("legend").innerHTML =
-      '<span class="el-lg t-std">' + L("standard", "标准品") + '</span><span class="el-lg t-smp">' + L("sample", "样本") + '</span><span class="el-lg t-ctl">' + L("control", "质控") + '</span><span class="el-lg t-blk">' + L("blank", "空白") + "</span>" +
-      '<span class="qp-lg-ex">' + L("excluded", "已排除") + '</span><span class="el-lg-cv">' + L("high CV", "CV 偏高") + '</span><span class="el-lg-out">' + L("outside range", "超出范围") + "</span>" +
-      '<span class="el-lg-sat">' + L("saturated (OVR)", "饱和 (OVR)") + "</span>";
+      '<span class="el-lg t-std">' + "standard" + '</span><span class="el-lg t-smp">' + "sample" + '</span><span class="el-lg t-ctl">' + "control" + '</span><span class="el-lg t-blk">' + "blank" + "</span>" +
+      '<span class="qp-lg-ex">' + "excluded" + '</span><span class="el-lg-cv">' + "high CV" + '</span><span class="el-lg-out">' + "outside range" + "</span>" +
+      '<span class="el-lg-sat">' + "saturated (OVR)" + "</span>";
   }
 
   function renderGroups() {
     var std = usedIds("std"), smp = usedIds("smp"), ctl = usedIds("ctl");
-    $("stdCount").textContent = std.length ? std.length + L(" levels", " 个浓度点") : "";
+    $("stdCount").textContent = std.length ? std.length + " levels" : "";
     $("smpCount").textContent = smp.length ? String(smp.length) : "";
     var sm = {};
     if (res && res.ok) res.std.forEach(function (s) { sm[s.id] = s; });
     $("stdRows").innerHTML = std.length ? std.map(function (g) {
       var G = state.groups[g], bad = G.conc !== "" && !(LM.parse(G.conc) >= 0);
       return '<tr' + (bad ? ' class="is-bad"' : "") + '><td class="nm">' + esc(g) + '</td><td class="el-wl">' + wellsOfId(g).join(" ") + '</td><td class="n"><input type="text" class="pp-in" data-g="' + esc(g) + '" data-k="conc" inputmode="decimal" value="' + esc(G.conc) + '" aria-label="' + esc(g) + ' concentration"></td></tr>';
-    }).join("") : '<tr><td colspan="3" class="qp-none">' + L("No standards yet — choose STANDARD and tap the wells, or apply a common layout.", "还没有标准品——选“标准品”再点孔位，或套用常用布局。") + "</td></tr>";
+    }).join("") : '<tr><td colspan="3" class="qp-none">' + "No standards yet — choose STANDARD and tap the wells, or apply a common layout." + "</td></tr>";
     $("smpRows").innerHTML = smp.length ? smp.map(function (g) {
       var G = state.groups[g];
       return '<tr><td class="nm">' + esc(g) + '</td><td><input type="text" class="pp-in pp-name" data-g="' + esc(g) + '" data-k="name" value="' + esc(G.name) + '" aria-label="' + esc(g) + ' name"></td><td class="el-wl">' + wellsOfId(g).join(" ") + '</td><td class="n d"><input type="text" class="pp-in" data-g="' + esc(g) + '" data-k="dil" inputmode="decimal" value="' + esc(G.dil) + '" aria-label="' + esc(g) + ' dilution"></td></tr>';
-    }).join("") : '<tr><td colspan="4" class="qp-none">' + L("No samples yet.", "还没有样本。") + "</td></tr>";
+    }).join("") : '<tr><td colspan="4" class="qp-none">' + "No samples yet." + "</td></tr>";
     $("ctlWrap").hidden = !ctl.length;
     $("ctlRows").innerHTML = ctl.map(function (g) {
       var G = state.groups[g];
@@ -394,7 +380,7 @@
     y0 -= pad; y1 += pad;
     var Y = function (y) { return m.t + (1 - (y - y0) / (y1 - y0)) * (H - m.t - m.b); };
     var css = forExport ? '<style>text{font-family:"IBM Plex Mono",Menlo,monospace;font-size:11px;fill:#4A5655}.g{stroke:#E2DED2}.ax{stroke:#1B2224;stroke-width:1.2}.fit{fill:none;stroke:#1F7A45;stroke-width:2}.pt{fill:#fff;stroke:#1B2224;stroke-width:1.4}.px{fill:none;stroke:#A9ADA3;stroke-width:1.2}.sm{fill:#17403D}.so{fill:#A3341F}.rng{fill:#9CC7B6;fill-opacity:.18}.lim{stroke:#17403D;stroke-dasharray:4 3}</style>' : "";
-    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(L("Standard curve", "标准曲线")) + '">' + css;
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc("Standard curve") + '">' + css;
     if (forExport) s += '<rect width="' + W + '" height="' + H + '" fill="#fff"/>';
     // range band
     if (res.lloq != null && res.uloq != null) s += '<rect class="rng" x="' + X(res.lloq).toFixed(1) + '" y="' + m.t + '" width="' + (X(res.uloq) - X(res.lloq)).toFixed(1) + '" height="' + (H - m.t - m.b) + '"/>';
@@ -447,8 +433,8 @@
       var cx = X(o.well), cy = Y(o.mean);
       s += '<path class="' + (o.status === "ok" ? "sm" : "so") + '" d="M' + cx.toFixed(1) + " " + (cy - 4).toFixed(1) + " l4 4 l-4 4 l-4 -4z" + '"><title>' + esc(o.id + " " + o.name + " · " + f3(o.mean)) + "</title></path>";
     });
-    s += '<text x="' + ((W + m.l) / 2) + '" y="' + (H - 10) + '" text-anchor="middle">' + esc(L("concentration in the well", "孔内浓度") + " (" + unit() + ", log)") + "</text>";
-    s += '<text transform="translate(14 ' + ((H - m.b + m.t) / 2) + ') rotate(-90)" text-anchor="middle">' + esc(res.subtract.what !== "none" ? L("OD − blank", "OD − 本底") : "OD") + "</text>";
+    s += '<text x="' + ((W + m.l) / 2) + '" y="' + (H - 10) + '" text-anchor="middle">' + esc("concentration in the well" + " (" + unit() + ", log)") + "</text>";
+    s += '<text transform="translate(14 ' + ((H - m.b + m.t) / 2) + ') rotate(-90)" text-anchor="middle">' + esc(res.subtract.what !== "none" ? "OD − blank" : "OD") + "</text>";
     s += "</svg>";
     return s;
   }
@@ -462,95 +448,94 @@
   function set() { return settings(); }
 
   var CHECK = {
-    noconv: ["did not converge", "未收敛"], bound: ["a parameter sits on its limit", "有参数卡在边界上"], singular: ["parameters can't all be determined", "参数无法全部确定"],
-    gwide: ["asymmetry G is poorly determined (SE > G)", "不对称因子 G 估计不稳（SE > G）"], cwide: ["C is poorly determined (SE > C)", "C 估计不稳（SE > C）"],
-    coutside: ["the inflection lies outside the standards", "拐点在标准品范围之外"], corr: ["parameters are almost perfectly correlated", "参数之间几乎完全相关"],
-    starts: ["different starting values end in different fits", "不同初值得到不同结果"], df: ["too few points for this model", "数据点太少"]
+    noconv: ["did not converge", ""], bound: ["a parameter sits on its limit", ""], singular: ["parameters can't all be determined", ""],
+    gwide: ["asymmetry G is poorly determined (SE > G)", ""], cwide: ["C is poorly determined (SE > C)", ""],
+    coutside: ["the inflection lies outside the standards", ""], corr: ["parameters are almost perfectly correlated", ""],
+    starts: ["different starting values end in different fits", ""], df: ["too few points for this model", ""]
   };
   function renderFit() {
     if (!res) return;
     if (!res.ok) {
       $("chart").innerHTML = '<p class="el-chart-wait">' + (res.why === "few"
-        ? L("Needs at least 3 standards with a concentration above 0 (4 levels in all; 5 for 5PL) and readings.", "至少需要 3 个浓度大于 0 且有读数的标准品（总共 4 个浓度点；5PL 需要 5 个）。")
-        : L("The curve could not be fitted. Check the standard concentrations and the layout.", "无法拟合曲线。请检查标准品浓度和板布局。")) + "</p>";
+        ? "Needs at least 3 standards with a concentration above 0 (4 levels in all; 5 for 5PL) and readings."
+        : "The curve could not be fitted. Check the standard concentrations and the layout.") + "</p>";
       $("fitBox").innerHTML = ""; $("stdRes").innerHTML = ""; $("fitSum").textContent = "";
       return;
     }
-    $("chart").innerHTML = chartSvg(false) + '<figcaption><span class="el-k-pt">' + L("standard wells", "标准品孔") + '</span><span class="el-k-sm">' + L("samples in range", "范围内样本") + '</span><span class="el-k-so">' + L("outside range", "范围外") + '</span><span class="el-k-rng">' + L("quantification range", "定量范围") + "</span></figcaption>";
+    $("chart").innerHTML = chartSvg(false) + '<figcaption><span class="el-k-pt">' + "standard wells" + '</span><span class="el-k-sm">' + "samples in range" + '</span><span class="el-k-so">' + "outside range" + '</span><span class="el-k-rng">' + "quantification range" + "</span></figcaption>";
     var f = res.fit, p = res.p, fa = res.fitAll, u = unit();
-    $("fitSum").textContent = (f.five ? "5PL" : "4PL") + " · " + L("WEIGHT ", "加权 ") + wName(f.weight) + " · R² " + (isFinite(f.r2) ? f.r2.toFixed(4) : "—");
+    $("fitSum").textContent = (f.five ? "5PL" : "4PL") + " · " + "WEIGHT " + wName(f.weight) + " · R² " + (isFinite(f.r2) ? f.r2.toFixed(4) : "—");
     var why = {
-      ftest5: L("5PL fits significantly better (F-test p = " + pFmt(fa.test.p) + ") and its parameters are well determined.", "5PL 拟合明显更好（F 检验 p = " + pFmt(fa.test.p) + "），且参数估计稳定。"),
-      ftest4: L("5PL is not significantly better" + (fa.test ? " (F-test p = " + pFmt(fa.test.p) + ")" : "") + ", so the simpler 4PL is used.", "5PL 没有明显更好" + (fa.test ? "（F 检验 p = " + pFmt(fa.test.p) + "）" : "") + "，所以采用更简单的 4PL。"),
-      "5pl-untrusted": L("5PL is not trusted here (" + badList(fa.f5) + "), so 4PL is used.", "5PL 在这里不可信（" + badList(fa.f5) + "），所以采用 4PL。"),
-      chosen: L("Model chosen by you.", "模型由你指定。"),
-      "chosen-untrusted": L("You chose 5PL, but it is not trusted here (" + badList(fa.f5) + "). Consider 4PL.", "你选择了 5PL，但它在这里不可信（" + badList(fa.f5) + "），建议用 4PL。"),
-      "5pl-failed": L("5PL could not be fitted; 4PL is shown.", "5PL 无法拟合，改为显示 4PL。")
+      ftest5: "5PL fits significantly better (F-test p = " + pFmt(fa.test.p) + ") and its parameters are well determined.",
+      ftest4: "5PL is not significantly better" + (fa.test ? " (F-test p = " + pFmt(fa.test.p) + ")" : "") + ", so the simpler 4PL is used.",
+      "5pl-untrusted": "5PL is not trusted here (" + badList(fa.f5) + "), so 4PL is used.",
+      chosen: "Model chosen by you.",
+      "chosen-untrusted": "You chose 5PL, but it is not trusted here (" + badList(fa.f5) + "). Consider 4PL.",
+      "5pl-failed": "5PL could not be fitted; 4PL is shown."
     }[fa.why] || "";
     var row = function (k, v, se) { return "<tr><td>" + k + '</td><td class="n">' + v + '</td><td class="n el-se">' + (se == null ? "" : "± " + se) + "</td></tr>"; };
     var se = f.se || {};
     var h = '<div class="el-model"><b>' + (f.five ? "5PL" : "4PL") + "</b> " + esc(why) + "</div>";
-    h += '<table class="el-ptab"><thead><tr><th></th><th class="n">' + L("VALUE", "数值") + '</th><th class="n">SE</th></tr></thead><tbody>' +
-      row("A <small>" + L("zero end", "零点端") + "</small>", f3(p.A), f.se ? f3(se.A) : null) +
-      row("B <small>" + L("slope", "斜率") + "</small>", fc(p.B, 4), f.se ? fc(se.B, 2) : null) +
+    h += '<table class="el-ptab"><thead><tr><th></th><th class="n">' + "VALUE" + '</th><th class="n">SE</th></tr></thead><tbody>' +
+      row("A <small>" + "zero end" + "</small>", f3(p.A), f.se ? f3(se.A) : null) +
+      row("B <small>" + "slope" + "</small>", fc(p.B, 4), f.se ? fc(se.B, 2) : null) +
       row("C <small>" + esc(u) + "</small>", fc(p.C, 4), f.se ? fc(se.C, 2) : null) +
-      row("D <small>" + L("saturation", "饱和端") + "</small>", f3(p.D), f.se ? f3(se.D) : null) +
-      (f.five ? row("G <small>" + L("asymmetry", "不对称") + "</small>", fc(p.G, 4), f.se ? fc(se.G, 2) : null) : "") +
+      row("D <small>" + "saturation" + "</small>", f3(p.D), f.se ? f3(se.D) : null) +
+      (f.five ? row("G <small>" + "asymmetry" + "</small>", fc(p.G, 4), f.se ? fc(se.G, 2) : null) : "") +
       "</tbody></table>";
     h += '<dl class="el-dl">' +
-      "<dt>R² / S<sub>y.x</sub></dt><dd>" + (isFinite(f.r2) ? f.r2.toFixed(4) : "—") + " / " + (isFinite(f.syx) ? LM.fmt(f.syx, 3) : "—") + (f.weight !== "none" ? " <small>(" + L("weighted", "加权") + ")</small>" : "") + "</dd>" +
-      "<dt>" + L("Fit", "拟合") + "</dt><dd>" + L(f.n + " wells, " + res.nStdLevels + " levels · " + (f.converged ? "converged" : "NOT converged") + " in " + f.iter + " iterations · " + f.sameMin + "/" + f.starts + " starts agree",
-        f.n + " 个孔，" + res.nStdLevels + " 个浓度点 · " + (f.converged ? "已收敛" : "未收敛") + "（" + f.iter + " 次迭代）· " + f.starts + " 组初值中 " + f.sameMin + " 组一致") + "</dd>" +
-      "<dt>" + L("Range", "定量范围") + "</dt><dd>" + (res.lloq != null ? "<b>" + fc(res.lloq) + " – " + fc(res.uloq) + "</b> " + esc(u) + " <small>LLOQ – ULOQ</small>" : '<span class="pp-flag">' + L("NONE", "无") + "</span>") + "</dd>" +
-      (res.lod ? "<dt>LOD</dt><dd>" + (res.lod.x != null ? fc(res.lod.x, 3) + " " + esc(u) : "—") + " <small>" + L("mean " + (res.lod.from === "zero" ? "zero std" : "blank") + (res.dir === "up" ? " + " : " − ") + "3 SD, n = " + res.lod.n, (res.lod.from === "zero" ? "零浓度标准品" : "空白") + "均值" + (res.dir === "up" ? " + " : " − ") + "3 SD，n = " + res.lod.n) + "</small></dd>" : "") +
-      "<dt>" + L("Assay", "方法") + "</dt><dd>" + (res.format === "competitive" ? L("competitive (signal falls)", "竞争法（信号随浓度下降）") : L("sandwich / indirect (signal rises)", "夹心 / 间接法（信号随浓度上升）")) + "</dd>" +
-      "<dt>" + L("Subtracted", "扣除本底") + "</dt><dd>" + (res.subtract.what === "none" ? L("nothing", "无") : f3(res.subtract.value) + " <small>" + (res.subtract.what === "blk" ? L("blank wells' mean", "空白孔均值") : L("zero standard's mean", "零浓度标准品均值")) + "</small>") + (state.ref >= 0 ? " <small>· " + L("reference read subtracted per well", "每孔已减去参比波长") + "</small>" : "") + "</dd>" +
+      "<dt>R² / S<sub>y.x</sub></dt><dd>" + (isFinite(f.r2) ? f.r2.toFixed(4) : "—") + " / " + (isFinite(f.syx) ? LM.fmt(f.syx, 3) : "—") + (f.weight !== "none" ? " <small>(" + "weighted" + ")</small>" : "") + "</dd>" +
+      "<dt>" + "Fit" + "</dt><dd>" + f.n + " wells, " + res.nStdLevels + " levels · " + (f.converged ? "converged" : "NOT converged") + " in " + f.iter + " iterations · " + f.sameMin + "/" + f.starts + " starts agree" + "</dd>" +
+      "<dt>" + "Range" + "</dt><dd>" + (res.lloq != null ? "<b>" + fc(res.lloq) + " – " + fc(res.uloq) + "</b> " + esc(u) + " <small>LLOQ – ULOQ</small>" : '<span class="pp-flag">' + "NONE" + "</span>") + "</dd>" +
+      (res.lod ? "<dt>LOD</dt><dd>" + (res.lod.x != null ? fc(res.lod.x, 3) + " " + esc(u) : "—") + " <small>" + "mean " + (res.lod.from === "zero" ? "zero std" : "blank") + (res.dir === "up" ? " + " : " − ") + "3 SD, n = " + res.lod.n + "</small></dd>" : "") +
+      "<dt>" + "Assay" + "</dt><dd>" + (res.format === "competitive" ? "competitive (signal falls)" : "sandwich / indirect (signal rises)") + "</dd>" +
+      "<dt>" + "Subtracted" + "</dt><dd>" + (res.subtract.what === "none" ? "nothing" : f3(res.subtract.value) + " <small>" + (res.subtract.what === "blk" ? "blank wells' mean" : "zero standard's mean") + "</small>") + (state.ref >= 0 ? " <small>· " + "reference read subtracted per well" + "</small>" : "") + "</dd>" +
       "</dl>";
     // the other model, for comparison
     var other = f.five ? fa.f4 : fa.f5;
     if (other && other.ok) {
-      h += '<p class="el-other">' + L("Other model", "另一个模型") + ": " + (other.five ? "5PL" : "4PL") + " — " + L("weighted SS ", "加权残差平方和 ") + LM.fmt(other.ssr, 3) + " " + L("vs", "对比") + " " + LM.fmt(f.ssr, 3) + (other.checks.some(function (c) { return c.bad; }) ? " · " + L("not trusted: ", "不可信：") + esc(badList(other)) : "") + "</p>";
+      h += '<p class="el-other">' + "Other model" + ": " + (other.five ? "5PL" : "4PL") + " — " + "weighted SS " + LM.fmt(other.ssr, 3) + " " + "vs" + " " + LM.fmt(f.ssr, 3) + (other.checks.some(function (c) { return c.bad; }) ? " · " + "not trusted: " + esc(badList(other)) : "") + "</p>";
     }
     var notes = f.checks.filter(function (c) { return !c.bad; });
-    if (notes.length) h += '<p class="el-other">' + L("Note: ", "注意：") + notes.map(function (c) { return esc(L(CHECK[c.code][0], CHECK[c.code][1])); }).join("; ") + "</p>";
+    if (notes.length) h += '<p class="el-other">' + "Note: " + notes.map(function (c) { return esc(CHECK[c.code][0]); }).join("; ") + "</p>";
     $("fitBox").innerHTML = h;
 
     $("stdRes").innerHTML = res.std.map(function (s) {
       var rec = s.rec, recCls = rec == null ? "" : (s.inRange ? "" : (rec < 80 || rec > 120 ? " class=\"el-bad\"" : ""));
       var wellsH = s.wells.map(function (w) {
         var W = res.wells[w];
-        return '<button type="button" class="qp-chip' + (state.ex[w] ? " is-ex" : "") + (W.sat ? " is-flag" : "") + '" data-ex="' + w + '" title="' + esc(w + " — " + L("tap to exclude / use again", "点击排除或恢复")) + '">' + (W.sat ? "OVR" : f3(W.v)) + "</button>";
+        return '<button type="button" class="qp-chip' + (state.ex[w] ? " is-ex" : "") + (W.sat ? " is-flag" : "") + '" data-ex="' + w + '" title="' + esc(w + " — " + "tap to exclude / use again") + '">' + (W.sat ? "OVR" : f3(W.v)) + "</button>";
       }).join("");
-      var rng = s.conc === 0 ? '<span class="el-dim">' + (s.inFit ? L("zero, in fit", "零点，参与拟合") : L("zero, not fitted", "零点，未参与拟合")) + "</span>"
-        : s.conc == null ? '<span class="pp-flag">' + L("NO CONC.", "缺浓度") + "</span>"
-        : s.inRange ? '<span class="el-ok">' + (res.lloq === s.conc ? "LLOQ" : res.uloq === s.conc ? "ULOQ" : L("in range", "范围内")) + "</span>"
-        : '<span class="pp-flag">' + L("OUT", "范围外") + "</span>";
+      var rng = s.conc === 0 ? '<span class="el-dim">' + (s.inFit ? "zero, in fit" : "zero, not fitted") + "</span>"
+        : s.conc == null ? '<span class="pp-flag">' + "NO CONC." + "</span>"
+        : s.inRange ? '<span class="el-ok">' + (res.lloq === s.conc ? "LLOQ" : res.uloq === s.conc ? "ULOQ" : "in range") + "</span>"
+        : '<span class="pp-flag">' + "OUT" + "</span>";
       var cvF = isFinite(s.cv) && s.cv > res.cvMax;
       return "<tr" + (s.inRange ? "" : ' class="is-dim"') + '><td class="nm">' + esc(s.id) + '</td><td class="n">' + (s.conc == null ? "—" : fc(s.conc)) + '</td><td class="qp-chips">' + wellsH + '</td><td class="n">' + f3(s.mean) + '</td><td class="n' + (cvF ? " el-bad" : "") + '">' + fp(s.cv) + '</td><td class="n">' + (s.conc > 0 ? fc(s.backMean) : "—") + "</td><td class=\"n\"" + "><span" + recCls + ">" + (rec == null ? "—" : fp(rec) + "%") + "</span></td><td>" + rng + "</td></tr>";
     }).join("");
   }
-  function wName(w) { return w === "1/y2" ? "1/Y²" : w === "1/y" ? "1/Y" : L("none", "无"); }
+  function wName(w) { return w === "1/y2" ? "1/Y²" : w === "1/y" ? "1/Y" : "none"; }
   function pFmt(p) { return !isFinite(p) ? "—" : p < 0.001 ? "< 0.001" : p.toFixed(3); }
-  function badList(f) { return f && f.checks ? f.checks.filter(function (c) { return c.bad; }).map(function (c) { return L(CHECK[c.code][0], CHECK[c.code][1]); }).join("; ") : ""; }
+  function badList(f) { return f && f.checks ? f.checks.filter(function (c) { return c.bad; }).map(function (c) { return CHECK[c.code][0]; }).join("; ") : ""; }
 
   var WARN = {
-    noblank: ["No wells to subtract — nothing was subtracted.", "没有可扣除的孔——未扣除本底。"],
-    noconc: ["Some standards have no concentration and are left out of the fit.", "部分标准品没有填浓度，未参与拟合。"],
-    stdsat: ["A standard well is saturated and left out of the fit.", "有标准品孔饱和，未参与拟合。"],
-    norange: ["No standards recover within 75–125% — there is no quantification range. Check the standard concentrations and the fit.", "没有标准品回收率在 75–125% 之内——无法确定定量范围。请检查标准品浓度和拟合。"],
-    onelevel: ["Only one standard recovers within limits; the range is a single level.", "只有一个标准品回收率合格，定量范围只有一个浓度点。"],
-    dir: ["The standards' signal runs the other way from the assay type you chose.", "标准品信号方向与所选的方法类型相反。"]
+    noblank: ["No wells to subtract — nothing was subtracted.", ""],
+    noconc: ["Some standards have no concentration and are left out of the fit.", ""],
+    stdsat: ["A standard well is saturated and left out of the fit.", ""],
+    norange: ["No standards recover within 75–125% — there is no quantification range. Check the standard concentrations and the fit.", ""],
+    onelevel: ["Only one standard recovers within limits; the range is a single level.", ""],
+    dir: ["The standards' signal runs the other way from the assay type you chose.", ""]
   };
   function renderWarnings(list) {
-    $("warnings").innerHTML = list.map(function (w) { return "<li><b>" + L("CHECK", "检查") + "</b>" + esc(L(w[0], w[1])) + "</li>"; }).join("");
+    $("warnings").innerHTML = list.map(function (w) { return "<li><b>" + "CHECK" + "</b>" + esc(w[0]) + "</li>"; }).join("");
   }
   function renderResults() {
     if (!res || !res.ok) { renderWarnings(res ? (res.warnings || []).map(function (w) { return WARN[w.code]; }) : []); $("smpRes").innerHTML = ""; $("summary").innerHTML = ""; $("rerunBox").innerHTML = ""; $("work").innerHTML = ""; $("methods").textContent = ""; $("algo").textContent = ""; return; }
     var ws = res.warnings.map(function (w) { return WARN[w.code]; });
     var f5 = res.fitAll.f5;
-    if (state.set.model === "5pl" && f5 && f5.ok && !E.trusted(f5)) ws.push(["5PL is not trusted for these standards — see the curve section.", "5PL 对这组标准品不可信——见标准曲线部分。"]);
+    if (state.set.model === "5pl" && f5 && f5.ok && !E.trusted(f5)) ws.push(["5PL is not trusted for these standards — see the curve section.", ""]);
     var badStd = res.std.filter(function (s) { return s.conc > 0 && s.rec != null && !s.inRange; });
-    if (badStd.length) ws.push(["Standards outside the range: " + badStd.map(function (s) { return s.id + " (" + fp(s.rec) + "%)"; }).join(", ") + ".", "超出定量范围的标准品：" + badStd.map(function (s) { return s.id + "（" + fp(s.rec) + "%）"; }).join("，") + "。"]);
+    if (badStd.length) ws.push(["Standards outside the range: " + badStd.map(function (s) { return s.id + " (" + fp(s.rec) + "%)"; }).join(", ") + ".", ""]);
     renderWarnings(ws);
     var all = res.smp.concat(res.ctl), u = unit();
     var n = { ok: 0, high: 0, low: 0, cv: 0 };
@@ -560,8 +545,8 @@
       if (o.status === "low" || o.status === "below") n.low++;
       if (o.flags.indexOf("cv") >= 0) n.cv++;
     });
-    $("summary").innerHTML = '<span><b>' + n.ok + "</b> " + L("in range", "在范围内") + '</span><span class="' + (n.high ? "is-w" : "") + '"><b>' + n.high + "</b> " + L("above", "高于范围") + '</span><span class="' + (n.low ? "is-w" : "") + '"><b>' + n.low + "</b> " + L("below", "低于范围") + '</span><span class="' + (n.cv ? "is-w" : "") + '"><b>' + n.cv + "</b> " + L("high CV", "CV 偏高") + "</span>" +
-      (res.lloq != null ? '<span class="el-sum-r">' + L("range ", "定量范围 ") + fc(res.lloq) + " – " + fc(res.uloq) + " " + esc(u) + " " + L("in the well", "（孔内）") + "</span>" : "");
+    $("summary").innerHTML = '<span><b>' + n.ok + "</b> " + "in range" + '</span><span class="' + (n.high ? "is-w" : "") + '"><b>' + n.high + "</b> " + "above" + '</span><span class="' + (n.low ? "is-w" : "") + '"><b>' + n.low + "</b> " + "below" + '</span><span class="' + (n.cv ? "is-w" : "") + '"><b>' + n.cv + "</b> " + "high CV" + "</span>" +
+      (res.lloq != null ? '<span class="el-sum-r">' + "range " + fc(res.lloq) + " – " + fc(res.uloq) + " " + esc(u) + " " + "in the well" + "</span>" : "");
     var rows = "";
     var sec = function (title, list) {
       if (!list.length) return;
@@ -569,28 +554,27 @@
       list.forEach(function (o) {
         var inR = o.status === "ok" || o.status === "norange";
         var st = flagHtml(o.status, "s") + o.flags.map(function (fl) { return " " + flagHtml(fl, "f"); }).join("");
-        if (o.t === "ctl" && o.rec != null) st += ' <span class="el-rec' + (o.flags.indexOf("rec") >= 0 ? " el-bad" : "") + '">' + L("rec. ", "回收 ") + fp(o.rec) + "%</span>";
+        if (o.t === "ctl" && o.rec != null) st += ' <span class="el-rec' + (o.flags.indexOf("rec") >= 0 ? " el-bad" : "") + '">' + "rec. " + fp(o.rec) + "%</span>";
         if (o.bb0 != null) st += ' <span class="el-dim">B/B0 ' + fp(o.bb0) + "%</span>";
-        var conc = o.final != null ? (inR ? "<b>" + fc(o.final) + "</b>" : '<span class="el-dim" title="' + esc(L("extrapolated — not for reporting", "外推值，不应报告")) + '">(' + fc(o.final) + ")</span>") : "";
+        var conc = o.final != null ? (inR ? "<b>" + fc(o.final) + "</b>" : '<span class="el-dim" title="' + esc("extrapolated — not for reporting") + '">(' + fc(o.final) + ")</span>") : "";
         var rep = inR ? "" : '<span class="el-rep">' + esc(reportable(o)) + "</span>";
         rows += '<tr data-id="' + esc(o.id) + '" class="' + (selRow === o.id ? "is-sel " : "") + (inR && !o.flags.length ? "" : "is-warn") + '"><td class="nm">' + esc(o.id) + '</td><td class="el-name">' + esc(o.name) + '</td><td class="n">' + (o.sat.length && !o.live.length ? "OVR" : f3(o.mean)) + '</td><td class="n' + (o.flags.indexOf("cv") >= 0 ? " el-bad" : "") + '">' + fp(o.cv) + '</td><td class="n">' + (o.well != null ? '<span class="' + (inR ? "" : "el-dim") + '">' + fc(o.well) + "</span>" : "—") + '</td><td class="n">' + LM.fmt(o.dil) + '</td><td class="n">' + (rep && conc ? rep + "<br>" + conc : (conc || rep || "—")) + "</td><td>" + st + '</td><td class="el-adv">' + esc(adviceText(o)) + "</td></tr>";
       });
     };
-    sec(L("SAMPLES", "样本"), res.smp);
-    sec(L("CONTROLS", "质控"), res.ctl);
-    $("smpRes").innerHTML = rows || '<tr><td colspan="9" class="qp-none">' + L("No samples on the layout yet.", "布局里还没有样本。") + "</td></tr>";
+    sec("SAMPLES", res.smp);
+    sec("CONTROLS", res.ctl);
+    $("smpRes").innerHTML = rows || '<tr><td colspan="9" class="qp-none">' + "No samples on the layout yet." + "</td></tr>";
     renderWork();
     // re-run list
     var rr = all.filter(function (o) { return o.advice && (o.advice.kind === "dilute" || o.advice.kind === "less" || o.advice.kind === "repeat"); });
-    $("rerunBox").innerHTML = rr.length ? '<div class="presets-k">' + L("RE-RUN LIST", "重测清单") + ' <span class="dt-count">' + rr.length + '</span> <button type="button" class="lm-link" id="copyRerun">' + L("COPY", "复制") + "</button></div><ol>" +
+    $("rerunBox").innerHTML = rr.length ? '<div class="presets-k">' + "RE-RUN LIST" + ' <span class="dt-count">' + rr.length + '</span> <button type="button" class="lm-link" id="copyRerun">' + "COPY" + "</button></div><ol>" +
       rr.map(function (o) { return "<li><b>" + esc(o.id) + "</b> " + esc(o.name !== o.id ? o.name : "") + " — " + esc(adviceText(o)) + "</li>"; }).join("") + "</ol>" : "";
     $("methods").textContent = methods();
     $("algo").textContent = algoLine();
   }
   function algoLine() {
     var f = res.fit;
-    return L("Calculated with labmate.tools 5.5 ELISA Standard Curve Analyzer, algorithm " + E.ALGO + ", " + new Date().toISOString().slice(0, 10) + ". " + (f.five ? "5PL" : "4PL") + ", weighting " + wName(f.weight) + ".",
-      "由 labmate.tools 5.5 ELISA 标准曲线分析器计算，算法 " + E.ALGO + "，" + new Date().toISOString().slice(0, 10) + "。" + (f.five ? "5PL" : "4PL") + "，加权 " + wName(f.weight) + "。");
+    return "Calculated with labmate.tools 5.5 ELISA Standard Curve Analyzer, algorithm " + E.ALGO + ", " + new Date().toISOString().slice(0, 10) + ". " + (f.five ? "5PL" : "4PL") + ", weighting " + wName(f.weight) + ".";
   }
 
   function renderWork() {
@@ -598,13 +582,13 @@
     var o = selRow && res && res.ok ? res.smp.concat(res.ctl).filter(function (x) { return x.id === selRow; })[0] : null;
     if (!o) { box.innerHTML = ""; return; }
     var p = res.p, u = unit();
-    var h = '<div class="dt-work-h"><span>' + L("WORKING", "计算过程") + "</span><b>" + esc(o.id + (o.name !== o.id ? " · " + o.name : "")) + '</b><span class="dt-work-note">' + (res.fit.five ? "5PL" : "4PL") + "</span></div><dl class=\"dt-dl\">";
-    h += "<dt>" + L("wells", "孔") + "</dt><dd>" + o.wells.map(function (w) {
+    var h = '<div class="dt-work-h"><span>' + "WORKING" + "</span><b>" + esc(o.id + (o.name !== o.id ? " · " + o.name : "")) + '</b><span class="dt-work-note">' + (res.fit.five ? "5PL" : "4PL") + "</span></div><dl class=\"dt-dl\">";
+    h += "<dt>" + "wells" + "</dt><dd>" + o.wells.map(function (w) {
       var W = res.wells[w];
-      return w + " " + (W.sat ? "OVR" : f3(W.raw)) + (state.ex[w] ? " (" + L("excluded", "已排除") + ")" : "");
+      return w + " " + (W.sat ? "OVR" : f3(W.raw)) + (state.ex[w] ? " (" + "excluded" + ")" : "");
     }).join(" · ") + "</dd>";
-    if (res.subtract.what !== "none") h += "<dt>" + L("minus", "减去") + "</dt><dd>" + f3(res.subtract.value) + " → " + o.live.map(function (w) { return f3(res.wells[w].v); }).join(" · ") + "</dd>";
-    h += "<dt>" + L("mean OD", "平均 OD") + "</dt><dd>y = " + f3(o.mean) + (isFinite(o.sd) ? " · SD " + LM.fmt(o.sd, 3) + " · CV " + fp(o.cv) + "%" : "") + "</dd>";
+    if (res.subtract.what !== "none") h += "<dt>" + "minus" + "</dt><dd>" + f3(res.subtract.value) + " → " + o.live.map(function (w) { return f3(res.wells[w].v); }).join(" · ") + "</dd>";
+    h += "<dt>" + "mean OD" + "</dt><dd>y = " + f3(o.mean) + (isFinite(o.sd) ? " · SD " + LM.fmt(o.sd, 3) + " · CV " + fp(o.cv) + "%" : "") + "</dd>";
     if (o.well != null) {
       var t = (p.A - p.D) / (o.mean - p.D);
       h += "<dt>(A − D) ÷ (y − D)</dt><dd>(" + f3(p.A) + " − " + f3(p.D) + ") ÷ (" + f3(o.mean) + " − " + f3(p.D) + ") = " + LM.fmt(t, 5) + "</dd>";
@@ -612,15 +596,15 @@
       else h += "<dt>− 1</dt><dd>" + LM.fmt(t - 1, 5) + "</dd>";
       var q = res.fit.five ? Math.pow(t, 1 / p.G) - 1 : t - 1;
       h += "<dt>x = C · (…)^(1/B)</dt><dd>" + LM.fmt(p.C, 5) + " × " + LM.fmt(q, 5) + "^(1/" + LM.fmt(p.B, 4) + ") = <b>" + fc(o.well) + " " + esc(u) + "</b></dd>";
-      h += "<dt>× " + L("dilution", "稀释") + "</dt><dd>" + fc(o.well) + " × " + LM.fmt(o.dil) + " = <b>" + fc(o.final) + " " + esc(u) + "</b></dd>";
-      if (o.per.length > 1) h += "<dt>" + L("each well", "各孔") + "</dt><dd>" + o.per.map(function (b, i) { return o.live[i] + " " + (b.x != null ? fc(b.x * o.dil) : "—"); }).join(" · ") + (isFinite(o.concCv) ? " · CV " + fp(o.concCv) + "%" : "") + "</dd>";
+      h += "<dt>× " + "dilution" + "</dt><dd>" + fc(o.well) + " × " + LM.fmt(o.dil) + " = <b>" + fc(o.final) + " " + esc(u) + "</b></dd>";
+      if (o.per.length > 1) h += "<dt>" + "each well" + "</dt><dd>" + o.per.map(function (b, i) { return o.live[i] + " " + (b.x != null ? fc(b.x * o.dil) : "—"); }).join(" · ") + (isFinite(o.concCv) ? " · CV " + fp(o.concCv) + "%" : "") + "</dd>";
     } else {
-      h += "<dt>" + L("result", "结果") + "</dt><dd>" + (o.status === "above" ? L("OD at or beyond the saturation end of the curve (D = " + f3(p.D) + ") — no concentration can be read.", "OD 达到或超过曲线饱和端（D = " + f3(p.D) + "）——无法读出浓度。") : L("OD at or beyond the zero end of the curve (A = " + f3(p.A) + ").", "OD 达到或超过曲线零点端（A = " + f3(p.A) + "）。")) + "</dd>";
+      h += "<dt>" + "result" + "</dt><dd>" + (o.status === "above" ? "OD at or beyond the saturation end of the curve (D = " + f3(p.D) + ") — no concentration can be read." : "OD at or beyond the zero end of the curve (A = " + f3(p.A) + ").") + "</dd>";
     }
-    if (res.lloq != null) h += "<dt>" + L("range", "范围") + "</dt><dd>" + fc(res.lloq) + " – " + fc(res.uloq) + " " + esc(u) + L(" in the well → ", "（孔内）→ ") + fc(res.lloq * o.dil) + " – " + fc(res.uloq * o.dil) + " " + esc(u) + L(" at 1:", "（1:") + LM.fmt(o.dil) + L("", "）") + "</dd>";
+    if (res.lloq != null) h += "<dt>" + "range" + "</dt><dd>" + fc(res.lloq) + " – " + fc(res.uloq) + " " + esc(u) + " in the well → " + fc(res.lloq * o.dil) + " – " + fc(res.uloq * o.dil) + " " + esc(u) + " at 1:" + LM.fmt(o.dil) + "" + "</dd>";
     if (o.advice && (o.advice.kind === "dilute" || o.advice.kind === "less")) {
       var tgt = res.mid;
-      h += "<dt>" + L("next", "下一步") + "</dt><dd>" + esc(adviceText(o)) + (o.well != null && tgt ? " <small>" + L("(aims for the middle of the range, " + fc(tgt, 3) + " " + u + ", rounded to a pipettable fold)", "（目标是定量范围中点 " + fc(tgt, 3) + " " + u + "，倍数取整到方便移液的值）") + "</small>" : "") + "</dd>";
+      h += "<dt>" + "next" + "</dt><dd>" + esc(adviceText(o)) + (o.well != null && tgt ? " <small>" + "(aims for the middle of the range, " + fc(tgt, 3) + " " + u + ", rounded to a pipettable fold)" + "</small>" : "") + "</dd>";
     }
     h += "</dl>";
     box.innerHTML = h;
@@ -628,7 +612,7 @@
 
   function methods() {
     if (!res || !res.ok) return "";
-    var f = res.fit, s = state.src || {}, u = unit(), p = plateInput(), zh = lang === "zh";
+    var f = res.fit, s = state.src || {}, u = unit(), p = plateInput();
     var sigL = state.plates[state.sig] ? state.plates[state.sig].label : "", refL = state.ref >= 0 && state.plates[state.ref] ? state.plates[state.ref].label : "";
     var wl = E.wavelength(sigL), wr = refL ? E.wavelength(refL) : null;
     var stdC = res.std.filter(function (x) { return x.inFit && x.conc > 0; }).map(function (x) { return x.conc; });
@@ -637,15 +621,7 @@
     var rec = res.std.filter(function (x) { return x.inRange && x.rec != null; }).map(function (x) { return x.rec; });
     var ex = Object.keys(state.ex).filter(function (w) { return state.wells[w]; }).sort(E.wellOrder);
     void p;
-    if (zh) {
-      return (state.meta.assay ? state.meta.assay + "。" : "") + "在" + (s.instrument || "酶标仪") + "上读取" + (wl ? " " + wl + " nm " : "") + "吸光度" + (wr ? "，并逐孔减去 " + wr + " nm 参比读数" : "") + "。" +
-        (res.subtract.what === "blk" ? "所有孔减去空白孔平均 OD（" + f3(res.subtract.value) + "）。" : res.subtract.what === "zero" ? "所有孔减去零浓度标准品平均 OD（" + f3(res.subtract.value) + "）。" : "") +
-        "用加权最小二乘法（权重 " + wName(f.weight) + "，按每个标准品浓度点的平均 OD 计算；Levenberg–Marquardt 算法）将" + (f.five ? "五参数（5PL）" : "四参数（4PL）") + "logistic 曲线拟合到 " + nLv + " 个标准品浓度点（" + fc(Math.min.apply(null, stdC)) + "–" + fc(Math.max.apply(null, stdC)) + " " + u + "，" + (reps > 1 ? reps + " 复孔" : "单孔") + (res.std.some(function (x) { return x.conc === 0 && x.inFit; }) ? "，含零浓度点" : "") + "），R² = " + f.r2.toFixed(4) + "。" +
-        (res.fitAll.test ? "4PL 与 5PL 的额外平方和 F 检验 p = " + pFmt(res.fitAll.test.p) + "。" : "") +
-        (res.lloq != null ? "定量范围（LLOQ–ULOQ）为 " + fc(res.lloq) + "–" + fc(res.uloq) + " " + u + "（标准品回算回收率 80–120%、CV ≤ 20%，两端 75–125%、25%）" + (rec.length ? "，范围内标准品回收率 " + fp(Math.min.apply(null, rec)) + "–" + fp(Math.max.apply(null, rec)) + "%" : "") + "。" : "") +
-        "样本浓度由复孔平均 OD 经曲线反算，再乘以各自的稀释倍数；超出定量范围的样本不报告具体数值。复孔 CV 超过 " + res.cvMax + "% 的样本已标记。" +
-        (ex.length ? "排除的孔：" + ex.join("、") + "。" : "") + "计算使用 labmate.tools ELISA 标准曲线分析器（算法 " + E.ALGO + "）。";
-    }
+    
     return (state.meta.assay ? state.meta.assay + ". " : "") + "Absorbance" + (wl ? " at " + wl + " nm" : "") + " was read on a " + (s.instrument || "microplate reader") + (wr ? ", and the " + wr + " nm reference reading was subtracted from each well" : "") + ". " +
       (res.subtract.what === "blk" ? "The mean OD of the blank wells (" + f3(res.subtract.value) + ") was subtracted from every well. " : res.subtract.what === "zero" ? "The mean OD of the zero standard (" + f3(res.subtract.value) + ") was subtracted from every well. " : "") +
       "A " + (f.five ? "five-parameter (5PL)" : "four-parameter (4PL)") + " logistic curve was fitted to " + nLv + " standard levels (" + fc(Math.min.apply(null, stdC)) + "–" + fc(Math.max.apply(null, stdC)) + " " + u + ", " + (reps > 1 ? "in " + (reps === 2 ? "duplicate" : reps === 3 ? "triplicate" : reps + " replicates") : "single wells") + (res.std.some(function (x) { return x.conc === 0 && x.inFit; }) ? ", including the zero standard" : "") + ") by weighted least squares (weights " + wName(f.weight) + " from the mean OD of each level; Levenberg–Marquardt), R² = " + f.r2.toFixed(4) + ". " +
@@ -664,12 +640,12 @@
   // ---------------------------------------------------------------- exports
   function csvCell(v) { v = v == null ? "" : String(v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
   function tableRows() {
-    var u = unit(), out = [[L("Type", "类型"), "ID", L("Name", "名称"), L("Wells", "孔位"), L("OD per well", "各孔 OD"), L("Mean OD", "平均 OD"), "CV %", L("In well (" + u + ")", "孔内浓度 (" + u + ")"), L("Dilution", "稀释倍数"), L("Concentration (" + u + ")", "浓度 (" + u + ")"), L("Reportable", "可报告值"), L("Status", "状态"), L("Flags", "标记"), L("Expected", "预期值"), L("Recovery %", "回收率 %"), L("Next step", "下一步")]];
+    var u = unit(), out = [["Type", "ID", "Name", "Wells", "OD per well", "Mean OD", "CV %", "In well (" + u + ")", "Dilution", "Concentration (" + u + ")", "Reportable", "Status", "Flags", "Expected", "Recovery %", "Next step"]];
     res.std.forEach(function (s) {
-      out.push([L("standard", "标准品"), s.id, "", s.wells.join(" "), s.wells.map(function (w) { return res.wells[w].sat ? "OVR" : LM.fmtPlain(res.wells[w].v, 4) + (state.ex[w] ? "(x)" : ""); }).join(" "), LM.fmtPlain(s.mean, 4), isFinite(s.cv) ? s.cv.toFixed(1) : "", s.backMean != null ? LM.fmtPlain(s.backMean, 5) : "", "", s.conc != null ? LM.fmtPlain(s.conc, 6) : "", "", s.inRange ? L("in range", "范围内") : s.conc === 0 ? L("zero", "零点") : L("out of range", "范围外"), "", s.conc != null ? LM.fmtPlain(s.conc, 6) : "", s.rec != null ? s.rec.toFixed(1) : "", ""]);
+      out.push(["standard", s.id, "", s.wells.join(" "), s.wells.map(function (w) { return res.wells[w].sat ? "OVR" : LM.fmtPlain(res.wells[w].v, 4) + (state.ex[w] ? "(x)" : ""); }).join(" "), LM.fmtPlain(s.mean, 4), isFinite(s.cv) ? s.cv.toFixed(1) : "", s.backMean != null ? LM.fmtPlain(s.backMean, 5) : "", "", s.conc != null ? LM.fmtPlain(s.conc, 6) : "", "", s.inRange ? "in range" : s.conc === 0 ? "zero" : "out of range", "", s.conc != null ? LM.fmtPlain(s.conc, 6) : "", s.rec != null ? s.rec.toFixed(1) : "", ""]);
     });
     res.smp.concat(res.ctl).forEach(function (o) {
-      out.push([o.t === "ctl" ? L("control", "质控") : L("sample", "样本"), o.id, o.name, o.wells.join(" "), o.wells.map(function (w) { return res.wells[w].sat ? "OVR" : LM.fmtPlain(res.wells[w].v, 4) + (state.ex[w] ? "(x)" : ""); }).join(" "), LM.fmtPlain(o.mean, 4), isFinite(o.cv) ? o.cv.toFixed(1) : "", o.well != null ? LM.fmtPlain(o.well, 5) : "", LM.fmtPlain(o.dil, 6), o.final != null ? LM.fmtPlain(o.final, 5) : "", reportable(o).replace(/ /g, ""), L(STATUS[o.status][0], STATUS[o.status][1]), o.flags.map(function (f) { return L(FLAG[f][0], FLAG[f][1]); }).join("; "), o.expected != null ? LM.fmtPlain(o.expected, 6) : "", o.rec != null ? o.rec.toFixed(1) : "", adviceText(o)]);
+      out.push([o.t === "ctl" ? "control" : "sample", o.id, o.name, o.wells.join(" "), o.wells.map(function (w) { return res.wells[w].sat ? "OVR" : LM.fmtPlain(res.wells[w].v, 4) + (state.ex[w] ? "(x)" : ""); }).join(" "), LM.fmtPlain(o.mean, 4), isFinite(o.cv) ? o.cv.toFixed(1) : "", o.well != null ? LM.fmtPlain(o.well, 5) : "", LM.fmtPlain(o.dil, 6), o.final != null ? LM.fmtPlain(o.final, 5) : "", reportable(o).replace(/ /g, ""), STATUS[o.status][0], o.flags.map(function (f) { return FLAG[f][0]; }).join("; "), o.expected != null ? LM.fmtPlain(o.expected, 6) : "", o.rec != null ? o.rec.toFixed(1) : "", adviceText(o)]);
     });
     return out;
   }
@@ -693,7 +669,7 @@
     };
   }
   function openRecord(r, name) {
-    if (!r || !Array.isArray(r.plates) || !r.wells) throw new Error(L("This .json file is not an ELISA record from this tool.", "这个 .json 不是本工具保存的 ELISA 记录。"));
+    if (!r || !Array.isArray(r.plates) || !r.wells) throw new Error("This .json file is not an ELISA record from this tool.");
     var s = fresh();
     s.plates = r.plates; s.sig = r.signal || 0; s.ref = r.reference == null ? -1 : r.reference; s.src = r.source || { name: name };
     s.wells = r.wells; s.groups = r.groups || {}; s.ex = r.excluded || {};
@@ -703,7 +679,7 @@
     state = s;
     state.next = { std: nextFree("std"), smp: nextFree("smp"), ctl: nextFree("ctl") };
     res = analyse();
-    lastMsgs = [{ ok: true, en: name + ": record opened (" + (r.saved || "").slice(0, 10) + ", " + (r.algorithm || "?") + ")", zh: name + "：已打开记录（" + (r.saved || "").slice(0, 10) + "，" + (r.algorithm || "?") + "）" }];
+    lastMsgs = [{ ok: true, en: name + ": record opened (" + (r.saved || "").slice(0, 10) + ", " + (r.algorithm || "?") + ")" }];
     // recalculate and compare
     if (r.results && res && res.ok) {
       var diff = [];
@@ -714,8 +690,8 @@
         if (!o || !same(q.concentration, o.final) || q.status !== o.status) diff.push(q.id);
       });
       recordCheck = diff.length
-        ? { ok: false, en: "Recalculated: " + diff.length + " result(s) differ from the record (" + diff.slice(0, 8).join(", ") + (diff.length > 8 ? ", …" : "") + ")" + (r.algorithm !== E.ALGO ? " — the record was made with " + r.algorithm : "") + ".", zh: "重新计算：" + diff.length + " 个结果与记录不同（" + diff.slice(0, 8).join("、") + (diff.length > 8 ? "…" : "") + "）" + (r.algorithm !== E.ALGO ? "——该记录由 " + r.algorithm + " 生成" : "") + "。" }
-        : { ok: true, en: "Recalculated: every result matches the record.", zh: "重新计算：所有结果与记录一致。" };
+        ? { ok: false, en: "Recalculated: " + diff.length + " result(s) differ from the record (" + diff.slice(0, 8).join(", ") + (diff.length > 8 ? ", …" : "") + ")" + (r.algorithm !== E.ALGO ? " — the record was made with " + r.algorithm : "") + "." }
+        : { ok: true, en: "Recalculated: every result matches the record." };
     } else recordCheck = null;
   }
 
@@ -724,7 +700,6 @@
   function segHandler(id, fn) {
     on(id, "click", function (e) { var b = e.target.closest("button[data-v]"); if (!b) return; fn(b.getAttribute("data-v")); render(); });
   }
-  segHandler("langSeg", function (v) { lang = v; try { localStorage.setItem(LKEY, v); } catch (e) {} applyLang(); });
   segHandler("brushSeg", function (v) { state.brush = v; });
   segHandler("repSeg", function (v) { state.rep = +v; });
   segHandler("dirSeg", function (v) { state.dir = v; });
@@ -804,11 +779,11 @@
   on("rerunBox", "click", function (e) {
     if (!e.target.closest("#copyRerun")) return;
     var all = res.smp.concat(res.ctl).filter(function (o) { return o.advice && o.advice.kind !== "none"; });
-    LM.copy(all.map(function (o) { return o.id + "\t" + o.name + "\t" + adviceText(o); }).join("\n"), function (ok) { flash(ok ? L("Copied", "已复制") : L("Copy failed", "复制失败")); });
+    LM.copy(all.map(function (o) { return o.id + "\t" + o.name + "\t" + adviceText(o); }).join("\n"), function (ok) { flash(ok ? "Copied" : "Copy failed"); });
   });
   on("copy", "click", function () {
     if (!res || !res.ok) return;
-    LM.copy(tableRows().map(function (r) { return r.join("\t"); }).join("\n"), function (ok) { flash(ok ? L("Copied — paste into Excel", "已复制，可粘贴到 Excel") : L("Copy failed", "复制失败")); });
+    LM.copy(tableRows().map(function (r) { return r.join("\t"); }).join("\n"), function (ok) { flash(ok ? "Copied — paste into Excel" : "Copy failed"); });
   });
   on("csv", "click", function () {
     if (!res || !res.ok) return;
@@ -827,7 +802,7 @@
     };
     img.src = url;
   });
-  on("copyMethods", "click", function () { LM.copy(methods(), function (ok) { flash(ok ? L("Copied", "已复制") : L("Copy failed", "复制失败")); }); });
+  on("copyMethods", "click", function () { LM.copy(methods(), function (ok) { flash(ok ? "Copied" : "Copy failed"); }); });
   on("json", "click", function () { if (res) download(stem() + ".elisa.json", new Blob([JSON.stringify(record(), null, 1)], { type: "application/json" })); });
   on("print", "click", function () { window.print(); });
   [["mAssay", "assay"], ["mLot", "lot"], ["mOp", "op"], ["mDate", "date"], ["mNotes", "notes"]].forEach(function (q) {
@@ -844,9 +819,9 @@
     var old = $("printHead"); if (old) old.remove();
     var m = state.meta, s = state.src || {};
     var d = document.createElement("div"); d.id = "printHead"; d.className = "el-printhead";
-    d.innerHTML = "<h2>" + esc(L("ELISA report", "ELISA 检测报告")) + (m.assay ? " — " + esc(m.assay) : "") + "</h2><dl>" +
-      [[L("Data file", "数据文件"), (s.name || "") + (s.instrument ? " · " + s.instrument : "")], [L("Read", "读数"), (state.plates[state.sig] || {}).label + (state.ref >= 0 && state.plates[state.ref] ? " − " + state.plates[state.ref].label : "")],
-        [L("Lot", "批号"), m.lot], [L("Operator", "操作人"), m.op], [L("Run date", "检测日期"), m.date], [L("Notes", "备注"), m.notes], [L("Printed", "打印时间"), new Date().toLocaleString()]]
+    d.innerHTML = "<h2>" + esc("ELISA report") + (m.assay ? " — " + esc(m.assay) : "") + "</h2><dl>" +
+      [["Data file", (s.name || "") + (s.instrument ? " · " + s.instrument : "")], ["Read", (state.plates[state.sig] || {}).label + (state.ref >= 0 && state.plates[state.ref] ? " − " + state.plates[state.ref].label : "")],
+        ["Lot", m.lot], ["Operator", m.op], ["Run date", m.date], ["Notes", m.notes], ["Printed", new Date().toLocaleString()]]
         .filter(function (q) { return q[1]; }).map(function (q) { return "<dt>" + esc(q[0]) + "</dt><dd>" + esc(q[1]) + "</dd>"; }).join("") + "</dl>" +
       '<div class="el-printplate">' + $("plate").outerHTML.replace('id="plate"', "") + "</div>";
     document.querySelector(".lm-page").insertBefore(d, document.querySelector(".lm-page").children[1]);
@@ -875,7 +850,7 @@
       if (f.reads) lines.push("Reads found: " + (f.reads.length ? f.reads.join(" | ") : "none"));
       if (!f.error && state.plates.length) lines.push("Signal used: " + ((state.plates[state.sig] || {}).label || "") + (state.ref >= 0 && state.plates[state.ref] ? "; reference: " + state.plates[state.ref].label : "; no reference"));
     }
-    lines.push("Algorithm: " + E.ALGO + " · page language: " + lang);
+    lines.push("Algorithm: " + E.ALGO + "");
     if ($("repLayout").checked) {
       lines.push("", "--- file layout, first rows (every digit replaced by 9)");
       lines.push(f && f.layout ? f.layout : "(no layout available — the file could not be read as text or a worksheet)");
@@ -904,34 +879,33 @@
   on("repForm", "submit", function (ev) {
     ev.preventDefault();
     var em = $("repEmail").value.trim();
-    if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { repStatus(L("That email doesn't look right.", "邮箱格式似乎不对。"), true); $("repEmail").focus(); return; }
+    if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { repStatus("That email doesn't look right.", true); $("repEmail").focus(); return; }
     $("repMessage").value = repCompose();
     var prob = document.querySelector('#repForm input[name="problem"]:checked');
     $("repSubject").value = "[labmate.tools] Problem — 5.5 ELISA reader format" + ($("repReader").value.trim() ? ": " + $("repReader").value.trim().slice(0, 60) : "") + (prob ? " (" + prob.value + ")" : "");
     $("repFrom").value = location.origin + location.pathname;
     if (!window.fetch || !window.FormData) { $("repForm").submit(); return; }
-    $("repSend").disabled = true; repStatus(L("Sending…", "发送中…"));
+    $("repSend").disabled = true; repStatus("Sending…");
     fetch($("repForm").action, { method: "POST", body: new FormData($("repForm")), headers: { Accept: "application/json" } })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) {
         $("repSend").disabled = false;
         if (x.ok) {
           repStatus("");
-          $("repDoneSay").textContent = em ? L("We'll reply to " + em + ".", "我们会回复到 " + em + "。") : L("You didn't leave an email, so we can't reply — but we read every report.", "你没有留邮箱，我们无法回复，但每份报告都会看。");
+          $("repDoneSay").textContent = em ? "We'll reply to " + em + "." : "You didn't leave an email, so we can't reply — but we read every report.";
           $("repForm").hidden = true; $("repDone").hidden = false; $("repDone").focus();
           return;
         }
         var errs = x.d && x.d.errors;
-        repStatus((errs && errs.length ? errs.map(function (q) { return q.message; }).join(" ") : L("The report wasn't sent.", "报告没有发出。")) + L(" Please try again in a moment.", " 请稍后再试。"), true);
+        repStatus((errs && errs.length ? errs.map(function (q) { return q.message; }).join(" ") : "The report wasn't sent.") + " Please try again in a moment.", true);
       })
-      .catch(function () { $("repSend").disabled = false; repStatus(L("No connection — the report wasn't sent.", "网络不通，报告没有发出。"), true); });
+      .catch(function () { $("repSend").disabled = false; repStatus("No connection — the report wasn't sent.", true); });
   });
   on("repAgain", "click", function () { $("repDone").hidden = true; $("repForm").hidden = false; $("repText").value = ""; renderReport(); });
 
   // test hook
   if (window.LMT_EL_TEST) window.LMT_EL_TEST.api = { state: function () { return state; }, res: function () { return res; }, render: render, setState: function (s) { state = s; render(); }, paint: paint, loadExample: loadExample, methods: methods, tableRows: tableRows, record: record, openRecord: function (r) { openRecord(r, "test.json"); render(); }, repCompose: repCompose };
 
-  applyLang();
   renderReport();
   if (!state.plates.length && !LM.load(KEY)) loadExample(); else render();
 })();

@@ -1,5 +1,5 @@
 /* Page behaviour of the ELISA analyzer (tools/elisa): example, layout painting, exclusions, settings,
-   language switch, exports, record round-trip, print, phone width.
+   English only, exports, record round-trip, print, phone width.
    Run from the repo root:  NODE_PATH=$(npm root -g) node tests/elisa-page.test.js
    Needs Playwright with Chromium. Serves the repo on a local port (the example is fetched). */
 const { chromium } = require('playwright');
@@ -84,16 +84,15 @@ const server = http.createServer((req, res) => {
     assert((await page.textContent('#fitSum')).includes('none'));
     await page.click('#weightSeg button[data-v="1/y2"]');
   });
-  await t('中文: the language switch translates the page and the results', async () => {
-    await page.click('#langSeg button[data-v="zh"]');
-    assert.strictEqual(await page.getAttribute('html', 'lang'), 'zh-CN');
-    assert((await page.textContent('h1')).includes('ELISA 标准曲线'));
-    assert((await page.textContent('#smpRes')).includes('范围内'));
-    assert((await page.textContent('#rerunBox')).includes('重测'));
-    assert(await page.isVisible('.lm-faq.i18n-zh')); assert(!(await page.isVisible('.lm-faq.i18n-en')));
-    assert((await page.textContent('#methods')).includes('logistic 曲线'));
-    await page.click('#langSeg button[data-v="en"]');
-    assert((await page.textContent('h1')).includes('ELISA Standard Curve Analyzer'));
+  await t('English only: no English only, no Chinese text, ?lang=zh opens English', async () => {
+    assert.strictEqual(await page.$('#langSeg'), null);
+    assert.strictEqual(await page.getAttribute('html', 'lang'), 'en');
+    assert(!/[\u3000-\u303F\u4E00-\u9FFF\uFF00-\uFFEF]/.test(await page.textContent('body')), 'no Chinese text on the page');
+    const p3 = await ctx.newPage();
+    await p3.goto(URL + '?lang=zh');
+    assert.strictEqual(await p3.getAttribute('html', 'lang'), 'en');
+    assert(!/[\u3000-\u303F\u4E00-\u9FFF\uFF00-\uFFEF]/.test(await p3.textContent('body')));
+    await p3.close();
   });
   await t('CSV download has every sample with its concentration', async () => {
     const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#csv')]);
@@ -178,13 +177,8 @@ const server = http.createServer((req, res) => {
     assert(pre.includes('File: odd.csv') && pre.includes('Error:'), pre.slice(0, 400));
     assert((await page.textContent('#loadMsg')).includes('Report the format'));
   });
-  await t('format report: 中文 labels', async () => {
-    await page.click('#langSeg button[data-v="zh"]');
-    assert((await page.textContent('#report summary')).includes('报告格式问题'));
-    await page.click('#langSeg button[data-v="en"]');
-  });
   for (const w of [1440, 834, 390]) {
-    await t(`no horizontal scroll at ${w} px (en and 中文)`, async () => {
+    await t(`no horizontal scroll at ${w} px (en and ?lang=zh)`, async () => {
       for (const l of ['en', 'zh']) {
         const p2 = await ctx.newPage();
         await p2.setViewportSize({ width: w, height: 900 });
