@@ -2,6 +2,18 @@
 
 Newest first. One entry per working day; each line says what changed for someone using the site.
 
+## 2026-12-14
+
+### New: Cell Sorting Planner (7.4)
+- **Cell Sorting Planner** in Cytometry, for planning a cell sort before you stain and book the sorter.
+- List the populations you sort, the cells you need of each and how frequent each is. Type the gate frequencies in a row (**30 × 60 × 10**) and the page multiplies them. Add the share of live single cells, the recovery you plan on (50% in purity mode by default) and the extra cells to stain. When several populations are sorted at once, the rarest one sets the number.
+- Pick the **sorter and nozzle**: BD FACSAria (70/85/100/130 µm), Sony MA900 and SH800 (70/100/130 µm chips), Beckman Coulter MoFlo Astrios EQ (70/100 µm) and CytoFLEX SRT (100 µm), or type your own. The event rate, sample concentration and sheath volume fill in from published core facility and vendor guidance, each with its source; numbers that are labmate estimates are marked **est.** Type your core's numbers over them. Give a cell diameter and the page says which nozzle is the smallest that fits.
+- You get **how many cells to stain**, the volume to resuspend them in, the **sort time**, the **booking** (start-up, compensation, tube set-up, sorting, sample changes, optional purity checks and cleaning, rounded up to 30 min), a **collection tube** per population with its preload of collection medium and how far the sheath dilutes the serum, and the antibody tests to stain. A table shows the same plan on every nozzle of the sorter.
+- Checks: more populations than the sorter sorts at once, frequencies that add up to more than all events, too few cells stained, rare populations, a sample over 4 mL, a sort over 2 hours, tubes that will need swapping.
+- **Works with the other cytometry tools**: **PLAN A SORT** on Panel Designer (7.1) and Staining Cocktail (7.3) sends the panel over (with lasers from Panel Designer, and the number of tests from Staining Cocktail, checked against the plan). **SEND TO STAINING COCKTAIL** sends the tests back to 7.3, which then says how much cocktail to add to each sample.
+- **PRINT SORT REQUEST** gives a one-page sheet for the core (lab, date, sorter, nozzle, mode, sample, biosafety, populations and gates, collection tubes, panel, time); save it as a PDF from the print dialog. Copy a text summary or a share link. **SHOW ME HOW** tour and a step-by-step PDF guide. Nothing is uploaded.
+- Tested: 11 Node tests (worked examples by hand, frequency and cell-count parsing, booking, tube choice, yield mode, warnings, the sorter library and its sources) and 14 headless-browser tests (example plan, nozzle and sorter defaults, typed core numbers, populations, stained-cell check, purity checks, request sheet, share link, hand-offs 7.4 → 7.3, 7.3 → 7.4 and 7.1 → 7.4, no horizontal scroll at 1440 / 834 / 390 px, no JS errors), plus the guided-tour tests.
+
 ## 2026-12-13
 
 ### New: Dual-Luciferase Reporter Analyzer (5.8)
