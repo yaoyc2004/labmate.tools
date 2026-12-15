@@ -1,0 +1,45 @@
+/* labmate.tools — 7.4 Cell Sorting Planner (with calc.css, recipe.css, flow.css) */
+.sp-pops input, .sp-panel input { width: 100%; min-width: 0; }
+.sp-pops td small { display: block; font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 2px; }
+.sp-pops td.is-bad input { border-bottom-color: var(--err); }
+.sp-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.sp-card { border: 1.5px solid var(--ink); background: #fff; padding: 10px 12px; min-width: 0; }
+.sp-card .k { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--muted); }
+.sp-card .v { font-family: var(--mono); font-size: 20px; font-weight: 600; margin-top: 4px; overflow-wrap: anywhere; }
+.sp-card .s { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.sp-card.is-key { background: rgba(156, 199, 182, .22); }
+.sp-est { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: var(--warn); border: 1px solid currentColor; padding: 0 3px; margin-left: 3px; vertical-align: 1px; white-space: nowrap; }
+.fl-out tr.is-cur td { background: rgba(46, 158, 91, .1); }
+.fl-out tr.is-off td { color: var(--faint); }
+#nzInfo a { color: inherit; }
+
+/* the request sheet: shown as a preview on screen, the only thing printed */
+.sp-sheet { margin-top: 12px; background: #fff; font-size: 14px; overflow-x: auto; }
+.sp-sheet h3 { font-family: var(--serif); font-size: 22px; margin: 0 0 4px; }
+.sp-sheet .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.sp-sheet table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; }
+.sp-sheet th, .sp-sheet td { text-align: left; padding: 4px 6px; border-bottom: 1px dotted var(--dot); vertical-align: top; }
+.sp-sheet th { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--muted); font-weight: 600; width: 28%; }
+.sp-sheet thead th { width: auto; border-bottom: 1px solid var(--ink); }
+.sp-sheet .sec { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; font-weight: 600; margin-top: 10px; border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
+.sp-sheet .foot { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 8px; }
+.sp-sheet .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; font-family: var(--mono); font-size: 11px; }
+.sp-sheet .sign span { border-top: 1px solid var(--ink); padding-top: 3px; }
+
+@media (max-width: 860px) {
+  .sp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .sp-sheet th { width: 38%; }
+  .sp-sheet table { font-size: 12px; }
+  .sp-sheet th, .sp-sheet td { padding: 3px 4px; overflow-wrap: anywhere; }
+  .rc-table.sp-pops.is-stack tr, .rc-table.sp-panel.is-stack tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); position: relative; padding-right: 40px; }
+  .rc-table.sp-pops.is-stack td.c-x, .rc-table.sp-panel.is-stack td.c-x { position: absolute; right: 0; top: 6px; }
+  .rc-table.sp-pops.is-stack td.c-num { text-align: left; }
+}
+@media print {
+  body > *:not(.lm-page), .lm-page > *:not(.sp-sheet) { display: none !important; }
+  .lm-page { padding: 0; margin: 0; max-width: none; }
+  .sp-sheet { display: block !important; border: none; padding: 0; margin: 0; overflow: visible; }
+  .lm-tour-strip { display: none !important; }
+}

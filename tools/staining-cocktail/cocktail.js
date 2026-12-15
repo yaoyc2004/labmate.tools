@@ -11,7 +11,7 @@
     return { target: target || "", fluor: fluor || "", use: use || "ul", value: value == null ? "" : String(value), stock: stock == null ? "" : String(stock), viability: !!viability,
       src: src || "", ref: ref || null };
   }
-  var DEF = { name: "", tubes: "12", overMode: "pct", over: "10", finalVol: "100", cocktailVol: "50", bsbKind: "none", bsb: "", fc: "",
+  var DEF = { sort: null, name: "", tubes: "12", overMode: "pct", over: "10", finalVol: "100", cocktailVol: "50", bsbKind: "none", bsb: "", fc: "",
     rows: [row("CD3", "BV421", "ul", "1"), row("CD4", "PE", "ug", "0.125", "0.2"), row("CD8", "APC", "dil", "200"), row("Live/Dead", "Zombie NIR", "dil", "1000", "", true)] };
   var st = LM.load(KEY);
   if (!st || !Array.isArray(st.rows)) st = JSON.parse(JSON.stringify(DEF));
@@ -167,6 +167,10 @@
     if (res.warn.indexOf("needBsb") >= 0) notes.push('<li class="note">' + res.nBrilliant + ' Brilliant polymer dyes (BV, BUV, BB…) in one cocktail can stick to each other. Add Brilliant Stain Buffer (or Plus) and check its volume on the datasheet.</li>');
     if (res.bad.length) notes.push('<li class="note">' + res.bad.length + ' row' + (res.bad.length > 1 ? "s have" : " has") + ' no usable amount' + (res.o.abs.some(function (a) { return a.use === "ug" && !(a.stock > 0); }) ? " (µg per test needs the stock in mg/mL)" : "") + ' and ' + (res.bad.length > 1 ? "are" : "is") + ' left out.</li>');
     if (res.live.length) notes.push('<li class="note info">Fixable viability dyes bind protein: stain with them in protein-free PBS before the antibody cocktail, then wash.</li>');
+    var so = st.sort;
+    if (so && so.tests > 0 && String(o.tubes) === String(so.tests * so.samples)) {
+      notes.push('<li class="note info">For the sort (from Cell Sorting Planner): each sample is ' + LM.fmt(so.cells, 3) + ' cells = <b>' + so.tests + ' tests</b> at ' + LM.fmt(so.cellsPerTest, 3) + ' cells per ' + LM.fmt(so.testUl, 3) + ' µL test. Stain each sample in one tube: <b>' + ul(o.cocktailVol * so.tests) + '</b> of cocktail, cells and buffer to ' + ul(o.finalVol * so.tests) + (so.samples > 1 ? ', for each of the ' + so.samples + ' samples' : '') + '.</li>');
+    }
     if (o.overMode === "pct" && o.over < 5) notes.push('<li class="note info">Less than 5% extra: the last tube may come up short.</li>');
     $("notes").innerHTML = notes.join("");
     $("printHead").textContent = "Staining cocktail" + (st.name ? " · " + st.name : "") + " · " + o.tubes + " tubes · " + new Date().toISOString().slice(0, 10) + " · operator ______  ";
@@ -254,6 +258,14 @@
     a.download = ("cocktail-" + (st.name || "panel")).replace(/[^\w.-]+/g, "-").toLowerCase() + ".csv";
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   });
+  // 7.3 → 7.4: the panel and the number of tests, to plan a sort
+  $("toSort").addEventListener("click", function () {
+    read();
+    var rows = st.rows.filter(function (r) { return r.target.trim() || r.fluor.trim(); }).map(function (r) { return { marker: r.target.trim(), fluor: r.fluor.trim() }; });
+    var data = { from: "staining-cocktail", rows: rows, tubes: LM.parse(st.tubes) > 0 ? LM.parse(st.tubes) : 0, name: st.name };
+    if (!window.LMH) { location.href = "../sort-planner/"; return; }
+    window.LMH.send("sort-planner", data, "../sort-planner/");
+  });
   $("clear").addEventListener("click", function () { st = JSON.parse(JSON.stringify(DEF)); history.replaceState(null, "", location.pathname); fill(); compute(); });
 
   Lib.mount($("lib"), { pick: "ADD", empty: "Titrate antibodies on the Antibody Titration page and save them.", onPick: function (a) {
@@ -265,6 +277,18 @@
   // ---------------- start ----------------
   var fromLink = readHash();
   var inbound = window.LMH && window.LMH.take("staining-cocktail");
+  if (inbound && inbound.sort && inbound.sort.tests > 0) {
+    var so = inbound.sort;
+    st.sort = { samples: so.samples || 1, tests: so.tests, cells: so.cells, cellsPerTest: so.cellsPerTest || 1e6, testUl: so.testUl || 100 };
+    st.tubes = String(st.sort.tests * st.sort.samples);
+    st.finalVol = String(st.sort.testUl);
+    if (inbound.name) st.name = inbound.name;
+    var keepRows = !(Array.isArray(inbound.rows) && inbound.rows.length);
+    if (keepRows) inbound = null;
+    setTimeout(function () {
+      window.LMH.note("From Cell Sorting Planner: " + st.tubes + " tests (" + LM.fmt(st.sort.cells, 3) + " cells per sample × " + st.sort.samples + ")" + (keepRows ? ". Your antibodies are kept; check the amounts." : ""), document.querySelector(".lm-page"));
+    }, 0);
+  }
   if (inbound && Array.isArray(inbound.rows)) {
     var found = 0;
     st.rows = inbound.rows.filter(function (r) { return r.marker || r.fluor; }).map(function (r) {
@@ -274,8 +298,9 @@
     });
     if (!st.rows.length) st.rows.push(row());
     if (inbound.name) st.name = inbound.name;
+    var fromName = inbound.from === "sort-planner" ? "Cell Sorting Planner" : "Panel Designer";
     setTimeout(function () {
-      window.LMH.note("Imported " + st.rows.length + " markers from Panel Designer" + (found ? "; " + found + " with amounts from your antibodies" : "") + ". Fill in the missing amounts.", document.querySelector(".lm-page"));
+      window.LMH.note("Imported " + st.rows.length + " markers from " + fromName + (found ? "; " + found + " with amounts from your antibodies" : "") + ". Fill in the missing amounts.", document.querySelector(".lm-page"));
     }, 0);
   }
   fill(); fillLibSelect(); compute();

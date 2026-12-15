@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cell Sorting Planner — Cells to Stain, Sort Time &amp; Booking | labmate.tools</title>
+<meta name="description" content="Free cell sorting planner: how many cells to stain from the cells you need, the gate frequencies and the sort recovery; sample volume per nozzle, sort time, instrument booking, collection tubes and a printable sort request for the core.">
+<link rel="canonical" href="https://labmate.tools/tools/sort-planner/">
+<!-- seo:start -->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="labmate.tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cell Sorting Planner — free, in your browser | labmate.tools">
+<meta property="og:description" content="Cells you need in; cells to stain, sort time, booking, collection tubes and a sort request sheet out.">
+<meta property="og:url" content="https://labmate.tools/tools/sort-planner/">
+<meta property="og:image" content="https://labmate.tools/assets/og/sort-planner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cell Sorting Planner — labmate.tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cell Sorting Planner — free, in your browser | labmate.tools">
+<meta name="twitter:description" content="Cells you need in; cells to stain, sort time, booking, collection tubes and a sort request sheet out.">
+<meta name="twitter:image" content="https://labmate.tools/assets/og/sort-planner.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://labmate.tools/tools/sort-planner/#app","name":"Cell Sorting Planner","url":"https://labmate.tools/tools/sort-planner/","description":"Free cell sorting planner: how many cells to stain from the cells you need, the gate frequencies and the sort recovery; sample volume per nozzle, sort time, instrument booking, collection tubes and a printable sort request for the core.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Laboratory calculator","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Cells to stain from cells needed, gate frequencies, live cells, recovery and extra","Several populations sorted at once; the rarest sets the number","BD FACSAria, Sony MA900 and SH800, MoFlo Astrios EQ, CytoFLEX SRT defaults per nozzle, with sources","Sample concentration and volume, sort time, instrument booking","Collection tube, collection medium and how far the sheath dilutes it","Antibody tests to stain, sent on to the Staining Cocktail page","Panel from Panel Designer or Staining Cocktail","Printable sort request for the core facility, share link"],"audience":{"@type":"Audience","audienceType":"Flow cytometry users, core facility staff and students"},"image":"https://labmate.tools/assets/og/sort-planner.png","inLanguage":"en","publisher":{"@id":"https://labmate.tools/#org"},"isPartOf":{"@id":"https://labmate.tools/#website"},"dateModified":"2026-12-14"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Cytometry","item":"https://labmate.tools/#cytometry"},{"@type":"ListItem","position":3,"name":"Cell Sorting Planner","item":"https://labmate.tools/tools/sort-planner/"}]},{"@type":"FAQPage","@id":"https://labmate.tools/tools/sort-planner/#faq","mainEntity":[{"@type":"Question","name":"How many cells do I need to start with for a sort?","acceptedAnswer":{"@type":"Answer","text":"Divide the cells you need by the fraction of all events that are your population and by the recovery you expect, then add some extra. 1 × 10⁵ cells of a population that is 2% of live single cells, with 80% live single cells and 50% recovery, need 1 × 10⁵ ÷ (0.02 × 0.8 × 0.5) = 1.25 × 10⁷ cells, or about 1.6 × 10⁷ with 25% extra."}},{"@type":"Question","name":"What recovery should I plan for?","acceptedAnswer":{"@type":"Answer","text":"Plan on about 50% in a purity sort. Cores report 70–90% on a good day, but aborts, clumps, dead cells and losses in the tube bring it down, and rare populations come out lower. Yield modes recover more at the cost of purity."}},{"@type":"Question","name":"Which nozzle should I use?","acceptedAnswer":{"@type":"Answer","text":"Pick a nozzle about five times the cell diameter or more: 70 µm for cells under about 14 µm such as lymphocytes, 85 µm under about 17 µm, 100 µm under about 20 µm for larger or fragile cells and most cell lines, 130 µm for very large cells. Bigger nozzles run at lower pressure and lower event rates, so the sort takes longer."}},{"@type":"Question","name":"How concentrated should my sample be?","acceptedAnswer":{"@type":"Answer","text":"Cores usually ask for 1–2 × 10⁷ cells/mL for a 70 µm nozzle and 0.5–1 × 10⁷/mL for 100 µm, lower for large cells. Too dilute and the sorter cannot reach its event rate; too concentrated and cells clump and the sorter aborts more."}},{"@type":"Question","name":"What should go in the collection tube?","acceptedAnswer":{"@type":"Answer","text":"Medium or buffer with protein, commonly 10–20% FBS or BSA, so cells do not stick to the tube and stay alive. Every sorted cell brings sheath fluid with it, so the medium is diluted as the tube fills; the page shows how far. For RNA work some cores prefer PBS or lysis buffer."}},{"@type":"Question","name":"How long should I book the sorter for?","acceptedAnswer":{"@type":"Answer","text":"Sort time is the cells you load divided by the event rate. Add start-up and quality control, compensation and gate set-up, sample and tube changes, purity checks and cleaning, which together often take longer than the sort. Ask your core which of these they include in a booking."}},{"@type":"Question","name":"Are the instrument numbers exact?","acceptedAnswer":{"@type":"Answer","text":"No. They are typical values published by core facilities and vendors, each with its source; numbers marked as estimates are not from a source. Your core sets its own pressures, rates and rules, so type their numbers over the defaults."}}]},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://labmate.tools/contact/","availableLanguage":"en"},"sameAs":["https://www.linkedin.com/company/labmate-tools/"],"description":"Independent, vendor-neutral maker of free browser-based calculators and bench tools for life science labs."},{"@type":"WebSite","@id":"https://labmate.tools/#website","name":"labmate.tools","alternateName":["The Lab Toolbox","labmatetools.com"],"url":"https://labmate.tools/","description":"Free in-browser calculators and bench tools for life science labs.","publisher":{"@id":"https://labmate.tools/#org"},"inLanguage":"en"}]}
+</script>
+<!-- seo:end -->
+<meta name="theme-color" content="#F2EDDF">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/calc.css?v=3">
+<link rel="stylesheet" href="../../assets/more.css?v=3">
+<link rel="stylesheet" href="../../assets/recipe.css?v=1">
+<link rel="stylesheet" href="../../assets/flow.css?v=1">
+<link rel="stylesheet" href="sort.css?v=1">
+<link rel="stylesheet" href="../../assets/tour.css?v=1">
+</head>
+<body>
+
+<header class="lm-top">
+  <a class="lm-brand" href="../../" aria-label="labmate.tools home">
+    <svg width="24" height="28" viewBox="0 0 26 30" aria-hidden="true"><rect x="5" y="1.5" width="10" height="3" fill="#17403D"/><path d="M6.5 4.5 V22 a3.5 3.5 0 0 0 7 0 V4.5" fill="none" stroke="#17403D" stroke-width="1.8"/><path d="M7.4 14 H12.6 V22 a2.6 2.6 0 0 1 -5.2 0 Z" fill="#2E9E5B"/><circle cx="20" cy="22" r="5.5" fill="#2E9E5B"/><path d="M17.4 22.1 l1.8 1.8 l3.4 -3.6" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></svg>
+    <span class="lm-word">labmate<i></i>tools</span>
+  </a>
+  <span class="lm-crumb">/ 7.4 SORT PLANNER</span>
+  <span class="lm-spacer"></span>
+  <button type="button" class="lm-link" id="clear">RESET</button>
+  <a class="lm-link" href="../../#cytometry">ALL TOOLS</a>
+</header>
+
+<main class="lm-page">
+  <div class="lm-head">
+    <figure class="lm-fig" aria-hidden="true">
+      <figcaption>FIG. 7.4</figcaption>
+      <svg width="132" height="70" viewBox="0 0 132 70"><path d="M18 4 V22" stroke="#1B2224" stroke-width="1.8"/><path d="M12 4 H24" stroke="#1B2224" stroke-width="1.8"/><g fill="#9CC7B6" stroke="#1B2224" stroke-width="1"><circle cx="18" cy="30" r="3"/><circle cx="18" cy="40" r="3"/></g><circle cx="18" cy="50" r="3" fill="#2E9E5B" stroke="#1B2224" stroke-width="1"/><path d="M8 34 V62 M28 34 V62" stroke="#6B7472" stroke-width="1" stroke-dasharray="2 2"/><path d="M18 52 C18 58 10 62 6 66" fill="none" stroke="#2E9E5B" stroke-width="1.4" stroke-dasharray="2 2"/><text x="40" y="28" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6B7472">need ÷ f ÷ r</text><text x="40" y="54" font-family="IBM Plex Serif, Georgia, serif" font-style="italic" font-weight="500" font-size="18" fill="#1B2224">2 h 30</text></svg>
+    </figure>
+    <div>
+      <h1>Cell Sorting Planner</h1>
+      <p class="lm-lede">Say how many cells you need and how rare they are. You get how many cells to stain, how to resuspend them for your sorter and nozzle, how long the sort takes, how long to book, which collection tubes to bring, and a sort request to hand to the core. Runs in your browser: nothing to install, no account.</p>
+    </div>
+  </div>
+
+  <h2 class="lm-bar"><span>1 · CELLS YOU NEED</span> <small>SECTION 07 — CYTOMETRY · 7.4</small></h2>
+  <div class="lm-sheet rc-input no-print">
+    <div class="rc-wrap">
+      <table class="rc-table is-stack sp-pops">
+        <thead><tr><th>POPULATION</th><th>GATE</th><th class="c-num">FREQUENCY, % OF LIVE SINGLE CELLS</th><th class="c-num">CELLS NEEDED</th><th class="c-x"><span class="sr">Remove</span></th></tr></thead>
+        <tbody id="pops"></tbody>
+      </table>
+    </div>
+    <div class="rc-row-actions">
+      <button type="button" class="rc-add" id="addPop">+ ANOTHER POPULATION</button>
+      <span class="rc-hint">Sorted at the same time from the same sample. Frequency along the gates: <b>30 × 60</b> = 60% of a 30% parent = 18%.</span>
+    </div>
+    <div class="rc-grid is-4">
+      <div class="term" data-term="live">
+        <div class="term-head"><span class="term-sym">L</span><span class="term-name">LIVE SINGLE CELLS</span></div>
+        <div class="term-body"><label class="sr" for="live">Live single cells, % of all events</label><input id="live" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">% of events</span></div>
+        <div class="term-msg" id="livem"></div>
+      </div>
+      <div class="term" data-term="recovery">
+        <div class="term-head"><span class="term-sym">r</span><span class="term-name">RECOVERY</span></div>
+        <div class="term-body"><label class="sr" for="recovery">Expected sort recovery, %</label><input id="recovery" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">%</span></div>
+        <div class="term-msg" id="recoverym"></div>
+      </div>
+      <div class="term" data-term="margin">
+        <div class="term-head"><span class="term-sym">+</span><span class="term-name">EXTRA CELLS</span></div>
+        <div class="term-body"><label class="sr" for="margin">Extra cells to stain, %</label><input id="margin" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">%</span></div>
+        <div class="term-msg" id="marginm"></div>
+      </div>
+      <div class="term" data-term="samples">
+        <div class="term-head"><span class="term-sym">n</span><span class="term-name">SAMPLES</span></div>
+        <div class="term-body"><label class="sr" for="samples">Samples sorted this way</label><input id="samples" type="text" inputmode="numeric" autocomplete="off"></div>
+        <div class="term-msg" id="samplesm"></div>
+      </div>
+    </div>
+    <p class="rc-hint">Live single cells: the share of all events left after the live and singlet gates (cell lines often 85–95%, digested tissue far less). Leave frequencies relative to live single cells. Recovery: plan on about 50% in a purity sort.</p>
+  </div>
+
+  <h2 class="lm-bar"><span>2 · SORTER</span> <small>DEFAULTS FROM CORE FACILITIES · TYPE YOUR CORE'S NUMBERS</small></h2>
+  <div class="lm-sheet rc-input no-print">
+    <div class="rc-grid is-4">
+      <div class="term" data-term="sorter">
+        <div class="term-head"><span class="term-sym">▣</span><span class="term-name">INSTRUMENT</span></div>
+        <div class="term-body"><label class="sr" for="sorter">Sorter</label><select id="sorter"></select></div>
+      </div>
+      <div class="term" data-term="nozzle">
+        <div class="term-head"><span class="term-sym">⌀</span><span class="term-name">NOZZLE</span></div>
+        <div class="term-body"><label class="sr" for="nozzle">Nozzle</label><select id="nozzle"></select></div>
+        <div class="term-msg" id="nozzlem"></div>
+      </div>
+      <div class="term" data-term="mode">
+        <div class="term-head"><span class="term-sym">◎</span><span class="term-name">SORT MODE</span></div>
+        <div class="term-body"><label class="sr" for="mode">Sort mode</label><select id="mode"><option value="purity">Purity</option><option value="yield">Yield / enrich</option></select></div>
+      </div>
+      <div class="term" data-term="cell">
+        <div class="term-head"><span class="term-sym">d</span><span class="term-name">CELL DIAMETER</span></div>
+        <div class="term-body"><label class="sr" for="cell">Cell diameter, µm (optional)</label><input id="cell" type="text" inputmode="decimal" autocomplete="off" placeholder="optional"><span class="term-unit">µm</span></div>
+        <div class="term-msg" id="cellm"></div>
+      </div>
+    </div>
+    <div class="rc-grid is-4">
+      <div class="term" data-term="rate">
+        <div class="term-head"><span class="term-sym">v</span><span class="term-name">EVENT RATE</span></div>
+        <div class="term-body"><label class="sr" for="rate">Event rate, events per second</label><input id="rate" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">events/s</span></div>
+        <div class="term-msg" id="ratem"></div>
+      </div>
+      <div class="term" data-term="conc">
+        <div class="term-head"><span class="term-sym">c</span><span class="term-name">SAMPLE CONCENTRATION</span></div>
+        <div class="term-body"><label class="sr" for="conc">Sample concentration, million cells per mL</label><input id="conc" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">× 10⁶/mL</span></div>
+        <div class="term-msg" id="concm"></div>
+      </div>
+      <div class="term" data-term="mlPerM">
+        <div class="term-head"><span class="term-sym">V<sub>s</sub></span><span class="term-name">SHEATH PER 10⁶ SORTED</span></div>
+        <div class="term-body"><label class="sr" for="mlPerM">mL of sheath that comes with each million sorted cells</label><input id="mlPerM" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">mL</span></div>
+        <div class="term-msg" id="mlPerMm"></div>
+      </div>
+      <div class="term" data-term="serum">
+        <div class="term-head"><span class="term-sym">%</span><span class="term-name">SERUM IN COLLECTION MEDIUM</span></div>
+        <div class="term-body"><label class="sr" for="serum">FBS or BSA in the collection medium, %</label><input id="serum" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">%</span></div>
+        <div class="term-msg" id="serumm"></div>
+      </div>
+    </div>
+    <p class="rc-hint" id="nzInfo"></p>
+    <div class="fl-row">
+      <button type="button" class="lm-link" id="nzReset">USE THE NOZZLE DEFAULTS AGAIN</button>
+      <label class="fl-chk"><input type="checkbox" id="purityChk"> Purity check after each tube (5 min)</label>
+    </div>
+  </div>
+
+  <h2 class="lm-bar"><span>3 · PANEL &amp; STAINING</span> <small>FOR THE REQUEST SHEET · OPTIONAL</small></h2>
+  <div class="lm-sheet rc-input no-print">
+    <div class="rc-wrap">
+      <table class="rc-table is-stack sp-panel">
+        <thead><tr><th>MARKER</th><th>FLUOR</th><th>LASER / DETECTOR</th><th class="c-x"><span class="sr">Remove</span></th></tr></thead>
+        <tbody id="panel"></tbody>
+      </table>
+    </div>
+    <div class="rc-row-actions">
+      <button type="button" class="rc-add" id="addMarker">+ ANOTHER MARKER</button>
+      <a class="lm-link" href="../panel-designer/">IMPORT FROM PANEL DESIGNER →</a>
+      <a class="lm-link" href="../staining-cocktail/">IMPORT FROM STAINING COCKTAIL →</a>
+    </div>
+    <div class="rc-grid">
+      <div class="term" data-term="stained">
+        <div class="term-head"><span class="term-sym">N<sub>st</sub></span><span class="term-name">CELLS STAINED PER SAMPLE</span></div>
+        <div class="term-body"><label class="sr" for="stained">Cells you have stained per sample, if known</label><input id="stained" type="text" autocomplete="off" placeholder="e.g. 3e7 or 30M"></div>
+        <div class="term-msg" id="stainedm"></div>
+      </div>
+      <div class="term" data-term="cpt">
+        <div class="term-head"><span class="term-sym">1 test</span><span class="term-name">CELLS PER ANTIBODY TEST</span></div>
+        <div class="term-body"><label class="sr" for="cpt">Cells per antibody test, millions</label><input id="cpt" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">× 10⁶ in</span>
+          <label class="sr" for="testUl">Test volume, µL</label><input id="testUl" type="text" inputmode="decimal" autocomplete="off" style="max-width:4.5em"><span class="term-unit">µL</span></div>
+        <div class="term-msg" id="cptm"></div>
+      </div>
+      <div class="term" data-term="colors">
+        <div class="term-head"><span class="term-sym">#</span><span class="term-name">COLORS</span></div>
+        <div class="term-body"><span class="term-out" id="colors">—</span></div>
+        <div class="term-msg">from the panel; over 8 colors adds set-up time</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="lm-bar"><span>4 · THE PLAN</span> <small>PER SAMPLE UNLESS SAID</small></h2>
+  <div class="lm-sheet">
+    <section class="ans" id="ans" aria-live="polite" aria-labelledby="ansK">
+      <span class="ans-k" id="ansK">STAIN</span>
+      <div class="ans-big" id="ansBig"></div>
+      <p class="ans-say" id="ansSay"></p>
+      <div class="ans-actions">
+        <button type="button" class="btn" id="print">PRINT SORT REQUEST</button>
+        <button type="button" class="lm-link" id="toCocktail">SEND TO STAINING COCKTAIL →</button>
+        <button type="button" class="lm-link" id="copyTxt">COPY SUMMARY</button>
+        <button type="button" class="lm-link" id="share">COPY SHARE LINK</button>
+        <span class="btn-copied" id="copied" role="status"></span>
+      </div>
+    </section>
+    <div class="sp-cards" id="cards"></div>
+    <p class="rc-k fl-section-gap">POPULATIONS</p>
+    <div class="fl-scroll"><table class="fl-out is-stack" id="popOut"></table></div>
+    <p class="rc-k fl-section-gap">BOOKING</p>
+    <div class="fl-scroll"><table class="fl-out is-stack" id="bookOut"></table></div>
+    <p class="rc-k fl-section-gap">EVERY NOZZLE ON THIS SORTER</p>
+    <div class="fl-scroll"><table class="fl-out is-stack" id="cmpOut"></table></div>
+    <ul class="notes" id="notes"></ul>
+  </div>
+
+  <h2 class="lm-bar"><span>5 · SORT REQUEST</span> <small>PRINT OR SAVE AS PDF FOR THE CORE</small></h2>
+  <div class="lm-sheet rc-input no-print">
+    <div class="rc-grid">
+      <div class="term" data-term="rq-lab"><div class="term-head"><span class="term-name">LAB / PI</span></div><div class="term-body"><label class="sr" for="rq-lab">Lab or PI</label><input id="rq-lab" type="text" autocomplete="off"></div></div>
+      <div class="term" data-term="rq-user"><div class="term-head"><span class="term-name">REQUESTED BY</span></div><div class="term-body"><label class="sr" for="rq-user">Requested by</label><input id="rq-user" type="text" autocomplete="off"></div></div>
+      <div class="term" data-term="rq-contact"><div class="term-head"><span class="term-name">CONTACT</span></div><div class="term-body"><label class="sr" for="rq-contact">Phone or email</label><input id="rq-contact" type="text" autocomplete="off" placeholder="phone or email, printed only"></div></div>
+    </div>
+    <div class="rc-grid">
+      <div class="term" data-term="rq-date"><div class="term-head"><span class="term-name">DATE WANTED</span></div><div class="term-body"><label class="sr" for="rq-date">Date wanted</label><input id="rq-date" type="date" autocomplete="off"></div></div>
+      <div class="term" data-term="rq-sample"><div class="term-head"><span class="term-name">SAMPLE</span></div><div class="term-body"><label class="sr" for="rq-sample">Species and sample type</label><input id="rq-sample" type="text" autocomplete="off" placeholder="e.g. mouse spleen, human PBMC"></div></div>
+      <div class="term" data-term="rq-bsl"><div class="term-head"><span class="term-name">BIOSAFETY</span></div><div class="term-body"><label class="sr" for="rq-bsl">Biosafety level</label><select id="rq-bsl"><option value="">—</option><option>BSL-1</option><option>BSL-2</option><option>BSL-2, human primary cells</option><option>Ask the core</option></select></div></div>
+    </div>
+    <div class="rc-grid">
+      <div class="term term-wide" data-term="rq-notes" style="grid-column:1 / -1"><div class="term-head"><span class="term-name">NOTES FOR THE CORE</span></div><div class="term-body"><label class="sr" for="rq-notes">Notes for the core</label><input id="rq-notes" type="text" autocomplete="off" placeholder="e.g. sort into lysis buffer, keep at 4 °C, fixed cells"></div></div>
+    </div>
+  </div>
+  <div class="lm-sheet sp-sheet" id="sheet" aria-label="Sort request sheet preview"></div>
+
+  <section class="lm-about">
+    <div class="lm-sec">ABOUT THIS TOOL</div>
+    <div class="lm-cols">
+      <div>
+        <h2>How to use</h2>
+        <ol class="lm-num">
+          <li>List the <b>POPULATIONS</b> to sort, the cells you need of each and how frequent each is among live single cells. Type the gate frequencies in a row (<b>30 × 60</b>) and the page multiplies them.</li>
+          <li>Set the share of <b>LIVE SINGLE CELLS</b>, the <b>RECOVERY</b> you plan on and the <b>EXTRA</b> cells to stain.</li>
+          <li>Pick the <b>SORTER</b> and <b>NOZZLE</b>. The event rate and sample concentration fill in from published core facility guidance; type your core's numbers over them.</li>
+          <li>Add the panel by hand or send it from Panel Designer or Staining Cocktail.</li>
+          <li>Read the plan, send the antibody tests to Staining Cocktail, and print the sort request for the core.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>The formula</h2>
+        <div class="formula">
+          <span class="eq">N<sub>stain</sub> = max<sub>i</sub>[ need<sub>i</sub> ÷ (f<sub>i</sub> × L × r) ] × (1 + extra)</span>
+          <table>
+            <tr><td>f<sub>i</sub></td><td>frequency of population i among live single cells (gate %s multiplied)</td></tr>
+            <tr><td>L, r</td><td>live single cells as a share of events; sort recovery</td></tr>
+            <tr><td>V<sub>sample</sub></td><td>N<sub>stain</sub> ÷ sample concentration (at least 250 µL)</td></tr>
+            <tr><td>t<sub>sort</sub></td><td>N<sub>stain</sub> ÷ event rate</td></tr>
+            <tr><td>V<sub>tube</sub></td><td>preload + sorted cells × sheath per 10⁶ sorted (× 1.5 in yield mode)</td></tr>
+            <tr><td>tests</td><td>N<sub>stain</sub> ÷ cells per test, rounded up</td></tr>
+          </table>
+          <p>Booking = start-up + panel set-up + tube set-up + sorting + 2 min per sample change + purity checks + cleaning, rounded up to 30 min.</p>
+        </div>
+        <p class="example"><b>Example.</b> Tregs at 30% × 60% × 10% = 1.8% of live single cells, 2 × 10⁵ needed, 80% live single cells, 50% recovery: 2 × 10⁵ ÷ (0.018 × 0.8 × 0.5) = 2.78 × 10⁷, + 25% = 3.47 × 10⁷ cells to stain. On a FACSAria with the 70 µm nozzle at 18,000 events/s: 32 min of sorting, resuspended in 1.74 mL at 2 × 10⁷/mL.</p>
+        <h2>Good to know</h2>
+        <ol class="lm-num">
+          <li>Free to use. Nothing you type leaves your browser.</li>
+          <li>Event rates assume a clean, filtered single-cell suspension. Clumps, debris and dead cells slow the sort and lower recovery.</li>
+          <li>A planner, not your core's rules: they set pressures, rates, fees and what a booking includes.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+<!-- ref:start -->
+<section class="lm-ref" id="reference" aria-label="Reference">
+  <div class="lm-more-k">REFERENCE · SORTER DEFAULTS</div>
+  <h2>Nozzle defaults and where they come from</h2>
+  <p>Typical values published by core facilities and vendors. Pressures and drop frequencies vary by instrument and core; an <b>est.</b> mark means the number is labmate's estimate, not read off a source. mL per 10⁶ sorted cells is the sheath that comes with the sorted drops in a one-drop purity sort (Cornell: about 0.8 mL with 70 µm and 2 mL with 100 µm; CHOP: about 1 and 3.3 mL).</p>
+<!-- lib:start -->
+<div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Sorter</th><th scope="col">Nozzle</th><th scope="col">psi</th><th scope="col">Drop drive kHz</th><th scope="col">Events/s</th><th scope="col">Cells/mL</th><th scope="col">Cells up to µm</th><th scope="col">mL per 10⁶ sorted</th><th scope="col">Sources</th></tr></thead><tbody>
+    <tr><th scope="row" rowspan="4">BD FACSAria (II / III / Fusion)<br><small>4-way</small></th><td>70 µm</td><td>70</td><td>~87–90</td><td>18,000</td><td>20 × 10⁶</td><td>~14</td><td>1</td><td><a href="https://wi.mit.edu/sites/default/files/2021-05/Cell%20Sorting%20Considerations_BD%20FACSAria%202021.pdf" rel="noopener">Whitehead Institute</a>; <a href="https://cincinnatichildrens.org/-/media/Cincinnati-Childrens/Home/research/shared-facilities/flow-cytometry/cell-sorting/sort-time-estimate.pdf" rel="noopener">Cincinnati Children's Research Flow Cytometry Core</a>; <a href="https://facs.iq.msu.edu/wp-content/uploads/2020/09/Sorting-Best-Practices.pdf" rel="noopener">Michigan State University Flow Cytometry Core</a>; <a href="https://www.biotech.cornell.edu/sites/default/files/2020-05/Sorting%20Rules%20BRC%20Flow%20Facility%2020200421.pdf" rel="noopener">Cornell BRC Flow Cytometry Facility</a>; <a href="https://www.research.chop.edu/sites/default/files/2023-03/flow_cell_sorting_exp.pdf" rel="noopener">CHOP Flow Cytometry Core</a></td></tr>
+    <tr><td>85 µm</td><td>45</td><td>~47–55</td><td>8,000</td><td>15 × 10⁶</td><td>~17</td><td>2 <span class="sp-est">est.</span></td><td><a href="https://wi.mit.edu/sites/default/files/2021-05/Cell%20Sorting%20Considerations_BD%20FACSAria%202021.pdf" rel="noopener">Whitehead Institute</a>; <a href="https://cincinnatichildrens.org/-/media/Cincinnati-Childrens/Home/research/shared-facilities/flow-cytometry/cell-sorting/sort-time-estimate.pdf" rel="noopener">Cincinnati Children's Research Flow Cytometry Core</a>; <a href="https://facs.iq.msu.edu/wp-content/uploads/2020/09/Sorting-Best-Practices.pdf" rel="noopener">Michigan State University Flow Cytometry Core</a></td></tr>
+    <tr><td>100 µm</td><td>20</td><td>~30–32</td><td>6,000</td><td>10 × 10⁶</td><td>~20</td><td>3</td><td><a href="https://wi.mit.edu/sites/default/files/2021-05/Cell%20Sorting%20Considerations_BD%20FACSAria%202021.pdf" rel="noopener">Whitehead Institute</a>; <a href="https://cincinnatichildrens.org/-/media/Cincinnati-Childrens/Home/research/shared-facilities/flow-cytometry/cell-sorting/sort-time-estimate.pdf" rel="noopener">Cincinnati Children's Research Flow Cytometry Core</a>; <a href="https://facs.iq.msu.edu/wp-content/uploads/2020/09/Sorting-Best-Practices.pdf" rel="noopener">Michigan State University Flow Cytometry Core</a>; <a href="https://www.biotech.cornell.edu/sites/default/files/2020-05/Sorting%20Rules%20BRC%20Flow%20Facility%2020200421.pdf" rel="noopener">Cornell BRC Flow Cytometry Facility</a>; <a href="https://www.research.chop.edu/sites/default/files/2023-03/flow_cell_sorting_exp.pdf" rel="noopener">CHOP Flow Cytometry Core</a></td></tr>
+    <tr><td>130 µm</td><td>10–12</td><td>~10–12 <span class="sp-est">est.</span></td><td>2,500 <span class="sp-est">est.</span></td><td>5 × 10⁶ <span class="sp-est">est.</span></td><td>~26 <span class="sp-est">est.</span></td><td>6 <span class="sp-est">est.</span></td><td><a href="https://umassmed.edu/research/cores/facslab-new/services/general-sorting-information" rel="noopener">UMass Chan Flow Cytometry Core</a></td></tr>
+    <tr><th scope="row" rowspan="3">Sony MA900<br><small>4-way</small></th><td>70 µm</td><td>~40</td><td>40–52</td><td>12,000</td><td>15 × 10⁶ <span class="sp-est">est.</span></td><td>~10</td><td>1 <span class="sp-est">est.</span></td><td><a href="https://ohri.ca/FlowCytometry/files/Sony_SH800_MA900_Sorting_Chip_Guide.pdf" rel="noopener">Sony SH800 / MA900 sorting chip guide</a>; <a href="https://btc.uni-bonn.de/fccf/wp-content/uploads/sites/11/2023/11/Sony_MA900_Tech-Specs.pdf" rel="noopener">Sony MA900 technical specifications</a></td></tr>
+    <tr><td>100 µm</td><td>~20</td><td>27–31</td><td>6,000</td><td>10 × 10⁶ <span class="sp-est">est.</span></td><td>~18</td><td>3 <span class="sp-est">est.</span></td><td><a href="https://ohri.ca/FlowCytometry/files/Sony_SH800_MA900_Sorting_Chip_Guide.pdf" rel="noopener">Sony SH800 / MA900 sorting chip guide</a>; <a href="https://btc.uni-bonn.de/fccf/wp-content/uploads/sites/11/2023/11/Sony_MA900_Tech-Specs.pdf" rel="noopener">Sony MA900 technical specifications</a></td></tr>
+    <tr><td>130 µm</td><td>~9</td><td>10–12</td><td>2,500</td><td>5 × 10⁶ <span class="sp-est">est.</span></td><td>~25</td><td>6 <span class="sp-est">est.</span></td><td><a href="https://ohri.ca/FlowCytometry/files/Sony_SH800_MA900_Sorting_Chip_Guide.pdf" rel="noopener">Sony SH800 / MA900 sorting chip guide</a>; <a href="https://btc.uni-bonn.de/fccf/wp-content/uploads/sites/11/2023/11/Sony_MA900_Tech-Specs.pdf" rel="noopener">Sony MA900 technical specifications</a></td></tr>
+    <tr><th scope="row" rowspan="3">Sony SH800<br><small>2-way <span class="sp-est">est.</span></small></th><td>70 µm</td><td>~40</td><td>40–52</td><td>12,000</td><td>15 × 10⁶ <span class="sp-est">est.</span></td><td>~10</td><td>1 <span class="sp-est">est.</span></td><td><a href="https://ohri.ca/FlowCytometry/files/Sony_SH800_MA900_Sorting_Chip_Guide.pdf" rel="noopener">Sony SH800 / MA900 sorting chip guide</a></td></tr>
+    <tr><td>100 µm</td><td>~20</td><td>27–31</td><td>6,000</td><td>10 × 10⁶ <span class="sp-est">est.</span></td><td>~18</td><td>3 <span class="sp-est">est.</span></td><td><a href="https://ohri.ca/FlowCytometry/files/Sony_SH800_MA900_Sorting_Chip_Guide.pdf" rel="noopener">Sony SH800 / MA900 sorting chip guide</a></td></tr>
+    <tr><td>130 µm</td><td>~9</td><td>10–12</td><td>2,500</td><td>5 × 10⁶ <span class="sp-est">est.</span></td><td>~25</td><td>6 <span class="sp-est">est.</span></td><td><a href="https://ohri.ca/FlowCytometry/files/Sony_SH800_MA900_Sorting_Chip_Guide.pdf" rel="noopener">Sony SH800 / MA900 sorting chip guide</a></td></tr>
+    <tr><th scope="row" rowspan="2">Beckman Coulter MoFlo Astrios EQ<br><small>6-way</small></th><td>70 µm</td><td>60</td><td>—</td><td>15,000 <span class="sp-est">est.</span></td><td>20 × 10⁶ <span class="sp-est">est.</span></td><td>~14 <span class="sp-est">est.</span></td><td>1.5</td><td><a href="https://www.mu-varna.bg/BG/AboutUs/Documents/MoFlo.pdf" rel="noopener">Beckman Coulter MoFlo Astrios EQ specifications</a>; <a href="https://www.huck.psu.edu/assets/uploads/documents/Information-for-Submitting-Cells-for-Sorting.pdf" rel="noopener">Penn State Huck Flow Cytometry Facility</a></td></tr>
+    <tr><td>100 µm</td><td>20–25</td><td>—</td><td>10,000</td><td>10 × 10⁶</td><td>~20 <span class="sp-est">est.</span></td><td>3 <span class="sp-est">est.</span></td><td><a href="https://www.huck.psu.edu/assets/uploads/documents/Information-for-Submitting-Cells-for-Sorting.pdf" rel="noopener">Penn State Huck Flow Cytometry Facility</a></td></tr>
+    <tr><th scope="row" rowspan="1">Beckman Coulter CytoFLEX SRT<br><small>4-way</small></th><td>100 µm</td><td>15</td><td>—</td><td>8,000</td><td>15 × 10⁶</td><td>~20 <span class="sp-est">est.</span></td><td>3 <span class="sp-est">est.</span></td><td><a href="https://med.nyu.edu/research/scientific-cores-shared-resources/cytometry-cell-sorting-laboratory/instruments-services/cytoflex-srt-sorter" rel="noopener">NYU Langone Cytometry &amp; Cell Sorting Lab</a>; <a href="https://cellsort.caltech.edu/documents/34967/SRT_User_Guide.pdf" rel="noopener">Caltech Flow Cytometry &amp; Cell Sorting Facility</a></td></tr>
+  </tbody></table></div>
+<!-- lib:end -->
+  <h2>Fixed times in a booking</h2>
+  <div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Step</th><th scope="col">Default</th><th scope="col">Source</th></tr></thead><tbody>
+    <tr><th scope="row">Start-up, fluidics and drop delay</th><td>30 min (CytoFLEX SRT 20 min)</td><td>Cincinnati Children's sort time estimate; Caltech SRT guide (15 min start-up + 5 min calibration)</td></tr>
+    <tr><th scope="row">Panel set-up: compensation and gates</th><td>30 min up to 8 colors, 60 min above</td><td>Cincinnati Children's</td></tr>
+    <tr><th scope="row">Collection tube set-up</th><td>5 min</td><td>Cincinnati Children's</td></tr>
+    <tr><th scope="row">Changing sample and tubes</th><td>2 min per sample</td><td>Cincinnati Children's</td></tr>
+    <tr><th scope="row">Purity check</th><td>5 min per collected tube, if ticked</td><td>Cincinnati Children's</td></tr>
+    <tr><th scope="row">Cleaning</th><td>30 min</td><td>Cincinnati Children's</td></tr>
+    <tr><th scope="row">Collection medium preload</th><td>1.5 mL tube 200 µL · 5 mL tube 500 µL · 15 mL tube 1.5 mL · 50 mL tube 5 mL (est.)</td><td>Michigan State University core (2 mL tube 200 µL, 5 mL 500 µL, 15 mL 1–2 mL)</td></tr>
+    <tr><th scope="row">How full a collection tube may get</th><td>80% of its volume</td><td>labmate rule of thumb</td></tr>
+    <tr><th scope="row">Recovery to plan on</th><td>50% purity mode, 70% yield mode</td><td>UVA core (assume 50%, generally 75–90%); CHOP (typical efficiency 70–90%)</td></tr>
+    <tr><th scope="row">Drops per sorted cell</th><td>1 purity, 1.5 yield</td><td>UNC sorting theory (n = 1.5 for recovery modes)</td></tr>
+  </tbody></table></div>
+  <p class="lm-upd">LAST UPDATED <time datetime="2026-12-14">14 DECEMBER 2026</time> · <a href="../../about/#sources">HOW VALUES ARE CHECKED</a> · <a href="../../about/">ABOUT LABMATE.TOOLS</a></p>
+</section>
+<!-- ref:end -->
+<!-- more:start -->
+<section class="lm-more" aria-label="Questions and related tools">
+  <div class="lm-more-grid">
+    <div class="lm-faq" id="faq">
+      <div class="lm-more-k">QUESTIONS · CELL SORTING</div>
+      <h2>Frequently asked</h2>
+      <details><summary>How many cells do I need to start with for a sort?</summary><p>Divide the cells you need by the fraction of all events that are your population and by the recovery you expect, then add some extra. 1 × 10⁵ cells of a population that is 2% of live single cells, with 80% live single cells and 50% recovery, need 1 × 10⁵ ÷ (0.02 × 0.8 × 0.5) = 1.25 × 10⁷ cells, or about 1.6 × 10⁷ with 25% extra.</p></details>
+      <details><summary>What recovery should I plan for?</summary><p>Plan on about 50% in a purity sort. Cores report 70–90% on a good day, but aborts, clumps, dead cells and losses in the tube bring it down, and rare populations come out lower. Yield modes recover more at the cost of purity.</p></details>
+      <details><summary>Which nozzle should I use?</summary><p>Pick a nozzle about five times the cell diameter or more: 70 µm for cells under about 14 µm such as lymphocytes, 85 µm under about 17 µm, 100 µm under about 20 µm for larger or fragile cells and most cell lines, 130 µm for very large cells. Bigger nozzles run at lower pressure and lower event rates, so the sort takes longer.</p></details>
+      <details><summary>How concentrated should my sample be?</summary><p>Cores usually ask for 1–2 × 10⁷ cells/mL for a 70 µm nozzle and 0.5–1 × 10⁷/mL for 100 µm, lower for large cells. Too dilute and the sorter cannot reach its event rate; too concentrated and cells clump and the sorter aborts more.</p></details>
+      <details><summary>What should go in the collection tube?</summary><p>Medium or buffer with protein, commonly 10–20% FBS or BSA, so cells do not stick to the tube and stay alive. Every sorted cell brings sheath fluid with it, so the medium is diluted as the tube fills; the page shows how far. For RNA work some cores prefer PBS or lysis buffer.</p></details>
+      <details><summary>How long should I book the sorter for?</summary><p>Sort time is the cells you load divided by the event rate. Add start-up and quality control, compensation and gate set-up, sample and tube changes, purity checks and cleaning, which together often take longer than the sort. Ask your core which of these they include in a booking.</p></details>
+      <details><summary>Are the instrument numbers exact?</summary><p>No. They are typical values published by core facilities and vendors, each with its source; numbers marked as estimates are not from a source. Your core sets its own pressures, rates and rules, so type their numbers over the defaults.</p></details>
+    </div>
+    <nav class="lm-rel" aria-label="Related tools">
+      <div class="lm-more-k">SEE ALSO</div>
+      <h2>Related tools</h2>
+      <ul>
+        <li><a href="../panel-designer/"><span class="n">7.1</span><span class="t">Panel Designer</span><span class="d">Assign fluors to markers on your cytometer and check spillover.</span></a></li>
+        <li><a href="../antibody-titration/"><span class="n">7.2</span><span class="t">Flow Antibody Titration</span><span class="d">Plan the dilution series, paste MFIs, get the stain index and the amount to use.</span></a></li>
+        <li><a href="../staining-cocktail/"><span class="n">7.3</span><span class="t">Flow Staining Cocktail</span><span class="d">Antibodies × tests → one cocktail, buffer to volume, printable sheet.</span></a></li>
+        <li><a href="../cell-seeding/"><span class="n">5.1</span><span class="t">Cell Count &amp; Seeding</span><span class="d">Hemocytometer counts, viability and how to dilute to a density.</span></a></li>
+      </ul>
+      <a class="all" href="../../#cytometry">ALL 34 TOOLS →</a>
+      <a class="all" href="../../contact/?topic=sort-planner">QUESTION OR PROBLEM? CONTACT US →</a>
+    </nav>
+  </div>
+</section>
+<!-- more:end -->
+</main>
+
+<footer class="lm-foot lm-foot-in">
+  <span>LABMATE.TOOLS · VOL. 1</span>
+  <span><a href="../../">INDEX</a> · <a href="../staining-cocktail/">COCKTAIL</a> · <a href="../../contact/?topic=sort-planner">CONTACT</a> · <a href="../../privacy/">PRIVACY</a> · <a href="https://unjamkit.com">UNJAMKIT</a></span>
+  <span>P. 7.4</span>
+</footer>
+
+<script src="../../assets/calc-core.js?v=1"></script>
+<script src="../../assets/handoff.js?v=1"></script>
+<script src="sort-core.js?v=1"></script>
+<script src="sort.js?v=1"></script>
+<script src="../../assets/tour.js?v=3"></script>
+<script src="tutorial.js?v=1"></script>
+</body>
+</html>

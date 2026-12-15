@@ -1199,6 +1199,15 @@
     if (!window.LMH) { location.href = '../staining-cocktail/'; return; }
     window.LMH.send('staining-cocktail', { rows: rows }, '../staining-cocktail/');
   });
+  // hand the panel to 7.4 Cell Sorting Planner (marker, dye, laser and detector for the sort request)
+  $('sortBtn').addEventListener('click', function () {
+    var rows = model.rows.filter(function (o) { return o.r.marker || o.f; }).map(function (o) {
+      return { marker: o.r.marker || '', fluor: o.f ? o.f.name : '', laser: o.det && o.det.laser ? o.det.laser + ' nm' : '', det: o.det ? (o.det.label || o.det.id || '') : '' };
+    });
+    if (!rows.length) { toast('Add a marker first.'); return; }
+    if (!window.LMH) { location.href = '../sort-planner/'; return; }
+    window.LMH.send('sort-planner', { from: 'panel-designer', rows: rows, instrument: model.inst ? model.inst.name : '' }, '../sort-planner/');
+  });
 
   $('exportMine').addEventListener('click', function () {
     if (!state.custom.instruments.length && !state.custom.fluors.length) { toast('Nothing to export yet — add an instrument or a dye first.'); return; }
