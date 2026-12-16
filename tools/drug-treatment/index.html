@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drug Treatment Planner — DMSO Stock, Dose Series &amp; Equal Vehicle | labmate.tools</title>
+<meta name="description" content="Free drug treatment planner for cell culture: DMSO stock from the vial mg and MW (salts and hydrates), aliquots, a dose series made in DMSO so every well and the vehicle control get the same DMSO %, two-drug combinations, and pre-dilutions when a volume is too small to pipette.">
+<link rel="canonical" href="https://labmate.tools/tools/drug-treatment/">
+<!-- seo:start -->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="labmate.tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Drug Treatment Planner — free, in your browser | labmate.tools">
+<meta property="og:description" content="Vial mg and MW in; DMSO stock, aliquots, a dose series with the same DMSO % in every well, and the µL to pipette out.">
+<meta property="og:url" content="https://labmate.tools/tools/drug-treatment/">
+<meta property="og:image" content="https://labmate.tools/assets/og/drug-treatment.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Drug Treatment Planner — labmate.tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Drug Treatment Planner — free, in your browser | labmate.tools">
+<meta name="twitter:description" content="Vial mg and MW in; DMSO stock, aliquots, a dose series with the same DMSO % in every well, and the µL to pipette out.">
+<meta name="twitter:image" content="https://labmate.tools/assets/og/drug-treatment.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://labmate.tools/tools/drug-treatment/#app","name":"Drug Treatment Planner","alternateName":["DMSO dilution calculator","drug stock solution calculator","vehicle control calculator"],"url":"https://labmate.tools/tools/drug-treatment/","description":"Free drug treatment planner for cell culture: DMSO stock from the vial mg and MW (salts and hydrates), aliquots, a dose series made in DMSO so every well and the vehicle control get the same DMSO %, two-drug combinations, and pre-dilutions when a volume is too small to pipette.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Laboratory calculator","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Formula weight from the free base plus salt (HCl, mesylate, tosylate, sulfate, sodium, TFA, DMSO solvate and more) and water of hydration, or the batch MW","Solvent volume for a stock of any concentration from the mg in the vial, with purity","Aliquot size and number sized to one run of the plan","Dose series from a top dose and fold or a list, made in 100% DMSO at a fixed multiple of each dose","The same DMSO % in every dose and the vehicle control","Two-drug combination matrix with each drug's DMSO added up and plain DMSO for the missing drug","Working solutions in medium, medium replacement or DMSO straight into the well","Pre-dilutions and larger working solutions when a volume is below the smallest you pipette","Warnings for solvent over your cells' limit, stocks too weak for the top dose, solubility and plates over 96 wells","Doses sent on to the Dose-Response & IC50 Analyzer; printable bench sheet, summary and share link"],"audience":{"@type":"Audience","audienceType":"Cell biologists, pharmacologists, lab technicians and students"},"image":"https://labmate.tools/assets/og/drug-treatment.png","inLanguage":"en","publisher":{"@id":"https://labmate.tools/#org"},"isPartOf":{"@id":"https://labmate.tools/#website"},"dateModified":"2026-12-16"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://labmate.tools/#calculators"},{"@type":"ListItem","position":3,"name":"Drug Treatment Planner","item":"https://labmate.tools/tools/drug-treatment/"}]},{"@type":"FAQPage","@id":"https://labmate.tools/tools/drug-treatment/#faq","mainEntity":[{"@type":"Question","name":"How do I keep the DMSO concentration the same in every well?","acceptedAnswer":{"@type":"Answer","text":"Make the dilution series in 100% DMSO, each dilution at the same multiple of its final dose (1000× for 0.1% DMSO), then dilute every one of them by the same factor into medium. Every dose then carries the same DMSO, and the vehicle control gets plain DMSO diluted the same way. Serial dilutions made in medium dilute the DMSO too, so the top dose has far more DMSO than the lowest."}},{"@type":"Question","name":"Which molecular weight do I use for a salt or a hydrate?","acceptedAnswer":{"@type":"Answer","text":"The MW of what you weighed: the free base plus the salt and the water of hydration. Imatinib mesylate is 589.71 g/mol, not the 493.60 of imatinib, so using the free base MW gives a stock that is 16% weaker than its label. The dose itself is still the concentration of the drug, because each formula unit carries one drug molecule (or two for a hemi salt, counted as 0.5). If the vial or certificate gives a batch MW, use that."}},{"@type":"Question","name":"How much DMSO can cells tolerate?","acceptedAnswer":{"@type":"Answer","text":"Aim for 0.1% or less. Many cell lines grow normally at 0.5%, but at 0.25–0.5% readouts already shift in some cell types and above 1% they drop in all of them (Timm et al., 2013). Primary cells, stem cells and neurons tend to be more sensitive. Whatever you use, use the same in every well and in the vehicle control."}},{"@type":"Question","name":"What if the volume to pipette is below 1 µL?","acceptedAnswer":{"@type":"Answer","text":"Make more of the working solution, so the DMSO dilution you add is at least 1 µL, or put a pre-dilution in between. The page does both: it scales up the working solution when the DMSO volume would be too small, inserts a 10-fold pre-dilution in DMSO when a step from the stock is too large, and switches to a 10× working solution in medium when DMSO straight into the well would be less than you can pipette."}},{"@type":"Question","name":"How do I plan the DMSO for two drugs in the same well?","acceptedAnswer":{"@type":"Answer","text":"Each drug brings its own share: 0.1% for each makes 0.2% DMSO in a well with both. Every other well, including the single-drug wells and the vehicle control, must get the same 0.2%: plain DMSO stands in for the drug that is missing. The combination design does this for you and warns when the total goes over the limit you set."}},{"@type":"Question","name":"How should I store and aliquot the stock?","acceptedAnswer":{"@type":"Answer","text":"Aliquot the stock into single-use tubes so it is thawed only once, and store it frozen (−20 °C or −80 °C, as the vendor says), protected from light and moisture. DMSO takes up water from the air, which lowers the solubility of many compounds, so keep tubes closed and warm them to room temperature before opening. The page sizes the aliquots to one run of your plan."}},{"@type":"Question","name":"My compound precipitates when I add it to medium. What can I do?","acceptedAnswer":{"@type":"Answer","text":"Add the DMSO dilution to medium (warm, with serum if your assay allows) while mixing, never medium onto DMSO. Keep the working solution at no more than a few % DMSO, lower the top dose, or check the solubility in medium. A dose above the solubility limit is not the dose you think it is."}}]},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://labmate.tools/contact/","availableLanguage":"en"},"sameAs":["https://www.linkedin.com/company/labmate-tools/"],"description":"Independent, vendor-neutral maker of free browser-based calculators and bench tools for life science labs."},{"@type":"WebSite","@id":"https://labmate.tools/#website","name":"labmate.tools","alternateName":["The Lab Toolbox","labmatetools.com"],"url":"https://labmate.tools/","description":"Free in-browser calculators and bench tools for life science labs.","publisher":{"@id":"https://labmate.tools/#org"},"inLanguage":"en"}]}
+</script>
+<!-- seo:end -->
+<meta name="theme-color" content="#F2EDDF">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/calc.css?v=3">
+<link rel="stylesheet" href="../../assets/more.css?v=3">
+<link rel="stylesheet" href="../../assets/recipe.css?v=1">
+<link rel="stylesheet" href="../../assets/flow.css?v=1">
+<link rel="stylesheet" href="treat.css?v=1">
+<link rel="stylesheet" href="../../assets/tour.css?v=1">
+</head>
+<body>
+
+<header class="lm-top">
+  <a class="lm-brand" href="../../" aria-label="labmate.tools home">
+    <svg width="24" height="28" viewBox="0 0 26 30" aria-hidden="true"><rect x="5" y="1.5" width="10" height="3" fill="#17403D"/><path d="M6.5 4.5 V22 a3.5 3.5 0 0 0 7 0 V4.5" fill="none" stroke="#17403D" stroke-width="1.8"/><path d="M7.4 14 H12.6 V22 a2.6 2.6 0 0 1 -5.2 0 Z" fill="#2E9E5B"/><circle cx="20" cy="22" r="5.5" fill="#2E9E5B"/><path d="M17.4 22.1 l1.8 1.8 l3.4 -3.6" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></svg>
+    <span class="lm-word">labmate<i></i>tools</span>
+  </a>
+  <span class="lm-crumb">/ 2.9 DRUG TREATMENT</span>
+  <span class="lm-spacer"></span>
+  <button type="button" class="lm-link" id="clear">RESET</button>
+  <a class="lm-link" href="../../#calculators">ALL TOOLS</a>
+</header>
+
+<main class="lm-page">
+  <div class="lm-head">
+    <figure class="lm-fig" aria-hidden="true">
+      <figcaption>FIG. 2.9</figcaption>
+      <svg width="132" height="70" viewBox="0 0 132 70"><rect x="6" y="6" width="22" height="8" fill="#1B2224"/><path d="M8 14 H26 V56 a3 3 0 0 1 -3 3 H11 a3 3 0 0 1 -3 -3 Z" fill="#FAF7EE" stroke="#1B2224" stroke-width="1.6"/><path d="M9 34 H25 V56 a2 2 0 0 1 -2 2 H11 a2 2 0 0 1 -2 -2 Z" fill="#17403D"/><path d="M34 40 H46" stroke="#1B2224" stroke-width="1.4"/><path d="M42 36 L46 40 L42 44" fill="none" stroke="#1B2224" stroke-width="1.4"/><g stroke="#1B2224" stroke-width="1.2"><path d="M54 20 V54 a4 4 0 0 0 8 0 V20" fill="#3F7A6B"/><path d="M72 20 V54 a4 4 0 0 0 8 0 V20" fill="#6FA595"/><path d="M90 20 V54 a4 4 0 0 0 8 0 V20" fill="#9CC7B6"/><path d="M108 20 V54 a4 4 0 0 0 8 0 V20" fill="#D3E6DD"/></g><text x="85" y="13" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#1B2224">0.1% DMSO · each</text></svg>
+    </figure>
+    <div>
+      <h1>Drug Treatment Planner</h1>
+      <p class="lm-lede">From the vial to the plate. Give the mg in the vial and its molecular weight (salt or hydrate included) and the doses you want. You get how much DMSO dissolves it, how to aliquot it, and a dilution plan that gives every dose and the vehicle control the same DMSO %, with a pre-dilution added wherever a volume is too small to pipette. Two drugs in one well too. Runs in your browser: nothing to install, no account.</p>
+    </div>
+  </div>
+
+  <h2 class="lm-bar"><span>1 · COMPOUNDS</span> <small>SECTION 02 — CALCULATORS · 2.9</small></h2>
+  <div class="lm-sheet rc-input no-print">
+    <div id="comps"></div>
+    <div class="rc-row-actions">
+      <button type="button" class="rc-add" id="addComp">+ ANOTHER COMPOUND</button>
+      <span class="rc-hint">MW: the free base (or free acid) plus the salt and water it comes with, or type the batch MW from the label or certificate of analysis. Doses are the concentration in the well.</span>
+    </div>
+  </div>
+
+  <h2 class="lm-bar"><span>2 · PLATE &amp; TREATMENT</span> <small>HOW THE DRUG GETS INTO THE WELL</small></h2>
+  <div class="lm-sheet rc-input no-print">
+    <div class="rc-grid is-4">
+      <div class="term" data-term="design">
+        <div class="term-head"><span class="term-sym">⊞</span><span class="term-name">DESIGN</span></div>
+        <div class="term-body"><label class="sr" for="design">Design</label><select id="design"><option value="each">Each compound on its own</option><option value="matrix">Combination: 1st × 2nd compound</option></select></div>
+        <div class="term-msg" id="designm"></div>
+      </div>
+      <div class="term" data-term="mode">
+        <div class="term-head"><span class="term-sym">↧</span><span class="term-name">ADD TO THE CELLS</span></div>
+        <div class="term-body"><label class="sr" for="mode">How the drug is added</label><select id="mode"><option value="add">A working solution in medium</option><option value="replace">Replace the medium with drug medium</option><option value="direct">The DMSO dilution straight into the well</option></select></div>
+        <div class="term-msg" id="modem"></div>
+      </div>
+      <div class="term" data-term="vFinal">
+        <div class="term-head"><span class="term-sym">V</span><span class="term-name">FINAL VOLUME PER WELL</span></div>
+        <div class="term-body"><label class="sr" for="vFinal">Final volume per well, µL</label><input id="vFinal" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">µL</span></div>
+        <div class="term-msg" id="vFinalm"></div>
+      </div>
+      <div class="term" data-term="vAdd">
+        <div class="term-head"><span class="term-sym">+</span><span class="term-name">ADDED PER WELL</span></div>
+        <div class="term-body"><label class="sr" for="vAdd">Working solution added per well, µL</label><input id="vAdd" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">µL</span></div>
+        <div class="term-msg" id="vAddm"></div>
+      </div>
+    </div>
+    <div class="rc-grid is-4">
+      <div class="term" data-term="reps">
+        <div class="term-head"><span class="term-sym">n</span><span class="term-name">WELLS PER DOSE</span></div>
+        <div class="term-body"><label class="sr" for="reps">Replicate wells per dose</label><input id="reps" type="text" inputmode="numeric" autocomplete="off"></div>
+        <div class="term-msg" id="repsm"></div>
+      </div>
+      <div class="term" data-term="plates">
+        <div class="term-head"><span class="term-sym">×</span><span class="term-name">PLATES</span></div>
+        <div class="term-body"><label class="sr" for="plates">Plates treated the same way</label><input id="plates" type="text" inputmode="numeric" autocomplete="off"></div>
+        <div class="term-msg" id="platesm"></div>
+      </div>
+      <div class="term" data-term="extra">
+        <div class="term-head"><span class="term-sym">%</span><span class="term-name">EXTRA VOLUME</span></div>
+        <div class="term-body"><label class="sr" for="extra">Extra volume, %</label><input id="extra" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">%</span></div>
+        <div class="term-msg" id="extram"></div>
+      </div>
+      <div class="term" data-term="minPip">
+        <div class="term-head"><span class="term-sym">µL</span><span class="term-name">SMALLEST VOLUME YOU PIPETTE</span></div>
+        <div class="term-body"><label class="sr" for="minPip">Smallest volume you pipette, µL</label><input id="minPip" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">µL</span></div>
+        <div class="term-msg" id="minPipm"></div>
+      </div>
+    </div>
+    <div class="rc-grid is-4">
+      <div class="term" data-term="limit">
+        <div class="term-head"><span class="term-sym">!</span><span class="term-name">MOST SOLVENT YOUR CELLS TAKE</span></div>
+        <div class="term-body"><label class="sr" for="limit">Most DMSO or ethanol your cells tolerate, % of the well</label><input id="limit" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">% v/v</span></div>
+        <div class="term-msg" id="limitm"></div>
+      </div>
+    </div>
+    <div class="fl-row">
+      <label class="fl-chk"><input type="checkbox" id="mediumChk"> Medium-only control too (no solvent)</label>
+    </div>
+    <p class="rc-hint" id="modeHint"></p>
+  </div>
+
+  <h2 class="lm-bar"><span>3 · THE PLAN</span> <small>STOCK → DILUTIONS IN SOLVENT → WELLS</small></h2>
+  <div class="lm-sheet" id="plan">
+    <section class="ans" id="ans" aria-live="polite" aria-labelledby="ansK">
+      <span class="ans-k" id="ansK">IN EVERY WELL</span>
+      <div class="ans-big" id="ansBig"></div>
+      <p class="ans-say" id="ansSay"></p>
+      <div class="ans-actions no-print">
+        <button type="button" class="btn" id="print">PRINT BENCH SHEET</button>
+        <button type="button" class="lm-link" id="toIc50">SEND DOSES TO IC50 ANALYZER →</button>
+        <button type="button" class="lm-link" id="copyTxt">COPY SUMMARY</button>
+        <button type="button" class="lm-link" id="share">COPY SHARE LINK</button>
+        <span class="btn-copied" id="copied" role="status"></span>
+      </div>
+    </section>
+    <div class="dt-cards" id="cards"></div>
+    <p class="rc-k fl-section-gap">A · STOCK SOLUTIONS</p>
+    <div class="fl-scroll"><table class="fl-out is-stack" id="stockOut"></table></div>
+    <div id="dilOut"></div>
+    <p class="rc-k fl-section-gap" id="wellK">C · WORKING SOLUTIONS IN MEDIUM</p>
+    <div class="fl-scroll"><table class="fl-out is-stack" id="wellOut"></table></div>
+    <ul class="notes" id="notes"></ul>
+  </div>
+
+  <section class="lm-about">
+    <div class="lm-sec">ABOUT THIS TOOL</div>
+    <div class="lm-cols">
+      <div>
+        <h2>How to use</h2>
+        <ol class="lm-num">
+          <li>For each <b>COMPOUND</b>: the mg in the vial (or what you weighed), the MW of the free base with the salt and water it comes as (or the batch MW on the label), the solvent and the stock you want.</li>
+          <li>Give the <b>DOSES</b> as the final concentration in the well: a top dose, the fold and the number of doses, or a list. Set the <b>SOLVENT IN THE WELL</b> for that compound: 0.1% means each dilution in DMSO is 1000× the dose.</li>
+          <li>Pick the <b>DESIGN</b>: each compound alone, or a combination matrix of the first two. Then say how the drug gets into the cells, the final volume per well, the wells per dose and the plates.</li>
+          <li>Follow the plan from <b>A</b> to <b>C</b>: dissolve the vial, make the dilutions in solvent, then the working solutions (or add straight to the wells). Print the bench sheet or send the doses to the IC50 Analyzer for later.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>The formula</h2>
+        <div class="formula">
+          <span class="eq">V<sub>solvent</sub> = m × purity ÷ (FW × C<sub>stock</sub>)</span>
+          <table>
+            <tr><td>FW</td><td>free base + n × salt + n × 18.015 (water), per molecule of drug</td></tr>
+            <tr><td>C<sub>dil</sub></td><td>dose × 100 ÷ solvent % (0.1% → 1000× the dose), made in 100% solvent</td></tr>
+            <tr><td>k</td><td>working solution strength = final volume ÷ volume added (replace = 1×)</td></tr>
+            <tr><td>V<sub>dil</sub></td><td>V<sub>working</sub> × k × solvent % ÷ 100, at least the smallest volume you pipette</td></tr>
+            <tr><td>solvent in a well</td><td>the sum of every compound's share; the vehicle gets plain solvent for each</td></tr>
+          </table>
+          <p>Each dilution in solvent is made from the one above it; a step too large for the volume needed gets a pre-dilution (10× at a time).</p>
+        </div>
+        <p class="example"><b>Example.</b> 10 mg of imatinib mesylate (493.60 + 96.11 = 589.71 g/mol) is 16.96 µmol: 1.696 mL of DMSO makes 10 mM. A top dose of 10 µM at 0.1% DMSO needs 10 mM in DMSO, the stock itself; then 3-fold steps in DMSO. 1 µL of each into 499 µL of medium is a 2× working solution at 0.2% DMSO; 100 µL of it onto cells in 100 µL gives the dose at 0.1% DMSO, and the vehicle gets 1 µL of plain DMSO in 499 µL.</p>
+        <h2>Good to know</h2>
+        <ol class="lm-num">
+          <li>Free to use. Nothing you type leaves your browser.</li>
+          <li>Make the dilution series in DMSO, not in medium. A series in medium dilutes the DMSO along with the drug, so every dose ends up with a different DMSO %, and hydrophobic drugs can come out of solution.</li>
+          <li>Add the DMSO dilution to medium while you mix, not medium onto the DMSO. Look for cloudiness at the top dose.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+<!-- ref:start -->
+<section class="lm-ref" id="reference" aria-label="Reference">
+  <div class="lm-more-k">REFERENCE · SALTS, HYDRATES &amp; SOLVENT</div>
+  <h2>What each salt or solvate adds to the MW</h2>
+  <p>Per molecule of drug. A hemisulfate or hemifumarate has one acid for two drug molecules: count 0.5. Hydrates add 18.015 g/mol per water. Many vendors print a batch-specific MW on the vial or certificate of analysis; when you have it, it wins, because the water content changes from batch to batch.</p>
+  <div class="lm-tab-wrap"><table class="lm-tab" id="saltTab"><thead><tr><th scope="col">Form</th><th scope="col">Adds, g/mol</th><th scope="col">Example</th></tr></thead><tbody>
+    <tr><th scope="row">Hydrochloride (HCl)</th><td>36.461</td><td>Doxorubicin HCl: 543.52 + 36.46 = 579.98</td></tr>
+    <tr><th scope="row">Dihydrochloride (2 HCl)</th><td>2 × 36.461</td><td>count 2</td></tr>
+    <tr><th scope="row">Hydrobromide (HBr)</th><td>80.912</td><td></td></tr>
+    <tr><th scope="row">Mesylate (methanesulfonate)</th><td>96.106</td><td>Imatinib mesylate: 493.60 + 96.11 = 589.71</td></tr>
+    <tr><th scope="row">Tosylate (p-toluenesulfonate)</th><td>172.20</td><td>Sorafenib tosylate: 464.83 + 172.20 = 637.03</td></tr>
+    <tr><th scope="row">Besylate (benzenesulfonate)</th><td>158.17</td><td></td></tr>
+    <tr><th scope="row">Sulfate (H₂SO₄)</th><td>98.079</td><td>hemisulfate: count 0.5</td></tr>
+    <tr><th scope="row">Phosphate (H₃PO₄)</th><td>97.994</td><td></td></tr>
+    <tr><th scope="row">Maleate, fumarate</th><td>116.072</td><td></td></tr>
+    <tr><th scope="row">Succinate · tartrate · malate · citrate</th><td>118.088 · 150.087 · 134.087 · 192.124</td><td></td></tr>
+    <tr><th scope="row">Lactate · acetate · trifluoroacetate (TFA)</th><td>90.078 · 60.052 · 114.023</td><td>peptides often come as TFA salts</td></tr>
+    <tr><th scope="row">Sodium · potassium salt (replaces an H)</th><td>21.982 · 38.090</td><td></td></tr>
+    <tr><th scope="row">DMSO solvate</th><td>78.133</td><td>Trametinib DMSO solvate: 615.39 + 78.13 = 693.52</td></tr>
+    <tr><th scope="row">Water of hydration</th><td>18.015 each</td><td>a monohydrate: water 1</td></tr>
+  </tbody></table></div>
+  <h2>How much solvent the cells take</h2>
+  <div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Solvent in the well</th><th scope="col">What to expect</th><th scope="col">On this page</th></tr></thead><tbody>
+    <tr><th scope="row">≤ 0.1%</th><td>The usual target; what most labs use for sensitive and primary cells</td><td>default share per compound</td></tr>
+    <tr><th scope="row">0.25–0.5%</th><td>Many cell lines grow normally, but readouts already shift in some cell types, up or down</td><td>note above 0.1%; warning above your limit (0.5% by default)</td></tr>
+    <tr><th scope="row">≥ 1%</th><td>Lower readouts in every cell type tested; avoid</td><td>warning</td></tr>
+  </tbody></table></div>
+  <p>Source: Timm M, Saaby L, Moesby L, Hansen EW. Considerations regarding use of solvents in in vitro cell based assays. <i>Cytotechnology</i> 65:887–894 (2013), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3967611/" rel="noopener">PMC3967611</a>: DMSO above 1% reduced readouts in all cell types; 0.25% and 0.5% inhibited some and stimulated others; solvent concentrations should always be the same in every well, even when they are not toxic. Tolerance differs between cell types, so test your own cells with a vehicle series when in doubt.</p>
+  <h2>Pipetting rules the plan uses</h2>
+  <div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Rule</th><th scope="col">Default</th></tr></thead><tbody>
+    <tr><th scope="row">Smallest volume pipetted</th><td>1 µL (you can change it)</td></tr>
+    <tr><th scope="row">Smallest dilution tube in solvent</th><td>10 µL</td></tr>
+    <tr><th scope="row">Left in every solvent tube</th><td>2 µL, so the last draw isn't from an empty tube</td></tr>
+    <tr><th scope="row">Pre-dilution</th><td>when a step is over 10-fold and its volume would be below the smallest volume; 10-fold steps</td></tr>
+    <tr><th scope="row">Volumes rounded up</th><td>to 0.05 µL below 2 µL, 0.1 µL to 10 µL, 0.5 µL to 100 µL, 5 µL to 1 mL, then 10 µL</td></tr>
+    <tr><th scope="row">Aliquot size</th><td>the stock one run of this plan uses + 10%, rounded up to 5, 10, 20, 25, 50, 100, 200, 250, 500 or 1000 µL</td></tr>
+  </tbody></table></div>
+  <p class="lm-upd">LAST UPDATED <time datetime="2026-12-16">16 DECEMBER 2026</time> · <a href="../../about/#sources">HOW VALUES ARE CHECKED</a> · <a href="../../about/">ABOUT LABMATE.TOOLS</a></p>
+</section>
+<!-- ref:end -->
+<!-- more:start -->
+<section class="lm-more" aria-label="Questions and related tools">
+  <div class="lm-more-grid">
+    <div class="lm-faq" id="faq">
+      <div class="lm-more-k">QUESTIONS · DRUG TREATMENT</div>
+      <h2>Frequently asked</h2>
+      <details><summary>How do I keep the DMSO concentration the same in every well?</summary><p>Make the dilution series in 100% DMSO, each dilution at the same multiple of its final dose (1000× for 0.1% DMSO), then dilute every one of them by the same factor into medium. Every dose then carries the same DMSO, and the vehicle control gets plain DMSO diluted the same way. Serial dilutions made in medium dilute the DMSO too, so the top dose has far more DMSO than the lowest.</p></details>
+      <details><summary>Which molecular weight do I use for a salt or a hydrate?</summary><p>The MW of what you weighed: the free base plus the salt and the water of hydration. Imatinib mesylate is 589.71 g/mol, not the 493.60 of imatinib, so using the free base MW gives a stock that is 16% weaker than its label. The dose itself is still the concentration of the drug, because each formula unit carries one drug molecule (or two for a hemi salt, counted as 0.5). If the vial or certificate gives a batch MW, use that.</p></details>
+      <details><summary>How much DMSO can cells tolerate?</summary><p>Aim for 0.1% or less. Many cell lines grow normally at 0.5%, but at 0.25–0.5% readouts already shift in some cell types and above 1% they drop in all of them (Timm et al., 2013). Primary cells, stem cells and neurons tend to be more sensitive. Whatever you use, use the same in every well and in the vehicle control.</p></details>
+      <details><summary>What if the volume to pipette is below 1 µL?</summary><p>Make more of the working solution, so the DMSO dilution you add is at least 1 µL, or put a pre-dilution in between. The page does both: it scales up the working solution when the DMSO volume would be too small, inserts a 10-fold pre-dilution in DMSO when a step from the stock is too large, and switches to a 10× working solution in medium when DMSO straight into the well would be less than you can pipette.</p></details>
+      <details><summary>How do I plan the DMSO for two drugs in the same well?</summary><p>Each drug brings its own share: 0.1% for each makes 0.2% DMSO in a well with both. Every other well, including the single-drug wells and the vehicle control, must get the same 0.2%: plain DMSO stands in for the drug that is missing. The combination design does this for you and warns when the total goes over the limit you set.</p></details>
+      <details><summary>How should I store and aliquot the stock?</summary><p>Aliquot the stock into single-use tubes so it is thawed only once, and store it frozen (−20 °C or −80 °C, as the vendor says), protected from light and moisture. DMSO takes up water from the air, which lowers the solubility of many compounds, so keep tubes closed and warm them to room temperature before opening. The page sizes the aliquots to one run of your plan.</p></details>
+      <details><summary>My compound precipitates when I add it to medium. What can I do?</summary><p>Add the DMSO dilution to medium (warm, with serum if your assay allows) while mixing, never medium onto DMSO. Keep the working solution at no more than a few % DMSO, lower the top dose, or check the solubility in medium. A dose above the solubility limit is not the dose you think it is.</p></details>
+    </div>
+    <nav class="lm-rel" aria-label="Related tools">
+      <div class="lm-more-k">SEE ALSO</div>
+      <h2>Related tools</h2>
+      <ul>
+        <li><a href="../ic50/"><span class="n">5.7</span><span class="t">Dose-Response &amp; IC50 Analyzer</span><span class="d">Read the plate after treatment: 4PL fits, IC50 with 95% CI and whether to trust it.</span></a></li>
+        <li><a href="../molarity/"><span class="n">2.3</span><span class="t">Molarity</span><span class="d">Move between mass, volume and concentration in any unit.</span></a></li>
+        <li><a href="../serial-dilution/"><span class="n">2.4</span><span class="t">Serial Dilution</span><span class="d">Diluent and transfer for every tube of a 2-fold, 10-fold or any-fold series.</span></a></li>
+        <li><a href="../cell-seeding/"><span class="n">5.1</span><span class="t">Cell Count &amp; Seeding</span><span class="d">Hemocytometer counts, viability and how to dilute to a density.</span></a></li>
+        <li><a href="../plate-layout/"><span class="n">1.2</span><span class="t">Plate Layout Maker</span><span class="d">Lay out the doses and controls on the plate and print the map.</span></a></li>
+      </ul>
+      <a class="all" href="../../#calculators">ALL 35 TOOLS →</a>
+      <a class="all" href="../../contact/?topic=drug-treatment">QUESTION OR PROBLEM? CONTACT US →</a>
+    </nav>
+  </div>
+</section>
+<!-- more:end -->
+</main>
+
+<footer class="lm-foot lm-foot-in">
+  <span>LABMATE.TOOLS · VOL. 1</span>
+  <span><a href="../../">INDEX</a> · <a href="../ic50/">IC50</a> · <a href="../../contact/?topic=drug-treatment">CONTACT</a> · <a href="../../privacy/">PRIVACY</a> · <a href="https://unjamkit.com">UNJAMKIT</a></span>
+  <span>P. 2.9</span>
+</footer>
+
+<script src="../../assets/calc-core.js?v=1"></script>
+<script src="../../assets/handoff.js?v=1"></script>
+<script src="treat-core.js?v=1"></script>
+<script src="treat.js?v=1"></script>
+<script src="../../assets/tour.js?v=3"></script>
+<script src="tutorial.js?v=1"></script>
+</body>
+</html>

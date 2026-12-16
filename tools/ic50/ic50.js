@@ -921,5 +921,18 @@
   // test hook
   if (window.LMT_IC_TEST) window.LMT_IC_TEST.api = { state: function () { return state; }, res: function () { return res; }, render: render, setState: function (s) { state = s; render(); }, loadExample: loadExample, methods: methods, tableRows: tableRows, dataRows: dataRows, record: record, openRecord: function (r) { openRecord(r, "test.json"); render(); }, select: function (id) { sel = id; renderResults(); } };
 
-  if (!hasData() && !LM.load(KEY)) loadExample(); else render();
+  // 2.9 Drug Treatment Planner → here: the compounds and their doses
+  var inbound = window.LMH && window.LMH.take("ic50");
+  if (inbound && inbound.from === "drug-treatment" && Array.isArray(inbound.compounds) && inbound.compounds.length) {
+    if (state.example || !hasData()) { var keep = state.set.th; state = fresh(); state.set.th = keep; }
+    if (inbound.unit) state.set.unit = inbound.unit;
+    inbound.compounds.forEach(function (c, i) {
+      var id = "C" + (i + 1);
+      state.compounds[id] = { name: String(c.name || "Compound " + (i + 1)), top: c.list ? "" : String(c.top), fold: c.list ? "" : String(c.fold || ""), list: c.list ? c.list.join(", ") : "", fit: "" };
+    });
+    state.cid = "C1"; state.npts = Math.min(12, inbound.compounds[0].n || state.npts);
+    if (inbound.vehicle) state.meta.veh = String(inbound.vehicle);
+    save(); render();
+    setTimeout(function () { window.LMH.note("Imported " + inbound.compounds.length + " compound" + (inbound.compounds.length > 1 ? "s" : "") + " and their doses from the Drug Treatment Planner. Open the plate reader export, then mark each compound's wells.", document.querySelector(".lm-page")); }, 0);
+  } else if (!hasData() && !LM.load(KEY)) loadExample(); else render();
 })();
