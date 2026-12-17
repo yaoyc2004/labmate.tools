@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://labmate.tools/</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><image:image><image:loc>https://labmate.tools/assets/og/home.png</image:loc></image:image></url>
+  <url><loc>https://labmate.tools/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><image:image><image:loc>https://labmate.tools/assets/og/home.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/blog/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://labmate.tools/blog/dual-luciferase-normalization/</loc><lastmod>2026-12-16</lastmod><image:image><image:loc>https://labmate.tools/blog/dual-luciferase-normalization/same-fold-change-different-signals.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/blog/research-poster-image-resolution/</loc><lastmod>2026-12-15</lastmod><image:image><image:loc>https://labmate.tools/blog/research-poster-image-resolution/same-pixels-different-print-widths.png</image:loc></image:image></url>
@@ -27,6 +27,7 @@
   <url><loc>https://labmate.tools/tools/buffer-recipes/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://labmate.tools/assets/og/buffer-recipes.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/tools/nucleic-acid-normalization/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://labmate.tools/assets/og/nucleic-acid-normalization.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/tools/drug-treatment/</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://labmate.tools/assets/og/drug-treatment.png</image:loc></image:image></url>
+  <url><loc>https://labmate.tools/tools/matrigel/</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://labmate.tools/assets/og/matrigel.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/tools/sds-page-gel/</loc><lastmod>2026-11-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://labmate.tools/assets/og/sds-page-gel.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/tools/ic50/</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://labmate.tools/assets/og/ic50.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/tools/poster-check/</loc><lastmod>2026-10-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://labmate.tools/assets/og/poster-check.png</image:loc></image:image></url>

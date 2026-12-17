@@ -1,0 +1,41 @@
+/* labmate.tools — 2.10 Matrigel & BME Calculator (with calc.css, recipe.css, flow.css) */
+.lm-page .term[hidden] { display: none !important; }
+.lm-page .rc-input .term-body select { flex: 1 1 auto; width: 100%; max-width: none; min-width: 0; }
+.mg-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.mg-card { border: 1.5px solid var(--ink); background: #fff; padding: 10px 12px; min-width: 0; }
+.mg-card .k { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--muted); overflow-wrap: anywhere; }
+.mg-card .v { font-family: var(--mono); font-size: 20px; font-weight: 600; margin-top: 4px; overflow-wrap: anywhere; }
+.mg-card .s { font-size: 13px; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+.mg-card.is-key { background: rgba(233, 196, 106, .22); }
+#domePlan, #coatPlan, #aliPlan { margin-top: 14px; }
+.mg-rows td:first-child { min-width: 14em; }
+.mg-rows td.c-num { width: 8em; }
+.mg-ali-actions { margin: 0 0 12px; }
+.mg-labels { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin-top: 14px; }
+.mg-label { border: 1px dashed var(--ink); background: #fff; padding: 6px 8px; font-family: var(--mono); font-size: 11px; line-height: 1.35; display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; break-inside: avoid; }
+.mg-label b { font-size: 11px; }
+#domeHint:empty, #coatHint:empty, #lotHint:empty { display: none; }
+.lm-tab i { color: var(--muted); font-style: italic; }
+
+@media (max-width: 860px) {
+  .mg-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .lm-page .rc-input .rc-grid.is-4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .lm-page .rc-input .term-head { padding: 4px 8px; }
+  .lm-page .rc-input .term-body { padding: 6px 8px; }
+  .mg-rows td:first-child { min-width: 9em; }
+  .mg-rows td.c-num { width: 5em; }
+  .mg-card .v { font-size: 17px; }
+}
+@media print {
+  .no-print, .no-print-in, .lm-about, .lm-ref, .lm-more, .lm-top, .lm-foot, .lm-tour-strip, .lm-head .lm-fig, .lm-head .lm-lede { display: none !important; }
+  .lm-page { padding: 0; margin: 0; max-width: none; }
+  .fl-scroll { overflow: visible !important; }
+  .mg-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mg-labels { display: none; }
+  body.mg-print-ali .lm-page > *:not(#aliPlan):not(.lm-head) { display: none !important; }
+  body.mg-print-ali .mg-labels { display: grid; grid-template-columns: repeat(4, 1fr); }
+}
+.mg-print-only { display: none; }
+@media print { .mg-print-only { display: block !important; margin-top: 14px; } }

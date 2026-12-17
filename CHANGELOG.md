@@ -2,6 +2,19 @@
 
 Newest first. One entry per working day; each line says what changed for someone using the site.
 
+## 2026-12-17
+
+### New: Matrigel & BME Calculator (2.10)
+- **Matrigel & BME Calculator** in Calculators, for organoid domes, plate coating and aliquoting a new lot of Matrigel, Cultrex BME or Geltrex.
+- Type the **lot's protein concentration** from its certificate of analysis. Lots run from about 7 to 12 mg/mL, so the same "50% Matrigel" is a different gel with every lot: the page works in mg/mL.
+- **Organoid domes**: ask for a final mg/mL, **the same mg/mL as your last lot** (its mg/mL and the % you used), or a % of this lot. Give the dome volume and the liquid the cells come in (µL per dome, or cells per dome and their density). You get the gel, medium and cells per dome and for the whole run, with extra for loss (15% by default), the protein used and **how many of your aliquots to thaw**.
+- The cells' liquid is counted in the dome. When there is too much of it, the page says the highest mg/mL this lot can reach and how little liquid the cells must come in.
+- Checks: below 3 mg/mL the gel may not form (Corning); below the softest dome you accept (7 mg/mL by default) domes may flatten or dissolve; over 13 mg/mL is very thick; a lot outside the usual ranges; a lot of liquid with the cells.
+- **2D coating** for 96-well plates to T175 flasks: by µg/cm² (8.7 by default), the hESC-qualified **CoA dilution factor** (µL per 25 mL), µg/mL, a 1:N dilution, or an undiluted gel layer in µL/cm². Coating volumes per well fill in from published protocols (marked est. where they are labmate estimates). It says when a coating solution would set as a gel.
+- **Aliquot a new lot**: the vial volume, what stays in the vial, and the tube sizes you use. One size can fill the rest of the vial; **+ ONE DOME RUN** and **+ ONE COATING RUN** add tubes sized to the plan. **PRINT ALIQUOT LIST** prints the list with a label per tube (product, lot, µL, mg/mL, mg, date).
+- **PRINT BENCH SHEET**, copy a text summary or a share link. **SHOW ME HOW** tour and a step-by-step PDF guide. Nothing is uploaded.
+- Tested: 13 Node tests (dome recipes by hand, % and last-lot targets, cells as a count, impossible domes, gel limits, input checks, every coating mode, aliquot rows, and 200 random domes checked for volumes that add up to the dome at the mg/mL asked for) and 11 headless-browser tests (example plan, targets, cells, plate defaults, coating, aliquots and labels, summary and share link, both prints, no horizontal scroll at 1440 / 834 / 390 px, no JS errors), plus the guided-tour tests.
+
 ## 2026-12-16
 
 ### New: Drug Treatment Planner (2.9)
