@@ -2,6 +2,22 @@
 
 Newest first. One entry per working day; each line says what changed for someone using the site.
 
+## 2026-12-16
+
+### New: Drug Treatment Planner (2.9)
+- **Drug Treatment Planner** in Calculators, for treating cells with small-molecule drugs: from the vial to the plate.
+- For each compound give the **mg in the vial** (or what you weighed) and the **MW of the free base with the salt and water it comes as**: HCl, HBr, mesylate, tosylate, besylate, sulfate (hemisulfate as 0.5), phosphate, maleate, fumarate, succinate, tartrate, malate, citrate, lactate, acetate, TFA, sodium or potassium salt, DMSO solvate, any number of waters. Or type the batch MW from the label or certificate; the page says when it disagrees with the formula. Purity and solubility are optional.
+- You get the **DMSO (or ethanol or water) to add for your stock**, the mg to weigh per mL, and **aliquots sized to one run** of the plan.
+- Give the **doses in the well** as a top dose, fold and number, or a list, and the solvent each compound may bring into the well (0.1% by default). Every dose is made in 100% DMSO at the same multiple of its dose (1000× for 0.1%), so **every dose and the vehicle control get the same DMSO %**.
+- **Two drugs in one well**: the combination design (first × second compound, single drugs and vehicle included) adds up each drug's DMSO and gives plain DMSO in place of the drug that is missing, so every well has the same total.
+- Add the drug as a **working solution in medium** (any strength), by **replacing the medium**, or **straight into the well**. Volumes are rounded up to steps a pipette can be set to and never go below the smallest volume you pipette (1 µL by default): working solutions are made larger, a **10-fold pre-dilution in DMSO** is put in where a step from the stock is too large, and DMSO straight into a small well becomes a 10× working solution.
+- Checks: solvent over the limit you set (0.5% by default) or over 1%, a stock too weak for the top dose (with the stock, top dose or share that would work), not enough stock in the vial, a stock above the solubility you gave, under 20 µL of stock, a strong working solution, more wells than a 96-well plate (or its 60 inner wells).
+- **SEND DOSES TO IC50 ANALYZER** opens 5.7 with every compound, its top dose and fold (or list) and the unit filled in. **PRINT BENCH SHEET** prints the plan without the inputs. Copy a text summary or a share link. **SHOW ME HOW** tour and a step-by-step PDF guide. Nothing is uploaded.
+- Tested: 13 Node tests (formula weights against published salt MWs, stock volumes, dose series, 1000× dilutions, pre-dilutions, combinations, direct addition, warnings, rounding, and 300 random plans checked for the dose in every well, the same solvent in every well, no volume below the smallest pipetted and a dead volume left in every tube) and 11 headless-browser tests (example plan, salts and batch MW, combination, ways of adding, errors, adding and removing compounds, summary and share link, print, the hand-off to 5.7, no horizontal scroll at 1440 / 834 / 390 px, no JS errors), plus the guided-tour tests.
+
+### Dose-Response & IC50 Analyzer (5.7)
+- Takes the compounds and doses sent from the Drug Treatment Planner, so only the plate reader file and the well map are left to do.
+
 ## 2026-12-14
 
 ### New: Cell Sorting Planner (7.4)

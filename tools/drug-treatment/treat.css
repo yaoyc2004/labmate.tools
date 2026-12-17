@@ -1,0 +1,43 @@
+/* labmate.tools — 2.9 Drug Treatment Planner (with calc.css, recipe.css, flow.css) */
+.dt-comp { position: relative; border: 1.5px solid var(--ink); background: rgba(255, 255, 255, .45); margin: 0 0 14px; padding: 10px 12px 6px; min-width: 0; }
+.dt-comp legend { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; font-weight: 600; padding: 0 6px; text-transform: uppercase; max-width: calc(100% - 48px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dt-num { display: inline-block; min-width: 1.6em; text-align: center; background: var(--ink); color: #fff; margin-right: 2px; }
+.dt-rm { position: absolute; right: 4px; top: -6px; }
+.dt-comp .rc-grid { margin-top: 10px; }
+.dt-comp .term { background: #fff; }
+.dt-comp .term-body input { min-width: 0; }
+.dt-span2 { grid-column: span 2; }
+.dt-info { margin: 8px 0 2px; overflow-wrap: anywhere; }
+.term.is-off { opacity: .45; }
+.lm-page .rc-input .term-body select { flex: 1 1 auto; width: 100%; max-width: none; min-width: 0; }
+.dt-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.dt-card { border: 1.5px solid var(--ink); background: #fff; padding: 10px 12px; min-width: 0; }
+.dt-card .k { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--muted); overflow-wrap: anywhere; }
+.dt-card .v { font-family: var(--mono); font-size: 20px; font-weight: 600; margin-top: 4px; overflow-wrap: anywhere; }
+.dt-card .s { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.dt-card.is-key { background: rgba(156, 199, 182, .22); }
+.fl-out td small { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+.fl-out tr.is-pre td { background: rgba(242, 166, 0, .08); }
+.fl-out tr.is-veh td { background: rgba(46, 158, 91, .08); }
+.fl-out tr.is-med td { color: var(--muted); }
+.rc-k small { font-weight: 400; color: var(--muted); margin-left: 6px; }
+#modeHint:empty { display: none; }
+
+@media (max-width: 860px) {
+  .dt-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dt-span2 { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .dt-comp { padding: 8px 8px 4px; }
+  .dt-comp .rc-grid, .dt-comp .rc-grid.is-4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .dt-comp .term-wide, .dt-comp [data-term^="salt"], .dt-comp [data-term^="top"] { grid-column: 1 / -1; }
+  .dt-comp .term-head { padding: 4px 8px; }
+  .dt-comp .term-body { padding: 6px 8px; }
+  .dt-comp .term input { font-size: 20px; }
+}
+@media print {
+  .no-print, .lm-about, .lm-ref, .lm-more, .lm-top, .lm-foot, .lm-tour-strip, .lm-head .lm-fig, .lm-head .lm-lede { display: none !important; }
+  .lm-page { padding: 0; margin: 0; max-width: none; }
+  .fl-scroll { overflow: visible !important; }
+  .dt-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
