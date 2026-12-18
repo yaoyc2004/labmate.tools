@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matrigel &amp; BME Calculator — Organoid Domes, Coating &amp; Aliquots | labmate.tools</title>
+<meta name="description" content="Free Matrigel and BME calculator: organoid dome recipes in mg/mL from the lot's certificate of analysis (cell suspension included), how much gel a plate needs and how many aliquots to thaw, 2D coating by µg/cm² or the CoA dilution factor, and a printable aliquot list for a new lot.">
+<link rel="canonical" href="https://labmate.tools/tools/matrigel/">
+<!-- seo:start -->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="labmate.tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Matrigel &amp; BME Calculator — free, in your browser | labmate.tools">
+<meta property="og:description" content="The lot's mg/mL in; organoid domes at the same mg/mL every lot, total gel per plate, coating per well and an aliquot list.">
+<meta property="og:url" content="https://labmate.tools/tools/matrigel/">
+<meta property="og:image" content="https://labmate.tools/assets/og/matrigel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matrigel &amp; BME Calculator — labmate.tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Matrigel &amp; BME Calculator — free, in your browser | labmate.tools">
+<meta name="twitter:description" content="The lot's mg/mL in; organoid domes at the same mg/mL every lot, total gel per plate, coating per well and an aliquot list.">
+<meta name="twitter:image" content="https://labmate.tools/assets/og/matrigel.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://labmate.tools/tools/matrigel/#app","name":"Matrigel & BME Calculator","alternateName":["Matrigel dilution calculator","organoid dome calculator","Matrigel coating calculator"],"url":"https://labmate.tools/tools/matrigel/","description":"Free Matrigel and BME calculator: organoid dome recipes in mg/mL from the lot's certificate of analysis (cell suspension included), how much gel a plate needs and how many aliquots to thaw, 2D coating by µg/cm² or the CoA dilution factor, and a printable aliquot list for a new lot.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Laboratory calculator","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Organoid dome recipe from the lot's protein concentration on the certificate of analysis: gel, medium and cells per dome","Target set as a final mg/mL, the same mg/mL as the last lot, or a % of this lot","The cell suspension or pellet liquid counted in the dome, with the highest mg/mL it allows","Warnings below 3 mg/mL (may not gel) and below the softest dome you accept (7 mg/mL by default)","Total gel for a run by plate, domes per well, wells and plates with extra for loss, and how many aliquots to thaw","2D coating per well for 96-well to T175 by µg/cm², the hESC-qualified CoA dilution factor, µg/mL, 1:N or an undiluted gel layer","Aliquot list for a new vial with tube sizes for your runs, the rest of the vial filled, and printable tube labels","Printable bench sheet, text summary and share link"],"audience":{"@type":"Audience","audienceType":"Organoid and stem cell researchers, cell biologists, lab technicians and students"},"image":"https://labmate.tools/assets/og/matrigel.png","inLanguage":"en","publisher":{"@id":"https://labmate.tools/#org"},"isPartOf":{"@id":"https://labmate.tools/#website"},"dateModified":"2026-12-17"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://labmate.tools/#calculators"},{"@type":"ListItem","position":3,"name":"Matrigel & BME Calculator","item":"https://labmate.tools/tools/matrigel/"}]},{"@type":"FAQPage","@id":"https://labmate.tools/tools/matrigel/#faq","mainEntity":[{"@type":"Question","name":"Why do my domes fall apart with a new lot of Matrigel?","acceptedAnswer":{"@type":"Answer","text":"Because a % recipe gives a different gel with every lot. Matrigel lots range from about 7 to 12 mg/mL, so \"50% Matrigel\" is 3.5 mg/mL with one lot and 6 mg/mL with the next, and the liquid the cells come in dilutes it further. Set the dome by its final mg/mL instead, from the protein on the lot's certificate of analysis. Corning recommends exactly this, and says higher protein gives stiffer, more stable domes."}},{"@type":"Question","name":"What is the lowest Matrigel concentration that still gels?","acceptedAnswer":{"@type":"Answer","text":"Corning says Matrigel diluted to 3 mg/mL will form a gel, and to stay at 4 mg/mL or above for gel plugs in vivo. A gel that just forms is not a dome that lasts, though: many organoid protocols keep domes at 7 to 10 mg/mL or more, and Bio-Techne saw intestinal organoids sink in extracts below 8 mg/mL. This page warns below 7 mg/mL by default; set your own limit."}},{"@type":"Question","name":"Do the cells dilute the Matrigel in the dome?","acceptedAnswer":{"@type":"Answer","text":"Yes. Whatever liquid the cells or organoid fragments are in, including what is left on the pellet, becomes part of the dome. 5 µL of suspension in a 50 µL dome is 10% of it. The page takes it out of the medium you add; if there is more liquid than that, it says the highest concentration you can reach and how little liquid the cells must come in."}},{"@type":"Question","name":"How much Matrigel do I need to coat a plate?","acceptedAnswer":{"@type":"Answer","text":"For a thin coating, the protein per cm² times the area, in enough cold medium to cover the well: at 8.7 µg/cm², a 6-well plate (9.5 cm² per well, 1 mL each) needs about 83 µg per well, or under 10 µL of a 8.6 mg/mL lot. For hESC-qualified Matrigel, add the dilution factor on the CoA (typically 270 to 350 µL) to 25 mL of cold DMEM/F-12; 1 mL per well of a 6-well plate."}},{"@type":"Question","name":"How should I aliquot a new vial?","acceptedAnswer":{"@type":"Answer","text":"Thaw it overnight on ice in the fridge, pre-chill tubes and tips, and split it into single-use volumes in one session, working on ice. Freeze the aliquots at −20 °C or −70 °C in a freezer that does not defrost, and thaw each one only once: freeze-thaw cycles weaken the gel. The page sizes tubes for your usual dome run and coating, fills the rest of the vial and prints labels with the lot, mg/mL and mg per tube."}},{"@type":"Question","name":"Can I use the same numbers for Cultrex BME or Geltrex?","acceptedAnswer":{"@type":"Answer","text":"Yes. The maths only needs the protein concentration of your lot, which each of them prints on the certificate of analysis. How firm a dome is at a given mg/mL differs a little between products, so keep the floor you trust for the one you use."}}]},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://labmate.tools/contact/","availableLanguage":"en"},"sameAs":["https://www.linkedin.com/company/labmate-tools/"],"description":"Independent, vendor-neutral maker of free browser-based calculators and bench tools for life science labs."},{"@type":"WebSite","@id":"https://labmate.tools/#website","name":"labmate.tools","alternateName":["The Lab Toolbox","labmatetools.com"],"url":"https://labmate.tools/","description":"Free in-browser calculators and bench tools for life science labs.","publisher":{"@id":"https://labmate.tools/#org"},"inLanguage":"en"}]}
+</script>
+<!-- seo:end -->
+<meta name="theme-color" content="#F2EDDF">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/calc.css?v=3">
+<link rel="stylesheet" href="../../assets/more.css?v=3">
+<link rel="stylesheet" href="../../assets/recipe.css?v=1">
+<link rel="stylesheet" href="../../assets/flow.css?v=1">
+<link rel="stylesheet" href="gel.css?v=1">
+<link rel="stylesheet" href="../../assets/tour.css?v=1">
+</head>
+<body>
+
+<header class="lm-top">
+  <a class="lm-brand" href="../../" aria-label="labmate.tools home">
+    <svg width="24" height="28" viewBox="0 0 26 30" aria-hidden="true"><rect x="5" y="1.5" width="10" height="3" fill="#17403D"/><path d="M6.5 4.5 V22 a3.5 3.5 0 0 0 7 0 V4.5" fill="none" stroke="#17403D" stroke-width="1.8"/><path d="M7.4 14 H12.6 V22 a2.6 2.6 0 0 1 -5.2 0 Z" fill="#2E9E5B"/><circle cx="20" cy="22" r="5.5" fill="#2E9E5B"/><path d="M17.4 22.1 l1.8 1.8 l3.4 -3.6" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></svg>
+    <span class="lm-word">labmate<i></i>tools</span>
+  </a>
+  <span class="lm-crumb">/ 2.10 MATRIGEL &amp; BME</span>
+  <span class="lm-spacer"></span>
+  <button type="button" class="lm-link" id="clear">RESET</button>
+  <a class="lm-link" href="../../#calculators">ALL TOOLS</a>
+</header>
+
+<main class="lm-page">
+  <div class="lm-head">
+    <figure class="lm-fig" aria-hidden="true">
+      <figcaption>FIG. 2.10</figcaption>
+      <svg width="132" height="70" viewBox="0 0 132 70"><rect x="6" y="6" width="20" height="7" fill="#1B2224"/><path d="M8 13 H24 V54 a3 3 0 0 1 -3 3 H11 a3 3 0 0 1 -3 -3 Z" fill="#FAF7EE" stroke="#1B2224" stroke-width="1.6"/><path d="M9 30 H23 V54 a2 2 0 0 1 -2 2 H11 a2 2 0 0 1 -2 -2 Z" fill="#E9C46A"/><path d="M32 40 H44" stroke="#1B2224" stroke-width="1.4"/><path d="M40 36 L44 40 L40 44" fill="none" stroke="#1B2224" stroke-width="1.4"/><path d="M50 58 H128" stroke="#1B2224" stroke-width="1.6"/><path d="M56 58 C56 40 80 40 80 58 Z" fill="#E9C46A" stroke="#1B2224" stroke-width="1.3"/><path d="M96 58 C96 40 120 40 120 58 Z" fill="#E9C46A" stroke="#1B2224" stroke-width="1.3"/><g fill="#17403D"><circle cx="64" cy="51" r="1.6"/><circle cx="70" cy="48" r="1.6"/><circle cx="73" cy="53" r="1.6"/><circle cx="104" cy="51" r="1.6"/><circle cx="110" cy="48" r="1.6"/><circle cx="113" cy="53" r="1.6"/></g><text x="89" y="24" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#1B2224">7 mg/mL · every lot</text></svg>
+    </figure>
+    <div>
+      <h1>Matrigel &amp; BME Calculator</h1>
+      <p class="lm-lede">Every lot of Matrigel, Cultrex BME or Geltrex comes at its own protein concentration, so "50% Matrigel" is a different gel each time you open a new lot. Type the lot's mg/mL from its certificate of analysis and get organoid domes at the mg/mL you want (the liquid the cells come in counted), how much gel a plate needs and how many aliquots to thaw, coating volumes for any plate, and an aliquot list to print when the new lot arrives. Runs in your browser: nothing to install, no account.</p>
+    </div>
+  </div>
+
+  <h2 class="lm-bar"><span>1 · THE LOT</span> <small>SECTION 02 — CALCULATORS · 2.10</small></h2>
+  <div class="lm-sheet rc-input no-print-in">
+    <div class="rc-grid is-4">
+      <div class="term" data-term="lot">
+        <div class="term-head"><span class="term-sym">C</span><span class="term-name">THIS LOT'S PROTEIN</span></div>
+        <div class="term-body"><label class="sr" for="lot">Protein concentration of this lot, mg/mL, from the certificate of analysis</label><input id="lot" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">mg/mL</span></div>
+        <div class="term-msg" id="lotm"></div>
+      </div>
+      <div class="term" data-term="product">
+        <div class="term-head"><span class="term-sym">≡</span><span class="term-name">PRODUCT</span></div>
+        <div class="term-body"><label class="sr" for="product">Product</label><select id="product">
+          <option value="Matrigel">Corning Matrigel</option>
+          <option value="Matrigel GFR">Corning Matrigel, growth factor reduced</option>
+          <option value="Matrigel HC">Corning Matrigel, high concentration</option>
+          <option value="Matrigel hESC">Corning Matrigel, hESC-qualified</option>
+          <option value="Matrigel organoid">Corning Matrigel for organoid culture</option>
+          <option value="Cultrex BME">Cultrex BME</option>
+          <option value="Geltrex">Geltrex</option>
+          <option value="BME">Other basement membrane extract</option>
+        </select></div>
+        <div class="term-msg" id="productm"></div>
+      </div>
+      <div class="term" data-term="lotNo">
+        <div class="term-head"><span class="term-sym">#</span><span class="term-name">LOT NUMBER</span></div>
+        <div class="term-body"><label class="sr" for="lotNo">Lot number (for the labels, optional)</label><input id="lotNo" type="text" autocomplete="off" spellcheck="false" placeholder="optional"></div>
+        <div class="term-msg" id="lotNom"></div>
+      </div>
+      <div class="term" data-term="aliquot">
+        <div class="term-head"><span class="term-sym">▯</span><span class="term-name">YOUR ALIQUOTS HOLD</span></div>
+        <div class="term-body"><label class="sr" for="aliquot">Volume of the aliquots you keep in the freezer, µL</label><input id="aliquot" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">µL</span></div>
+        <div class="term-msg" id="aliquotm"></div>
+      </div>
+    </div>
+    <p class="rc-hint" id="lotHint"></p>
+  </div>
+
+  <h2 class="lm-bar"><span>2 · ORGANOID DOMES</span> <small>GEL + MEDIUM + CELLS = ONE DOME</small></h2>
+  <div class="lm-sheet rc-input no-print-in">
+    <div class="rc-grid is-4">
+      <div class="term" data-term="tmode">
+        <div class="term-head"><span class="term-sym">⊙</span><span class="term-name">I WANT</span></div>
+        <div class="term-body"><label class="sr" for="tmode">How to set the gel in the dome</label><select id="tmode">
+          <option value="mgml">A final mg/mL in the dome</option>
+          <option value="prev">The same mg/mL as my last lot</option>
+          <option value="pct">A % of this lot (v/v)</option>
+        </select></div>
+        <div class="term-msg" id="tmodem"></div>
+      </div>
+      <div class="term" data-term="target">
+        <div class="term-head"><span class="term-sym">▲</span><span class="term-name" id="targetName">FINAL IN THE DOME</span></div>
+        <div class="term-body"><label class="sr" for="target">Final gel concentration in the dome</label><input id="target" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit" id="targetUnit">mg/mL</span></div>
+        <div class="term-msg" id="targetm"></div>
+      </div>
+      <div class="term" data-term="prevLot">
+        <div class="term-head"><span class="term-sym">C₀</span><span class="term-name">LAST LOT WAS</span></div>
+        <div class="term-body"><label class="sr" for="prevLot">Protein concentration of your last lot, mg/mL</label><input id="prevLot" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">mg/mL</span></div>
+        <div class="term-msg" id="prevLotm"></div>
+      </div>
+      <div class="term" data-term="prevPct">
+        <div class="term-head"><span class="term-sym">%</span><span class="term-name">USED AT</span></div>
+        <div class="term-body"><label class="sr" for="prevPct">Percent of the last lot you used in the dome, v/v</label><input id="prevPct" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">% v/v</span></div>
+        <div class="term-msg" id="prevPctm"></div>
+      </div>
+    </div>
+    <div class="rc-grid is-4">
+      <div class="term" data-term="dome">
+        <div class="term-head"><span class="term-sym">V</span><span class="term-name">ONE DOME</span></div>
+        <div class="term-body"><label class="sr" for="dome">Volume of one dome, µL</label><input id="dome" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">µL</span></div>
+        <div class="term-msg" id="domem"></div>
+      </div>
+      <div class="term" data-term="cellMode">
+        <div class="term-head"><span class="term-sym">●</span><span class="term-name">CELLS COME IN</span></div>
+        <div class="term-body"><label class="sr" for="cellMode">How to give the cells</label><select id="cellMode">
+          <option value="ul">µL of suspension per dome</option>
+          <option value="count">Cells per dome + their density</option>
+        </select></div>
+        <div class="term-msg" id="cellModem"></div>
+      </div>
+      <div class="term" data-term="cellUl">
+        <div class="term-head"><span class="term-sym">+</span><span class="term-name">CELL SUSPENSION PER DOME</span></div>
+        <div class="term-body"><label class="sr" for="cellUl">Cell or organoid fragment suspension per dome, µL, including liquid left on the pellet</label><input id="cellUl" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">µL</span></div>
+        <div class="term-msg" id="cellUlm"></div>
+      </div>
+      <div class="term" data-term="cells">
+        <div class="term-head"><span class="term-sym">n</span><span class="term-name">CELLS PER DOME</span></div>
+        <div class="term-body"><label class="sr" for="cells">Cells per dome</label><input id="cells" type="text" inputmode="decimal" autocomplete="off"></div>
+        <div class="term-msg" id="cellsm"></div>
+      </div>
+      <div class="term" data-term="density">
+        <div class="term-head"><span class="term-sym">ρ</span><span class="term-name">SUSPENSION DENSITY</span></div>
+        <div class="term-body"><label class="sr" for="density">Cell suspension density, cells per mL</label><input id="density" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">cells/mL</span></div>
+        <div class="term-msg" id="densitym"></div>
+      </div>
+    </div>
+    <div class="rc-grid is-4">
+      <div class="term" data-term="plate">
+        <div class="term-head"><span class="term-sym">⊞</span><span class="term-name">PLATE</span></div>
+        <div class="term-body"><label class="sr" for="plate">Plate or dish</label><select id="plate"></select></div>
+        <div class="term-msg" id="platem"></div>
+      </div>
+      <div class="term" data-term="domesPerWell">
+        <div class="term-head"><span class="term-sym">×</span><span class="term-name">DOMES PER WELL</span></div>
+        <div class="term-body"><label class="sr" for="domesPerWell">Domes per well</label><input id="domesPerWell" type="text" inputmode="numeric" autocomplete="off"></div>
+        <div class="term-msg" id="domesPerWellm"></div>
+      </div>
+      <div class="term" data-term="wells">
+        <div class="term-head"><span class="term-sym">#</span><span class="term-name">WELLS PER PLATE</span></div>
+        <div class="term-body"><label class="sr" for="wells">Wells used per plate</label><input id="wells" type="text" inputmode="numeric" autocomplete="off"></div>
+        <div class="term-msg" id="wellsm"></div>
+      </div>
+      <div class="term" data-term="plates">
+        <div class="term-head"><span class="term-sym">×</span><span class="term-name">PLATES</span></div>
+        <div class="term-body"><label class="sr" for="plates">Plates</label><input id="plates" type="text" inputmode="numeric" autocomplete="off"></div>
+        <div class="term-msg" id="platesm"></div>
+      </div>
+    </div>
+    <div class="rc-grid is-4">
+      <div class="term" data-term="extra">
+        <div class="term-head"><span class="term-sym">%</span><span class="term-name">EXTRA FOR LOSS</span></div>
+        <div class="term-body"><label class="sr" for="extra">Extra volume for loss in tips and tubes, %</label><input id="extra" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">%</span></div>
+        <div class="term-msg" id="extram"></div>
+      </div>
+      <div class="term" data-term="floor">
+        <div class="term-head"><span class="term-sym">!</span><span class="term-name">SOFTEST DOME YOU ACCEPT</span></div>
+        <div class="term-body"><label class="sr" for="floor">Warn below this final concentration, mg/mL</label><input id="floor" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">mg/mL</span></div>
+        <div class="term-msg" id="floorm"></div>
+      </div>
+    </div>
+    <p class="rc-hint" id="domeHint"></p>
+  </div>
+
+  <div class="lm-sheet" id="domePlan">
+    <section class="ans" id="ans" aria-live="polite" aria-labelledby="ansK">
+      <span class="ans-k" id="ansK">IN EVERY DOME</span>
+      <div class="ans-big" id="ansBig"></div>
+      <p class="ans-say" id="ansSay"></p>
+      <div class="ans-actions no-print">
+        <button type="button" class="btn" id="print">PRINT BENCH SHEET</button>
+        <button type="button" class="lm-link" id="copyTxt">COPY SUMMARY</button>
+        <button type="button" class="lm-link" id="share">COPY SHARE LINK</button>
+        <span class="btn-copied" id="copied" role="status"></span>
+      </div>
+    </section>
+    <div class="mg-cards" id="cards"></div>
+    <p class="rc-k fl-section-gap">A · THE DOME MIX</p>
+    <div class="fl-scroll"><table class="fl-out is-stack" id="domeOut"></table></div>
+    <ul class="notes" id="domeNotes"></ul>
+  </div>
+
+  <h2 class="lm-bar"><span>3 · 2D COATING</span> <small>THIN COATING OR A GEL LAYER, PER WELL</small></h2>
+  <div class="lm-sheet rc-input no-print-in">
+    <div class="rc-grid is-4">
+      <div class="term" data-term="cmode">
+        <div class="term-head"><span class="term-sym">⊙</span><span class="term-name">COAT BY</span></div>
+        <div class="term-body"><label class="sr" for="cmode">How the coating is given</label><select id="cmode">
+          <option value="ugcm2">µg of protein per cm²</option>
+          <option value="coa">CoA dilution factor (µL per 25 mL)</option>
+          <option value="ugml">µg/mL in the coating solution</option>
+          <option value="ratio">A dilution, 1:N</option>
+          <option value="layer">A gel layer, µL/cm² undiluted</option>
+        </select></div>
+        <div class="term-msg" id="cmodem"></div>
+      </div>
+      <div class="term" data-term="cvalue">
+        <div class="term-head"><span class="term-sym">▲</span><span class="term-name" id="cvalueName">COATING</span></div>
+        <div class="term-body"><label class="sr" for="cvalue">Coating amount</label><input id="cvalue" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit" id="cvalueUnit">µg/cm²</span></div>
+        <div class="term-msg" id="cvaluem"></div>
+      </div>
+      <div class="term" data-term="cplate">
+        <div class="term-head"><span class="term-sym">⊞</span><span class="term-name">PLATE OR FLASK</span></div>
+        <div class="term-body"><label class="sr" for="cplate">Plate, dish or flask to coat</label><select id="cplate"></select></div>
+        <div class="term-msg" id="cplatem"></div>
+      </div>
+      <div class="term" data-term="cvol">
+        <div class="term-head"><span class="term-sym">V</span><span class="term-name">COATING SOLUTION PER WELL</span></div>
+        <div class="term-body"><label class="sr" for="cvol">Coating solution per well, mL</label><input id="cvol" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">mL</span></div>
+        <div class="term-msg" id="cvolm"></div>
+      </div>
+    </div>
+    <div class="rc-grid is-4">
+      <div class="term" data-term="cwells">
+        <div class="term-head"><span class="term-sym">#</span><span class="term-name">WELLS PER PLATE</span></div>
+        <div class="term-body"><label class="sr" for="cwells">Wells coated per plate, dish or flask</label><input id="cwells" type="text" inputmode="numeric" autocomplete="off"></div>
+        <div class="term-msg" id="cwellsm"></div>
+      </div>
+      <div class="term" data-term="cplates">
+        <div class="term-head"><span class="term-sym">×</span><span class="term-name">PLATES</span></div>
+        <div class="term-body"><label class="sr" for="cplates">Plates, dishes or flasks</label><input id="cplates" type="text" inputmode="numeric" autocomplete="off"></div>
+        <div class="term-msg" id="cplatesm"></div>
+      </div>
+      <div class="term" data-term="cextra">
+        <div class="term-head"><span class="term-sym">%</span><span class="term-name">EXTRA</span></div>
+        <div class="term-body"><label class="sr" for="cextra">Extra coating solution, %</label><input id="cextra" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">%</span></div>
+        <div class="term-msg" id="cextram"></div>
+      </div>
+    </div>
+    <p class="rc-hint" id="coatHint"></p>
+  </div>
+  <div class="lm-sheet" id="coatPlan">
+    <p class="rc-k mg-print-only">B · 2D COATING</p>
+    <div class="fl-scroll"><table class="fl-out is-stack" id="coatOut"></table></div>
+    <ul class="notes" id="coatNotes"></ul>
+  </div>
+
+  <h2 class="lm-bar"><span>4 · ALIQUOT A NEW LOT</span> <small>ONE THAW, SINGLE-USE TUBES</small></h2>
+  <div class="lm-sheet rc-input no-print-in">
+    <div class="rc-grid is-4">
+      <div class="term" data-term="vial">
+        <div class="term-head"><span class="term-sym">V</span><span class="term-name">IN THE VIAL</span></div>
+        <div class="term-body"><label class="sr" for="vial">Volume in the vial, mL</label><input id="vial" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">mL</span></div>
+        <div class="term-msg" id="vialm"></div>
+      </div>
+      <div class="term" data-term="loss">
+        <div class="term-head"><span class="term-sym">−</span><span class="term-name">LEFT IN THE VIAL</span></div>
+        <div class="term-body"><label class="sr" for="loss">Gel you can't get out of the vial, µL</label><input id="loss" type="text" inputmode="decimal" autocomplete="off"><span class="term-unit">µL</span></div>
+        <div class="term-msg" id="lossm"></div>
+      </div>
+      <div class="term" data-term="date">
+        <div class="term-head"><span class="term-sym">◷</span><span class="term-name">ALIQUOTED ON</span></div>
+        <div class="term-body"><label class="sr" for="date">Date aliquoted (for the labels)</label><input id="date" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. 2026-12-17"></div>
+        <div class="term-msg" id="datem"></div>
+      </div>
+    </div>
+    <div class="rc-wrap fl-scroll">
+      <table class="rc-table mg-rows" id="rowsTab">
+        <thead><tr><th scope="col">FOR</th><th scope="col" class="c-num">µL PER TUBE</th><th scope="col" class="c-num">TUBES</th><th class="c-x"><span class="sr">Remove</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="rc-row-actions">
+      <button type="button" class="rc-add" id="addRow">+ TUBE SIZE</button>
+      <button type="button" class="rc-add" id="addDome">+ ONE DOME RUN</button>
+      <button type="button" class="rc-add" id="addCoat">+ ONE COATING RUN</button>
+      <span class="rc-hint">Leave TUBES empty on one row to fill the rest of the vial with that size.</span>
+    </div>
+  </div>
+  <div class="lm-sheet" id="aliPlan">
+    <p class="rc-k mg-print-only" id="aliTitle">C · ALIQUOTS OF THE NEW LOT</p>
+    <div class="ans-actions no-print mg-ali-actions">
+      <button type="button" class="btn" id="printAli">PRINT ALIQUOT LIST</button>
+    </div>
+    <div class="fl-scroll"><table class="fl-out is-stack" id="aliOut"></table></div>
+    <div class="mg-labels" id="labels" aria-label="Tube labels"></div>
+    <ul class="notes" id="aliNotes"></ul>
+  </div>
+
+  <section class="lm-about">
+    <div class="lm-sec">ABOUT THIS TOOL</div>
+    <div class="lm-cols">
+      <div>
+        <h2>How to use</h2>
+        <ol class="lm-num">
+          <li>Type <b>THIS LOT'S PROTEIN</b> in mg/mL from the certificate of analysis (CoA). Corning prints it per lot; so do Cultrex and Geltrex.</li>
+          <li>For <b>DOMES</b>, say what you want: a final mg/mL, the same mg/mL as your last lot (its mg/mL and the % you used), or a % of this lot. Give the dome volume and the liquid the cells come in: the suspension, or what is left on the pellet.</li>
+          <li>Pick the plate, domes per well, wells and plates. The page gives the gel, medium and cells per dome and for the whole run, with extra for loss, and how many of your aliquots to thaw.</li>
+          <li>For <b>COATING</b>, give µg/cm², the CoA dilution factor, a µg/mL, a 1:N dilution or a gel layer, and the plate. For a <b>NEW LOT</b>, list the tube sizes you use and print the aliquot list and labels.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>The formula</h2>
+        <div class="formula">
+          <span class="eq">V<sub>gel</sub> = C<sub>final</sub> × V<sub>dome</sub> ÷ C<sub>lot</sub></span>
+          <table>
+            <tr><td>V<sub>medium</sub></td><td>V<sub>dome</sub> − V<sub>gel</sub> − V<sub>cells</sub></td></tr>
+            <tr><td>C<sub>final</sub> from a %</td><td>C<sub>lot</sub> × % ÷ 100 (50% of a 8.6 mg/mL lot is 4.3 mg/mL)</td></tr>
+            <tr><td>same as last lot</td><td>C<sub>final</sub> = C<sub>last lot</sub> × % used ÷ 100</td></tr>
+            <tr><td>highest possible</td><td>C<sub>lot</sub> × (V<sub>dome</sub> − V<sub>cells</sub>) ÷ V<sub>dome</sub></td></tr>
+            <tr><td>coating</td><td>µg/mL = µg/cm² × cm² ÷ mL per well; V<sub>gel</sub> = mL × µg/mL ÷ C<sub>lot</sub></td></tr>
+            <tr><td>CoA factor</td><td>F µL of gel in 25 mL of cold medium</td></tr>
+          </table>
+          <p>The run is the per-dome volumes × domes × (1 + extra). Aliquots: whole tubes of each size you list, the last size filling what is left of the vial.</p>
+        </div>
+        <p class="example"><b>Example.</b> The new lot is 8.6 mg/mL; domes should be 7 mg/mL. A 50 µL dome needs 7 × 50 ÷ 8.6 = 40.7 µL of gel. 5 µL of cells leaves 4.3 µL of medium. 24 domes + 15% = 1123 µL of gel: thaw three 500 µL aliquots. The old recipe, 50% gel, would have made 4.3 mg/mL domes from this lot.</p>
+        <h2>Good to know</h2>
+        <ol class="lm-num">
+          <li>Free to use. Nothing you type leaves your browser.</li>
+          <li>Keep the gel, tips and tubes cold: Matrigel starts to gel above 10 °C. Thaw it overnight on ice in the fridge, never at room temperature.</li>
+          <li>Mix cells and medium first, add the cold gel last, pipette slowly without bubbles, and let domes set at 37 °C before adding medium.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+<!-- ref:start -->
+<section class="lm-ref" id="reference" aria-label="Reference">
+  <div class="lm-more-k">REFERENCE · CONCENTRATIONS &amp; DEFAULTS</div>
+  <h2>When does the gel hold?</h2>
+  <div class="lm-tab-wrap"><table class="lm-tab" id="gelTab"><thead><tr><th scope="col">Final protein</th><th scope="col">What to expect</th><th scope="col">On this page</th></tr></thead><tbody>
+    <tr><th scope="row">&lt; 3 mg/mL</th><td>May not form a gel; fine for thin coating, not for domes</td><td>error for domes</td></tr>
+    <tr><th scope="row">3 to 7 mg/mL</th><td>Gels, but domes are soft: they flatten, and may dissolve before the next passage</td><td>warning below the softest dome you accept (7 mg/mL by default)</td></tr>
+    <tr><th scope="row">7 to 12 mg/mL</th><td>Usual range for organoid domes; firmer with more protein</td><td>—</td></tr>
+    <tr><th scope="row">&gt; 13 mg/mL</th><td>Very thick and hard to pipette</td><td>note</td></tr>
+  </tbody></table></div>
+  <p>Sources: Corning, <a href="https://www.corning.com/content/dam/corning/catalog/cls/documents/faqs/CLS-DL-CC-026.pdf" rel="noopener">Matrigel matrix FAQ (CLS-DL-CC-026)</a>: Matrigel diluted to 3 mg/mL will form a gel, do not dilute below 4 mg/mL for in vivo plugs, concentrations over 13 mg/mL can be very thick, gels above 10 °C. Corning, <a href="https://www.corning.com/content/dam/corning/catalog/cls/documents/application-notes/CLS-AN-873.pdf" rel="noopener">application note CLS-AN-873</a>: higher protein makes stiffer, more stable domes; dilute by the mg/mL on the CoA rather than by %, counting the cells and medium; domes shown at 7 mg/mL. Bio-Techne, <a href="https://resources.bio-techne.com/bio-techne-assets/docs/literature/br_update_organoid_handbook_gp.pdf" rel="noopener">organoid culture handbook</a>: below 8 mg/mL intestinal organoids sank to the bottom in other extracts; typical dome 50 µL. The 7 mg/mL default is a labmate choice between these; set your own.</p>
+  <h2>Lot concentrations</h2>
+  <div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Product</th><th scope="col">Protein</th></tr></thead><tbody>
+    <tr><th scope="row">Corning Matrigel (standard, growth factor reduced)</th><td>typically 7 to 12 mg/mL; exact value per lot on the CoA</td></tr>
+    <tr><th scope="row">Corning Matrigel High Concentration (HC)</th><td>18 to 22 mg/mL</td></tr>
+    <tr><th scope="row">Corning Matrigel hESC-qualified</th><td>a per-lot dilution factor, typically 270 to 350 µL per 25 mL</td></tr>
+    <tr><th scope="row">Cultrex BME, Geltrex</th><td>per lot on the CoA</td></tr>
+  </tbody></table></div>
+  <p>Sources: Corning, <a href="https://www.corning.com/content/dam/corning/catalog/cls/documents/product-information-sheets/CLS-DL-CC-019.pdf" rel="noopener">Matrigel matrix product guide (CLS-DL-CC-019)</a>; Corning, <a href="https://www.corning.com/catalog/cls/documents/protocols/protocol_DL_032_Human_Embryonic_Stem_Cell_Culture.pdf" rel="noopener">hESC culture protocol DL-032</a>: one aliquot of the dilution factor in 25 mL of DMEM/F-12 coats four 6-well plates at 1 mL per well.</p>
+  <h2>Coating and dome defaults</h2>
+  <div class="lm-tab-wrap"><table class="lm-tab" id="plateTab"><thead><tr><th scope="col">Vessel</th><th scope="col">cm² per well</th><th scope="col">Coating per well</th><th scope="col">Domes per well</th></tr></thead><tbody id="plateRows"></tbody></table></div>
+  <p>Growth areas as in <a href="../cell-seeding/">5.1 Cell Count &amp; Seeding</a>. Coating volumes: 6-well 1 mL (Corning DL-032); 12- and 24-well 0.5 mL, 60 mm 2 mL, 100 mm and T75 6 mL (<a href="https://cedars-sinai.edu/content/dam/cedars-sinai/research/documents/biomanufacturing/matrigel-coating-tc-plates-for-culturing-ipscs-rev-4-2020.pdf" rel="noopener">Cedars-Sinai iPSC SOP</a>); 96-well 60 µL (<a href="https://neurohub.bwh.harvard.edu/wp-content/uploads/2023/10/matrigel_protocol_v1.pdf" rel="noopener">BWH NeuroHub protocol</a>, which also gives the 8.7 µg/cm² default). One 50 µL dome per 24-well well: Corning CLS-AN-873. Values marked <b>est.</b> are labmate estimates; type yours over them. Thin coating 50 µL/cm² and thick gel 150 to 200 µL/cm² of undiluted gel: Corning FAQ.</p>
+  <p class="lm-upd">LAST UPDATED <time datetime="2026-12-17">17 DECEMBER 2026</time> · <a href="../../about/#sources">HOW VALUES ARE CHECKED</a> · <a href="../../about/">ABOUT LABMATE.TOOLS</a></p>
+</section>
+<!-- ref:end -->
+<!-- more:start -->
+<section class="lm-more" aria-label="Questions and related tools">
+  <div class="lm-more-grid">
+    <div class="lm-faq" id="faq">
+      <div class="lm-more-k">QUESTIONS · MATRIGEL &amp; BME</div>
+      <h2>Frequently asked</h2>
+      <details><summary>Why do my domes fall apart with a new lot of Matrigel?</summary><p>Because a % recipe gives a different gel with every lot. Matrigel lots range from about 7 to 12 mg/mL, so "50% Matrigel" is 3.5 mg/mL with one lot and 6 mg/mL with the next, and the liquid the cells come in dilutes it further. Set the dome by its final mg/mL instead, from the protein on the lot's certificate of analysis. Corning recommends exactly this, and says higher protein gives stiffer, more stable domes.</p></details>
+      <details><summary>What is the lowest Matrigel concentration that still gels?</summary><p>Corning says Matrigel diluted to 3 mg/mL will form a gel, and to stay at 4 mg/mL or above for gel plugs in vivo. A gel that just forms is not a dome that lasts, though: many organoid protocols keep domes at 7 to 10 mg/mL or more, and Bio-Techne saw intestinal organoids sink in extracts below 8 mg/mL. This page warns below 7 mg/mL by default; set your own limit.</p></details>
+      <details><summary>Do the cells dilute the Matrigel in the dome?</summary><p>Yes. Whatever liquid the cells or organoid fragments are in, including what is left on the pellet, becomes part of the dome. 5 µL of suspension in a 50 µL dome is 10% of it. The page takes it out of the medium you add; if there is more liquid than that, it says the highest concentration you can reach and how little liquid the cells must come in.</p></details>
+      <details><summary>How much Matrigel do I need to coat a plate?</summary><p>For a thin coating, the protein per cm² times the area, in enough cold medium to cover the well: at 8.7 µg/cm², a 6-well plate (9.5 cm² per well, 1 mL each) needs about 83 µg per well, or under 10 µL of a 8.6 mg/mL lot. For hESC-qualified Matrigel, add the dilution factor on the CoA (typically 270 to 350 µL) to 25 mL of cold DMEM/F-12; 1 mL per well of a 6-well plate.</p></details>
+      <details><summary>How should I aliquot a new vial?</summary><p>Thaw it overnight on ice in the fridge, pre-chill tubes and tips, and split it into single-use volumes in one session, working on ice. Freeze the aliquots at −20 °C or −70 °C in a freezer that does not defrost, and thaw each one only once: freeze-thaw cycles weaken the gel. The page sizes tubes for your usual dome run and coating, fills the rest of the vial and prints labels with the lot, mg/mL and mg per tube.</p></details>
+      <details><summary>Can I use the same numbers for Cultrex BME or Geltrex?</summary><p>Yes. The maths only needs the protein concentration of your lot, which each of them prints on the certificate of analysis. How firm a dome is at a given mg/mL differs a little between products, so keep the floor you trust for the one you use.</p></details>
+    </div>
+    <nav class="lm-rel" aria-label="Related tools">
+      <div class="lm-more-k">SEE ALSO</div>
+      <h2>Related tools</h2>
+      <ul>
+        <li><a href="../cell-seeding/"><span class="n">5.1</span><span class="t">Cell Count &amp; Seeding</span><span class="d">Count the cells for the domes and dilute them to a density.</span></a></li>
+        <li><a href="../dilution/"><span class="n">2.2</span><span class="t">Dilution</span><span class="d">Any C1V1 = C2V2 dilution in any unit.</span></a></li>
+        <li><a href="../drug-treatment/"><span class="n">2.9</span><span class="t">Drug Treatment Planner</span><span class="d">Treat the organoids: DMSO stock, dose series and equal vehicle.</span></a></li>
+        <li><a href="../cryo-labels/"><span class="n">4.1</span><span class="t">Cryo Labels</span><span class="d">Print labels for the aliquot tubes.</span></a></li>
+        <li><a href="../plate-layout/"><span class="n">1.2</span><span class="t">Plate Layout Maker</span><span class="d">Map which domes get which line or treatment.</span></a></li>
+      </ul>
+      <a class="all" href="../../#calculators">ALL 36 TOOLS →</a>
+      <a class="all" href="../../contact/?topic=matrigel">QUESTION OR PROBLEM? CONTACT US →</a>
+    </nav>
+  </div>
+</section>
+<!-- more:end -->
+</main>
+
+<footer class="lm-foot lm-foot-in">
+  <span>LABMATE.TOOLS · VOL. 1</span>
+  <span><a href="../../">INDEX</a> · <a href="../cell-seeding/">CELL SEEDING</a> · <a href="../../contact/?topic=matrigel">CONTACT</a> · <a href="../../privacy/">PRIVACY</a> · <a href="https://unjamkit.com">UNJAMKIT</a></span>
+  <span>P. 2.10</span>
+</footer>
+
+<script src="../../assets/calc-core.js?v=1"></script>
+<script src="gel-core.js?v=1"></script>
+<script src="gel.js?v=1"></script>
+<script src="../../assets/tour.js?v=3"></script>
+<script src="tutorial.js?v=1"></script>
+</body>
+</html>
