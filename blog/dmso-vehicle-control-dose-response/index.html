@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Match DMSO Vehicle Controls in a Dose–Response Assay | labmate.tools</title>
+  <meta name="description" content="Keep final DMSO constant across compound doses and the vehicle control. A worked example shows how to check the solvent percentage in each well.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#F2EDDF">
+  <link rel="canonical" href="https://labmate.tools/blog/dmso-vehicle-control-dose-response/">
+  <meta property="og:site_name" content="labmate.tools">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Match DMSO Vehicle Controls in a Dose–Response Assay">
+  <meta property="og:description" content="Keep final DMSO constant across compound doses and the vehicle control. A worked example shows how to check the solvent percentage in each well.">
+  <meta property="og:url" content="https://labmate.tools/blog/dmso-vehicle-control-dose-response/">
+  <meta property="og:image" content="https://labmate.tools/blog/dmso-vehicle-control-dose-response/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An illustrative comparison of varying and matched DMSO across a high dose, low dose, and vehicle control.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Match DMSO Vehicle Controls in a Dose–Response Assay">
+  <meta name="twitter:description" content="Keep final DMSO constant across compound doses and the vehicle control. A worked example shows how to check the solvent percentage in each well.">
+  <meta name="twitter:image" content="https://labmate.tools/blog/dmso-vehicle-control-dose-response/share.jpg">
+  <meta name="twitter:image:alt" content="An illustrative comparison of varying and matched DMSO across a high dose, low dose, and vehicle control.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css?v=2">
+  <link rel="stylesheet" href="/blog/blog.css?v=3">
+  <meta property="article:published_time" content="2026-12-18">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://labmate.tools/blog/dmso-vehicle-control-dose-response/#article","url":"https://labmate.tools/blog/dmso-vehicle-control-dose-response/","mainEntityOfPage":"https://labmate.tools/blog/dmso-vehicle-control-dose-response/","headline":"How to Match DMSO Vehicle Controls in a Dose–Response Assay","description":"Keep final DMSO constant across compound doses and the vehicle control. A worked example shows how to check the solvent percentage in each well.","inLanguage":"en","datePublished":"2026-12-18","author":{"@id":"https://labmate.tools/#org"},"publisher":{"@id":"https://labmate.tools/#org"},"image":["https://labmate.tools/blog/dmso-vehicle-control-dose-response/share.jpg",{"@id":"https://labmate.tools/blog/dmso-vehicle-control-dose-response/matched-dmso-across-doses.png#image"}],"articleSection":"Assay design","citation":["https://www.ncbi.nlm.nih.gov/books/NBK100913/","https://pubmed.ncbi.nlm.nih.gov/23328992/"]},{"@type":"ImageObject","@id":"https://labmate.tools/blog/dmso-vehicle-control-dose-response/matched-dmso-across-doses.png#image","contentUrl":"https://labmate.tools/blog/dmso-vehicle-control-dose-response/matched-dmso-across-doses.png","width":900,"height":480,"caption":"Hypothetical final DMSO percentages in varying and matched vehicle designs.","description":"Hypothetical comparison. In the varying-vehicle plan, high dose, low dose, and vehicle control have 0.10%, 0.01%, and 0.10% DMSO, respectively. All three contain 0.10% in the matched plan.","creator":{"@id":"https://labmate.tools/#org"}},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://labmate.tools/blog/"},{"@type":"ListItem","position":3,"name":"How to Match DMSO Vehicle Controls in a Dose–Response Assay","item":"https://labmate.tools/blog/dmso-vehicle-control-dose-response/"}]}]}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="labmate.tools home">
+      <img src="/assets/logo.svg" alt="" width="38" height="38">
+      <span class="wordmark"><b>labmate</b><span class="dot">.</span><span class="tld">tools</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/">ALL TOOLS</a>
+      <a href="/blog/">BLOG</a>
+    </nav>
+  </header>
+  <main id="main" class="blog-main" tabindex="-1">
+    <article>
+      <header class="blog-intro">
+        <h1>How to Match DMSO Vehicle Controls in a Dose–Response Assay</h1>
+        <p class="blog-lede">Keep the final DMSO concentration the same across the compound doses and the vehicle-only control. Choose a solvent level your assay can tolerate. The vehicle control contains that same DMSO concentration with zero test compound, so it provides a baseline for interpreting the dose response.</p>
+        <p class="blog-date">By <a rel="author" href="/about/">labmate.tools</a> · <time datetime="2026-12-18">December 18, 2026</time></p>
+      </header>
+      <div class="blog-prose">
+        <h2>What a matched vehicle control accounts for</h2>
+        <p>If higher compound doses also contain more dimethyl sulfoxide (DMSO), a change in the assay readout can reflect the compound, the solvent, or both. The <cite>Assay Guidance Manual</cite> recommends matching final vehicle concentrations across the dose series and checking solvent tolerance for the assay model. Timm and colleagues found that solvent effects varied across the five cell culture systems they examined. A solvent level that preserves cell viability can still affect the particular readout you measure. <a href="https://www.ncbi.nlm.nih.gov/books/NBK100913/">Assay Guidance Manual</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/23328992/">Timm et al. on solvent effects in cell-based assays</a></p>
+
+        <h2>Compare the final solvent percentages</h2>
+        <p>Suppose a hypothetical compound has final doses of 10 µM and 1 µM. If the 10 µM working condition contains 0.10% DMSO and you dilute it tenfold with DMSO-free medium, both numbers fall tenfold. The 1 µM condition then contains 0.01% DMSO, so a 0.10% vehicle control matches only the high dose.</p>
+        <figure>
+          <a href="matched-dmso-across-doses.png"><img src="matched-dmso-across-doses.png" width="900" height="480" decoding="async" alt="Hypothetical comparison. In the varying-vehicle plan, high dose, low dose, and vehicle control have 0.10%, 0.01%, and 0.10% DMSO, respectively. All three contain 0.10% in the matched plan."></a>
+          <figcaption>Illustrative concentrations, with no assay measurements. Diluting the compound and its DMSO together leaves the lower dose with less solvent. The matched design holds DMSO at the same final percentage in all three conditions.</figcaption>
+        </figure>
+        <p>For the matched example, start from 10 mM and 1 mM compound solutions in DMSO and use the same overall 1,000-fold dilution into the final well for each. The compound concentrations become 10 µM and 1 µM. In both cases, the DMSO fraction is <strong>1 ÷ 1,000 = 0.10% v/v</strong>. The vehicle control receives the same fraction of DMSO with no compound. This is concentration arithmetic for an assumed solvent level. Check the level against your assay’s readout and verify compound solubility separately.</p>
+
+        <h2>Check the percentage in the final well</h2>
+        <p>Calculate DMSO as a fraction of the total well volume after all additions. If you also include an untreated condition with 0% DMSO, compare it with the vehicle-only condition to see what the solvent contributes. For the compound dose series, report the final DMSO percentage and use the matched vehicle as its baseline.</p>
+        <p>In Labmate’s Drug Treatment Planner, use the <strong>Solvent in the Well</strong> input to set the target percentage and review the vehicle-control row alongside the dose series. <a href="/tools/drug-treatment/">Open the Drug Treatment Planner</a></p>
+      </div>
+    </article>
+  </main>
+  <footer class="colophon blog-footer">
+    <span>LABMATE.TOOLS</span>
+    <span><a href="/about/">ABOUT</a> · <a href="/contact/">CONTACT</a> · <a href="/privacy/">PRIVACY</a></span>
+  </footer>
+</div>
+</body>
+</html>
