@@ -2,6 +2,17 @@
 
 Newest first. One entry per working day; each line says what changed for someone using the site.
 
+## 2026-12-19
+
+### New: CRISPR Edit Analyzer (11.2)
+- **CRISPR Edit Analyzer** in Sequences: a free **TIDE / ICE alternative** for Sanger traces of CRISPR-edited cells.
+- Open the **control** .ab1 (unedited cells, same PCR and primer) and one or many **edited** .ab1 files, and type the guide (20 nt, without the PAM). SpCas9 (NGG), SaCas9, SpCas9-NG / SpRY and Cas12a (TTTV); several guides for a deletion between two cuts. Reads from the reverse primer are flipped to match.
+- **Pool mode**: editing efficiency (indel %), **KO score** (frameshifts and indels of 21 bp or more, as in ICE), frameshift and in-frame shares, R², and every allele with its share and its sequence around the cut. With a **donor** sequence it also gives **HDR %**.
+- **Clone mode**: the genotype of each clone for 2, 3 or 4 alleles per cell: wild type, homozygous or compound heterozygous knockout, heterozygous, knock-in, or **mixed / not clonal** when no clean set of alleles explains the trace.
+- Batch table for a whole plate, results and allele CSV, SVG / PNG figure (indel spectrum + chromatograms with the guide, PAM and cut), print and a methods paragraph. Settings for largest deletion and insertion, R² warning and significance. **SHOW ME HOW** tour and a step-by-step PDF guide. Nothing is uploaded.
+- How it was checked: on 525 simulated mixtures built from seven real control traces, indel % was off by 0.75 points on average (99.8% within 5 points) and all 175 simulated clones were called right. On ICE's public example the allele shares agree within a few points; with a donor, HDR 34% vs ICE 33%.
+- Tested: 17 Node tests (guide finding on both strands and Cas12a, NNLS, pools, clones, ploidy 4, reverse reads, errors, KO rule, HDR, two-guide dropout, simulated accuracy) and 12 headless-browser tests (example, clone calls, CSV / SVG export, wrong guide, opening files, settings, reload, no horizontal scroll at 1440 / 834 / 390 px, no JS errors), plus the guided-tour tests.
+
 ## 2026-12-17
 
 ### New: Matrigel & BME Calculator (2.10)

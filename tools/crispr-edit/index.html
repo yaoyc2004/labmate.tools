@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CRISPR Edit Analyzer — Free TIDE &amp; ICE Alternative for Sanger Indel Analysis | labmate.tools</title>
+<meta name="description" content="Free CRISPR knockout analysis from Sanger traces, in your browser: control + edited .ab1 and the guide give editing efficiency, KO score, every indel with its share, HDR knock-in and a genotype for each clone in a batch. A TIDE / ICE alternative with no upload and no account.">
+<link rel="canonical" href="https://labmate.tools/tools/crispr-edit/">
+<!-- seo:start -->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="labmate.tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CRISPR Edit Analyzer — a free TIDE / ICE alternative | labmate.tools">
+<meta property="og:description" content="Control + edited Sanger traces and the guide → editing efficiency, KO score, every indel, HDR, and a genotype for each clone. In your browser, nothing uploaded.">
+<meta property="og:url" content="https://labmate.tools/tools/crispr-edit/">
+<meta property="og:image" content="https://labmate.tools/assets/og/crispr-edit.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CRISPR Edit Analyzer — labmate.tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CRISPR Edit Analyzer — a free TIDE / ICE alternative | labmate.tools">
+<meta name="twitter:description" content="Control + edited Sanger traces and the guide → editing efficiency, KO score, every indel, HDR, and a genotype for each clone. In your browser, nothing uploaded.">
+<meta name="twitter:image" content="https://labmate.tools/assets/og/crispr-edit.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://labmate.tools/tools/crispr-edit/#app","name":"CRISPR Edit Analyzer","alternateName":["TIDE alternative","ICE alternative","Sanger indel decomposition","CRISPR knockout efficiency calculator","CRISPR clone genotyping from Sanger"],"url":"https://labmate.tools/tools/crispr-edit/","description":"Free CRISPR knockout analysis from Sanger traces, in your browser: control + edited .ab1 and the guide give editing efficiency, KO score, every indel with its share, HDR knock-in and a genotype for each clone in a batch. A TIDE / ICE alternative with no upload and no account.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Sequence analysis","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Reads ABI .ab1 traces from any 3730, 3500 or SeqStudio sequencer","Finds the guide on either strand and the cut site for SpCas9, SaCas9, SpCas9-NG/SpRY or Cas12a","Lines up the edited trace with the control upstream of the cut, flipping a read sequenced from the other primer","Decomposes the mixed trace into wild type, deletions up to 60 bp and insertions up to 20 bp by non-negative least squares, like TIDE and ICE","Editing (indel) efficiency, KO score (frameshift or ≥ 21 bp), frameshift and in-frame shares, R²","HDR / knock-in share from a donor or ssODN sequence","Two or three guides: dropout of the piece between two cuts and indels at both sites","Clone mode: the 1–4 equal-share alleles that explain a clone (homozygous, compound heterozygous, heterozygous, not clonal)","Batch: one control, many clones, one table and CSV","Indel spectrum, discordance plot and both chromatograms around the cut; SVG/PNG figures and a methods paragraph"],"audience":{"@type":"Audience","audienceType":"Researchers who make CRISPR knockouts or knock-ins in cell lines, organoids, zebrafish, mice or plants"},"image":"https://labmate.tools/assets/og/crispr-edit.png","inLanguage":"en","publisher":{"@id":"https://labmate.tools/#org"},"isPartOf":{"@id":"https://labmate.tools/#website"},"dateModified":"2026-12-19"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Sequences","item":"https://labmate.tools/#sequences"},{"@type":"ListItem","position":3,"name":"CRISPR Edit Analyzer","item":"https://labmate.tools/tools/crispr-edit/"}]},{"@type":"FAQPage","@id":"https://labmate.tools/tools/crispr-edit/#faq","mainEntity":[{"@type":"Question","name":"Is this a free alternative to TIDE and ICE?","acceptedAnswer":{"@type":"Answer","text":"Yes. It takes the same input as TIDE and ICE (a control trace, an edited trace and the guide) and uses the same idea: the mixed trace after the cut is fitted as a sum of the traces each candidate allele would give, by non-negative least squares. It is free, needs no account, and runs in your browser, so the traces are never uploaded. It also calls a genotype for each clone in a batch."}},{"@type":"Question","name":"Will I get the same numbers as ICE or TIDE?","acceptedAnswer":{"@type":"Answer","text":"Close, not identical. On ICE's own public example the shares agree within a few points (−1: 34% vs 33%, +1: 19% vs 18%, WT: 19% vs 20%, HDR: 34% vs 33%). ICE multiplies its indel percentage by R², so its score reads a little lower; TIDE adds up only significant indels without rescaling, which under-reads high editing. This tool reports the shares of the fitted alleles, rescaled to 100%, and shows R² next to them."}},{"@type":"Question","name":"What is the KO score?","acceptedAnswer":{"@type":"Answer","text":"The share of alleles likely to knock the protein out: indels that shift the reading frame (size not a multiple of 3) plus in-frame indels of 21 bp or more, as defined for ICE (Conant et al. 2022). An in-frame deletion of 3 or 6 bp removes one or two amino acids and often leaves a working protein."}},{"@type":"Question","name":"How accurate is it?","acceptedAnswer":{"@type":"Answer","text":"On 525 simulated mixtures built from seven real control traces with known allele shares, the editing efficiency was off by 0.75 percentage points on average (RMSE 1.1), 99.8% of samples were within 5 points, and all 175 simulated diploid clones got the right alleles. The simulations add peak-height and peak-position noise, but real traces can be messier, so treat these as best-case numbers. Low-level edits below about 3–5% and alleles that differ only in where a deletion sits are the hard cases for every Sanger decomposition tool; check them by NGS or by cloning."}},{"@type":"Question","name":"How do I genotype single-cell clones?","acceptedAnswer":{"@type":"Answer","text":"Switch to CLONES, drop the parental control and all clone traces at once. For each clone the tool finds the 2 (or 3–4 for polyploid lines) equal-share alleles that explain the trace best: homozygous knockout, compound heterozygous knockout, heterozygous, in-frame, wild type, or not clonal when the trace needs more alleles than that."}},{"@type":"Question","name":"Is my data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Trace files are read and analysed in your browser and never sent anywhere; there is no account. Your guide, donor and settings stay on this device until you press CLEAR; trace files are not kept after you close the page."}}]},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://labmate.tools/contact/","availableLanguage":"en"},"sameAs":["https://www.linkedin.com/company/labmate-tools/"],"description":"Independent, vendor-neutral maker of free browser-based calculators and bench tools for life science labs."},{"@type":"WebSite","@id":"https://labmate.tools/#website","name":"labmate.tools","alternateName":["The Lab Toolbox","labmatetools.com"],"url":"https://labmate.tools/","description":"Free in-browser calculators and bench tools for life science labs.","publisher":{"@id":"https://labmate.tools/#org"},"inLanguage":"en"}]}
+</script>
+<!-- seo:end -->
+<meta name="theme-color" content="#F2EDDF">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/calc.css?v=3">
+<link rel="stylesheet" href="../../assets/more.css?v=3">
+<link rel="stylesheet" href="../qpcr/qpcr.css?v=1">
+<link rel="stylesheet" href="../elisa/elisa.css?v=1">
+<link rel="stylesheet" href="../sanger-verify/sanger.css?v=1">
+<link rel="stylesheet" href="crispr.css?v=1">
+<link rel="stylesheet" href="../../assets/tour.css?v=1">
+</head>
+<body class="el-empty">
+
+<header class="lm-top">
+  <a class="lm-brand" href="../../" aria-label="labmate.tools home">
+    <svg width="24" height="28" viewBox="0 0 26 30" aria-hidden="true"><rect x="5" y="1.5" width="10" height="3" fill="#17403D"/><path d="M6.5 4.5 V22 a3.5 3.5 0 0 0 7 0 V4.5" fill="none" stroke="#17403D" stroke-width="1.8"/><path d="M7.4 14 H12.6 V22 a2.6 2.6 0 0 1 -5.2 0 Z" fill="#2E9E5B"/><circle cx="20" cy="22" r="5.5" fill="#2E9E5B"/><path d="M17.4 22.1 l1.8 1.8 l3.4 -3.6" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></svg>
+    <span class="lm-word">labmate<i></i>tools</span>
+  </a>
+  <span class="lm-crumb">/ 11.2 CRISPR</span>
+  <span class="lm-spacer"></span>
+  <button type="button" class="lm-link" id="clear">CLEAR</button>
+  <a class="lm-link el-hide-s" href="../../#sequences">ALL TOOLS</a>
+</header>
+
+<main class="lm-page">
+  <div class="lm-head">
+    <figure class="lm-fig" aria-hidden="true">
+      <figcaption>FIG. 11.2</figcaption>
+      <svg width="140" height="64" viewBox="0 0 140 64">
+        <path d="M4 44 H136" stroke="#C9C4B6" stroke-width="1"/>
+        <path d="M6 44 C10 44 11 12 15 12 C19 12 20 44 24 44" fill="none" stroke="#1F9E5B" stroke-width="1.6"/>
+        <path d="M22 44 C26 44 27 16 31 16 C35 16 36 44 40 44" fill="none" stroke="#257DE0" stroke-width="1.6"/>
+        <path d="M38 44 C42 44 43 10 47 10 C51 10 52 44 56 44" fill="none" stroke="#1B2224" stroke-width="1.6"/>
+        <path d="M54 44 C58 44 59 14 63 14 C67 14 68 44 72 44" fill="none" stroke="#E0453A" stroke-width="1.6"/>
+        <path d="M70 44 C74 44 75 26 79 26 C83 26 84 44 88 44" fill="none" stroke="#1F9E5B" stroke-width="1.6"/>
+        <path d="M72 44 C76 44 77 30 81 30 C85 30 86 44 90 44" fill="none" stroke="#1B2224" stroke-width="1.4"/>
+        <path d="M86 44 C90 44 91 28 95 28 C99 28 100 44 104 44" fill="none" stroke="#257DE0" stroke-width="1.6"/>
+        <path d="M88 44 C92 44 93 32 97 32 C101 32 102 44 106 44" fill="none" stroke="#E0453A" stroke-width="1.4"/>
+        <path d="M102 44 C106 44 107 30 111 30 C115 30 116 44 120 44" fill="none" stroke="#1B2224" stroke-width="1.6"/>
+        <path d="M104 44 C108 44 109 34 113 34 C117 34 118 44 122 44" fill="none" stroke="#1F9E5B" stroke-width="1.4"/>
+        <path d="M70 2 V60" stroke="#A3341F" stroke-width="1.4" stroke-dasharray="3 2"/>
+        <text x="73" y="9" font-family="IBM Plex Mono, monospace" font-size="8" fill="#A3341F">cut</text>
+        <g font-family="IBM Plex Mono, monospace" font-size="9" text-anchor="middle" fill="#6B7472"><text x="15" y="58">A</text><text x="31" y="58">C</text><text x="47" y="58">G</text><text x="63" y="58">T</text><text x="80" y="58" fill="#A3341F">?</text><text x="96" y="58" fill="#A3341F">?</text><text x="112" y="58" fill="#A3341F">?</text></g>
+      </svg>
+    </figure>
+    <div>
+      <h1>CRISPR Edit Analyzer</h1>
+      <p class="lm-lede">Drop the Sanger trace of your unedited control and of the edited cells, and type the guide. The tool finds the cut site, lines the two traces up, and works out which indels make up the mixed peaks after the cut and how much of each: editing efficiency, KO score, frameshift share, HDR knock-in from a donor, and for single-cell clones a genotype, a whole plate at a time. A free alternative to TIDE and ICE that runs in your browser; nothing is uploaded, no account.</p>
+    </div>
+  </div>
+
+  <!-- 1 · control & guide -->
+  <h2 class="lm-bar el-noprint"><span>1 · CONTROL &amp; GUIDE</span> <small>SECTION 11 — SEQUENCES · 11.2</small></h2>
+  <div class="lm-sheet el-noprint">
+    <div class="pp-example" id="exampleNote" hidden>Showing an example (simulated traces): a cell pool and five clones edited with one SpCas9 guide. Open your own .ab1 files to replace it.</div>
+    <div class="qp-load">
+      <label class="qp-drop" id="ctrlDrop">
+        <input type="file" id="ctrlFile" accept=".ab1,.abi,.ab!">
+        <b>OPEN OR DROP THE CONTROL TRACE (.ab1)</b>
+        <span>Unedited cells (parental line, mock or non-targeting guide), same PCR product and same primer as the edited samples</span>
+        <span class="qp-inst-list" id="ctrlName"></span>
+      </label>
+      <div class="qp-load-side">
+        <button type="button" class="btn" id="example">TRY THE EXAMPLE</button>
+        <a class="lm-link" href="examples/control.ab1" download>EXAMPLE CONTROL (.ab1)</a>
+        <p class="cs-hint"><span>File not read right?</span> <a href="../../contact/?topic=crispr">Tell us</a><span> and we'll fix it.</span></p>
+      </div>
+    </div>
+    <div class="qp-msg" id="ctrlMsg" role="status"></div>
+    <div class="cr-guide">
+      <label class="cr-gl"><span class="presets-k">GUIDE (PROTOSPACER, 5′→3′, WITHOUT THE PAM)</span>
+        <textarea id="guides" rows="2" class="pp-in" spellcheck="false" autocomplete="off" placeholder="GACCTTCGTCAGCAAGCTGA"></textarea>
+        <small class="cs-hint">15–30 bases, DNA or RNA. A second or third guide on its own line (dual-guide deletions).</small>
+      </label>
+      <div class="cr-nuc">
+        <span class="presets-k" id="nucLabel">NUCLEASE</span>
+        <div class="lm-seg cr-seg" role="group" aria-labelledby="nucLabel" id="nucSeg"><button type="button" data-v="spcas9">SpCas9 · NGG</button><button type="button" data-v="sacas9">SaCas9 · NNGRRT</button><button type="button" data-v="spcas9ng">NG / SpRY</button><button type="button" data-v="cas12a">Cas12a · TTTV</button></div>
+        <div class="cr-ginfo" id="guideInfo" role="status"></div>
+      </div>
+    </div>
+    <details class="pp-paste qp-paste cr-donor" id="donorBox">
+      <summary><span class="presets-k">HDR DONOR (OPTIONAL)</span> <span>Knock-in: paste the ssODN or the expected edited sequence to get the HDR share</span></summary>
+      <div class="qp-paste-body">
+        <textarea id="donor" rows="4" spellcheck="false" placeholder="Repair template, either strand, with its homology arms (at least 20 bases)"></textarea>
+        <div><p class="cs-hint">Lower case is fine. Only the part that differs from the control (the knock-in, the PAM-blocking change) is used to tell HDR from indels.</p><button type="button" class="lm-link" id="donorClear">REMOVE DONOR</button></div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 2 · edited samples -->
+  <h2 class="lm-bar el-noprint"><span>2 · EDITED SAMPLES</span> <small>ONE TRACE OR A WHOLE PLATE OF CLONES</small></h2>
+  <div class="lm-sheet el-noprint">
+    <label class="qp-drop sg-drop" id="edDrop">
+      <input type="file" id="edFile" accept=".ab1,.abi,.ab!" multiple>
+      <b>OPEN OR DROP THE EDITED TRACES (.ab1, SEVERAL AT ONCE)</b>
+      <span>An edited pool, or every clone from the plate · GENEWIZ / Azenta, Eurofins, Macrogen, Quintara, Source BioScience or your core facility</span>
+    </label>
+    <div class="qp-msg" id="edMsg" role="status"></div>
+    <div class="cr-mode">
+      <div class="dt-opt"><span class="presets-k" id="modeLabel">THESE SAMPLES ARE</span>
+        <div class="lm-seg" role="group" aria-labelledby="modeLabel" id="modeSeg"><button type="button" data-v="pool">A POOL (EFFICIENCY)</button><button type="button" data-v="clone">CLONES (GENOTYPE)</button></div></div>
+      <div class="dt-opt" id="ploidyBox"><span class="presets-k" id="ploidyLabel">ALLELES PER CELL</span>
+        <div class="lm-seg" role="group" aria-labelledby="ploidyLabel" id="ploidySeg"><button type="button" data-v="2">2 · DIPLOID</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+    </div>
+    <p class="cs-hint pp-hint">Sequence from a primer 150–300 bases before the cut, so the trace is clean for at least 50 bases before it and readable for 150 after. HEK293 and many cancer lines carry 3 or more copies of some loci.</p>
+  </div>
+
+  <!-- 3 · results -->
+  <h2 class="lm-bar"><span>3 · RESULTS</span> <small id="resSub">EDITING EFFICIENCY · ALLELES · GENOTYPE</small></h2>
+  <div class="lm-sheet">
+    <div class="el-wait" id="wait">Add the control trace, the guide and at least one edited trace, or try the example first.</div>
+    <div class="cr-batch el-needs" id="batchWrap">
+      <div class="mm-wrap">
+        <table class="pp-table el-res cr-res">
+          <thead><tr><th>SAMPLE</th><th class="n">INDEL %</th><th class="n">KO SCORE</th><th class="n">R²</th><th id="callHead">CALL</th><th>MAIN ALLELES</th></tr></thead>
+          <tbody id="resRows"></tbody>
+        </table>
+      </div>
+      <p class="cs-hint pp-hint el-noprint" id="batchHint">Tap a sample for its alleles, the indel spectrum and the traces around the cut.</p>
+    </div>
+
+    <div class="cr-detail el-needs" id="detail" aria-live="polite"></div>
+
+    <div class="cr-figs el-needs" id="figs">
+      <div class="cr-fig">
+        <div class="presets-k">INDEL SPECTRUM <span class="cr-fig-s" id="specSub"></span></div>
+        <div id="spec" class="cr-chart"></div>
+      </div>
+      <div class="cr-fig">
+        <div class="presets-k">CHROMATOGRAMS AROUND THE CUT <span class="cr-fig-s">CONTROL ABOVE, EDITED BELOW</span></div>
+        <div id="traces" class="cr-chart cr-traces" tabindex="0" aria-label="Control and edited chromatograms around the cut site"></div>
+      </div>
+      <div class="cr-fig">
+        <div class="presets-k">DISCORDANCE <span class="cr-fig-s">SHARE OF SIGNAL NOT ON THE CONTROL'S BASE</span></div>
+        <div id="disc" class="cr-chart"></div>
+      </div>
+    </div>
+
+    <details class="pp-paste qp-paste sg-th el-needs el-noprint" id="setBox">
+      <summary><span class="presets-k">ANALYSIS SETTINGS</span> <span id="setSum"></span></summary>
+      <div class="sg-th-g">
+        <label><span>LARGEST DELETION AT A CUT (BP)</span><input type="text" class="pp-in qp-num" data-o="maxDel" inputmode="numeric"></label>
+        <label><span>LARGEST INSERTION AT A CUT (BP)</span><input type="text" class="pp-in qp-num" data-o="maxIns" inputmode="numeric"></label>
+        <label><span>KEEP AN ALLELE IF P BELOW</span><input type="text" class="pp-in qp-num" data-o="pSig" inputmode="decimal"></label>
+        <label><span>FLAG THE FIT IF R² BELOW</span><input type="text" class="pp-in qp-num" data-o="r2Warn" inputmode="decimal"></label>
+        <label><span>BASES AFTER THE CUT USED (AT MOST)</span><input type="text" class="pp-in qp-num" data-o="winAfter" inputmode="numeric"></label>
+        <label><span>LIST ALLELES FROM (%)</span><input type="text" class="pp-in qp-num" data-o="minShow" inputmode="decimal"></label>
+      </div>
+      <p class="cs-hint"><button type="button" class="lm-link" id="setReset">RESET TO DEFAULTS</button> <span>Defaults: 30, 10, 0.001, 0.9, 200, 1. Changed settings are kept in this browser and written into the methods paragraph.</span></p>
+    </details>
+
+    <div class="ans-actions dt-actions el-needs el-noprint">
+      <button type="button" class="btn" id="copy">COPY TABLE</button>
+      <button type="button" class="lm-link" id="csv">RESULTS CSV</button>
+      <button type="button" class="lm-link" id="csvAl">ALLELES CSV</button>
+      <button type="button" class="lm-link" id="svg">FIGURE SVG</button>
+      <button type="button" class="lm-link" id="png">FIGURE PNG</button>
+      <button type="button" class="lm-link" id="print">PRINT REPORT / PDF</button>
+      <button type="button" class="lm-link" id="copyMethods">COPY METHODS</button>
+      <span class="btn-copied" id="copied" role="status"></span>
+    </div>
+    <p class="cs-hint pp-hint el-needs el-noprint">The figure is the open sample: its indel spectrum and the two chromatograms around the cut.</p>
+    <div class="qp-methods el-needs">
+      <div class="presets-k">METHODS PARAGRAPH — check it against what you did</div>
+      <p id="methods"></p>
+    </div>
+    <p class="el-algo el-needs" id="algo"></p>
+  </div>
+
+  <section class="lm-about">
+    <div class="lm-sec">ABOUT THIS TOOL</div>
+    <div class="lm-cols">
+      <div>
+        <h2>How to use</h2>
+        <ol class="lm-num">
+          <li>Open the <b>control trace</b>: unedited cells, amplified and sequenced with the same primers as the edited samples.</li>
+          <li>Type the <b>guide</b> (the 20 bases before the PAM) and pick the nuclease. The tool shows where it found the guide and the cut. For a knock-in, paste the <b>donor</b>.</li>
+          <li>Drop the <b>edited traces</b>: one pool, or every clone from the plate. Choose <b>POOL</b> for editing efficiency or <b>CLONES</b> for a genotype per clone.</li>
+          <li>Read the <b>indel %</b>, <b>KO score</b> and <b>R²</b>. Tap a sample for its alleles, the indel spectrum and the two chromatograms around the cut.</li>
+          <li>Export the table (CSV), the figure (SVG/PNG) and the methods paragraph.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>How the trace is decomposed</h2>
+        <div class="formula">
+          <span class="eq">edited(<i>i</i>) ≈ Σ<sub><i>k</i></sub> <i>w<sub>k</sub></i> · allele<sub><i>k</i></sub>(<i>i</i>) + <i>b</i>,&nbsp; <i>w<sub>k</sub></i> ≥ 0</span>
+          <table>
+            <tr><td>edited(<i>i</i>)</td><td>share of A, C, G, T in the peaks of the edited trace at base <i>i</i>, from 25 bases before the cut to up to 200 after</td></tr>
+            <tr><td>allele<sub><i>k</i></sub>(<i>i</i>)</td><td>what the control trace would show at base <i>i</i> if it carried allele <i>k</i>: wild type, every deletion of 1–30 bp touching the cut, insertions of 1–10 bp, a dropout between two cuts, the HDR product</td></tr>
+            <tr><td><i>w<sub>k</sub></i></td><td>found by non-negative least squares; alleles not different from zero at p &lt; 0.001 are dropped one at a time and the rest refitted; shares = <i>w<sub>k</sub></i> / Σ<i>w</i></td></tr>
+            <tr><td><i>b</i></td><td>a flat background, so a noisier edited trace is not read as many small indels</td></tr>
+          </table>
+        </div>
+        <p class="example"><b>Example.</b> In the example pool the fit finds −1 (34%), +1 T (19%), wild type (18%), −7 (12%), a +2 duplication (9%) and −2 (8%) at R² 0.96. Indel % = 100 − 18 = 82%. Every one of those indels shifts the frame, so the KO score is also 82%.</p>
+        <h2>Good to know</h2>
+        <ol class="lm-num">
+          <li>Free, no account, not tied to any provider. Files are read in your browser and never uploaded. The guide, donor and settings stay on this device until you press CLEAR.</li>
+          <li>R² tells you how much of the edited trace the alleles explain. Below 0.9 the result is flagged: a large deletion, an insertion longer than the setting, a second edit site or a poor trace.</li>
+          <li>Indels below about 3–5% and same-size deletions a base apart are hard to tell apart in any Sanger analysis. For an exact allele list or for publication-grade low-level edits, use amplicon NGS.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+<!-- ref:start -->
+<section class="lm-ref" id="reference" aria-label="Reference">
+  <div>
+  <div class="lm-more-k">REFERENCE · CRISPR EDIT ANALYSIS</div>
+  <h2>Clone calls</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Call</th><th scope="col">Alleles (diploid)</th><th scope="col">What it means</th></tr></thead><tbody>
+  <tr><th scope="row">Homozygous knockout</th><td>The same frameshift (or ≥ 21 bp) indel on both alleles</td><td>Knockout at the DNA level. Confirm loss of protein by western blot</td></tr>
+  <tr><th scope="row">Compound heterozygous knockout</th><td>Two different frameshift indels</td><td>Knockout at the DNA level; both alleles listed with their sequence</td></tr>
+  <tr><th scope="row">Heterozygous</th><td>Wild type + one indel</td><td>One working copy left. Re-edit or pick another clone</td></tr>
+  <tr><th scope="row">In-frame indels only / Frameshift + in-frame</th><td>At least one indel of 3, 6, 9… bp</td><td>The in-frame allele may still make protein. Check by western blot</td></tr>
+  <tr><th scope="row">Wild type</th><td>No edit</td><td>Not edited</td></tr>
+  <tr><th scope="row">Mixed / not clonal</th><td>More alleles than the cell has, or a poor equal-share fit</td><td>Two cells in the well, or a polyploid locus: set alleles per cell to 3 or 4, or re-subclone</td></tr>
+  </tbody></table></div>
+  <h2>How it compares</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col"></th><th scope="col">This tool</th><th scope="col">TIDE / ICE</th></tr></thead><tbody>
+  <tr><th scope="row">Input</th><td>Control .ab1, edited .ab1, guide (donor optional)</td><td>The same</td></tr>
+  <tr><th scope="row">Method</th><td>Non-negative least squares on peak signals after the cut</td><td>The same idea (Brinkman et al. 2014; Conant et al. 2022)</td></tr>
+  <tr><th scope="row">Where it runs</th><td>In your browser: traces never leave your computer</td><td>On their web server: traces are uploaded</td></tr>
+  <tr><th scope="row">Shares reported as</th><td>Fitted alleles rescaled to 100%, with R² beside them</td><td>ICE: indel % × R². TIDE: sum of significant indels, not rescaled</td></tr>
+  <tr><th scope="row">Clone genotype</th><td>Best 1–4 equal-share alleles per clone, whole plate in one table</td><td>Alleles and shares per sample; the genotype is read by hand</td></tr>
+  </tbody></table></div>
+  <h2>Sources</h2><p>TIDE: Brinkman, Chen, Amendola &amp; van Steensel, <i>Nucleic Acids Res</i> 42:e168 (2014). ICE: Conant et al., <i>CRISPR J</i> 5:123–130 (2022); KO score as defined there (frameshift or ≥ 21 bp). Non-negative least squares: Lawson &amp; Hanson, <i>Solving Least Squares Problems</i> (1974). Cut sites: SpCas9 3 bp 5′ of NGG (Jinek et al., <i>Science</i> 337:816, 2012); Cas12a after base 18 of the protospacer, distal to TTTV (Zetsche et al., <i>Cell</i> 163:759, 2015; the 5′ overhang is not modelled). File format: Applied Biosystems ABIF (2009). Comparison of Sanger tools against known mixtures: Aoki et al., <i>Cells</i> 13:261 (2024). The method was written from these papers, not from TIDE or ICE code; the numbers were checked against ICE's published example and against simulated mixtures with known shares (see the FAQ). The example traces are simulated.</p>
+  </div>
+  <p class="lm-upd">LAST UPDATED <time datetime="2026-12-19">19 DECEMBER 2026</time> · <a href="../../about/#sources">HOW VALUES ARE CHECKED</a> · <a href="../../about/">ABOUT LABMATE.TOOLS</a></p>
+</section>
+<!-- ref:end -->
+<!-- more:start -->
+<section class="lm-more" aria-label="Questions and related tools">
+  <div class="lm-more-grid">
+    <div class="lm-faq">
+      <div class="lm-more-k">QUESTIONS · CRISPR EDIT ANALYZER</div>
+      <h2>Frequently asked</h2>
+      <details open><summary>Is this a free alternative to TIDE and ICE?</summary><p>Yes. It takes the same input as TIDE and ICE (a control trace, an edited trace and the guide) and uses the same idea: the mixed trace after the cut is fitted as a sum of the traces each candidate allele would give, by non-negative least squares. It is free, needs no account, and runs in your browser, so the traces are never uploaded. It also calls a genotype for each clone in a batch.</p></details>
+      <details><summary>Will I get the same numbers as ICE or TIDE?</summary><p>Close, not identical. On ICE's own public example the shares agree within a few points (−1: 34% vs 33%, +1: 19% vs 18%, WT: 19% vs 20%, HDR: 34% vs 33%). ICE multiplies its indel percentage by R², so its score reads a little lower; TIDE adds up only significant indels without rescaling, which under-reads high editing. This tool reports the shares of the fitted alleles, rescaled to 100%, and shows R² next to them.</p></details>
+      <details><summary>What is the KO score?</summary><p>The share of alleles likely to knock the protein out: indels that shift the reading frame (size not a multiple of 3) plus in-frame indels of 21 bp or more, as defined for ICE (Conant et al. 2022). An in-frame deletion of 3 or 6 bp removes one or two amino acids and often leaves a working protein.</p></details>
+      <details><summary>How accurate is it?</summary><p>On 525 simulated mixtures built from seven real control traces with known allele shares, the editing efficiency was off by 0.75 percentage points on average (RMSE 1.1), 99.8% of samples were within 5 points, and all 175 simulated diploid clones got the right alleles. The simulations add peak-height and peak-position noise, but real traces can be messier, so treat these as best-case numbers. Low-level edits below about 3–5% and alleles that differ only in where a deletion sits are the hard cases for every Sanger decomposition tool; check them by NGS or by cloning.</p></details>
+      <details><summary>How do I genotype single-cell clones?</summary><p>Switch to CLONES, drop the parental control and all clone traces at once. For each clone the tool finds the 2 (or 3–4 for polyploid lines) equal-share alleles that explain the trace best: homozygous knockout, compound heterozygous knockout, heterozygous, in-frame, wild type, or not clonal when the trace needs more alleles than that.</p></details>
+      <details><summary>Is my data uploaded?</summary><p>No. Trace files are read and analysed in your browser and never sent anywhere; there is no account. Your guide, donor and settings stay on this device until you press CLEAR; trace files are not kept after you close the page.</p></details>
+    </div>
+    <nav class="lm-rel" aria-label="Related tools">
+      <div class="lm-more-k">SEE ALSO</div>
+      <h2>Related tools</h2>
+      <ul>
+        <li><a href="../sanger-verify/"><span class="n">11.1</span><span class="t">Sanger Sequence Verifier</span><span class="d">Check plasmid clones and donor constructs against the map.</span></a></li>
+        <li><a href="../nucleic-acid-normalization/"><span class="n">2.8</span><span class="t">DNA &amp; RNA Normalization</span><span class="d">Dilute PCR products to what your sequencing provider asks for.</span></a></li>
+        <li><a href="../cell-seeding/"><span class="n">5.1</span><span class="t">Cell Count &amp; Seeding</span><span class="d">Limiting dilution and seeding for single-cell clones.</span></a></li>
+      </ul>
+      <a class="all" href="../../#sequences">ALL 37 TOOLS →</a>
+      <a class="all" href="../../contact/?topic=crispr">QUESTION OR PROBLEM? CONTACT US →</a>
+    </nav>
+  </div>
+</section>
+<!-- more:end -->
+</main>
+
+<footer class="lm-foot lm-foot-in">
+  <span>LABMATE.TOOLS · VOL. 1</span>
+  <span><a href="../../">INDEX</a> · <a href="../sanger-verify/">SANGER</a> · <a href="../../contact/?topic=crispr">CONTACT</a> · <a href="../../privacy/">PRIVACY</a> · <a href="https://unjamkit.com">UNJAMKIT</a></span>
+  <span>P. 11.2</span>
+</footer>
+
+<script src="../../assets/calc-core.js?v=1"></script>
+<script src="../sanger-verify/abif.js?v=1"></script>
+<script src="../sanger-verify/sanger-core.js?v=1"></script>
+<script src="crispr-core.js?v=1"></script>
+<script src="crispr.js?v=1"></script>
+<script src="../../assets/tour.js?v=3"></script>
+<script src="tutorial.js?v=1"></script>
+</body>
+</html>
