@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Match DMSO in a Two-Drug Combination Matrix | labmate.tools</title>
+  <meta name="description" content="Calculate final DMSO in a two-drug combination and see how to match the single-drug wells and vehicle-only control.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#F2EDDF">
+  <link rel="canonical" href="https://labmate.tools/blog/dmso-two-drug-combination-matrix/">
+  <meta property="og:site_name" content="labmate.tools">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Match DMSO in a Two-Drug Combination Matrix">
+  <meta property="og:description" content="Calculate final DMSO in a two-drug combination and see how to match the single-drug wells and vehicle-only control.">
+  <meta property="og:url" content="https://labmate.tools/blog/dmso-two-drug-combination-matrix/">
+  <meta property="og:image" content="https://labmate.tools/blog/dmso-two-drug-combination-matrix/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Four conditions in a two-drug combination matrix all reach 0.20% final DMSO, with plain DMSO replacing the contributions from absent compounds.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Match DMSO in a Two-Drug Combination Matrix">
+  <meta name="twitter:description" content="Calculate final DMSO in a two-drug combination and see how to match the single-drug wells and vehicle-only control.">
+  <meta name="twitter:image" content="https://labmate.tools/blog/dmso-two-drug-combination-matrix/share.jpg">
+  <meta name="twitter:image:alt" content="Four conditions in a two-drug combination matrix all reach 0.20% final DMSO, with plain DMSO replacing the contributions from absent compounds.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css?v=2">
+  <link rel="stylesheet" href="/blog/blog.css?v=3">
+  <meta property="article:published_time" content="2026-12-19">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://labmate.tools/blog/dmso-two-drug-combination-matrix/#article","url":"https://labmate.tools/blog/dmso-two-drug-combination-matrix/","mainEntityOfPage":"https://labmate.tools/blog/dmso-two-drug-combination-matrix/","headline":"How to Match DMSO in a Two-Drug Combination Matrix","description":"Calculate final DMSO in a two-drug combination and see how to match the single-drug wells and vehicle-only control.","inLanguage":"en","datePublished":"2026-12-19","author":{"@id":"https://labmate.tools/#org"},"publisher":{"@id":"https://labmate.tools/#org"},"image":["https://labmate.tools/blog/dmso-two-drug-combination-matrix/share.jpg",{"@id":"https://labmate.tools/blog/dmso-two-drug-combination-matrix/dmso-contributions-by-condition.png#image"}],"articleSection":"Assay design","citation":["https://www.ncbi.nlm.nih.gov/books/NBK100913/","https://ncbi.nlm.nih.gov/sites/books/NBK83783/"]},{"@type":"ImageObject","@id":"https://labmate.tools/blog/dmso-two-drug-combination-matrix/dmso-contributions-by-condition.png#image","contentUrl":"https://labmate.tools/blog/dmso-two-drug-combination-matrix/dmso-contributions-by-condition.png","width":900,"height":480,"caption":"Sources of final DMSO across four conditions of a hypothetical two-compound matrix.","description":"Illustrative final DMSO contributions. A plus B receives 0.10% from each compound solution. A-only and B-only each receive 0.10% from their compound solution and 0.10% from plain DMSO. The vehicle control gets both 0.10% contributions from plain DMSO. Every condition totals 0.20%.","creator":{"@id":"https://labmate.tools/#org"}},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://labmate.tools/blog/"},{"@type":"ListItem","position":3,"name":"How to Match DMSO in a Two-Drug Combination Matrix","item":"https://labmate.tools/blog/dmso-two-drug-combination-matrix/"}]}]}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="labmate.tools home">
+      <img src="/assets/logo.svg" alt="" width="38" height="38">
+      <span class="wordmark"><b>labmate</b><span class="dot">.</span><span class="tld">tools</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/">ALL TOOLS</a>
+      <a href="/blog/">BLOG</a>
+    </nav>
+  </header>
+  <main id="main" class="blog-main" tabindex="-1">
+    <article>
+      <header class="blog-intro">
+        <h1>How to Match DMSO in a Two-Drug Combination Matrix</h1>
+        <p class="blog-lede">Add the DMSO contributions from both compound solutions, using the final well volume as the denominator. Match that total in the single-drug wells and the vehicle-only control by replacing the missing compound solution’s DMSO with plain DMSO. If A and B each contribute 0.10%, the matched final concentration is 0.20% in all four conditions.</p>
+        <p class="blog-date">By <a rel="author" href="/about/">labmate.tools</a> · <time datetime="2026-12-19">December 19, 2026</time></p>
+      </header>
+      <div class="blog-prose">
+        <h2>Count DMSO against the final well volume</h2>
+        <p>Work out each solution’s DMSO contribution using <strong>100 × DMSO volume from that solution ÷ final well volume</strong>. Add the contributions after expressing them against the same final volume. In the example below, both compounds use DMSO as the vehicle and each solution contributes 0.10% v/v to the final well. Treat the 0.20% total as an example and check the assay’s tolerance at the combined level. <a href="https://ncbi.nlm.nih.gov/sites/books/NBK83783/">Assay Guidance Manual on DMSO compatibility</a></p>
+
+        <h2>Match the four conditions</h2>
+        <p>The <strong>A + B</strong> well already gets the full 0.20% from its two compound solutions. In <strong>A-only</strong> or <strong>B-only</strong> wells, plain DMSO fills the missing 0.10% contribution. In the <strong>vehicle-only</strong> well, both 0.10% contributions come from plain DMSO and the test compounds are absent. Keep the final volume the same in each condition.</p>
+        <figure>
+          <a href="dmso-contributions-by-condition.png"><img src="dmso-contributions-by-condition.png" width="900" height="480" decoding="async" alt="Illustrative final DMSO contributions. A plus B receives 0.10% from each compound solution. A-only and B-only each receive 0.10% from their compound solution and 0.10% from plain DMSO. The vehicle control gets both 0.10% contributions from plain DMSO. Every condition totals 0.20%."></a>
+          <figcaption>Each bar represents 0.20% final DMSO in a hypothetical example. The labels identify which contributions come from compound solutions and which come from plain DMSO.</figcaption>
+        </figure>
+        <p>If you carry over a 0.10% vehicle control from a single-drug experiment, it matches only half the DMSO in this combination well. Comparing wells at the same solvent level helps keep a solvent effect from being mistaken for a compound effect. <a href="https://www.ncbi.nlm.nih.gov/books/NBK100913/">Assay Guidance Manual on matching vehicle concentrations</a></p>
+
+        <h2>Check the matrix before using it</h2>
+        <p>In the Drug Treatment Planner, switch to <strong>Combination</strong>, enter each compound’s solvent contribution, and compare the combination, single-drug, and vehicle rows. Check that they share the intended final DMSO percentage and note it when reporting the matrix. <a href="/tools/drug-treatment/">Open the Drug Treatment Planner</a> · <a href="/blog/dmso-vehicle-control-dose-response/">See how to match DMSO across a single-drug dose series</a></p>
+      </div>
+    </article>
+  </main>
+  <footer class="colophon blog-footer">
+    <span>LABMATE.TOOLS</span>
+    <span><a href="/about/">ABOUT</a> · <a href="/contact/">CONTACT</a> · <a href="/privacy/">PRIVACY</a></span>
+  </footer>
+</div>
+</body>
+</html>
