@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://labmate.tools/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><image:image><image:loc>https://labmate.tools/assets/og/home.png</image:loc></image:image></url>
-  <url><loc>https://labmate.tools/blog/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://labmate.tools/blog/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://labmate.tools/blog/western-blot-saturation-densitometry/</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://labmate.tools/blog/western-blot-saturation-densitometry/simulated-western-blot-clipping.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/blog/matrigel-dilution-target-concentration/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://labmate.tools/blog/matrigel-dilution-target-concentration/matrigel-volume-and-concentration.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/blog/dmso-two-drug-combination-matrix/</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://labmate.tools/blog/dmso-two-drug-combination-matrix/dmso-contributions-by-condition.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/blog/dmso-vehicle-control-dose-response/</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://labmate.tools/blog/dmso-vehicle-control-dose-response/matched-dmso-across-doses.png</image:loc></image:image></url>
