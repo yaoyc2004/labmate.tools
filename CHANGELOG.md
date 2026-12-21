@@ -2,6 +2,17 @@
 
 Newest first. One entry per working day; each line says what changed for someone using the site.
 
+## 2026-12-20
+
+### New in qPCR (2.5): MELT CURVE tab
+- **qPCR ΔΔCq** gets a third tab, **MELT CURVE**, to check that every primer pair made one product — no more eyeballing peaks well by well in the instrument software.
+- Open the melt export: **Bio-Rad CFX** (Melt Curve Derivative or RFU Results, with the Cq results file for the sample names), **QuantStudio / ViiA 7** (Melt Curve Raw Data, .xlsx or .txt), **7500 / StepOne** (Melt Curve Raw Data or Melt Region data), **LightCycler 480** text, **LightCycler 96** RDML, **Rotor-Gene** and **AriaMx / Mx3005P** chart exports, **RDML**, or any table of temperature + one column per well (also by paste). Raw fluorescence or −dF/dT; raw and derivative files of the same run are joined. Run files (.pcrd, .eds, .ixo, .rex) get a message saying what to export instead, and a file that isn't read links to the contact form.
+- Per well: −dF/dT, every peak and its **Tm**. Per gene: the median Tm, its spread, the NTCs and a verdict — *Single specific product* or what to check.
+- Flags: **DOUBLE PEAK**, **PRIMER DIMER** (a peak ≥ 5 °C below the product), **ONLY PRIMER DIMER**, **NO PEAK**, **Tm SHIFT** (> 1 °C), **REPLICATES DIFFER** (> 0.5 °C), **PRODUCT IN NTC** (contamination or gDNA) and **PRIMER DIMER IN NTC**. All thresholds can be changed.
+- Melt chart per gene with the Tm line and the primer-dimer zone, a plate map, and a well table where a wrong gene or well type can be fixed and a well left out. Paste the amplicon to compare with a rough predicted Tm.
+- CSV, chart PNG / SVG, a methods paragraph, print and SAVE RECORD (.json). The guided tour covers the new tab. Nothing is uploaded.
+- Tested: 18 Node tests (Savitzky–Golay, Tm within 0.1 °C on model curves, shoulder peaks, flipped derivatives, noise in NTCs, thresholds, predicted Tm, labels, every instrument layout against the simulated Tm and flags, the CFX example, run-file messages, paste) and 16 headless-browser tests (deep link and example, verdicts, selecting and fixing wells, thresholds, amplicon, exports and record, CLEAR, QuantStudio .xlsx, missing gene names, paste, contact link, reload, no horizontal scroll at 1440 / 834 / 390 px, no JS errors); the existing qPCR and tour tests still pass.
+
 ## 2026-12-19
 
 ### New: CRISPR Edit Analyzer (11.2)

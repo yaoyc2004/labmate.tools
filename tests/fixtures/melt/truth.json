@@ -1,0 +1,75 @@
+{
+ "A1": {
+  "gene": "GAPDH",
+  "sample": "Ctrl_1",
+  "ntc": false,
+  "tms": [
+   83.63
+  ]
+ },
+ "A2": {
+  "gene": "GAPDH",
+  "sample": "Ctrl_1",
+  "ntc": false,
+  "tms": [
+   83.57
+  ]
+ },
+ "A7": {
+  "gene": "IL6",
+  "sample": "Ctrl_1",
+  "ntc": false,
+  "tms": [
+   81.22,
+   74.92
+  ]
+ },
+ "A8": {
+  "gene": "IL6",
+  "sample": "Ctrl_1",
+  "ntc": false,
+  "tms": [
+   81.23,
+   75.13
+  ]
+ },
+ "E10": {
+  "gene": "MYC",
+  "sample": "LPS_2",
+  "ntc": false,
+  "tms": [
+   87.44
+  ]
+ },
+ "E11": {
+  "gene": "MYC",
+  "sample": "LPS_2",
+  "ntc": false,
+  "tms": [
+   90.6,
+   87.37
+  ]
+ },
+ "G4": {
+  "gene": "ACTB",
+  "sample": "NTC",
+  "ntc": true,
+  "tms": []
+ },
+ "G5": {
+  "gene": "ACTB",
+  "sample": "NTC",
+  "ntc": true,
+  "tms": [
+   85.95
+  ]
+ },
+ "G7": {
+  "gene": "IL6",
+  "sample": "NTC",
+  "ntc": true,
+  "tms": [
+   74.9
+  ]
+ }
+}
