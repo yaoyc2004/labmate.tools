@@ -763,6 +763,19 @@
   on("svg", "click", function () { if (res && res.ok) download(stem() + "_closure.svg", new Blob([chartSvg(true)], { type: "image/svg+xml" })); });
   on("png", "click", function () { if (res && res.ok) toPng(chartSvg(true), stem() + "_closure.png"); });
   on("zip", "click", function () { if (res && res.ok) overlaysZip(); });
+  on("toPlot", "click", function () {
+    if (!res || !res.ok || !window.LMH) return;
+    var rows = [];
+    res.gOrder.forEach(function (g) {
+      Object.keys(res.wells).sort(natCmp).forEach(function (w) {
+        var s = res.wells[w], p = s.group === g && s.pts.filter(function (x) { return Math.abs(x.t - res.tCmp) < 1e-6; })[0];
+        if (p && p.closure != null && isFinite(p.closure)) rows.push([g, p.closure, ""]);
+      });
+    });
+    if (!rows.length) return;
+    window.LMH.send("superplot", { from: "Scratch Assay Analyzer", ylab: "Wound closure at " + res.tCmp + " h (%)", value: "well", rep: "well", ctrl: state.ref, rows: rows,
+      note: "One value per well. Wells of one plate are not independent: with several experiments, add an Experiment column to the table." }, "../superplot/");
+  });
   on("print", "click", function () { window.print(); });
   on("metaBox", "input", function () { ["Cells", "Tool", "Med", "Scope", "Op", "Date"].forEach(function (k) { state.meta[k.toLowerCase()] = $("m" + k).value; }); save(); $("methods").textContent = methodsText(); });
   on("clear", "click", function () {

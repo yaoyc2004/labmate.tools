@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SuperPlot Maker — Dot Plots with the Right n, t-Test &amp; ANOVA | labmate.tools</title>
+<meta name="description" content="Free SuperPlot and dot plot maker in your browser: paste group, value and experiment, get a publication-ready figure with every data point, colored by experiment, and statistics that use the right n. SuperPlot, dots, bar with dots, box or violin; paired or unpaired t-test, ANOVA with Tukey or Dunnett; SVG and PNG at journal column width, with the figure legend written for you.">
+<link rel="canonical" href="https://labmate.tools/tools/superplot/">
+<!-- seo:start -->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="labmate.tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SuperPlot &amp; Dot Plot Maker — free, in your browser | labmate.tools">
+<meta property="og:description" content="Paste group, value and experiment → a figure with every point, colored by experiment, and p-values that count experiments, not cells. SVG and PNG at journal width.">
+<meta property="og:url" content="https://labmate.tools/tools/superplot/">
+<meta property="og:image" content="https://labmate.tools/assets/og/superplot.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SuperPlot &amp; Dot Plot Maker — labmate.tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SuperPlot &amp; Dot Plot Maker — free, in your browser | labmate.tools">
+<meta name="twitter:description" content="Paste group, value and experiment → a figure with every point, colored by experiment, and p-values that count experiments, not cells. SVG and PNG at journal width.">
+<meta name="twitter:image" content="https://labmate.tools/assets/og/superplot.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://labmate.tools/tools/superplot/#app","name":"SuperPlot & Dot Plot Maker","alternateName":["superplot maker","dot plot generator with statistics","bar graph with individual data points","beeswarm plot maker"],"url":"https://labmate.tools/tools/superplot/","description":"Free SuperPlot and dot plot maker in your browser: paste group, value and experiment, get a publication-ready figure with every data point, colored by experiment, and statistics that use the right n. SuperPlot, dots, bar with dots, box or violin; paired or unpaired t-test, ANOVA with Tukey or Dunnett; SVG and PNG at journal column width, with the figure legend written for you.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Scientific figure maker","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Reads a pasted table, .csv, .txt or .xlsx: long (group, value, experiment) or one column per group, with one or two header rows","SuperPlot, dot plot, bar with dots, box plot and violin plot, with every data point","Experiments, not cells or wells, counted as n: replicate means are calculated before any test","Paired or unpaired chosen from the design: t-test, Welch, repeated-measures or one-way ANOVA with Tukey, Dunnett, Games–Howell or Holm; rank-based tests","Shows what the p-value would have been if every cell were counted as n","Color-blind-safe palettes, a marker shape per experiment, brackets with stars or p-values, linear or log axis","SVG and 300 or 600 dpi PNG at 85, 114 or 174 mm or any size, with text in points","Figure legend and methods paragraph, CSV of statistics and replicate means, re-openable record"],"audience":{"@type":"Audience","audienceType":"Life science researchers making figures for papers, talks and lab meetings"},"image":"https://labmate.tools/assets/og/superplot.png","inLanguage":"en","publisher":{"@id":"https://labmate.tools/#org"},"isPartOf":{"@id":"https://labmate.tools/#website"},"dateModified":"2026-12-22"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Figures","item":"https://labmate.tools/#figures"},{"@type":"ListItem","position":3,"name":"SuperPlot & Dot Plot Maker","item":"https://labmate.tools/tools/superplot/"}]},{"@type":"FAQPage","@id":"https://labmate.tools/tools/superplot/#faq","mainEntity":[{"@type":"Question","name":"What is a SuperPlot?","acceptedAnswer":{"@type":"Answer","text":"A SuperPlot shows every single measurement, for example each cell, as a small dot colored by the experiment it came from, and lays the mean of each experiment on top as a large marker. The statistics are calculated on the experiment means. The reader sees the spread of the cells and whether the result repeats from one experiment to the next (Lord et al., J Cell Biol 2020)."}},{"@type":"Question","name":"Why shouldn't I use every cell as n?","acceptedAnswer":{"@type":"Answer","text":"Cells from one dish share the same day, medium and handling, so they are not independent. A test that counts 300 cells as n = 300 answers whether these dishes differ, not whether the treatment works when you repeat it, and nearly any small difference comes out significant. Average the cells of each experiment and use the experiments as n."}},{"@type":"Question","name":"Paired or unpaired test?","acceptedAnswer":{"@type":"Answer","text":"Paired, when the control and the treated sample were run side by side in each experiment: same day, same passage, same donor. The test then compares each experiment with itself. Unpaired, when the replicates of one group have nothing to do with those of another, such as different mice in each group. AUTO chooses paired when the same experiment names appear in every group, and says so."}},{"@type":"Question","name":"Why does my p-value differ from Prism's?","acceptedAnswer":{"@type":"Answer","text":"Usually because of the equal-spread setting. By default this tool does not assume that all groups vary equally (Welch's tests, or the Greenhouse–Geisser correction for paired data). Choose EQUAL to pool the variation: that gives ordinary one-way ANOVA with Tukey's or Dunnett's test, or Student's t-test. Check too that both programs use the same n and the same pairing."}},{"@type":"Question","name":"SEM, SD or 95% CI?","acceptedAnswer":{"@type":"Answer","text":"SD describes how much the experiments vary. SEM and the 95% confidence interval describe how well the mean is known; with n = 3 the 95% CI is about 4.3 times the SEM. Any of them is fine if the legend says which one it is and what n is; the legend text written by the tool says both."}},{"@type":"Question","name":"Is my data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The table is read, drawn and tested in your browser. Nothing is sent anywhere and there is no account. The last figure stays on this device until you press CLEAR."}}]},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://labmate.tools/contact/","availableLanguage":"en"},"sameAs":["https://www.linkedin.com/company/labmate-tools/"],"description":"Independent, vendor-neutral maker of free browser-based calculators and bench tools for life science labs."},{"@type":"WebSite","@id":"https://labmate.tools/#website","name":"labmate.tools","alternateName":["The Lab Toolbox","labmatetools.com"],"url":"https://labmate.tools/","description":"Free in-browser calculators and bench tools for life science labs.","publisher":{"@id":"https://labmate.tools/#org"},"inLanguage":"en"}]}
+</script>
+<!-- seo:end -->
+<meta name="theme-color" content="#F2EDDF">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/calc.css?v=3">
+<link rel="stylesheet" href="../../assets/more.css?v=3">
+<link rel="stylesheet" href="../qpcr/qpcr.css?v=1">
+<link rel="stylesheet" href="../elisa/elisa.css?v=1">
+<link rel="stylesheet" href="../ic50/ic50.css?v=2">
+<link rel="stylesheet" href="../luciferase/luc.css?v=1">
+<link rel="stylesheet" href="superplot.css?v=1">
+<link rel="stylesheet" href="../../assets/tour.css?v=1">
+</head>
+<body class="el-empty">
+
+<header class="lm-top">
+  <a class="lm-brand" href="../../" aria-label="labmate.tools home">
+    <svg width="24" height="28" viewBox="0 0 26 30" aria-hidden="true"><rect x="5" y="1.5" width="10" height="3" fill="#17403D"/><path d="M6.5 4.5 V22 a3.5 3.5 0 0 0 7 0 V4.5" fill="none" stroke="#17403D" stroke-width="1.8"/><path d="M7.4 14 H12.6 V22 a2.6 2.6 0 0 1 -5.2 0 Z" fill="#2E9E5B"/><circle cx="20" cy="22" r="5.5" fill="#2E9E5B"/><path d="M17.4 22.1 l1.8 1.8 l3.4 -3.6" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></svg>
+    <span class="lm-word">labmate<i></i>tools</span>
+  </a>
+  <span class="lm-crumb">/ 13.1 SUPERPLOT</span>
+  <span class="lm-spacer"></span>
+  <button type="button" class="lm-link" id="clear">CLEAR</button>
+  <a class="lm-link el-hide-s" href="../../#figures">ALL TOOLS</a>
+</header>
+
+<main class="lm-page">
+  <div class="lm-head">
+    <figure class="lm-fig" aria-hidden="true">
+      <figcaption>FIG. 13.1</figcaption>
+      <svg width="140" height="64" viewBox="0 0 140 64"><path d="M12 4 V56 H134" stroke="#1B2224" stroke-width="1.3" fill="none"/>
+        <g fill="#0072B2" fill-opacity=".5"><circle cx="38" cy="16" r="2"/><circle cx="46" cy="21" r="2"/><circle cx="33" cy="24" r="2"/><circle cx="50" cy="28" r="2"/><circle cx="92" cy="36" r="2"/><circle cx="101" cy="41" r="2"/><circle cx="108" cy="33" r="2"/></g>
+        <g fill="#E69F00" fill-opacity=".6"><circle cx="42" cy="34" r="2"/><circle cx="35" cy="31" r="2"/><circle cx="51" cy="37" r="2"/><circle cx="96" cy="50" r="2"/><circle cx="104" cy="47" r="2"/><circle cx="110" cy="44" r="2"/></g>
+        <g fill="#009E73" fill-opacity=".5"><circle cx="44" cy="12" r="2"/><circle cx="37" cy="20" r="2"/><circle cx="55" cy="24" r="2"/><circle cx="98" cy="30" r="2"/><circle cx="90" cy="43" r="2"/><circle cx="113" cy="39" r="2"/></g>
+        <path d="M32 25 H54 M91 40 H113" stroke="#1B2224" stroke-width="2"/><g stroke="#1B2224" stroke-width=".8"><circle cx="36" cy="24" r="4" fill="#0072B2"/><rect x="40" y="28" width="7" height="7" fill="#E69F00"/><path d="M51 15 l4.4 7.5 h-8.8z" fill="#009E73"/><circle cx="94" cy="39" r="4" fill="#0072B2"/><rect x="99" y="43" width="7" height="7" fill="#E69F00"/><path d="M110 32 l4.4 7.5 h-8.8z" fill="#009E73"/></g></svg>
+    </figure>
+    <div>
+      <h1>SuperPlot &amp; Dot Plot Maker</h1>
+      <p class="lm-lede">Paste your groups, values and which experiment each value came from. You get a figure that shows every data point, colored by experiment, and a test that counts experiments, not cells. Export at journal column width, with the legend written for you. Nothing leaves your browser; no account.</p>
+    </div>
+  </div>
+
+  <!-- 1 · data -->
+  <h2 class="lm-bar el-noprint"><span>1 · DATA</span> <small>SECTION 13 — FIGURES · 13.1</small></h2>
+  <div class="lm-sheet el-noprint">
+    <div class="pp-example" id="exampleNote" hidden>Showing an example with simulated data: the migration speed of 335 cells after three siRNA treatments, from four independent experiments. Paste your own table to replace it.</div>
+    <div class="sp-in">
+      <label class="sp-paste"><span class="presets-k">PASTE FROM EXCEL, OR TYPE</span>
+        <textarea id="table" rows="9" spellcheck="false" autocomplete="off" placeholder="Group	Experiment	Value
+Control	1	21.4
+Control	1	25.0
+Drug	1	14.2
+Control	2	19.8
+…"></textarea></label>
+      <div class="sp-side">
+        <label class="qp-drop" id="drop">
+          <input type="file" id="fileIn" accept=".csv,.tsv,.txt,.xlsx,.json,text/csv,text/plain">
+          <b>OPEN OR DROP A TABLE</b>
+          <span>.csv · .txt · .xlsx, or a record saved here</span>
+        </label>
+        <div class="sp-side-r"><button type="button" class="btn" id="example">TRY THE EXAMPLE</button> <a class="lm-link" href="example-migration.csv" download>EXAMPLE FILE</a></div>
+        <p class="cs-hint">One row per value with a group and an experiment column works best. One column per group works too. <a href="../../contact/?topic=superplot">Table not read right?</a></p>
+      </div>
+    </div>
+    <div class="qp-msg" id="loadMsg" role="status"></div>
+    <div class="sp-map" id="mapBox" hidden>
+      <label class="el-sel" id="sheetBox" hidden><span class="presets-k">SHEET</span><select id="sheetSel"></select></label>
+      <div class="dt-opt"><span class="presets-k" id="layoutL">THE TABLE IS</span>
+        <div class="lm-seg" role="group" aria-labelledby="layoutL" id="layoutSeg"><button type="button" data-v="long">ONE ROW PER VALUE</button><button type="button" data-v="wide">ONE COLUMN PER GROUP</button></div></div>
+      <div class="sp-cols" id="longCols">
+        <label class="el-sel"><span class="presets-k">GROUP</span><select id="colG"></select></label>
+        <label class="el-sel"><span class="presets-k">VALUE</span><select id="colV"></select></label>
+        <label class="el-sel"><span class="presets-k">EXPERIMENT</span><select id="colR"></select></label>
+      </div>
+      <div class="sp-cols" id="wideCols"><label class="el-sel"><span class="presets-k">EXPERIMENT</span><select id="repSel"></select></label></div>
+      <label class="sp-chk"><input type="checkbox" id="headChk"> first row is a header</label>
+    </div>
+    <div class="mm-wrap sp-grp el-needs">
+      <table class="pp-table sp-grp-t"><thead id="grpHead"></thead><tbody id="grpRows"></tbody></table>
+    </div>
+    <p class="sp-n el-needs" id="nSay"></p>
+  </div>
+
+  <!-- 2 · figure -->
+  <h2 class="lm-bar"><span>2 · FIGURE</span> <small>EVERY POINT, AT PRINT SIZE</small></h2>
+  <div class="lm-sheet">
+    <div class="el-wait" id="wait">Paste or open a table, or try the example first.</div>
+    <div class="lm-seg sp-types el-needs el-noprint" role="group" aria-label="Type of figure" id="typeSeg"><button type="button" data-v="super">SUPERPLOT</button><button type="button" data-v="dots">DOTS</button><button type="button" data-v="bar">BAR + DOTS</button><button type="button" data-v="box">BOX</button><button type="button" data-v="violin">VIOLIN</button></div>
+    <ul class="dt-work-flags qp-warn" id="warnings"></ul>
+    <div class="sp-fig el-needs">
+      <div class="sp-figbox">
+        <figure class="sp-canvas" id="figure"></figure>
+        <p class="sp-size" id="figSize"></p>
+        <div class="ans-actions dt-actions el-noprint" id="exports">
+          <button type="button" class="btn" id="svg">SVG</button>
+          <button type="button" class="btn" id="png">PNG 600 DPI</button>
+          <button type="button" class="lm-link" id="png300">PNG 300 DPI</button>
+          <button type="button" class="lm-link" id="copyPng">COPY FIGURE</button>
+          <button type="button" class="lm-link" id="csvStats">STATISTICS CSV</button>
+          <button type="button" class="lm-link" id="csvMeans" title="One value per experiment and group: the numbers the test uses">n VALUES CSV</button>
+          <button type="button" class="lm-link" id="json" title="Table, settings and results in one file you can open here again">SAVE RECORD (.json)</button>
+          <span class="btn-copied" id="copied" role="status"></span>
+        </div>
+        <div class="sp-reps el-noprint" id="repCols" hidden></div>
+      </div>
+      <div class="sp-opts el-noprint" id="figOpts">
+        <label class="sp-f is-w"><span class="presets-k">Y AXIS TITLE</span><span><input type="text" class="pp-in" id="ylabIn"></span></label>
+        <div class="sp-row"><div class="dt-opt"><span class="presets-k" id="scaleL">SCALE</span>
+        <div class="lm-seg" role="group" aria-labelledby="scaleL" id="scaleSeg"><button type="button" data-v="lin">LINEAR</button><button type="button" data-v="log">LOG₁₀</button></div></div>
+        <label class="sp-f"><span class="presets-k">Y FROM</span><span><input type="text" class="pp-in" id="yminIn" inputmode="decimal"></span></label><label class="sp-f"><span class="presets-k">TO</span><span><input type="text" class="pp-in" id="ymaxIn" inputmode="decimal"></span></label></div>
+        <div class="dt-opt"><span class="presets-k" id="errL">ERROR BARS</span>
+        <div class="lm-seg" role="group" aria-labelledby="errL" id="errSeg"><button type="button" data-v="sem">SEM</button><button type="button" data-v="sd">SD</button><button type="button" data-v="ci">95% CI</button></div></div>
+        <div class="dt-opt"><span class="presets-k" id="annL">P-VALUES ON THE FIGURE</span>
+        <div class="lm-seg" role="group" aria-labelledby="annL" id="annSeg"><button type="button" data-v="stars">STARS</button><button type="button" data-v="p">NUMBERS</button><button type="button" data-v="none">NONE</button></div></div>
+        <div class="sp-row"><div class="dt-opt"><span class="presets-k" id="colorL">COLOR BY</span>
+        <div class="lm-seg" role="group" aria-labelledby="colorL" id="colorSeg"><button type="button" data-v="rep">EXPERIMENT</button><button type="button" data-v="group">GROUP</button></div></div>
+        <label class="sp-f sp-opt"><span class="presets-k">COLORS</span><select id="palSel"><option value="okabe">Color-blind safe (Okabe–Ito)</option><option value="tol">Bright (Paul Tol)</option><option value="grey">Grays</option></select></label></div>
+        <div class="sp-checks"><label class="sp-chk"><input type="checkbox" id="ckVals"> every value</label><label class="sp-chk"><input type="checkbox" id="ckMeans"> experiment means</label><label class="sp-chk"><input type="checkbox" id="ckLines"> lines between pairs</label><label class="sp-chk"><input type="checkbox" id="ckLegend"> experiment key</label><label class="sp-chk"><input type="checkbox" id="ckN"> n under each group</label><label class="sp-chk"><input type="checkbox" id="ckGrid"> grid lines</label></div>
+        <div class="dt-opt"><span class="presets-k" id="sizeL">WIDTH</span>
+        <div class="lm-seg" role="group" aria-labelledby="sizeL" id="sizeSeg"><button type="button" data-v="85">85 mm</button><button type="button" data-v="114">114 mm</button><button type="button" data-v="174">174 mm</button><button type="button" data-v="custom">OTHER</button></div></div>
+        <div class="sp-row"><label class="sp-f"><span class="presets-k">WIDTH</span><span><input type="text" class="pp-in" id="wIn" inputmode="decimal">mm</span></label><label class="sp-f"><span class="presets-k">HEIGHT</span><span><input type="text" class="pp-in" id="hIn" inputmode="decimal">mm</span></label><label class="sp-f"><span class="presets-k">TEXT</span><span><input type="text" class="pp-in" id="fontIn" inputmode="decimal">pt</span></label><label class="sp-f"><span class="presets-k">DOT</span><span><input type="text" class="pp-in" id="dotIn" inputmode="decimal">pt</span></label></div>
+        <label class="sp-f is-w"><span class="presets-k">TITLE (OPTIONAL)</span><span><input type="text" class="pp-in" id="titleIn"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 · statistics -->
+  <h2 class="lm-bar el-needs"><span>3 · STATISTICS</span> <small>TEST · LEGEND · METHODS</small></h2>
+  <div class="lm-sheet el-needs">
+    <div class="el-opts sp-stat el-noprint" id="statOpts">
+      <div class="dt-opt"><span class="presets-k" id="designL">SAME EXPERIMENT IN EVERY GROUP?</span>
+        <div class="lm-seg" role="group" aria-labelledby="designL" id="designSeg"><button type="button" data-v="auto">AUTO</button><button type="button" data-v="paired">PAIRED</button><button type="button" data-v="unpaired">NOT PAIRED</button></div></div>
+      <div class="dt-opt"><span class="presets-k" id="cmpL">COMPARE</span>
+        <div class="lm-seg" role="group" aria-labelledby="cmpL" id="cmpSeg"><button type="button" data-v="ctrl">EACH VS CONTROL</button><button type="button" data-v="all">ALL PAIRS</button></div></div>
+      <div class="dt-opt"><span class="presets-k" id="spreadL">SPREAD IN THE GROUPS</span>
+        <div class="lm-seg" role="group" aria-labelledby="spreadL" id="spreadSeg"><button type="button" data-v="welch">MAY DIFFER</button><button type="button" data-v="equal">EQUAL</button></div></div>
+      <div class="dt-opt"><span class="presets-k" id="testL">TEST</span>
+        <div class="lm-seg" role="group" aria-labelledby="testL" id="testSeg"><button type="button" data-v="param">t / ANOVA</button><button type="button" data-v="rank">RANK-BASED</button></div></div>
+      <div class="dt-opt" id="centerOpt"><span class="presets-k" id="centerL">EACH EXPERIMENT IS ITS</span>
+        <div class="lm-seg" role="group" aria-labelledby="centerL" id="centerSeg"><button type="button" data-v="mean">MEAN</button><button type="button" data-v="median">MEDIAN</button></div></div>
+    </div>
+    <div class="lu-test" id="testBox"></div>
+    <div class="mm-wrap" id="pairWrap"><table class="pp-table el-res lu-pairs sp-pairs"><thead id="pairHead"></thead><tbody id="pairRows"></tbody></table></div>
+    <p class="sp-naive-say" id="naiveSay" hidden></p>
+    <div class="mm-wrap"><table class="pp-table el-res lu-pairs sp-sum"><thead id="sumHead"></thead><tbody id="sumRows"></tbody></table></div>
+    <div class="sp-words el-noprint">
+      <label><span class="presets-k">ONE VALUE IS ONE …</span><input type="text" class="pp-in" id="wordV" placeholder="cell, well, field, tumor section"></label>
+      <label><span class="presets-k">ONE REPEAT (n) IS ONE …</span><input type="text" class="pp-in" id="wordR" placeholder="independent experiment, mouse, donor"></label>
+    </div>
+    <div class="qp-methods sp-text"><div class="presets-k">FIGURE LEGEND</div><p id="legendText"></p></div>
+    <div class="qp-methods sp-text"><div class="presets-k">METHODS PARAGRAPH — check it against what you did</div><p id="methods"></p></div>
+    <div class="ans-actions dt-actions el-noprint"><button type="button" class="lm-link" id="copyLegend">COPY LEGEND</button> <button type="button" class="lm-link" id="copyMethods">COPY METHODS</button></div>
+    <p class="el-algo" id="algo"></p>
+  </div>
+
+  <section class="lm-about">
+    <div class="lm-sec">ABOUT THIS TOOL</div>
+    <div class="lm-cols">
+      <div>
+        <h2>How to use</h2>
+        <ol class="lm-num">
+          <li>Paste a table with one row per value: <b>group</b>, <b>value</b> and <b>experiment</b> (the day, passage, donor or animal it came from). One column per group works too.</li>
+          <li>Check the count of values per group and experiment, put the groups in order, rename them and tick the <b>control</b>.</li>
+          <li>Pick the figure: <b>SUPERPLOT</b> for many cells per experiment, <b>DOTS</b> or <b>BAR + DOTS</b> to show only the n values, <b>BOX</b> or <b>VIOLIN</b> for large samples.</li>
+          <li>Read the <b>test</b> and why it was chosen. Change it if your design is different: paired or not, equal spread, each group against the control or all pairs.</li>
+          <li>Set the width your journal asks for and export the <b>SVG</b> (editable in Illustrator, Inkscape or PowerPoint) or a <b>PNG</b>. Copy the legend and the methods paragraph.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>The formula</h2>
+        <div class="formula">
+          <span class="eq">x̄<sub>e</sub> = mean of the cells in experiment e</span>
+          <span class="eq">t = d̄ ÷ (s<sub>d</sub> ÷ √n)</span>
+          <table>
+            <tr><td>d</td><td>treated x̄<sub>e</sub> − control x̄<sub>e</sub>, within the same experiment</td></tr>
+            <tr><td>d̄, s<sub>d</sub></td><td>mean and SD of d over the experiments</td></tr>
+            <tr><td>n</td><td>the number of experiments, not of cells</td></tr>
+          </table>
+        </div>
+        <p class="example"><b>Example</b> (the example table). The cells of the four experiments average 22.81, 20.07, 27.80 and 23.44 µm/h with control siRNA and 15.92, 13.26, 18.04 and 13.19 µm/h with siRNA A. The differences are −6.89, −6.81, −9.76 and −10.25: mean −8.43, SD 1.83. So t = −8.43 ÷ (1.83 ÷ √4) = <b>−9.20</b> with 3 degrees of freedom, p = 0.0027, and 0.0054 after Holm's correction for two comparisons. siRNA B gives p = 0.19 the same way, but 0.0006 if all 233 cells were counted as n.</p>
+        <h2>Good to know</h2>
+        <ol class="lm-num">
+          <li>Free, no account. The table is never uploaded; the last figure stays on this device until you press CLEAR.</li>
+          <li>The tool compares groups. It does not draw time courses, dose-response curves or two-factor designs.</li>
+          <li>It never removes an outlier. If you leave a value out, delete it from the table and say so in the paper.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+<!-- ref:start -->
+<section class="lm-ref" id="reference" aria-label="Reference">
+  <div class="lm-more-k">REFERENCE · SUPERPLOTS AND DOT PLOTS</div>
+  <h2>Which test the tool uses</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Design</th><th scope="col">2 groups</th><th scope="col">3 or more, spread may differ</th><th scope="col">3 or more, equal spread</th></tr></thead><tbody>
+  <tr><th scope="row">Paired (same experiments in every group)</th><td>Paired t-test</td><td>Repeated-measures ANOVA with Greenhouse–Geisser correction, then paired t-tests, Holm</td><td>Repeated-measures ANOVA, then Dunnett (vs control) or Tukey (all pairs)</td></tr>
+  <tr><th scope="row">Not paired</th><td>Welch's t-test; Student's with equal spread</td><td>Welch's ANOVA, then Welch's t-tests with Holm (vs control) or Games–Howell (all pairs)</td><td>One-way ANOVA, then Dunnett (vs control) or Tukey (all pairs)</td></tr>
+  <tr><th scope="row">Rank-based</th><td>Wilcoxon signed-rank (paired) or Mann–Whitney</td><td colspan="2">Friedman (paired) or Kruskal–Wallis, then the two-group rank test, Holm</td></tr>
+  </tbody></table></div>
+  <h2>What counts as n</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">You measured</th><th scope="col">One value</th><th scope="col">n is the number of</th></tr></thead><tbody>
+  <tr><th scope="row">Cells in a dish, on several days</th><td>one cell</td><td>days (independent experiments)</td></tr>
+  <tr><th scope="row">Triplicate wells of a plate</th><td>one well</td><td>independent experiments, not wells</td></tr>
+  <tr><th scope="row">Several sections or fields per mouse</th><td>one field</td><td>mice</td></tr>
+  <tr><th scope="row">Cells isolated from donors</th><td>one cell or well</td><td>donors</td></tr>
+  </tbody></table></div>
+  <h2>Figure size</h2><div class="lm-tab-wrap"><table class="lm-tab"><thead><tr><th scope="col">Journal</th><th scope="col">Width</th><th scope="col">Text</th></tr></thead><tbody>
+  <tr><th scope="row">Nature</th><td>89 mm (1 column), 120 or 136 mm (1.5), 183 mm (2)</td><td>5–7 pt, Arial or Helvetica</td></tr>
+  <tr><th scope="row">J Cell Biol</th><td>up to 175 mm</td><td>8 pt for most text; lines 0.5–1 pt</td></tr>
+  </tbody></table></div>
+  <p>Sizes can change and other journals differ: check the author guidelines, then type the width under OTHER.</p>
+  <h2>Sources</h2><p>SuperPlots, n and linked experiments: Lord SJ, Velle KB, Mullins RD &amp; Fritz-Laylin LK, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7265319"><i>J Cell Biol</i> 219:e202001064 (2020)</a>. Colors: Okabe &amp; Ito (2008); Paul Tol, bright scheme. Figure sizes: <a href="https://nature.com/documents/nature-final-artwork.pdf">Nature final artwork guide</a>, <a href="https://rupress.org/jcb/pages/fig-vid-guidelines">JCB figure guidelines</a>. Tests: Welch (1947, 1951), Tukey (1949), Dunnett (1955), Greenhouse &amp; Geisser (1959), Games &amp; Howell (1976), Holm (1979). p-values were checked against SciPy and statsmodels.</p>
+  <p class="lm-upd">LAST UPDATED <time datetime="2026-12-22">22 DECEMBER 2026</time> · <a href="../../about/#sources">HOW VALUES ARE CHECKED</a> · <a href="../../about/">ABOUT LABMATE.TOOLS</a></p>
+</section>
+<!-- ref:end -->
+<!-- more:start -->
+<section class="lm-more" aria-label="Questions and related tools">
+  <div class="lm-more-grid">
+    <div class="lm-faq" id="faq">
+      <div class="lm-more-k">QUESTIONS · SUPERPLOT &amp; DOT PLOT MAKER</div>
+      <h2>Frequently asked</h2>
+      <details open><summary>What is a SuperPlot?</summary><p>A SuperPlot shows every single measurement, for example each cell, as a small dot colored by the experiment it came from, and lays the mean of each experiment on top as a large marker. The statistics are calculated on the experiment means. The reader sees the spread of the cells and whether the result repeats from one experiment to the next (Lord et al., J Cell Biol 2020).</p></details>
+      <details><summary>Why shouldn't I use every cell as n?</summary><p>Cells from one dish share the same day, medium and handling, so they are not independent. A test that counts 300 cells as n = 300 answers whether these dishes differ, not whether the treatment works when you repeat it, and nearly any small difference comes out significant. Average the cells of each experiment and use the experiments as n.</p></details>
+      <details><summary>Paired or unpaired test?</summary><p>Paired, when the control and the treated sample were run side by side in each experiment: same day, same passage, same donor. The test then compares each experiment with itself. Unpaired, when the replicates of one group have nothing to do with those of another, such as different mice in each group. AUTO chooses paired when the same experiment names appear in every group, and says so.</p></details>
+      <details><summary>Why does my p-value differ from Prism's?</summary><p>Usually because of the equal-spread setting. By default this tool does not assume that all groups vary equally (Welch's tests, or the Greenhouse–Geisser correction for paired data). Choose EQUAL to pool the variation: that gives ordinary one-way ANOVA with Tukey's or Dunnett's test, or Student's t-test. Check too that both programs use the same n and the same pairing.</p></details>
+      <details><summary>SEM, SD or 95% CI?</summary><p>SD describes how much the experiments vary. SEM and the 95% confidence interval describe how well the mean is known; with n = 3 the 95% CI is about 4.3 times the SEM. Any of them is fine if the legend says which one it is and what n is; the legend text written by the tool says both.</p></details>
+      <details><summary>Is my data uploaded?</summary><p>No. The table is read, drawn and tested in your browser. Nothing is sent anywhere and there is no account. The last figure stays on this device until you press CLEAR.</p></details>
+    </div>
+    <nav class="lm-rel" aria-label="Related tools">
+      <div class="lm-more-k">SEE ALSO</div>
+      <h2>Related tools</h2>
+      <ul>
+        <li><a href="../luciferase/"><span class="n">5.8</span><span class="t">Dual-Luciferase Reporter Analyzer</span><span class="d">Fold change per experiment, sent here with one tap.</span></a></li>
+        <li><a href="../qpcr/"><span class="n">2.5</span><span class="t">qPCR Relative Quantification</span><span class="d">ΔΔCq per sample, sent here one gene at a time.</span></a></li>
+        <li><a href="../scratch-assay/"><span class="n">8.3</span><span class="t">Scratch Assay Analyzer</span><span class="d">Wound closure per well, ready to plot.</span></a></li>
+        <li><a href="../scale-bar/"><span class="n">8.1</span><span class="t">Microscopy Scale Bar</span><span class="d">The images that go beside this graph.</span></a></li>
+        <li><a href="../poster-check/"><span class="n">6.1</span><span class="t">Conference Poster Print Check</span><span class="d">Will the figure still be sharp at A0?</span></a></li>
+      </ul>
+      <a class="all" href="../../#figures">ALL 38 TOOLS →</a>
+      <a class="all" href="../../contact/?topic=superplot">QUESTION OR PROBLEM? CONTACT US →</a>
+    </nav>
+  </div>
+</section>
+<!-- more:end -->
+</main>
+
+<footer class="lm-foot lm-foot-in">
+  <span>LABMATE.TOOLS · VOL. 1</span>
+  <span><a href="../../">INDEX</a> · <a href="../luciferase/">LUCIFERASE</a> · <a href="../../contact/?topic=superplot">CONTACT</a> · <a href="../../privacy/">PRIVACY</a> · <a href="https://unjamkit.com">UNJAMKIT</a></span>
+  <span>P. 13.1</span>
+</footer>
+
+<script src="../../assets/calc-core.js?v=1"></script>
+<script src="../../assets/grid-core.js?v=1"></script>
+<script src="../../assets/handoff.js?v=1"></script>
+<script src="../elisa/elisa-core.js?v=3"></script>
+<script src="../luciferase/dlr-core.js?v=1"></script>
+<script src="superplot-core.js?v=1"></script>
+<script src="superplot-draw.js?v=1"></script>
+<script src="superplot.js?v=1"></script>
+<script src="../../assets/tour.js?v=3"></script>
+<script src="tutorial.js?v=1"></script>
+</body>
+</html>

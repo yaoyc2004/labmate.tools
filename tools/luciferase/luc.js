@@ -721,6 +721,19 @@
     };
     img.src = url;
   });
+  on("toPlot", "click", function () {
+    if (!res || !window.LMH) return;
+    var seen = {}, dup = {}, rows = [];
+    res.groups.forEach(function (G) { if (seen[G.name]) dup[G.name] = 1; seen[G.name] = 1; });
+    var nm = function (id) { var n = gName(id); return dup[n] ? n + " (" + id + ")" : n; };
+    res.units.forEach(function (U) {
+      if (state.set.method === "reg") { if (U.fc > 0) rows.push([nm(U.g), U.fc, U.exp]); return; } // the slope has no value per well
+      U.wells.forEach(function (W, i) { if (!W.ex && U.wellFc[i] > 0) rows.push([nm(U.g), U.wellFc[i], U.exp]); });
+    });
+    if (!rows.length) return;
+    window.LMH.send("superplot", { from: "Dual-Luciferase Analyzer", ylab: "Fold change vs " + gName(res.ctrl), value: "well", rep: "independent experiment", ctrl: nm(res.ctrl), log: true, rows: rows,
+      note: "Fold change against the control of the same experiment, on a log scale as in 5.8." }, "../superplot/");
+  });
   on("print", "click", function () { window.print(); });
   on("json", "click", function () { if (res) download(stem() + ".luciferase.json", new Blob([JSON.stringify(record(), null, 1)], { type: "application/json" })); });
 

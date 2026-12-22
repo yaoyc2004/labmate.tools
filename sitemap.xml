@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://labmate.tools/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><image:image><image:loc>https://labmate.tools/assets/og/home.png</image:loc></image:image></url>
+  <url><loc>https://labmate.tools/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><image:image><image:loc>https://labmate.tools/assets/og/home.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/blog/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://labmate.tools/blog/western-blot-saturation-densitometry/</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://labmate.tools/blog/western-blot-saturation-densitometry/simulated-western-blot-clipping.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/blog/matrigel-dilution-target-concentration/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://labmate.tools/blog/matrigel-dilution-target-concentration/matrigel-volume-and-concentration.png</image:loc></image:image></url>
@@ -52,6 +52,7 @@
   <url><loc>https://labmate.tools/tools/sanger-verify/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://labmate.tools/assets/og/sanger-verify.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/tools/crispr-edit/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://labmate.tools/assets/og/crispr-edit.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/tools/growth-curve/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://labmate.tools/assets/og/growth-curve.png</image:loc></image:image></url>
+  <url><loc>https://labmate.tools/tools/superplot/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://labmate.tools/assets/og/superplot.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/about/</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://labmate.tools/privacy/</loc><lastmod>2026-11-18</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://labmate.tools/contact/</loc><lastmod>2026-11-25</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
