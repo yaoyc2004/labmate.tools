@@ -497,6 +497,11 @@
     $("chart").innerHTML = ok ? chartSvg() : '<p class="qp-wait">Nothing to plot yet — see the notes above.</p>';
     setExport(ok);
 
+    // genes that can go to the figure maker
+    var pg = $("plotGene"), was = pg.value;
+    pg.innerHTML = res.gois.filter(function (t) { return res.perSample.some(function (r) { return r.target === t && !r.skip; }); }).map(function (t) { return "<option" + (t === was ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("");
+    $("toPlot").disabled = !pg.options.length;
+
     // group table
     $("resRows").innerHTML = res.groups.map(function (g) {
       var b = Q.bar(g, state.err);
@@ -1129,6 +1134,15 @@
 
   var rt = null;
   window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (res && res.groups.some(function (g) { return g.n; })) $("chart").innerHTML = chartSvg(); }, 200); });
+
+  $("toPlot").addEventListener("click", function () {
+    var gene = $("plotGene").value;
+    if (!res || !gene || !window.LMH) return;
+    var rows = []; // groups in the order of the table, one value per biological sample
+    res.groups.forEach(function (g) { if (g.target === gene) (g.values || []).forEach(function (v) { rows.push([g.group, Math.pow(2, v), ""]); }); });
+    window.LMH.send("superplot", { from: "qPCR ΔΔCq", ylab: "Relative " + gene + " expression", value: "biological sample", rep: "biological sample", ctrl: res.control, log: true, rows: rows,
+      note: "One value per biological sample, on a log scale. Were the samples matched (same day or donor)? Add an Experiment column to use a paired test." }, "../superplot/");
+  });
 
   // first visit: show the example
   if (!state.files.length && !LM.load(KEY + ".seen")) { LM.save(KEY + ".seen", 1); loadExample(state.mode); }

@@ -273,6 +273,10 @@ Mutant promoter
       <button type="button" class="lm-link" id="json" title="Reads, plate map, settings and results in one file you can open here again">SAVE RECORD (.json)</button>
       <span class="btn-copied" id="copied" role="status"></span>
     </div>
+    <div class="lm-send el-needs el-noprint">
+      <span>FOR A FIGURE</span>
+      <button type="button" id="toPlot" title="Every well and experiment, as fold change vs control, in 13.1 SuperPlot &amp; Dot Plot Maker">OPEN IN SUPERPLOT MAKER →</button>
+    </div>
 
     <details class="el-meta el-needs" id="metaBox">
       <summary><span class="presets-k">FOR THE REPORT</span> <span>cells, plasmids, kit, operator — used in the methods paragraph, the report and the record</span></summary>
@@ -372,9 +376,10 @@ Mutant promoter
         <li><a href="../master-mix/"><span class="n">2.1</span><span class="t">Master Mix</span><span class="d">Scale the transfection mix for every well, with overage.</span></a></li>
         <li><a href="../cell-seeding/"><span class="n">5.1</span><span class="t">Cell Count &amp; Seeding</span><span class="d">Cells per well and the volumes to seed the plate the day before.</span></a></li>
         <li><a href="../ic50/"><span class="n">5.7</span><span class="t">Dose-Response &amp; IC50 Analyzer</span><span class="d">Same plate import, for viability and dose-response curves.</span></a></li>
+        <li><a href="../superplot/"><span class="n">13.1</span><span class="t">SuperPlot &amp; Dot Plot Maker</span><span class="d">Turn the fold changes into a figure at journal width.</span></a></li>
         <li><a href="../qpcr/"><span class="n">2.5</span><span class="t">qPCR Relative Quantification</span><span class="d">Check the reporter's effect at the mRNA level with ΔΔCq.</span></a></li>
       </ul>
-      <a class="all" href="../../#cells">ALL 37 TOOLS →</a>
+      <a class="all" href="../../#cells">ALL 38 TOOLS →</a>
       <a class="all" href="../../contact/?topic=luciferase">QUESTION OR PROBLEM? CONTACT US →</a>
     </nav>
   </div>
@@ -390,9 +395,10 @@ Mutant promoter
 
 <script src="../../assets/calc-core.js?v=1"></script>
 <script src="../../assets/grid-core.js?v=1"></script>
+<script src="../../assets/handoff.js?v=1"></script>
 <script src="../elisa/elisa-core.js?v=3"></script>
 <script src="dlr-core.js?v=1"></script>
-<script src="luc.js?v=1"></script>
+<script src="luc.js?v=2"></script>
 <script src="../../assets/tour.js?v=3"></script>
 <script src="tutorial.js?v=1"></script>
 </body>

@@ -2,6 +2,20 @@
 
 Newest first. One entry per working day; each line says what changed for someone using the site.
 
+## 2026-12-22
+
+### New: SuperPlot & Dot Plot Maker (13.1), in a new section, Figures
+- **SuperPlot & Dot Plot Maker**: paste group, value and experiment, and get a figure for the paper with the right statistics.
+- Figure types: **SuperPlot** (every cell plus the mean of each experiment), **dots**, **bar + dots**, **box** and **violin**. Points are colored and shaped by experiment; color-blind-safe colors by default.
+- **n is the number of experiments.** Cells or wells are averaged within each experiment before the test. A crossed-out column shows the p-value you would get by counting every cell, so the difference is plain.
+- Tests follow the design, with the reasons written out: paired, Welch's or Student's t-test; repeated-measures, Welch or one-way ANOVA with Dunnett, Tukey, Games–Howell or Holm; or rank-based tests.
+- Reads one row per value or one column per group, pasted or from .csv, .txt or .xlsx. Linear or log axis.
+- Export: **SVG**, **PNG** at 300 or 600 dpi at 85, 114, 174 mm or any width, the statistics and the n values as CSV, a **figure legend**, a methods paragraph and SAVE RECORD (.json). Nothing is uploaded.
+- **qPCR (2.5)**, **Dual-Luciferase (5.8)** and **Scratch Assay (8.3)** have a new button, **OPEN IN SUPERPLOT MAKER**, that sends the results straight to a figure.
+- **SHOW ME HOW** tour and a step-by-step PDF guide.
+- It compares groups only: no time courses, dose-response curves or two-way designs.
+- Tested: 18 Node tests (t-tests, ANOVA, Welch, repeated measures with Greenhouse–Geisser, Tukey, Dunnett and Games–Howell against SciPy, statsmodels and numerical integration; reading tables) and 17 headless-browser tests (example, all figure types, settings, groups, pasted tables, exports, record, reload, the three hand-offs, no horizontal scroll at 1440 / 834 / 390 px, no JS errors); the guided-tour tests and the page tests of the three linked tools still pass.
+
 ## 2026-12-20
 
 ### New in qPCR (2.5): MELT CURVE tab

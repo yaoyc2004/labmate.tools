@@ -333,3 +333,4 @@ body.mc-empty .mc-needs { display: none !important; }
   .mc-wells input, .mc-wells select { border: none; background: none; font-size: 11px; padding: 0; -webkit-appearance: none; appearance: none; }
   .mc-amp input:placeholder-shown { display: none; }
 }
+#plotGene { min-height: 32px; border: 1.5px solid var(--ink); background: #fff; font: inherit; max-width: 200px; }

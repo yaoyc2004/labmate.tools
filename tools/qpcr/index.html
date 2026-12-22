@@ -44,7 +44,7 @@ gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathn
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/calc.css?v=3">
 <link rel="stylesheet" href="../../assets/more.css?v=3">
-<link rel="stylesheet" href="qpcr.css?v=3">
+<link rel="stylesheet" href="qpcr.css?v=4">
 <link rel="stylesheet" href="../../assets/tour.css?v=1">
 </head>
 <body>
@@ -225,6 +225,11 @@ Sample_A	21.40	21.47	21.38"></textarea>
       <button type="button" class="lm-link" id="json" title="Wells, settings and results in one file you can open here again">SAVE RECORD (.json)</button>
       <button type="button" class="lm-link" id="print">PRINT</button>
       <span class="btn-copied" id="copied" role="status"></span>
+    </div>
+    <div class="lm-send qp-needs">
+      <span>FOR A FIGURE</span>
+      <label><span class="sr">Gene to plot</span><select id="plotGene"></select></label>
+      <button type="button" id="toPlot" title="Relative expression of this gene in every sample, in 13.1 SuperPlot &amp; Dot Plot Maker">OPEN IN SUPERPLOT MAKER →</button>
     </div>
 
     <details class="qp-per qp-needs" open>
@@ -544,11 +549,12 @@ Sample_A	21.40	21.47	21.38"></textarea>
       <div class="lm-more-k">SEE ALSO</div>
       <h2>Related tools</h2>
       <ul>
+        <li><a href="../superplot/"><span class="n">13.1</span><span class="t">SuperPlot &amp; Dot Plot Maker</span><span class="d">One gene, every sample, as a figure at journal width.</span></a></li>
         <li><a href="../master-mix/"><span class="n">2.1</span><span class="t">Master Mix Calculator</span><span class="d">Scale the qPCR reaction mix for every well, with overage built in.</span></a></li>
         <li><a href="../serial-dilution/"><span class="n">2.4</span><span class="t">Serial Dilution Calculator</span><span class="d">Plan the 10-fold or 5-fold series for a standard curve.</span></a></li>
         <li><a href="../plate-layout/"><span class="n">1.2</span><span class="t">Plate Layout Maker</span><span class="d">Map samples, NTCs and standards to a 96 or 384 well plate before the run.</span></a></li>
       </ul>
-      <a class="all" href="../../#calculators">ALL 37 TOOLS →</a>
+      <a class="all" href="../../#calculators">ALL 38 TOOLS →</a>
       <a class="all" href="../../contact/?topic=qpcr">QUESTION OR PROBLEM? CONTACT US →</a>
     </nav>
   </div>
@@ -564,7 +570,8 @@ Sample_A	21.40	21.47	21.38"></textarea>
 
 <script src="../../assets/calc-core.js?v=1"></script>
 <script src="qpcr-core.js?v=2"></script>
-<script src="qpcr.js?v=3"></script>
+<script src="../../assets/handoff.js?v=1"></script>
+<script src="qpcr.js?v=4"></script>
 <script src="melt-core.js?v=1"></script>
 <script src="melt.js?v=1"></script>
 <script src="../../assets/tour.js?v=3"></script>
