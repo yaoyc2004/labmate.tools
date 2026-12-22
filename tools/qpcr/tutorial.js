@@ -2,11 +2,11 @@
 LMTour.define({
   tool: "qpcr",
   num: "2.5",
-  title: "qPCR Relative Quantification & Standard Curve",
+  title: "qPCR Relative Quantification, Standard Curve & Melt Curve",
   url: "https://labmate.tools/tools/qpcr/",
-  minutes: 7,
+  minutes: 9,
   mount: ".lm-head",
-  intro: "<p>We'll take a QuantStudio run from the export file to fold changes with error bars, one box at a time: groups and genes, the quality checks, and the result. Then we open the <b>STANDARD CURVE</b> tab to measure a primer efficiency and read copy numbers. Every step shows where to click and why it matters.</p>",
+  intro: "<p>We'll take a QuantStudio run from the export file to fold changes with error bars, one box at a time: groups and genes, the quality checks, and the result. Then we open the <b>STANDARD CURVE</b> tab to measure a primer efficiency and read copy numbers, and the <b>MELT CURVE</b> tab to check that each primer pair made one product. Every step shows where to click and why it matters.</p>",
   need: [
     "The results export from your qPCR software (.txt, .csv, .xlsx or RDML), or a table of sample, gene and Cq.",
     "Sample names that say the group, such as Ctrl_1, Ctrl_2, KO_1.",
@@ -16,6 +16,7 @@ LMTour.define({
     "Fold change for every gene and group against the control group, with SEM, SD or 95% CI and p-values.",
     "Checks on replicate wells, primer efficiency, reference-gene stability and no-template controls.",
     "From a dilution series: slope, efficiency with its 95% CI, R², the linear range, LOD and copy numbers for your samples.",
+    "From the melt data: Tm per well and gene, and flags for double peaks, primer dimers, Tm shifts and peaks in the NTCs.",
     "The working for every sample, a chart, CSV and a methods paragraph."
   ],
   terms: [
@@ -28,6 +29,7 @@ LMTour.define({
     ["geNorm M", "How stable the reference genes are against each other. Below 0.5 is stable in similar samples."],
     ["NTC", "No-template control: water instead of cDNA. It should not amplify, or only very late."],
     ["Standard curve", "Cq of a dilution series plotted against log₁₀ of the amount. The slope gives the efficiency: −3.32 is 100%."],
+    ["Melt curve / Tm", "After the run the product is heated slowly; it falls apart at its melting temperature (Tm) and the SYBR signal drops. −dF/dT turns that drop into a peak: one product, one peak."],
     ["Linear range / LOD", "The run of dilutions that sits on the straight line, and the lowest amount that still amplifies in (almost) every well."]
   ],
   prepare: function (a) { return a.click("#tabRel").then(function () { return a.click("#example"); }).then(function () { return a.wait(900); }); },
@@ -148,6 +150,31 @@ LMTour.define({
       el: ".qp-abs",
       title: "Copies in your samples",
       body: "<p>Every IL6 sample well is read off the curve: copies per reaction, and per µL of sample from the template volume and any dilution you set above the table. Samples above or below the linear range, or below the LOD, are flagged instead of quietly extrapolated.</p><p>For standards weighed in ng, choose the unit and the length of the molecule in step 2 and copies are worked out for you.</p>"
+    },
+    {
+      el: "#tabMelt",
+      title: "Check specificity: MELT CURVE",
+      body: "<p>The third tab reads the melt data of a SYBR run: raw fluorescence or −dF/dT from CFX, QuantStudio, 7500, StepOne, LightCycler, Rotor-Gene, AriaMx or any table of temperature × wells. If the melt file has no sample names, open the results file of the same run with it.</p><p>We load its example: a CFX run with GAPDH, ACTB, IL6 and MYC, two NTCs per gene.</p>",
+      do: function (a) { return a.click("#tabMelt").then(function () { return a.click("#mcExample"); }).then(function () { return a.wait(900); }); },
+      doLabel: "OPEN MELT CURVE"
+    },
+    {
+      el: "#mcChart",
+      title: "One peak per product",
+      body: "<p>Each line is one well's −dF/dT. A clean assay gives one sharp peak at the same temperature in every well; the dashed line is the gene's Tm, the shaded band the primer-dimer zone. NTCs are dashed.</p><p>IL6: the product melts at 81.2 °C, and the control wells, which have little IL6, also show a peak near 75 °C — primer dimer.</p>",
+      why: "With SYBR Green every double-stranded product gives signal, so a Cq is only as specific as its melt curve."
+    },
+    {
+      el: ".mc-genes-t",
+      title: "A verdict per gene",
+      body: "<p>The Tm of each gene, its spread, the NTCs and a verdict. In the example GAPDH is a single specific product; ACTB has its product in one NTC (contamination or genomic DNA); MYC has a well with a second peak and one replicate that melts 1.2 °C high.</p>",
+      tip: "Paste the amplicon sequence in the last column to compare the Tm with a rough prediction."
+    },
+    {
+      el: ".mc-wells",
+      title: "Each well and its flags",
+      body: "<p>Tm, other peaks with their size against the main peak, and the flags: <b>DOUBLE PEAK</b>, <b>PRIMER DIMER</b>, <b>Tm SHIFT</b>, <b>REPLICATES DIFFER</b>, <b>PRODUCT IN NTC</b>. Tap a row to draw that well in black with its peaks marked. Fix a gene or a well type here if the file had it wrong; untick a well to leave it out.</p>",
+      tip: "Thresholds are under JUDGEMENT THRESHOLDS below the table. Export with CSV, CHART PNG / SVG and COPY METHODS."
     }
   ],
   own: [
@@ -157,7 +184,8 @@ LMTour.define({
     "Choose the control group.",
     "Go through <b>3 · CHECK</b>: replicates, efficiency, reference stability, NTCs.",
     "Read the fold changes, then <b>SAVE RECORD (.json)</b> and <b>COPY METHODS</b>.",
-    "For efficiency or copy numbers, open <b>STANDARD CURVE</b>, check the standards and their quantities, and read the curve and the samples."
+    "For efficiency or copy numbers, open <b>STANDARD CURVE</b>, check the standards and their quantities, and read the curve and the samples.",
+    "For specificity, open <b>MELT CURVE</b>, drop the melt export (with the results file if it has no sample names) and go through the flagged genes and wells."
   ],
   trouble: [
     ["My file wasn't read right.", "Export the results table (not the amplification data). Or paste three columns, sample, gene and Cq, into PASTE A TABLE."],
@@ -167,6 +195,8 @@ LMTour.define({
     ["A sample's replicates disagree.", "Look at the wells on the plate. Leave one out only if you know it went wrong; otherwise repeat the sample."],
     ["Efficiency is above 110%.", "The top standards usually come up late (inhibition). Check that they are left out of the linear range, or start the series one dilution lower."],
     ["The standard curve has no quantities.", "Tick the standards in step 2 of STANDARD CURVE and type the amounts, or FILL them from the top amount and the dilution factor."],
-    ["The NTC amplifies.", "Within ~5 cycles of your samples it is contamination or primer-dimer: check the melt curve and remake the mix."]
+    ["The NTC amplifies.", "Within ~5 cycles of your samples it is contamination or primer-dimer: check it in the MELT CURVE tab and remake the mix."],
+    ["My melt file isn't read.", "Export the melt data itself (temperature and fluorescence or derivative per well), not the run file. Or paste temperature + one column per well into PASTE MELT DATA, and tell us the instrument through the contact form."],
+    ["All wells show as one gene.", "The melt export has no gene names. Open the Cq results file of the same run with it, or type the gene for each well in the well table."]
   ]
 });

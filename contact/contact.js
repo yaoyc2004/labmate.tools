@@ -10,7 +10,7 @@
   try { params = new URLSearchParams(location.search); } catch (e) { params = { get: function () { return null; } }; }
 
   // Older links or loose spellings → option values
-  var ALIAS = { "crispr-edit": "crispr", "tide": "crispr", "ice": "crispr", "indel": "crispr", "knockout": "crispr", "bme": "matrigel", "organoid": "matrigel", "dome": "matrigel", "coating": "matrigel", "geltrex": "matrigel", "cultrex": "matrigel", "drug": "drug-treatment", "treatment": "drug-treatment", "dmso": "drug-treatment", "dosing-solution": "drug-treatment", "qpcr-relative-quantification": "qpcr", "ddcq": "qpcr", "ddct": "qpcr", "rpm": "rpm-to-g", "cell-count": "cell-seeding",
+  var ALIAS = { "crispr-edit": "crispr", "tide": "crispr", "ice": "crispr", "indel": "crispr", "knockout": "crispr", "bme": "matrigel", "organoid": "matrigel", "dome": "matrigel", "coating": "matrigel", "geltrex": "matrigel", "cultrex": "matrigel", "drug": "drug-treatment", "treatment": "drug-treatment", "dmso": "drug-treatment", "dosing-solution": "drug-treatment", "qpcr-relative-quantification": "qpcr", "melt-curve": "qpcr", "melt": "qpcr", "ddcq": "qpcr", "ddct": "qpcr", "rpm": "rpm-to-g", "cell-count": "cell-seeding",
     "western": "protein-loading", "4pl": "elisa", "5pl": "elisa", "densitometry": "blot-densitometry", "poster": "poster-check", "panel": "panel-designer",
     "scalebar": "scale-bar", "nyquist-calculator": "nyquist", "microscopy": "nyquist", "tool-request": "request", "breeding-planner": "breeding", "sanger-verify": "sanger", "sanger-verifier": "sanger", "growth": "growth-curve", "growth-curves": "growth-curve", "growthcurve": "growth-curve", "scratch": "scratch-assay", "wound-healing": "scratch-assay", "scratch-assay-analyzer": "scratch-assay", "migration": "scratch-assay", "dual-luciferase": "luciferase", "luciferase-reporter": "luciferase", "dlr": "luciferase", "reporter-assay": "luciferase", "tumor": "tumor-growth", "tumour-growth": "tumor-growth", "tumor-growth-tracker": "tumor-growth", "xenograft": "tumor-growth", "tgi": "tumor-growth", "sorting": "sort-planner", "cell-sorting": "sort-planner", "facs": "sort-planner", "sort": "sort-planner", "new-tool": "request", "home": "general", "about": "general" };
 
@@ -19,6 +19,10 @@
     instrument: {
       kind: "Request",
       text: "Please add my qPCR instrument.\n\nInstrument and software version:\n\nExport menu I used:\n\nWhat went wrong (no columns found, wrong genes, …):\n\n(We'll reply by email to ask for an example export — sample names can be replaced with codes.)\n"
+    },
+    melt: {
+      kind: "Request",
+      text: "Please add my instrument's melt-curve export to the qPCR melt curve tab.\n\nInstrument and software version:\n\nExport menu I used (raw fluorescence or derivative, .csv / .txt / .xlsx):\n\nWhat went wrong (no melt data found, wrong wells, wrong peaks, …):\n\n(We'll reply by email to ask for an example export — sample names can be replaced with codes.)\n"
     },
     reader: {
       kind: "Request",

@@ -14,7 +14,7 @@
   function fresh(mode) {
     return {
       files: [], nextId: 1, samples: {}, targets: {}, excluded: {}, control: "", calSample: "", err: "sem", scale: "log", sdMax: "0.3", cqMax: "35", pvals: true, onlyFlagged: false, example: false,
-      mode: mode === "curve" ? "curve" : "rel", ser: {}, curGene: "", cth: JSON.parse(JSON.stringify(CTH)), tplVol: "2", preDil: "1"
+      mode: mode === "curve" || mode === "melt" ? mode : "rel", ser: {}, curGene: "", cth: JSON.parse(JSON.stringify(CTH)), tplVol: "2", preDil: "1"
     };
   }
   function withDefaults(st) {
@@ -28,6 +28,7 @@
   if (!state || !Array.isArray(state.files)) state = fresh();
   withDefaults(state);
   if (/^#standard-curve/.test(location.hash) || /[?&]mode=curve/.test(location.search)) state.mode = "curve";
+  if (/^#melt-curve/.test(location.hash) || /[?&]mode=melt/.test(location.search)) state.mode = "melt";
   var res = null, selRow = null, lastErr = "", SM = {}, curves = {};
 
   function save() {
@@ -292,16 +293,18 @@
     save();
   }
   function setModeUi() {
-    var cur = state.mode === "curve";
+    var cur = state.mode === "curve", melt = state.mode === "melt";
     document.body.classList.toggle("qp-mode-curve", cur);
-    $("tabRel").setAttribute("aria-selected", cur ? "false" : "true");
+    document.body.classList.toggle("qp-mode-melt", melt);
+    $("tabRel").setAttribute("aria-selected", cur || melt ? "false" : "true");
     $("tabCur").setAttribute("aria-selected", cur ? "true" : "false");
+    $("tabMelt").setAttribute("aria-selected", melt ? "true" : "false");
     $("seriesPaste").hidden = !cur;
   }
   function setMode(m, gene) {
-    state.mode = m === "curve" ? "curve" : "rel";
+    state.mode = m === "curve" || m === "melt" ? m : "rel";
     if (gene && SM[gene]) state.curGene = gene;
-    try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])mode=curve&?/, "$1").replace(/[?&]$/, "") + (state.mode === "curve" ? "#standard-curve" : "")); } catch (e) { /* file:// */ }
+    try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])mode=(curve|melt)&?/, "$1").replace(/[?&]$/, "") + (state.mode === "curve" ? "#standard-curve" : state.mode === "melt" ? "#melt-curve" : "")); } catch (e) { /* file:// */ }
     if (window.gtag) gtag("event", "qpcr_mode", { mode: state.mode });
     render();
   }
@@ -1008,7 +1011,7 @@
   $("pasteUse").addEventListener("click", usePaste);
   $("example").addEventListener("click", function () { loadExample(state.mode); });
   $("seriesUse").addEventListener("click", useSeries);
-  $("clear").addEventListener("click", function () { state = fresh(state.mode); selRow = null; $("loadMsg").innerHTML = ""; render(); });
+  $("clear").addEventListener("click", function () { if (state.mode === "melt") return; state = fresh(state.mode); selRow = null; $("loadMsg").innerHTML = ""; render(); });
 
   $("files").addEventListener("click", function (e) {
     var b = e.target.closest("[data-rm]");
@@ -1081,7 +1084,7 @@
   // ---- standard curve tab
   Array.prototype.forEach.call(document.querySelectorAll(".qp-tabs [data-mode]"), function (b) { b.addEventListener("click", function () { setMode(b.dataset.mode); }); });
   document.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-mode]:not([role=tab])"); if (b) { setMode(b.dataset.mode); window.scrollTo({ top: $(b.dataset.mode === "curve" ? "curPanel" : "relPanel").getBoundingClientRect().top + window.scrollY - 120 }); }
+    var b = e.target.closest("[data-mode]:not([role=tab])"); if (b) { setMode(b.dataset.mode); window.scrollTo({ top: $(b.dataset.mode === "curve" ? "curPanel" : b.dataset.mode === "melt" ? "mcPanel" : "relPanel").getBoundingClientRect().top + window.scrollY - 120 }); }
     var oc = e.target.closest("[data-opencurve]"); if (oc) { setMode("curve", oc.dataset.opencurve); }
   });
   $("curGenes").addEventListener("click", function (e) { var b = e.target.closest("button[data-v]"); if (b) { state.curGene = b.dataset.v; render(); } });

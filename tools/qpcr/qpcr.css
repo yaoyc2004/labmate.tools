@@ -157,7 +157,7 @@ body.qp-empty .qp-chart { border-style: dashed; }
 .qp-methods p:empty::before { content: "Mark at least one target and one reference gene."; color: var(--muted); font-family: var(--sans); font-size: 14px; }
 
 /* tabs: relative quantification | standard curve */
-.qp-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 18px; border: 1.5px solid var(--ink); background: #fff; }
+.qp-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 18px; border: 1.5px solid var(--ink); background: #fff; }
 .qp-tabs button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 56px; padding: 10px 16px; border: none; background: transparent; text-align: left; cursor: pointer; color: var(--ink); }
 .qp-tabs button + button { border-left: 1.5px solid var(--ink); }
 .qp-tabs button b { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; }
@@ -166,6 +166,54 @@ body.qp-empty .qp-chart { border-style: dashed; }
 .qp-tabs button[aria-selected="true"] small { color: #CFD8D2; }
 .qp-tabs button:focus-visible { outline: 3px solid var(--pass); outline-offset: -3px; }
 body:not(.qp-mode-curve) .qp-cur, body.qp-mode-curve .qp-rel { display: none !important; }
+body.qp-mode-melt .qp-rel, body.qp-mode-melt .qp-cur, body.qp-mode-melt .qp-cqload, body:not(.qp-mode-melt) .qp-mel { display: none !important; }
+
+/* melt curve tab */
+body.mc-empty .mc-needs { display: none !important; }
+.mc-exfiles { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.mc-annot { margin: 10px 0 0; }
+.qp-req-line { color: var(--ink-2); }
+.mc-genes-h { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 18px; }
+.mc-genes-h .qp-gene-pick { margin-bottom: 10px; }
+.mc-genes-h .dt-opt { flex-direction: row; align-items: center; gap: 10px; }
+.mc-genes-h .dt-opt[hidden] { display: none; }
+.mc-chart { border: 1.5px solid var(--ink); background: #fff; padding: 6px; min-height: 120px; }
+.mc-chart svg { display: block; width: 100%; height: auto; }
+.mc-chart path[data-uid] { cursor: pointer; }
+.mc-chart .qp-wait { margin: 20px 8px; color: var(--muted); }
+.mc-legend { margin-bottom: 14px; }
+.mc-dash { display: inline-block; width: 18px; height: 0; border-top: 2px dashed #8A918C; margin-right: 6px; vertical-align: 3px; }
+.mc-genes-t { min-width: 760px; }
+.mc-genes-t tbody tr { cursor: pointer; }
+.mc-genes-t tbody tr.is-sel td { background: rgba(156, 199, 182, 0.22); }
+.mc-genes-t tbody tr.is-sel td:first-child { box-shadow: inset 4px 0 0 var(--teal); }
+.mc-genes-t td.nm { font-weight: 600; }
+.mc-genes-t td.n, .mc-genes-t td:nth-child(5) { white-space: nowrap; }
+.mc-amp { min-width: 220px; }
+.mc-amp input { width: 150px; font-family: var(--mono); font-size: 12px; }
+.mc-pred { font-family: var(--mono); font-size: 12px; color: var(--pass-dark); }
+.mc-pred.is-off { color: var(--warn); }
+.mc-s { font-size: 14px; }
+.mc-s.ok { color: var(--pass-dark); font-weight: 600; }
+.mc-s.info { color: #2C6E9B; }
+.mc-s.warn { color: var(--warn); font-weight: 600; }
+.mc-s.bad { color: var(--err); font-weight: 600; }
+.mc-scroll { max-height: 560px; overflow-y: auto; }
+.mc-wells { min-width: 880px; }
+.mc-wells tbody tr { cursor: pointer; }
+.mc-wells tbody tr.is-sel td { background: rgba(156, 199, 182, 0.22); }
+.mc-wells tbody tr.is-sel td:first-child { box-shadow: inset 4px 0 0 var(--teal); }
+.mc-wells tbody tr.is-ex td { color: var(--faint); }
+.mc-wells td.nm { font-family: var(--mono); white-space: nowrap; }
+.mc-wells select { min-height: 32px; }
+.mc-gin { width: 96px; }
+.mc-f { margin: 1px 2px 1px 0; cursor: help; }
+.mc-f.info { color: #2C6E9B; background: #E2ECF3; }
+.mc-f.warn { color: var(--warn); background: var(--warn-bg); }
+.mc-f.bad { color: #fff; background: var(--err); }
+.mc-plate { margin-bottom: 14px; }
+.qp-w.mc-w { font-size: 10px; }
+.qp-w.mc-w.is-sel { outline: 2px solid var(--ink); outline-offset: -1px; }
 [hidden] { display: none !important; }
 
 /* curve tab · 2 */
@@ -247,7 +295,8 @@ body:not(.qp-mode-curve) .qp-cur, body.qp-mode-curve .qp-rel { display: none !im
   .qp-targets { min-width: 520px; }
   .qp-tabs button { padding: 8px 10px; }
   .qp-tabs button b { font-size: 11px; }
-  .qp-tabs button small { font-size: 12px; }
+  .qp-tabs button small { font-size: 11px; }
+  .mc-genes-h .dt-opt { width: 100%; }
   .qp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .qp-stat:nth-child(n) { border-left: none; border-top: 1px dotted var(--dot); }
   .qp-stat:nth-child(even) { border-left: 1px dotted var(--dot); }
@@ -276,4 +325,11 @@ body:not(.qp-mode-curve) .qp-cur, body.qp-mode-curve .qp-rel { display: none !im
   .qp-cchart svg { max-height: 110mm; }
   .qp-abs, .qp-lev { font-size: 11px; }
   .qp-abs td, .qp-lev td { height: auto; padding: 3px 6px; }
+  .mc-chart { border: none; padding: 0; }
+  .mc-chart svg { max-height: 110mm; }
+  .mc-scroll { max-height: none; overflow: visible; }
+  .mc-wells { font-size: 11px; min-width: 0; }
+  .mc-wells td { height: auto; padding: 3px 6px; }
+  .mc-wells input, .mc-wells select { border: none; background: none; font-size: 11px; padding: 0; -webkit-appearance: none; appearance: none; }
+  .mc-amp input:placeholder-shown { display: none; }
 }
