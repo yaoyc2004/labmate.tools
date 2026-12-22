@@ -5,6 +5,7 @@
 ## Blog guides
 
 - [Labmate Blog](https://labmate.tools/blog/): Practical guides for life science labs.
+- [How to Scale a Research Poster to Fit a Display Board](https://labmate.tools/blog/research-poster-display-board-size/): Calculate a proportional poster print size from a conference board’s usable width and height.
 - [How to Spot Saturation Before Quantifying a Western Blot](https://labmate.tools/blog/western-blot-saturation-densitometry/): Check for clipped pixels and confirm the linear range before comparing Western blot band intensities.
 - [How to Check Whether a Matrigel Dilution Can Reach Your Target](https://labmate.tools/blog/matrigel-dilution-target-concentration/): Calculate the highest attainable matrix protein concentration after accounting for sample volume.
 - [How to Match DMSO in a Two-Drug Combination Matrix](https://labmate.tools/blog/dmso-two-drug-combination-matrix/): Calculate the combined DMSO fraction and match it in both single-drug controls and the vehicle-only well.
