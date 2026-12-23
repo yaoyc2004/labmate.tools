@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Counts as n in a SuperPlot? | labmate.tools</title>
+  <meta name="description" content="See how a SuperPlot displays individual cell measurements and independent experimental repeats in the same figure.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#F2EDDF">
+  <link rel="canonical" href="https://labmate.tools/blog/superplot-independent-replicates/">
+  <meta property="og:site_name" content="labmate.tools">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What Counts as n in a SuperPlot?">
+  <meta property="og:description" content="See how a SuperPlot displays individual cell measurements and independent experimental repeats in the same figure.">
+  <meta property="og:url" content="https://labmate.tools/blog/superplot-independent-replicates/">
+  <meta property="og:image" content="https://labmate.tools/blog/superplot-independent-replicates/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A simulated SuperPlot shows twelve cell observations per condition and three paired experimental contrasts.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Counts as n in a SuperPlot?">
+  <meta name="twitter:description" content="See how a SuperPlot displays individual cell measurements and independent experimental repeats in the same figure.">
+  <meta name="twitter:image" content="https://labmate.tools/blog/superplot-independent-replicates/share.jpg">
+  <meta name="twitter:image:alt" content="A simulated SuperPlot shows twelve cell observations per condition and three paired experimental contrasts.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css?v=2">
+  <link rel="stylesheet" href="/blog/blog.css?v=3">
+  <meta property="article:published_time" content="2026-12-23">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://labmate.tools/blog/superplot-independent-replicates/#article","url":"https://labmate.tools/blog/superplot-independent-replicates/","mainEntityOfPage":"https://labmate.tools/blog/superplot-independent-replicates/","headline":"What Counts as n in a SuperPlot?","description":"See how a SuperPlot displays individual cell measurements and independent experimental repeats in the same figure.","inLanguage":"en","datePublished":"2026-12-23","author":{"@id":"https://labmate.tools/#org"},"publisher":{"@id":"https://labmate.tools/#org"},"image":["https://labmate.tools/blog/superplot-independent-replicates/share.jpg",{"@id":"https://labmate.tools/blog/superplot-independent-replicates/superplot-cells-and-paired-runs.png#image"}],"articleSection":"Experimental design and data visualization","citation":["https://pmc.ncbi.nlm.nih.gov/articles/PMC7265319/","https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.2005282"]},{"@type":"ImageObject","@id":"https://labmate.tools/blog/superplot-independent-replicates/superplot-cells-and-paired-runs.png#image","contentUrl":"https://labmate.tools/blog/superplot-independent-replicates/superplot-cells-and-paired-runs.png","width":900,"height":480,"caption":"A SuperPlot made with fictional cell measurements and three paired runs.","description":"Simulated SuperPlot for control and treated wells in three independent runs. Small dots show four cells per well. Paired diamonds connect each run’s control and treated well means of 5 and 6, 8 and 9, and 11 and 12.","creator":{"@id":"https://labmate.tools/#org"}},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://labmate.tools/blog/"},{"@type":"ListItem","position":3,"name":"What Counts as n in a SuperPlot?","item":"https://labmate.tools/blog/superplot-independent-replicates/"}]}]}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="labmate.tools home">
+      <img src="/assets/logo.svg" alt="" width="38" height="38">
+      <span class="wordmark"><b>labmate</b><span class="dot">.</span><span class="tld">tools</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/">ALL TOOLS</a>
+      <a href="/blog/">BLOG</a>
+    </nav>
+  </header>
+  <main id="main" class="blog-main" tabindex="-1">
+    <article>
+      <header class="blog-intro">
+        <h1>What Counts as n in a SuperPlot?</h1>
+        <p class="blog-lede">Count independent experimental units or pairs for the comparison you’re making. In a SuperPlot, you can show every cell as a dot and use a larger marker for each experimental summary. In the example below, 12 cells per condition yield three paired comparisons because the two conditions were run together on three independent days.</p>
+        <p class="blog-date">By <a rel="author" href="/about/">labmate.tools</a> · <time datetime="2026-12-23">December 23, 2026</time></p>
+      </header>
+      <div class="blog-prose">
+        <h2>Identify what was independently repeated</h2>
+        <p>Suppose you run an experiment on three independent days, with one control well and one treated well on each day. Treatment is applied at the well level. You measure four cells from each well, giving 12 cell measurements per condition. Cells from the same well share a treatment and environment. For a comparison that pairs the conditions within each day, you have three independent pairs. Other designs may use donors, animals, or independently treated wells as experimental units. <a href="https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.2005282">Lazic et al. on experimental and observational units</a></p>
+
+        <h2>Display the cells and the paired well means</h2>
+        <p>On day 1, the simulated control cell values are 4.0, 4.5, 5.5, and 6.0. Their mean is <strong>5.0</strong>. The treated values are 5.0, 5.5, 6.5, and 7.0, giving a mean of <strong>6.0</strong>. The control and treated pairs on days 2 and 3 are <strong>8.0 and 9.0</strong>, then <strong>11.0 and 12.0</strong>. Each pair differs by one unit in this illustration, even as the baseline varies between days.</p>
+        <figure>
+          <a href="superplot-cells-and-paired-runs.png"><img src="superplot-cells-and-paired-runs.png" width="900" height="480" decoding="async" alt="Simulated SuperPlot for control and treated wells in three independent runs. Small dots show four cells per well. Paired diamonds connect each run’s control and treated well means of 5 and 6, 8 and 9, and 11 and 12."></a>
+          <figcaption>Simulated measurements. Dots are individual cells, diamonds are well means, and lines connect means measured during the same independent run.</figcaption>
+        </figure>
+
+        <h2>Report the counts and the analysis unit</h2>
+        <p>A figure legend for this example could read <em>Three independent runs, each with one well per condition and four cells measured per well. Lines connect control and treated well means within each run.</em> If you analyze the example with run-level summaries, preserve the pairing. Designs with additional levels, such as multiple wells per donor, may call for an analysis that accounts for the nesting. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7265319/">Lord et al. on SuperPlots and hierarchical data</a></p>
+        <p>In Labmate’s SuperPlot Maker, paste one row per observation with a group, a value, and the identifier for the experimental unit or run you want to display. In this example, use the same day identifier for the two groups within each run. <a href="/tools/superplot/">Open the SuperPlot &amp; Dot Plot Maker</a></p>
+      </div>
+    </article>
+  </main>
+  <footer class="colophon blog-footer">
+    <span>LABMATE.TOOLS</span>
+    <span><a href="/about/">ABOUT</a> · <a href="/contact/">CONTACT</a> · <a href="/privacy/">PRIVACY</a></span>
+  </footer>
+</div>
+</body>
+</html>
