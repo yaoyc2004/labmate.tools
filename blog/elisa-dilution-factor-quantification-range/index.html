@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When to Apply the Dilution Factor to an ELISA Result | labmate.tools</title>
+  <meta name="description" content="Check whether the diluted ELISA sample is within the quantification range before multiplying by its dilution factor.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#F2EDDF">
+  <link rel="canonical" href="https://labmate.tools/blog/elisa-dilution-factor-quantification-range/">
+  <meta property="og:site_name" content="labmate.tools">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="When to Apply the Dilution Factor to an ELISA Result">
+  <meta property="og:description" content="Check whether the diluted ELISA sample is within the quantification range before multiplying by its dilution factor.">
+  <meta property="og:url" content="https://labmate.tools/blog/elisa-dilution-factor-quantification-range/">
+  <meta property="og:image" content="https://labmate.tools/blog/elisa-dilution-factor-quantification-range/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two example ELISA dilutions show why the in-well result must be in range before dilution correction.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="When to Apply the Dilution Factor to an ELISA Result">
+  <meta name="twitter:description" content="Check whether the diluted ELISA sample is within the quantification range before multiplying by its dilution factor.">
+  <meta name="twitter:image" content="https://labmate.tools/blog/elisa-dilution-factor-quantification-range/share.jpg">
+  <meta name="twitter:image:alt" content="Two example ELISA dilutions show why the in-well result must be in range before dilution correction.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css?v=2">
+  <link rel="stylesheet" href="/blog/blog.css?v=3">
+  <meta property="article:published_time" content="2026-12-24">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://labmate.tools/blog/elisa-dilution-factor-quantification-range/#article","url":"https://labmate.tools/blog/elisa-dilution-factor-quantification-range/","mainEntityOfPage":"https://labmate.tools/blog/elisa-dilution-factor-quantification-range/","headline":"When to Apply the Dilution Factor to an ELISA Result","description":"Check whether the diluted ELISA sample is within the quantification range before multiplying by its dilution factor.","inLanguage":"en","datePublished":"2026-12-24","author":{"@id":"https://labmate.tools/#org"},"publisher":{"@id":"https://labmate.tools/#org"},"image":["https://labmate.tools/blog/elisa-dilution-factor-quantification-range/share.jpg",{"@id":"https://labmate.tools/blog/elisa-dilution-factor-quantification-range/elisa-dilution-range-example.png#image"}],"articleSection":"ELISA data analysis","citation":["https://assets.thermofisher.com/TFS-Assets%2FLSG%2Fmanuals%2FELISA_guide_man.pdf#page=10","https://www.abcam.com/en-us/technical-resources/applications/elisa/elisa-data-analysis/quantification-of-unknowns-and-statistical-analysis"]},{"@type":"ImageObject","@id":"https://labmate.tools/blog/elisa-dilution-factor-quantification-range/elisa-dilution-range-example.png#image","contentUrl":"https://labmate.tools/blog/elisa-dilution-factor-quantification-range/elisa-dilution-range-example.png","width":900,"height":480,"caption":"Two simulated ELISA results checked against an illustrative quantification range.","description":"Illustrative ELISA range of 15–80 picograms per milliliter. A 4-fold dilution gives 25, inside the range, and calculates to 100 in the original sample. A 10-fold dilution gives an estimate of 10, below the range, and does not yield a reportable concentration.","creator":{"@id":"https://labmate.tools/#org"}},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://labmate.tools/blog/"},{"@type":"ListItem","position":3,"name":"When to Apply the Dilution Factor to an ELISA Result","item":"https://labmate.tools/blog/elisa-dilution-factor-quantification-range/"}]}]}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="labmate.tools home">
+      <img src="/assets/logo.svg" alt="" width="38" height="38">
+      <span class="wordmark"><b>labmate</b><span class="dot">.</span><span class="tld">tools</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/">ALL TOOLS</a>
+      <a href="/blog/">BLOG</a>
+    </nav>
+  </header>
+  <main id="main" class="blog-main" tabindex="-1">
+    <article>
+      <header class="blog-intro">
+        <h1>When to Apply the Dilution Factor to an ELISA Result</h1>
+        <p class="blog-lede">Multiply the concentration of the diluted sample by its total dilution factor after checking that the diluted result is within the assay’s quantification range and passes your quality checks. For example, a 4-fold dilution measured at 25 pg/mL corresponds to 100 pg/mL in the original sample.</p>
+        <p class="blog-date">By <a rel="author" href="/about/">labmate.tools</a> · <time datetime="2026-12-24">December 24, 2026</time></p>
+      </header>
+      <div class="blog-prose">
+        <h2>Check the result before correcting for dilution</h2>
+        <p>Use the standard curve to convert the sample’s absorbance into a concentration for the diluted sample. Check that concentration against your assay’s quantification limits for the run. An estimate beyond the validated range can look precise when the software displays it as a number. A dilution factor changes the scale of that number and cannot supply missing measurement information. <a href="https://www.abcam.com/en-us/technical-resources/applications/elisa/elisa-data-analysis/quantification-of-unknowns-and-statistical-analysis">Abcam’s guide to quantifying ELISA unknowns</a></p>
+
+        <h2>Compare two dilutions of the same sample</h2>
+        <p>Suppose the quantification range is <strong>15–80 pg/mL</strong>. The <strong>4-fold dilution</strong> measures <strong>25 pg/mL</strong>, which falls within the range. With other quality checks met, the original concentration is <strong>25 × 4 = 100 pg/mL</strong>. At a <strong>10-fold dilution</strong>, the curve gives an estimate of <strong>10 pg/mL</strong>, below the lower limit. Treat that measurement as below the quantification range even though multiplying by 10 would also give 100.</p>
+        <figure>
+          <a href="elisa-dilution-range-example.png"><img src="elisa-dilution-range-example.png" width="900" height="480" decoding="async" alt="Illustrative ELISA range of 15–80 picograms per milliliter. A 4-fold dilution gives 25, inside the range, and calculates to 100 in the original sample. A 10-fold dilution gives an estimate of 10, below the range, and does not yield a reportable concentration."></a>
+          <figcaption>Simulated values and an illustrative range. Check the diluted value against the range before using it to estimate the original concentration.</figcaption>
+        </figure>
+
+        <h2>Use the total factor once</h2>
+        <p>A 4-fold dilution contains one part original sample in four parts total. For successive dilutions, multiply their factors. A 2-fold dilution followed by a 5-fold dilution gives a total factor of 10. Record the factor used for each sample and check whether your software already applies it. <a href="https://assets.thermofisher.com/TFS-Assets%2FLSG%2Fmanuals%2FELISA_guide_man.pdf#page=10">Thermo Fisher’s ELISA technical guide</a></p>
+        <p>In Labmate’s ELISA Standard Curve Analyzer, enter the sample’s factor in <strong>Dilution 1 :</strong>. The results show <strong>In Well</strong> and the dilution-corrected <strong>Concentration</strong> separately. Review the <strong>Status</strong> for range flags before using the corrected value. <a href="/tools/elisa/">Open the ELISA Standard Curve Analyzer</a></p>
+      </div>
+    </article>
+  </main>
+  <footer class="colophon blog-footer">
+    <span>LABMATE.TOOLS</span>
+    <span><a href="/about/">ABOUT</a> · <a href="/contact/">CONTACT</a> · <a href="/privacy/">PRIVACY</a></span>
+  </footer>
+</div>
+</body>
+</html>
