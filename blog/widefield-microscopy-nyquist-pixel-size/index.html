@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ga:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KC5XH71KYR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KC5XH71KYR', { page_location: location.origin + location.pathname + location.search });
+</script>
+<!-- ga:end -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Check Nyquist Sampling in Widefield Microscopy | labmate.tools</title>
+  <meta name="description" content="Calculate the pixel size at the specimen and compare it with the lateral Nyquist sampling limit for widefield fluorescence.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#F2EDDF">
+  <link rel="canonical" href="https://labmate.tools/blog/widefield-microscopy-nyquist-pixel-size/">
+  <meta property="og:site_name" content="labmate.tools">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Check Nyquist Sampling in Widefield Microscopy">
+  <meta property="og:description" content="Calculate the pixel size at the specimen and compare it with the lateral Nyquist sampling limit for widefield fluorescence.">
+  <meta property="og:url" content="https://labmate.tools/blog/widefield-microscopy-nyquist-pixel-size/">
+  <meta property="og:image" content="https://labmate.tools/blog/widefield-microscopy-nyquist-pixel-size/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two camera relay settings compared with a 200 nm widefield Nyquist pixel-size limit.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Check Nyquist Sampling in Widefield Microscopy">
+  <meta name="twitter:description" content="Calculate the pixel size at the specimen and compare it with the lateral Nyquist sampling limit for widefield fluorescence.">
+  <meta name="twitter:image" content="https://labmate.tools/blog/widefield-microscopy-nyquist-pixel-size/share.jpg">
+  <meta name="twitter:image:alt" content="Two camera relay settings compared with a 200 nm widefield Nyquist pixel-size limit.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css?v=2">
+  <link rel="stylesheet" href="/blog/blog.css?v=3">
+  <meta property="article:published_time" content="2026-12-25">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://labmate.tools/blog/widefield-microscopy-nyquist-pixel-size/#article","url":"https://labmate.tools/blog/widefield-microscopy-nyquist-pixel-size/","mainEntityOfPage":"https://labmate.tools/blog/widefield-microscopy-nyquist-pixel-size/","headline":"How to Check Nyquist Sampling in Widefield Microscopy","description":"Calculate the pixel size at the specimen and compare it with the lateral Nyquist sampling limit for widefield fluorescence.","inLanguage":"en","datePublished":"2026-12-25","author":{"@id":"https://labmate.tools/#org"},"publisher":{"@id":"https://labmate.tools/#org"},"image":["https://labmate.tools/blog/widefield-microscopy-nyquist-pixel-size/share.jpg",{"@id":"https://labmate.tools/blog/widefield-microscopy-nyquist-pixel-size/widefield-pixel-size-vs-nyquist.png#image"}],"articleSection":"Fluorescence microscopy","citation":["https://www.nature.com/articles/s41467-024-48155-x","https://www.microscope.healthcare.nikon.com/microtools/resolution-calculator/"]},{"@type":"ImageObject","@id":"https://labmate.tools/blog/widefield-microscopy-nyquist-pixel-size/widefield-pixel-size-vs-nyquist.png#image","contentUrl":"https://labmate.tools/blog/widefield-microscopy-nyquist-pixel-size/widefield-pixel-size-vs-nyquist.png","width":900,"height":480,"caption":"Two calculated specimen pixel sizes and a lateral Nyquist limit for a hypothetical widefield setup.","description":"For a 20×, 0.75 NA objective at 600 nm emission, the lateral Nyquist pixel size is 200 nm. With a 6.5 µm sensor pixel, a 1× relay gives 325 nm at the sample, while a 2× relay gives 162.5 nm.","creator":{"@id":"https://labmate.tools/#org"}},{"@type":"Organization","@id":"https://labmate.tools/#org","name":"labmate.tools","url":"https://labmate.tools/","logo":"https://labmate.tools/assets/icon-512.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"labmate.tools","item":"https://labmate.tools/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://labmate.tools/blog/"},{"@type":"ListItem","position":3,"name":"How to Check Nyquist Sampling in Widefield Microscopy","item":"https://labmate.tools/blog/widefield-microscopy-nyquist-pixel-size/"}]}]}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="labmate.tools home">
+      <img src="/assets/logo.svg" alt="" width="38" height="38">
+      <span class="wordmark"><b>labmate</b><span class="dot">.</span><span class="tld">tools</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/">ALL TOOLS</a>
+      <a href="/blog/">BLOG</a>
+    </nav>
+  </header>
+  <main id="main" class="blog-main" tabindex="-1">
+    <article>
+      <header class="blog-intro">
+        <h1>How to Check Nyquist Sampling in Widefield Microscopy</h1>
+        <p class="blog-lede">Divide the camera’s pixel pitch by the total magnification to get the pixel size at the specimen. In widefield fluorescence, compare it with the lateral Nyquist limit, λ<sub>em</sub> ÷ (4 × NA). For 600 nm emission and a 0.75 NA objective, the sampling interval should be 200 nm or smaller to sample the full theoretical lateral bandwidth.</p>
+        <p class="blog-date">By <a rel="author" href="/about/">labmate.tools</a> · <time datetime="2026-12-25">December 25, 2026</time></p>
+      </header>
+      <div class="blog-prose">
+        <h2>Use the pixel size at the specimen</h2>
+        <p>A pixel on the camera sensor corresponds to a smaller distance in the sample. Calculate <strong>specimen pixel size = sensor pixel pitch ÷ total magnification</strong>. Include any camera relay magnification and use the effective sensor pixel pitch if you acquired with binning. Use calibrated pixel metadata or a stage micrometer if the actual magnification is uncertain. <a href="https://www.microscope.healthcare.nikon.com/microtools/resolution-calculator/">Nikon’s guide to back-projected pixel size</a></p>
+
+        <h2>Compare with the widefield lateral limit</h2>
+        <p>For this optical model, the maximum lateral sampling interval is <strong>emission wavelength ÷ (4 × numerical aperture)</strong>. At 600 nm and NA 0.75, that is <strong>600 ÷ (4 × 0.75) = 200 nm</strong>. With a 6.5 µm sensor pixel and a 20× objective, a <strong>1× relay</strong> gives 6.5 ÷ 20 = 0.325 µm, or <strong>325 nm</strong>. A <strong>2× relay</strong> gives 6.5 ÷ 40 = 0.1625 µm, or <strong>162.5 nm</strong>. The first interval exceeds the 200 nm limit. The second meets it. <a href="https://www.nature.com/articles/s41467-024-48155-x">Widefield Nyquist pixel size in <cite>Nature Communications</cite></a></p>
+        <figure>
+          <a href="widefield-pixel-size-vs-nyquist.png"><img src="widefield-pixel-size-vs-nyquist.png" width="900" height="480" decoding="async" alt="For a 20×, 0.75 NA objective at 600 nm emission, the lateral Nyquist pixel size is 200 nm. With a 6.5 µm sensor pixel, a 1× relay gives 325 nm at the sample, while a 2× relay gives 162.5 nm."></a>
+          <figcaption>Calculated values for an illustrative optical setup. The camera and objective are the same in both rows. The dashed line marks the maximum interval under the widefield model.</figcaption>
+        </figure>
+
+        <h2>Separate sampling from optical resolution</h2>
+        <p>A finer interval samples the image formed by the same objective more densely. It also reduces the specimen area covered by the same number of sensor pixels. The example checks lateral sampling in widefield fluorescence. Confocal scanning and axial spacing require their own calculations.</p>
+        <p>In the Microscopy Nyquist Calculator, choose <strong>Widefield</strong> and enter your camera pixel pitch, objective NA, emission wavelength, and magnification. Compare the calculated specimen pixel size with the lateral Nyquist value. <a href="/tools/nyquist/">Open Labmate’s Microscopy Nyquist Calculator</a> · <a href="/blog/microscopy-scale-bar/">Use a calibrated pixel size for a scale bar</a></p>
+      </div>
+    </article>
+  </main>
+  <footer class="colophon blog-footer">
+    <span>LABMATE.TOOLS</span>
+    <span><a href="/about/">ABOUT</a> · <a href="/contact/">CONTACT</a> · <a href="/privacy/">PRIVACY</a></span>
+  </footer>
+</div>
+</body>
+</html>
