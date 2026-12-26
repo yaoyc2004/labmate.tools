@@ -5,6 +5,7 @@
 ## Blog guides
 
 - [Labmate Blog](https://labmate.tools/blog/): Practical guides for life science labs.
+- [How to Calculate the Volume Left in Each Serial Dilution Tube](https://labmate.tools/blog/serial-dilution-volume-left-per-tube/): Use the target retained volume and per-step dilution factor to calculate transfer and mixed volumes.
 - [How to Check Nyquist Sampling in Widefield Microscopy](https://labmate.tools/blog/widefield-microscopy-nyquist-pixel-size/): Compare projected camera pixel size with the lateral Nyquist sampling limit for widefield fluorescence.
 - [When to Apply the Dilution Factor to an ELISA Result](https://labmate.tools/blog/elisa-dilution-factor-quantification-range/): Check the diluted sample’s quantification status and multiply valid concentrations by the total dilution factor.
 - [What Counts as n in a SuperPlot?](https://labmate.tools/blog/superplot-independent-replicates/): Identify the independent unit, show individual cell values, and mark paired experimental summaries in a SuperPlot.
