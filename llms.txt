@@ -5,6 +5,7 @@
 ## Blog guides
 
 - [Labmate Blog](https://labmate.tools/blog/): Practical guides for life science labs.
+- [How to Convert mM to mg/mL for a Hydrated Reagent](https://labmate.tools/blog/convert-mm-to-mg-ml-with-hydrates/): Convert mM to mg/mL on the correct mass basis for anhydrous and hydrated reagents.
 - [When Should You Pair Experiments in a SuperPlot?](https://labmate.tools/blog/superplot-paired-experiment-ids/): Verify experimental pairing and understand how matched IDs determine within-run differences.
 - [How to Avoid Confounding Treatment With Well Position](https://labmate.tools/blog/microplate-layout-position-effects/): Use a simulated column gradient to distinguish plate position from a treatment effect.
 - [How to Calculate the Volume Left in Each Serial Dilution Tube](https://labmate.tools/blog/serial-dilution-volume-left-per-tube/): Use the target retained volume and per-step dilution factor to calculate transfer and mixed volumes.
