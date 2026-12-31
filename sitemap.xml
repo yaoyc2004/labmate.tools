@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://labmate.tools/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><image:image><image:loc>https://labmate.tools/assets/og/home.png</image:loc></image:image></url>
-  <url><loc>https://labmate.tools/blog/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://labmate.tools/blog/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://labmate.tools/blog/research-poster-fit-vs-fill/</loc><lastmod>2026-12-31</lastmod><image:image><image:loc>https://labmate.tools/blog/research-poster-fit-vs-fill/research-poster-fit-versus-fill-diagram.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/blog/western-blot-equal-protein-lane-volume/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://labmate.tools/blog/western-blot-equal-protein-lane-volume/western-blot-lane-volume-budget.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/blog/convert-mm-to-mg-ml-with-hydrates/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://labmate.tools/blog/convert-mm-to-mg-ml-with-hydrates/glucose-hydrate-mass-comparison.png</image:loc></image:image></url>
   <url><loc>https://labmate.tools/blog/superplot-paired-experiment-ids/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://labmate.tools/blog/superplot-paired-experiment-ids/superplot-matched-vs-scrambled-ids.png</image:loc></image:image></url>
