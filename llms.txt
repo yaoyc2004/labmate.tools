@@ -5,6 +5,7 @@
 ## Blog guides
 
 - [Labmate Blog](https://labmate.tools/blog/): Practical guides for life science labs.
+- [How to Label Cryovials So Samples Stay Traceable](https://labmate.tools/blog/cryovial-labels-stable-sample-id/): Use a stable vial ID and track changing freezer locations in the inventory.
 - [Fit vs. Fill When Printing a Research Poster](https://labmate.tools/blog/research-poster-fit-vs-fill/): Calculate blank bands for proportional Fit and cropped edges for Fill when the paper and file have different aspect ratios.
 - [How to Check Whether Equal Protein Loading Fits Your Lane Volume](https://labmate.tools/blog/western-blot-equal-protein-lane-volume/): Check protein load, sample concentration, and loading-buffer volume against the lane limit.
 - [How to Convert mM to mg/mL for a Hydrated Reagent](https://labmate.tools/blog/convert-mm-to-mg-ml-with-hydrates/): Convert mM to mg/mL on the correct mass basis for anhydrous and hydrated reagents.
