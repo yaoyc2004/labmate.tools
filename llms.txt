@@ -5,6 +5,7 @@
 ## Blog guides
 
 - [Labmate Blog](https://labmate.tools/blog/): Practical guides for life science labs.
+- [How to Stagger Lab Runs Without Overlapping Hands-On Steps](https://labmate.tools/blog/lab-timeline-hands-on-vs-elapsed-time/): Compare elapsed time and operator time in serial and staggered lab schedules.
 - [How to Label Cryovials So Samples Stay Traceable](https://labmate.tools/blog/cryovial-labels-stable-sample-id/): Use a stable vial ID and track changing freezer locations in the inventory.
 - [Fit vs. Fill When Printing a Research Poster](https://labmate.tools/blog/research-poster-fit-vs-fill/): Calculate blank bands for proportional Fit and cropped edges for Fill when the paper and file have different aspect ratios.
 - [How to Check Whether Equal Protein Loading Fits Your Lane Volume](https://labmate.tools/blog/western-blot-equal-protein-lane-volume/): Check protein load, sample concentration, and loading-buffer volume against the lane limit.
